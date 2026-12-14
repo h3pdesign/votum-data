@@ -1,0 +1,79 @@
+[
+ {
+  "country": "AT",
+  "institute": "Unique Research",
+  "tasker": null,
+  "date": "2026-10-01",
+  "start": "2026-10-01",
+  "end": "2026-10-01",
+  "sample": null,
+  "results": {
+   "FPÖ": 38,
+   "ÖVP": 20,
+   "SPÖ": 15,
+   "Grüne": 12,
+   "NEOS": 10,
+   "KPÖ": 4,
+   "Sonstige": 1
+  },
+  "source": "https://politpro.eu/de/oesterreich/wahlumfragen/unique-research-2026-10-01/parlamentswahl"
+ },
+ {
+  "country": "IT",
+  "institute": "SWG",
+  "tasker": "La7",
+  "date": "2026-12-07",
+  "start": "2026-12-07",
+  "end": "2026-12-07",
+  "sample": 1200,
+  "results": {
+   "FdI": 28.4,
+   "PD": 20.1,
+   "M5S": 13.1,
+   "FI": 7.0,
+   "AVS": 6.2,
+   "Lega": 5.8,
+   "NM": 1.2,
+   "Sonstige": 18.2
+  },
+  "source": "https://quifinanza.it/politica/sondaggi-politici-9-dicembre-2026/1027279/"
+ },
+ {
+  "country": "ES",
+  "institute": "Target Point",
+  "tasker": "El Debate",
+  "date": "2026-10-09",
+  "start": "2026-10-09",
+  "end": "2026-10-09",
+  "sample": 1002,
+  "results": {
+   "PP": 32.0,
+   "PSOE": 25.9,
+   "Vox": 18.7,
+   "Sumar": 6.9,
+   "Podemos": 3.4,
+   "Sonstige": 13.1
+  },
+  "source": "https://www.democrata.es/elecciones-generales-espana/herramientas/encuestas"
+ },
+ {
+  "country": "PL",
+  "institute": "United Surveys by IBRiS",
+  "tasker": "Wirtualna Polska",
+  "date": "2026-12-06",
+  "start": "2026-12-06",
+  "end": "2026-12-06",
+  "sample": 1000,
+  "results": {
+   "KO": 31.1,
+   "PiS": 19.6,
+   "Konfederacja": 15.8,
+   "KKP": 8.3,
+   "Lewica": 7.5,
+   "Rozwój Plus": 6.9,
+   "Razem": 5.5,
+   "PSL": 5.4
+  },
+  "source": "https://www.eska.pl/news/polityka/nowy-sondaz-wyborczy-prawica-moglaby-zdobyc-wiekszosc-w-sejmie-aa-wUYt-ZshT-CWVS.html"
+ }
+]

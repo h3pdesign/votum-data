@@ -1,0 +1,23 @@
+name: feed
+on:
+  schedule:
+    - cron: "37 5,17 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: feed
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
+      - run: python3 convert.py --out docs
+      - name: Commit new polls
+        run: |
+          git config user.name "votum-feed"
+          git config user.email "votum-feed@users.noreply.github.com"
+          git add data docs
+          git diff --cached --quiet || git commit -m "Feed: neue Umfragen $(date -u +%F)"
+          git push

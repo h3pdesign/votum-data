@@ -238,11 +238,13 @@ def it_supermedia():
     return polls
 
 
+# Only pollsters' own publications (or a source table that links them). The Supermedia of YouTrend/Agi is a
+# derived product of a commercial firm and is therefore not used (App Store guideline 5.2.2).
 SOURCES = {"GB/YouGov": gb_yougov, "SE/Novus": se_novus, "NL/Peilingwijzer": nl_peilingwijzer,
-           "PL/CBOS": pl_cbos, "ES/CIS": es_cis, "IT/Supermedia": it_supermedia}
+           "PL/CBOS": pl_cbos, "ES/CIS": es_cis}
 
 # Days after which a country counts as stale (usual publication rhythm plus a buffer).
-STALE_DAYS = {"GB": 21, "NL": 45, "SE": 45, "PL": 45, "ES": 50, "IT": 30, "AT": 60}
+STALE_DAYS = {"GB": 21, "NL": 45, "SE": 45, "PL": 45, "ES": 50, "IT": 60, "AT": 60}
 
 
 # ---------------------------------------------------------------- feed
@@ -293,7 +295,7 @@ def build_feed(polls, config, ids):
     feed = {"Database": {"Last_Update": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                          "License": {"Name": config["license"]}, "Publisher": config["publisher"]},
             "Parliaments": {}, "Institutes": {}, "Taskers": {}, "Parties": {"0": {"Shortcut": "Sonstige", "Name": "Sonstige Parteien"}},
-            "Surveys": {}, "Votum": {"Countries": {}, "PartyColors": {}}}
+            "Surveys": {}, "Votum": {"Countries": {}, "PartyColors": {}, "SurveySources": {}}}
     for code, c in config["countries"].items():
         pid = str(c["parliament"])
         feed["Parliaments"][pid] = {"Shortcut": c["name"], "Name": c["name"], "Election": c["election"]}
@@ -326,6 +328,8 @@ def build_feed(polls, config, ids):
             feed["Taskers"][tid] = {"Name": p["tasker"]}
             survey["Tasker_ID"] = tid
         feed["Surveys"][sid] = survey
+        if p.get("source", "").startswith("https://"):
+            feed["Votum"]["SurveySources"][sid] = p["source"]
         used.add(code)
     feed["Parliaments"] = {k: v for k, v in feed["Parliaments"].items()
                            if feed["Votum"]["Countries"][k]["Code"] in used}

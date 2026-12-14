@@ -13,7 +13,12 @@ UA = "Mozilla/5.0 (compatible; VotumData/1.0; +https://h3pdesign.github.io/votum
 MONTHS = {**{m: i + 1 for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july",
                                                "august", "september", "october", "november", "december"])},
           **{m: i + 1 for i, m in enumerate(["januari", "februari", "mars", "april", "maj", "juni", "juli",
-                                               "augusti", "september", "oktober", "november", "december"])}}
+                                               "augusti", "september", "oktober", "november", "december"])},
+          **{m: i + 1 for i, m in enumerate(["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca",
+                                               "sierpnia", "września", "października", "listopada", "grudnia"])},
+          **{m: i + 1 for i, m in enumerate(["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+                                               "agosto", "septiembre", "octubre", "noviembre", "diciembre"])}}
+STATE = {}
 
 
 def fetch(url, binary=False):
@@ -111,7 +116,134 @@ def nl_peilingwijzer():
     return polls
 
 
-SOURCES = {"GB/YouGov": gb_yougov, "SE/Novus": se_novus, "NL/Peilingwijzer": nl_peilingwijzer}
+def pdf_text(url):
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+        f.write(fetch(url, binary=True)); f.flush()
+        return subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, text=True, check=True).stdout
+
+
+def try_fetch_pdf(url):
+    try:
+        return pdf_text(url)
+    except Exception:
+        return None
+
+
+def pl_cbos():
+    """CBOS Flash „Preferencje partyjne“ (monthly), found by probing the next Flash numbers."""
+    year = dt.date.today().year
+    state = STATE.setdefault("cbos", {})
+    polls = []
+    for y in (year - 1, year):
+        last = state.get(str(y), 0)
+        misses = 0
+        n = last + 1
+        while misses < 4 and n < last + 30:
+            url = f"https://www.cbos.pl/PL/publikacje/flashe/pliki/{y}/fl_{n:03d}_{y}.pdf"
+            t = try_fetch_pdf(url)
+            if t is None:
+                misses += 1; n += 1; continue
+            misses = 0
+            state[str(y)] = n
+            if "Preferencje partyjne" in t[:4000]:
+                poll = parse_cbos(t, url)
+                if poll:
+                    polls.append(poll)
+            n += 1
+    return polls
+
+
+def parse_cbos(t, url):
+    chart = t.split("Odmowa odpowiedzi")[0]
+    raw = {}
+    for name, value in re.findall(r"^\s*([A-ZŁŚŻŹĆ][^%\n]{2,60}?)\s{2,}(\d{1,2},\d)%\s*$", chart, flags=re.M):
+        raw.setdefault(name.strip(), number(value))
+    undecided = raw.pop("Trudno powiedzieć", 0)
+    period = re.search(r"w okresie\s+(\d+)\s*(?:([a-ząćęłńóśźż]+)\s*)?[–-]\s*(\d+)\s+([a-ząćęłńóśźż]+)\s+(\d{4})", re.sub(r"\s+", " ", t))
+    sample = re.search(r"\(N=(\d[\d ]*)\)", t)
+    if len(raw) < 6 or not period:
+        return None
+    total = sum(raw.values())
+    results = {k: round(v * 100 / total, 1) for k, v in raw.items() if v > 0}
+    year = int(period.group(5))
+    end = dt.date(year, MONTHS[period.group(4)], int(period.group(3)))
+    start_month = MONTHS[period.group(2)] if period.group(2) else end.month
+    start = dt.date(year if start_month <= end.month else year - 1, start_month, int(period.group(1)))
+    return {"country": "PL", "institute": "CBOS", "date": end.isoformat(), "start": start.isoformat(), "end": end.isoformat(),
+            "sample": int(sample.group(1).replace(" ", "")) if sample else None, "results": results, "source": url,
+            "note": f"ohne {undecided:.1f} % Unentschlossene, auf 100 % umgerechnet"}
+
+
+def es_cis():
+    """CIS barómetro (monthly), „Estimación de voto CIS“ from the study PDF; studies are numbered."""
+    state = STATE.setdefault("cis", {"last": 3570})
+    polls = []
+    last = state["last"]
+    for n in range(last + 1, last + 21):
+        t = None
+        for variant in (f"guest/es{n}marMT_a-pdf", f"guest/es{n}mar_a-pdf", f"cis/es{n}mar_a-pdf"):
+            t = try_fetch_pdf(f"https://www.cis.es/documents/d/{variant}")
+            if t:
+                url = f"https://www.cis.es/documents/d/{variant}"
+                break
+        if not t:
+            continue
+        state["last"] = max(state["last"], n)
+        upper = t.rfind("ESTIMACIÓN DE VOTO")
+        if upper < 0 or "barómetro" not in t[:3000].lower():
+            continue
+        block = t[upper:].split("Voto Nulo")[0]
+        results = {}
+        for name, value in re.findall(r"^\s*(\S.*?)[\s*]*\s{2,}[\d,]+\s+±[\d,]+\s+([\d,]+)(?:\s+[\d,]+\s*[–-]\s*[\d,]+)?\s*$",
+                                      block, flags=re.M):
+            name = name.strip(" *")
+            if name != "En blanco":
+                results[name] = number(value)
+        flat = re.sub(r"\s+", " ", t)
+        period = re.search(r"Del (\d+)(?: de ([a-z]+))? al (\d+) de ([a-z]+) de (\d{4})", flat)
+        sample = re.search(r"\(N\)\s*\((\d[\d.]*)\)", t[upper:])
+        if len(results) < 5 or not period:
+            continue
+        year = int(period.group(5))
+        end = dt.date(year, MONTHS[period.group(4)], int(period.group(3)))
+        start = dt.date(year, MONTHS[period.group(2) or period.group(4)], int(period.group(1)))
+        polls.append({"country": "ES", "institute": "CIS", "date": end.isoformat(), "start": start.isoformat(), "end": end.isoformat(),
+                      "sample": int(sample.group(1).replace(".", "")) if sample else None, "results": results, "source": url})
+    return polls
+
+
+def it_supermedia():
+    """Supermedia YouTrend/Agi (weighted average of Italian polls, every two weeks), via the AGI politics feeds."""
+    links = set()
+    for feed in ("https://www.agi.it/politica/rss", "https://www.agi.it/sitemap_news.xml"):
+        try:
+            links |= set(re.findall(r"https://www\.agi\.it/politica/news/\d{4}-\d{2}-\d{2}/[a-z0-9-]+-\d+/?", fetch(feed)))
+        except Exception:
+            pass
+    polls = []
+    for url in sorted(links):
+        if not re.search(r"supermedia|sondagg", url):
+            continue
+        t = re.sub(r"\s+", " ", text_of(fetch(url)))
+        m = re.search(r"Supermedia [Ll]iste\s*:?(.*?)(?:Questa|NB:|\* Non rilevato)", t)
+        if not m:
+            continue
+        results = {name.strip(): number(v) for name, v in
+                   re.findall(r"([A-Za-z+/'’ ]{2,30}?)\s+(\d{1,2},\d)\s*\((?:[+\-−]?\d+,\d|=)\)", m.group(1))}
+        if len(results) < 6:
+            continue
+        day = re.search(r"/news/(\d{4}-\d{2}-\d{2})/", url).group(1)
+        polls.append({"country": "IT", "institute": "YouTrend (Supermedia)", "tasker": "Agi", "date": day,
+                      "start": day, "end": day, "sample": None, "results": results, "source": url})
+    return polls
+
+
+SOURCES = {"GB/YouGov": gb_yougov, "SE/Novus": se_novus, "NL/Peilingwijzer": nl_peilingwijzer,
+           "PL/CBOS": pl_cbos, "ES/CIS": es_cis, "IT/Supermedia": it_supermedia}
+
+# Days after which a country counts as stale (usual publication rhythm plus a buffer).
+STALE_DAYS = {"GB": 21, "NL": 45, "SE": 45, "PL": 45, "ES": 50, "IT": 30, "AT": 60}
+
 
 # ---------------------------------------------------------------- feed
 
@@ -134,7 +266,8 @@ def normalize(poll, config):
     aliases, others = country.get("aliases", {}), set(config["others"])
     results = {}
     for name, value in poll["results"].items():
-        key = "0" if name in others else aliases.get(name, name)
+        key = aliases.get(name, name)
+        key = "0" if name in others or key in others else key
         results[key] = round(results.get(key, 0) + value, 2)
     named = sum(v for k, v in results.items() if k != "0")
     if "0" not in results and named < 99.5:
@@ -200,6 +333,22 @@ def build_feed(polls, config, ids):
     return feed
 
 
+def write_alerts(failures, polls):
+    """Writes data/alerts.md; the workflow opens or updates a GitHub issue when it is not empty."""
+    today = dt.date.today()
+    latest = {}
+    for p in polls:
+        latest[p["country"]] = max(latest.get(p["country"], ""), p["date"])
+    lines = [f"- Quelle fehlgeschlagen: {f}" for f in failures]
+    for country, days in STALE_DAYS.items():
+        last = latest.get(country)
+        age = (today - dt.date.fromisoformat(last)).days if last else None
+        if age is None or age > days:
+            lines.append(f"- {country}: letzte Umfrage {last or 'keine'} ({age if age is not None else '–'} Tage) – Quelle prüfen"
+                         + (" oder data/curated.json ergänzen" if country == "AT" else ""))
+    (ROOT / "data" / "alerts.md").write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="docs")
@@ -210,6 +359,7 @@ def main():
     for p in load("curated.json", []):
         store.setdefault(poll_key(p), p)
     before = json.dumps(store, sort_keys=True)
+    STATE.update(load("state.json", {}))
     failures = []
     if not args.offline:
         for name, source in SOURCES.items():
@@ -225,20 +375,24 @@ def main():
     polls = [normalize(p, config) for p in store.values()]
     if not polls:
         sys.exit("Keine Umfragen – Feed bleibt unverändert.")
-    changed = json.dumps(store, sort_keys=True) != before
     save("polls.json", sorted(store.values(), key=poll_key))
+    save("state.json", STATE)
+    write_alerts(failures, polls)
     ids = load("ids.json", {})
     out = ROOT / args.out
     out.mkdir(exist_ok=True)
     feed_path = out / "international.json"
-    if changed or not feed_path.exists():
-        feed = build_feed(polls, config, ids)
-        save("ids.json", ids)
+    feed = build_feed(polls, config, ids)
+    save("ids.json", ids)
+    def content(f):
+        return json.dumps({k: v for k, v in f.items() if k != "Database"}, sort_keys=True, ensure_ascii=False)
+    old = json.loads(feed_path.read_text(encoding="utf-8")) if feed_path.exists() else None
+    if old is None or content(old) != content(feed):
         feed_path.write_text(json.dumps(feed, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         (out / "last_update.txt").write_text(feed["Database"]["Last_Update"] + "\n", encoding="utf-8")
         print(f"Feed geschrieben: {len(feed['Surveys'])} Umfragen, {len(feed['Parliaments'])} Länder")
     else:
-        print("Keine neuen Umfragen.")
+        print("Feed unverändert.")
     if failures and len(failures) == len(SOURCES):
         sys.exit("Alle Quellen fehlgeschlagen: " + "; ".join(failures))
 

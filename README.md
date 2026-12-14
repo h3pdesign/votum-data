@@ -15,7 +15,12 @@ Es werden ausschließlich die Veröffentlichungen der Institute selbst gelesen �
 | Vereinigtes Königreich | YouGov (wöchentlich) | RSS → Artikel |
 | Schweden | Novus (monatlich) | „Senaste väljarbarometern“ → PDF |
 | Niederlande | Ipsos I&O, Verian/EenVandaag | Quelltabelle der Peilingwijzer (Tom Louwerse) |
-| Österreich, Italien, Spanien, Polen | recherchierte Einzelumfragen | `data/curated.json` (manuell) |
+| Polen | CBOS (monatlich) | CBOS-Flash-PDFs „Preferencje partyjne“ (ohne Unentschlossene umgerechnet) |
+| Spanien | CIS (monatlich) | Barómetro-PDF, „Estimación de voto CIS“ |
+| Italien | Supermedia YouTrend/Agi (14-tägig) | AGI-Politik-RSS und News-Sitemap |
+| Österreich | recherchierte Einzelumfragen | `data/curated.json` – keine maschinenlesbare Quelle gefunden |
+
+Probleme (fehlgeschlagene Quelle, Land länger ohne neue Umfrage) meldet die Action als Issue mit dem Label `feed-alert`; es schließt sich wieder, wenn alles aktuell ist.
 
 Weitere Länder: Funktion in `convert.py` ergänzen und in `SOURCES` eintragen, Parteien in `config.json`.
 

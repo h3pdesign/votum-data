@@ -1,44 +1,429 @@
 {
-  "publisher": "Votum (h3pdesign)",
-  "license": "Umfragewerte sind Fakten aus den Veröffentlichungen der jeweiligen Institute; Quelle je Umfrage verlinkt.",
-  "countries": {
-    "AT": {"parliament": 1001, "name": "Österreich", "election": "Nationalratswahl", "seats": 183, "threshold": 4,
-           "parties": {"FPÖ": ["Freiheitliche Partei Österreichs", "0056A2"], "ÖVP": ["Österreichische Volkspartei", "63C3D0"],
-                       "SPÖ": ["Sozialdemokratische Partei Österreichs", "E31E2D"], "Grüne": ["Die Grünen", "6AB023"],
-                       "NEOS": ["NEOS – Das Neue Österreich", "E84188"], "KPÖ": ["Kommunistische Partei Österreichs", "A6001B"]}},
-    "GB": {"parliament": 1002, "name": "Vereinigtes Königreich", "election": "Unterhauswahl", "seats": 0, "threshold": 0,
-           "parties": {"Labour": ["Labour Party", "E4003B"], "Conservatives": ["Conservative Party", "0087DC"],
-                       "Reform UK": ["Reform UK", "12B6CF"], "Lib Dems": ["Liberal Democrats", "FAA61A"],
-                       "Greens": ["Green Party", "02A95B"], "SNP": ["Scottish National Party", "FDF38E"],
-                       "Plaid Cymru": ["Plaid Cymru", "005B54"], "Restore Britain": ["Restore Britain", "1D2951"],
-                       "Your Party": ["Your Party", "B5179E"]},
-           "aliases": {"Labour Party": "Labour", "Conservative": "Conservatives", "Con": "Conservatives", "Reform": "Reform UK",
-                       "Lib Dem": "Lib Dems", "Liberal Democrats": "Lib Dems", "Green": "Greens", "Green Party": "Greens",
-                       "PC": "Plaid Cymru"}},
-    "IT": {"parliament": 1003, "name": "Italien", "election": "Parlamentswahl", "seats": 0, "threshold": 3,
-           "parties": {"FdI": ["Fratelli d'Italia", "1B3A8C"], "PD": ["Partito Democratico", "EF1C27"], "M5S": ["Movimento 5 Stelle", "F2C200"],
-                       "FI": ["Forza Italia", "0096DB"], "AVS": ["Alleanza Verdi e Sinistra", "4CAF50"], "Lega": ["Lega", "008A3E"],
-                       "NM": ["Noi Moderati", "2E6DB4"]}},
-    "ES": {"parliament": 1004, "name": "Spanien", "election": "Parlamentswahl", "seats": 0, "threshold": 3,
-           "parties": {"PP": ["Partido Popular", "1D84CE"], "PSOE": ["Partido Socialista Obrero Español", "E30613"], "Vox": ["Vox", "63BE21"],
-                       "Sumar": ["Sumar", "E5007D"], "Podemos": ["Podemos", "6B2E68"]}},
-    "PL": {"parliament": 1005, "name": "Polen", "election": "Sejmwahl", "seats": 0, "threshold": 5,
-           "parties": {"KO": ["Koalicja Obywatelska", "F68F2D"], "PiS": ["Prawo i Sprawiedliwość", "263778"], "Konfederacja": ["Konfederacja", "0A1F44"],
-                       "KKP": ["Konfederacja Korony Polskiej", "8B5A2B"], "Lewica": ["Lewica", "D8002A"], "Rozwój Plus": ["Rozwój Plus", "5C6BC0"],
-                       "Razem": ["Partia Razem", "870F57"], "PSL": ["Polskie Stronnictwo Ludowe", "1BB100"]}},
-    "SE": {"parliament": 1006, "name": "Schweden", "election": "Reichstagswahl", "seats": 349, "threshold": 4,
-           "parties": {"S": ["Socialdemokraterna", "E8112D"], "M": ["Moderaterna", "52BDEC"], "SD": ["Sverigedemokraterna", "D4C400"],
-                       "V": ["Vänsterpartiet", "DA291C"], "C": ["Centerpartiet", "009933"], "MP": ["Miljöpartiet", "83CF39"],
-                       "KD": ["Kristdemokraterna", "000077"], "L": ["Liberalerna", "006AB3"]},
-           "aliases": {"Socialdemokraterna": "S", "Moderaterna": "M", "Sverigedemokraterna": "SD", "Vänsterpartiet": "V",
-                       "Centerpartiet": "C", "Miljöpartiet": "MP", "Kristdemokraterna": "KD", "Liberalerna": "L"}},
-    "NL": {"parliament": 1007, "name": "Niederlande", "election": "Tweede-Kamer-Wahl", "seats": 150, "threshold": 0.67,
-           "parties": {"PRO": ["Progressief Nederland (GL-PvdA)", "D2232A"], "PVV": ["Partij voor de Vrijheid", "23408E"],
-                       "D66": ["Democraten 66", "00AE41"], "VVD": ["Volkspartij voor Vrijheid en Democratie", "FF7F00"],
-                       "CDA": ["Christen-Democratisch Appèl", "007B5F"], "JA21": ["JA21", "B71C1C"], "FvD": ["Forum voor Democratie", "8B1E3F"],
-                       "BBB": ["BoerBurgerBeweging", "94C11F"], "Denk": ["DENK", "00B7B2"], "SGP": ["Staatkundig Gereformeerde Partij", "E95D0F"],
-                       "PvdD": ["Partij voor de Dieren", "006B2D"], "CU": ["ChristenUnie", "00A7EB"], "SP": ["Socialistische Partij", "EE1C25"],
-                       "50PLUS": ["50PLUS", "92278F"], "Volt": ["Volt", "502379"]}}
+ "publisher": "Votum (h3pdesign)",
+ "license": "Umfragewerte sind Fakten aus den Veröffentlichungen der jeweiligen Institute; Quelle je Umfrage verlinkt.",
+ "countries": {
+  "AT": {
+   "parliament": 1001,
+   "name": "Österreich",
+   "election": "Nationalratswahl",
+   "seats": 183,
+   "threshold": 4,
+   "parties": {
+    "FPÖ": [
+     "Freiheitliche Partei Österreichs",
+     "0056A2"
+    ],
+    "ÖVP": [
+     "Österreichische Volkspartei",
+     "63C3D0"
+    ],
+    "SPÖ": [
+     "Sozialdemokratische Partei Österreichs",
+     "E31E2D"
+    ],
+    "Grüne": [
+     "Die Grünen",
+     "6AB023"
+    ],
+    "NEOS": [
+     "NEOS – Das Neue Österreich",
+     "E84188"
+    ],
+    "KPÖ": [
+     "Kommunistische Partei Österreichs",
+     "A6001B"
+    ]
+   }
   },
-  "others": ["Others", "Other", "Sonstige", "Övriga", "Övr", "Annat parti", "Übrige", "Altri"]
+  "GB": {
+   "parliament": 1002,
+   "name": "Vereinigtes Königreich",
+   "election": "Unterhauswahl",
+   "seats": 0,
+   "threshold": 0,
+   "parties": {
+    "Labour": [
+     "Labour Party",
+     "E4003B"
+    ],
+    "Conservatives": [
+     "Conservative Party",
+     "0087DC"
+    ],
+    "Reform UK": [
+     "Reform UK",
+     "12B6CF"
+    ],
+    "Lib Dems": [
+     "Liberal Democrats",
+     "FAA61A"
+    ],
+    "Greens": [
+     "Green Party",
+     "02A95B"
+    ],
+    "SNP": [
+     "Scottish National Party",
+     "FDF38E"
+    ],
+    "Plaid Cymru": [
+     "Plaid Cymru",
+     "005B54"
+    ],
+    "Restore Britain": [
+     "Restore Britain",
+     "1D2951"
+    ],
+    "Your Party": [
+     "Your Party",
+     "B5179E"
+    ]
+   },
+   "aliases": {
+    "Labour Party": "Labour",
+    "Conservative": "Conservatives",
+    "Con": "Conservatives",
+    "Reform": "Reform UK",
+    "Lib Dem": "Lib Dems",
+    "Liberal Democrats": "Lib Dems",
+    "Green": "Greens",
+    "Green Party": "Greens",
+    "PC": "Plaid Cymru"
+   }
+  },
+  "IT": {
+   "parliament": 1003,
+   "name": "Italien",
+   "election": "Parlamentswahl",
+   "seats": 0,
+   "threshold": 3,
+   "parties": {
+    "FdI": [
+     "Fratelli d'Italia",
+     "1B3A8C"
+    ],
+    "PD": [
+     "Partito Democratico",
+     "EF1C27"
+    ],
+    "M5S": [
+     "Movimento 5 Stelle",
+     "F2C200"
+    ],
+    "FI": [
+     "Forza Italia",
+     "0096DB"
+    ],
+    "AVS": [
+     "Alleanza Verdi e Sinistra",
+     "4CAF50"
+    ],
+    "Lega": [
+     "Lega",
+     "008A3E"
+    ],
+    "NM": [
+     "Noi Moderati",
+     "2E6DB4"
+    ],
+    "Azione": [
+     "Azione",
+     "0039AA"
+    ],
+    "FN": [
+     "Futuro Nazionale",
+     "3B3B6D"
+    ],
+    "IV": [
+     "Italia Viva",
+     "D6006D"
+    ],
+    "+Europa": [
+     "+Europa",
+     "FFD600"
+    ]
+   },
+   "aliases": {
+    "FDI": "FdI",
+    "Fratelli d'Italia": "FdI",
+    "Forza Italia": "FI",
+    "Verdi/Sinistra": "AVS",
+    "Futuro Nazionale": "FN",
+    "Italia Viva": "IV",
+    "Noi Moderati": "NM",
+    "Altri": "Sonstige",
+    "Movimento 5 Stelle": "M5S",
+    "Partito Democratico": "PD"
+   }
+  },
+  "ES": {
+   "parliament": 1004,
+   "name": "Spanien",
+   "election": "Parlamentswahl",
+   "seats": 0,
+   "threshold": 3,
+   "parties": {
+    "PP": [
+     "Partido Popular",
+     "1D84CE"
+    ],
+    "PSOE": [
+     "Partido Socialista Obrero Español",
+     "E30613"
+    ],
+    "Vox": [
+     "Vox",
+     "63BE21"
+    ],
+    "Sumar": [
+     "Sumar",
+     "E5007D"
+    ],
+    "Podemos": [
+     "Podemos",
+     "6B2E68"
+    ],
+    "ERC": [
+     "Esquerra Republicana de Catalunya",
+     "FFB232"
+    ],
+    "Junts": [
+     "Junts per Catalunya",
+     "00C3B2"
+    ],
+    "EH Bildu": [
+     "EH Bildu",
+     "A3C940"
+    ],
+    "PNV": [
+     "Partido Nacionalista Vasco",
+     "008135"
+    ],
+    "BNG": [
+     "Bloque Nacionalista Galego",
+     "76B3DD"
+    ],
+    "SALF": [
+     "Se Acabó la Fiesta",
+     "7A1F2B"
+    ],
+    "CCa": [
+     "Coalición Canaria",
+     "FFD700"
+    ],
+    "UPN": [
+     "Unión del Pueblo Navarro",
+     "2A52BE"
+    ],
+    "Frente Amplio": [
+     "Frente Amplio (Sumar u. a.)",
+     "E5007D"
+    ],
+    "Compromís": [
+     "Compromís",
+     "F18A00"
+    ],
+    "Adelante Andalucía": [
+     "Adelante Andalucía",
+     "3FA535"
+    ]
+   },
+   "aliases": {
+    "VOX": "Vox",
+    "SUMAR": "Sumar",
+    "Se Acabó la Fiesta": "SALF",
+    "EAJ-PNV": "PNV",
+    "Otros partidos": "Sonstige",
+    "EH-Bildu": "EH Bildu",
+    "Compromís: Front Valencià": "Compromís",
+    "SUMAR / Frente Amplio": "Frente Amplio"
+   }
+  },
+  "PL": {
+   "parliament": 1005,
+   "name": "Polen",
+   "election": "Sejmwahl",
+   "seats": 0,
+   "threshold": 5,
+   "parties": {
+    "KO": [
+     "Koalicja Obywatelska",
+     "F68F2D"
+    ],
+    "PiS": [
+     "Prawo i Sprawiedliwość",
+     "263778"
+    ],
+    "Konfederacja": [
+     "Konfederacja",
+     "0A1F44"
+    ],
+    "KKP": [
+     "Konfederacja Korony Polskiej",
+     "8B5A2B"
+    ],
+    "Lewica": [
+     "Lewica",
+     "D8002A"
+    ],
+    "Rozwój Plus": [
+     "Rozwój Plus",
+     "5C6BC0"
+    ],
+    "Razem": [
+     "Partia Razem",
+     "870F57"
+    ],
+    "PSL": [
+     "Polskie Stronnictwo Ludowe",
+     "1BB100"
+    ],
+    "Polska 2050": [
+     "Polska 2050",
+     "F9C300"
+    ]
+   },
+   "aliases": {
+    "Koalicja Obywatelska": "KO",
+    "Prawo i Sprawiedliwość": "PiS",
+    "Konfederacja Wolność i Niepodległość": "Konfederacja",
+    "Konfederacja Korony Polskiej": "KKP",
+    "Nowa Lewica": "Lewica",
+    "Polskie Stronnictwo Ludowe": "PSL",
+    "Polska 2050 Rzeczypospolitej Polskiej": "Polska 2050",
+    "Inna partia/ugrupowanie": "Sonstige",
+    "Inna partia": "Sonstige"
+   }
+  },
+  "SE": {
+   "parliament": 1006,
+   "name": "Schweden",
+   "election": "Reichstagswahl",
+   "seats": 349,
+   "threshold": 4,
+   "parties": {
+    "S": [
+     "Socialdemokraterna",
+     "E8112D"
+    ],
+    "M": [
+     "Moderaterna",
+     "52BDEC"
+    ],
+    "SD": [
+     "Sverigedemokraterna",
+     "D4C400"
+    ],
+    "V": [
+     "Vänsterpartiet",
+     "DA291C"
+    ],
+    "C": [
+     "Centerpartiet",
+     "009933"
+    ],
+    "MP": [
+     "Miljöpartiet",
+     "83CF39"
+    ],
+    "KD": [
+     "Kristdemokraterna",
+     "000077"
+    ],
+    "L": [
+     "Liberalerna",
+     "006AB3"
+    ]
+   },
+   "aliases": {
+    "Socialdemokraterna": "S",
+    "Moderaterna": "M",
+    "Sverigedemokraterna": "SD",
+    "Vänsterpartiet": "V",
+    "Centerpartiet": "C",
+    "Miljöpartiet": "MP",
+    "Kristdemokraterna": "KD",
+    "Liberalerna": "L"
+   }
+  },
+  "NL": {
+   "parliament": 1007,
+   "name": "Niederlande",
+   "election": "Tweede-Kamer-Wahl",
+   "seats": 150,
+   "threshold": 0.67,
+   "parties": {
+    "PRO": [
+     "Progressief Nederland (GL-PvdA)",
+     "D2232A"
+    ],
+    "PVV": [
+     "Partij voor de Vrijheid",
+     "23408E"
+    ],
+    "D66": [
+     "Democraten 66",
+     "00AE41"
+    ],
+    "VVD": [
+     "Volkspartij voor Vrijheid en Democratie",
+     "FF7F00"
+    ],
+    "CDA": [
+     "Christen-Democratisch Appèl",
+     "007B5F"
+    ],
+    "JA21": [
+     "JA21",
+     "B71C1C"
+    ],
+    "FvD": [
+     "Forum voor Democratie",
+     "8B1E3F"
+    ],
+    "BBB": [
+     "BoerBurgerBeweging",
+     "94C11F"
+    ],
+    "Denk": [
+     "DENK",
+     "00B7B2"
+    ],
+    "SGP": [
+     "Staatkundig Gereformeerde Partij",
+     "E95D0F"
+    ],
+    "PvdD": [
+     "Partij voor de Dieren",
+     "006B2D"
+    ],
+    "CU": [
+     "ChristenUnie",
+     "00A7EB"
+    ],
+    "SP": [
+     "Socialistische Partij",
+     "EE1C25"
+    ],
+    "50PLUS": [
+     "50PLUS",
+     "92278F"
+    ],
+    "Volt": [
+     "Volt",
+     "502379"
+    ]
+   }
+  }
+ },
+ "others": [
+  "Others",
+  "Other",
+  "Sonstige",
+  "Övriga",
+  "Övr",
+  "Annat parti",
+  "Übrige",
+  "Altri"
+ ]
 }

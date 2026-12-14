@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
 concurrency: feed
 jobs:
   update:
@@ -21,3 +22,17 @@ jobs:
           git add data docs
           git diff --cached --quiet || git commit -m "Feed: neue Umfragen $(date -u +%F)"
           git push
+      - name: Report problems as issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --label feed-alert --state open --json number -q '.[0].number')
+          if [ -s data/alerts.md ]; then
+            if [ -n "$n" ]; then gh issue edit "$n" -F data/alerts.md
+            else
+              gh label create feed-alert -c d73a4a -d "Automatische Meldung des Feeds" 2>/dev/null || true
+              gh issue create -t "Feed: Quelle prüfen" -l feed-alert -F data/alerts.md
+            fi
+          elif [ -n "$n" ]; then gh issue close "$n" -c "Alle Quellen wieder aktuell."
+          fi

@@ -337,6 +337,104 @@ def build_feed(polls, config, ids):
     return feed
 
 
+
+# ---------------------------------------------------------------- official results
+
+BWL_LAND = "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-{}.html"
+# Land number of the Bundeswahlleiterin → DAWUM parliament ID
+LANDS = {1: 15, 2: 6, 3: 9, 4: 5, 5: 10, 6: 7, 7: 11, 8: 1, 9: 2, 10: 12, 11: 3, 12: 4, 13: 8, 14: 13, 15: 14, 16: 16}
+GERMAN_PARTIES = {"CDU": 101, "CSU": 102, "SPD": 2, "GRÜNE": 4, "BÜNDNIS 90/DIE GRÜNEN": 4, "FDP": 3, "AFD": 7,
+                  "DIE LINKE": 5, "LINKE": 5, "FREIE WÄHLER": 8, "BVB/FREIE WÄHLER": 14, "BSW": 23, "SSW": 10, "BIW": 16,
+                  "TIERSCHUTZPARTEI": 15, "ÖDP": 12, "VOLT": 18, "DIE PARTEI": 13, "PIRATEN": 6, "FAMILIE": 17,
+                  "BP": 11, "BAYERNPARTEI": 11, "NPD": 9, "WERTEUNION": 25, "BUNT.SAAR": 21, "PLUS BRANDENBURG": 24}
+GERMAN_MONTHS = {m: i + 1 for i, m in enumerate(["januar", "februar", "märz", "april", "mai", "juni", "juli", "august",
+                                                   "september", "oktober", "november", "dezember"])}
+
+
+def german_party(name):
+    key = re.sub(r"[.\xad]", "", name).strip().upper()
+    return GERMAN_PARTIES.get(key)
+
+
+def state_result(land):
+    """Latest Landtag result from the Bundeswahlleiterin's overview page (list/second vote)."""
+    url = BWL_LAND.format(land)
+    page = fetch(url)
+    table = next(t for t in re.findall(r"<table.*?</table>", page, flags=re.S) if "<caption" in t)
+    caption = html.unescape(re.sub(r"<[^>]+>", " ", re.search(r"<caption.*?</caption>", table, flags=re.S).group(0)))
+    m = re.search(r"am (\d{1,2})\. (\w+) (\d{4})", caption)
+    if not m:
+        raise ValueError(f"Land {land}: Wahltag nicht gefunden")
+    date = dt.date(int(m.group(3)), GERMAN_MONTHS[m.group(2).lower()], int(m.group(1)))
+    rows = [[html.unescape(re.sub(r"<[^>]+>", "", c)).replace("\xad", "").strip()
+             for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, flags=re.S)]
+            for r in re.findall(r"<tr.*?</tr>", table, flags=re.S)]
+    votes = [h for h in rows[0][1:] if h != "Sitze"]
+    # Seats follow the list vote; Bremen reports its combined five votes as "Zusammen".
+    column = next((i for pattern in (r"zweit", r"landes", r"^listen", r"zusammen")
+                   for i, h in enumerate(votes) if re.search(pattern, h, re.I)), len(votes) - 1)
+    results, started = {}, False
+    for r in rows[2:]:
+        if r and r[0].startswith("Gültige"):
+            started = True
+            continue
+        if not started or len(r) < 2 * len(votes) + 1:
+            continue
+        cell = r[2 + 2 * column]
+        if not re.fullmatch(r"[\d.,]+", cell):
+            continue
+        party = german_party(r[0])
+        if party and number(cell.replace(".", "")) > 0:
+            results[str(party)] = round(results.get(str(party), 0) + number(cell.replace(".", "")), 1)
+    if sum(results.values()) < 80:
+        raise ValueError(f"Land {land}: nur {sum(results.values()):.1f} % erkannt")
+    results["0"] = round(max(0, 100 - sum(results.values())), 1)
+    return {"parliament": LANDS[land], "date": date.isoformat(), "results": results, "source": url}
+
+
+def build_results(config, ids, feed, scrape=True):
+    """Official results: German Landtage scraped from the Bundeswahlleiterin, foreign ones curated
+    from the electoral authorities (data/results.json). Previous results stay when a source fails."""
+    stored = {f'{r["parliament"]}:{r["date"]}': r for r in load("official.json", [])}
+    failures = []
+    for land in (LANDS if scrape else []):
+        try:
+            r = state_result(land)
+            stored[f'{r["parliament"]}:{r["date"]}'] = r
+        except Exception as error:
+            failures.append(f"Wahlergebnis Land {land}: {error}")
+    save("official.json", sorted(stored.values(), key=lambda r: (r["parliament"], r["date"])))
+    entries = []
+    for r in stored.values():
+        entries.append({"Parliament_ID": str(r["parliament"]), "Date": r["date"], "Results": r["results"], "Source": r["source"]})
+    for r in load("results.json", []):
+        country = config["countries"][r["country"]]
+        aliases = country.get("aliases", {})
+        results = {}
+        for short, value in r["results"].items():
+            short = aliases.get(short, short)
+            key = f'{r["country"]}:{short}'
+            if key not in ids["parties"]:
+                ids["parties"][key] = max(ids["parties"].values()) + 1
+            party = str(ids["parties"][key])
+            if party not in feed["Parties"]:
+                name = r.get("names", {}).get(short) or country["parties"].get(short, [short])[0]
+                feed["Parties"][party] = {"Shortcut": short, "Name": name}
+            results[party] = value
+        results["0"] = round(max(0, 100 - sum(results.values())), 2)
+        entry = {"Parliament_ID": str(country["parliament"]), "Date": r["date"], "Results": results, "Source": r["source"]}
+        if r.get("note"):
+            entry["Note"] = r["note"]
+        entries.append(entry)
+        pid = str(country["parliament"])
+        if pid not in feed["Parliaments"]:
+            feed["Parliaments"][pid] = {"Shortcut": country["name"], "Name": country["name"], "Election": country["election"]}
+            feed["Votum"]["Countries"][pid] = {"Code": r["country"], "Seats": country["seats"], "Threshold": country["threshold"],
+                                               "Source": "https://h3pdesign.github.io/votum-data/"}
+    feed["Votum"]["Results"] = sorted(entries, key=lambda e: (int(e["Parliament_ID"]), e["Date"]))
+    return failures
+
+
 def write_alerts(failures, polls):
     """Writes data/alerts.md; the workflow opens or updates a GitHub issue when it is not empty."""
     today = dt.date.today()
@@ -387,6 +485,10 @@ def main():
     out.mkdir(exist_ok=True)
     feed_path = out / "international.json"
     feed = build_feed(polls, config, ids)
+    result_failures = build_results(config, ids, feed, scrape=not args.offline)
+    if result_failures:
+        with (ROOT / "data" / "alerts.md").open("a", encoding="utf-8") as alerts:
+            alerts.write("".join(f"- {f}\n" for f in result_failures))
     save("ids.json", ids)
     def content(f):
         return json.dumps({k: v for k, v in f.items() if k != "Database"}, sort_keys=True, ensure_ascii=False)

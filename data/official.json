@@ -1,0 +1,316 @@
+[
+ {
+  "date": "2026-03-08",
+  "parliament": 1,
+  "results": {
+   "0": 1.1,
+   "101": 29.7,
+   "12": 0.2,
+   "13": 0.4,
+   "15": 0.9,
+   "18": 0.9,
+   "2": 5.5,
+   "23": 1.4,
+   "25": 0.2,
+   "3": 4.4,
+   "4": 30.2,
+   "5": 4.4,
+   "7": 18.8,
+   "8": 1.9
+  },
+  "source": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-8.html"
+ },
+ {
+  "date": "2023-10-08",
+  "parliament": 2,
+  "results": {
+   "0": 1.3,
+   "102": 37.0,
+   "11": 0.9,
+   "12": 1.8,
+   "13": 0.5,
+   "15": 0.5,
+   "18": 0.3,
+   "2": 8.4,
+   "3": 3.0,
+   "4": 14.4,
+   "5": 1.5,
+   "7": 14.6,
+   "8": 15.8
+  },
+  "source": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-9.html"
+ },
+ {
+  "date": "2026-09-20",
+  "parliament": 3,
+  "results": {
+   "0": 0.6,
+   "101": 18.8,
+   "12": 0.1,
+   "13": 0.7,
+   "15": 2.1,
+   "18": 2.1,
+   "2": 12.1,
+   "23": 4.7,
+   "3": 2.5,
+   "4": 14.3,
+   "5": 25.7,
+   "7": 16.3
+  },
+  "source": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-11.html"
+ },
+ {
+  "date": "2024-09-22",
+  "parliament": 4,
+  "results": {
+   "0": 1.8,
+   "101": 12.1,
+   "14": 2.6,
+   "15": 2.0,
+   "2": 30.9,
+   "23": 13.5,
+   "3": 0.8,
+   "4": 4.1,
+   "5": 3.0,
+   "7": 29.2
+  },
+  "source": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-12.html"
+ },
+ {
+  "date": "2023-05-14",
+  "parliament": 5,
+  "results": {
+   "0": 2.0,
+   "101": 26.2,
+   "12": 0.4,
+   "13": 1.0,
+   "15": 1.1,
+   "16": 9.4,
+   "18": 2.0,
+   "2": 29.8,
+   "3": 5.1,
+   "4": 11.9,
+   "5": 10.9,
+   "6": 0.2
+  },
+  "source": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-4.html"
+ },
+ {
+  "date": "2025-03-02",
+  "parliament": 6,
+  "results": {
+   "0": 0.7,
+   "101": 19.8,
+   "12": 0.2,
+   "13": 0.4,
+   "15": 0.6,
+   "18": 3.2,
+   "2": 33.5,
+   "23": 1.8,
+   "3": 2.3,
+   "4": 18.5,
+   "5": 11.2,
+   "7": 7.5,
+   "8": 0.3,
+   "9": 0.0
+  },
+  "source": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-2.html"
+ },
+ {
+  "date": "2023-10-08",
+  "parliament": 7,
+  "results": {
+   "0": 1.7,
+   "101": 34.6,
+   "12": 0.2,
+   "13": 0.8,
+   "15": 1.5,
+   "18": 1.0,
+   "2": 15.1,
+   "3": 5.0,
+   "4": 14.8,
+   "5": 3.1,
+   "6": 0.3,
+   "7": 18.4,
+   "8": 3.5
+  },
+  "source": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-6.html"
+ },
+ {
+  "date": "2026-09-20",
+  "parliament": 8,
+  "results": {
+   "0": 1.1,
+   "101": 4.9,
+   "12": 0.1,
+   "13": 0.3,
+   "15": 1.1,
+   "18": 0.2,
+   "2": 35.5,
+   "23": 4.8,
+   "3": 1.0,
+   "4": 5.7,
+   "5": 6.5,
+   "6": 0.2,
+   "7": 38.2,
+   "8": 0.4
+  },
+  "source": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-13.html"
+ },
+ {
+  "date": "2022-10-09",
+  "parliament": 9,
+  "results": {
+   "0": 1.5,
+   "101": 28.1,
+   "13": 0.9,
+   "15": 1.5,
+   "18": 0.5,
+   "2": 33.4,
+   "3": 4.7,
+   "4": 14.5,
+   "5": 2.7,
+   "6": 0.4,
+   "7": 11.0,
+   "8": 0.8
+  },
+  "source": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-3.html"
+ },
+ {
+  "date": "2022-05-15",
+  "parliament": 10,
+  "results": {
+   "0": 1.9,
+   "101": 35.7,
+   "12": 0.1,
+   "13": 1.1,
+   "15": 1.1,
+   "17": 0.2,
+   "18": 0.6,
+   "2": 26.7,
+   "3": 5.9,
+   "4": 18.2,
+   "5": 2.1,
+   "6": 0.3,
+   "7": 5.4,
+   "8": 0.7
+  },
+  "source": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-5.html"
+ },
+ {
+  "date": "2026-03-22",
+  "parliament": 11,
+  "results": {
+   "0": 0,
+   "101": 33.9,
+   "12": 0.5,
+   "15": 1.8,
+   "18": 1.2,
+   "2": 28.4,
+   "23": 2.0,
+   "3": 2.3,
+   "4": 8.6,
+   "5": 4.8,
+   "7": 21.3,
+   "8": 4.6
+  },
+  "source": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-7.html"
+ },
+ {
+  "date": "2022-03-27",
+  "parliament": 12,
+  "results": {
+   "0": 3.1,
+   "101": 28.5,
+   "12": 0.1,
+   "13": 1.0,
+   "15": 2.3,
+   "17": 0.8,
+   "18": 0.6,
+   "2": 43.5,
+   "3": 4.8,
+   "4": 5.0,
+   "5": 2.6,
+   "6": 0.3,
+   "7": 5.7,
+   "8": 1.7
+  },
+  "source": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-10.html"
+ },
+ {
+  "date": "2024-09-01",
+  "parliament": 13,
+  "results": {
+   "0": 4.4,
+   "101": 31.9,
+   "12": 0.1,
+   "13": 0.8,
+   "2": 7.3,
+   "23": 11.8,
+   "3": 0.9,
+   "4": 5.1,
+   "5": 4.5,
+   "6": 0.3,
+   "7": 30.6,
+   "8": 2.3
+  },
+  "source": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-14.html"
+ },
+ {
+  "date": "2026-09-06",
+  "parliament": 14,
+  "results": {
+   "0": 1.4,
+   "101": 17.2,
+   "13": 0.3,
+   "15": 1.1,
+   "18": 0.3,
+   "2": 9.3,
+   "23": 5.3,
+   "3": 2.6,
+   "4": 8.9,
+   "5": 8.6,
+   "7": 43.8,
+   "8": 1.2
+  },
+  "source": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-15.html"
+ },
+ {
+  "date": "2022-05-08",
+  "parliament": 15,
+  "results": {
+   "0": 1.5,
+   "10": 5.7,
+   "101": 43.4,
+   "13": 0.7,
+   "15": 0.7,
+   "18": 0.3,
+   "2": 16.0,
+   "3": 6.4,
+   "4": 18.3,
+   "5": 1.7,
+   "6": 0.3,
+   "7": 4.4,
+   "8": 0.6
+  },
+  "source": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-1.html"
+ },
+ {
+  "date": "2024-09-01",
+  "parliament": 16,
+  "results": {
+   "0": 2.2,
+   "101": 23.6,
+   "17": 0.5,
+   "2": 6.1,
+   "23": 15.8,
+   "3": 1.1,
+   "4": 3.2,
+   "5": 13.1,
+   "6": 0.3,
+   "7": 32.8,
+   "8": 1.3
+  },
+  "source": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-16.html"
+ }
+]

@@ -23,6 +23,15 @@ Probleme (fehlgeschlagene Quelle, Land länger ohne neue Umfrage) meldet die Act
 
 Weitere Länder: Funktion in `convert.py` ergänzen und in `SOURCES` eintragen, Parteien in `config.json`.
 
+## Wahlergebnisse
+
+`Votum.Results` im Feed enthält die amtlichen Ergebnisse der letzten Wahl je Parlament (Parteianteile in %, Quelle je Ergebnis):
+
+- **Landtage aller 16 Länder:** bei jedem Lauf automatisch von den Übersichtsseiten der Bundeswahlleiterin gelesen (Zweit-/Landes-/Listenstimme, in Bremen „Zusammen“). Neue Landtagswahlen erscheinen dort nach dem amtlichen Endergebnis und kommen so ohne Zutun in den Feed; gespeichert in `data/official.json`.
+- **Ausland:** aus den Veröffentlichungen der Wahlbehörden übernommen (`data/results.json`, je Eintrag mit Quelle; vorläufige Ergebnisse mit `note`). Für diese Länder gibt es keine einheitliche maschinenlesbare Quelle; nach einer Wahl wird der Eintrag ergänzt.
+
+Schlägt eine Ergebnisquelle fehl, bleibt das bisherige Ergebnis stehen und die Action meldet es im `feed-alert`-Issue.
+
 ## Nutzungsrechte
 
 Umfragewerte sind Tatsachenangaben. Jede Umfrage im Feed verlinkt die Veröffentlichung des Instituts (`Votum.SurveySources`), die App zeigt diesen Link an. CIS (Spanien) stellt seine Daten offen bereit, CBOS (Polen) erlaubt die Nutzung empirischer Daten mit Quellenangabe. Ein Institut, das widerspricht, wird aus `SOURCES` entfernt.

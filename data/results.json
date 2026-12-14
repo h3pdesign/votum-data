@@ -1,0 +1,117 @@
+[
+ {
+  "country": "AT",
+  "date": "2024-09-29",
+  "results": {
+   "FPÖ": 28.8,
+   "ÖVP": 26.3,
+   "SPÖ": 21.1,
+   "NEOS": 9.1,
+   "Grüne": 8.2,
+   "KPÖ": 2.4
+  },
+  "source": "https://www.bundeswahlen.gv.at/2024/"
+ },
+ {
+  "country": "GB",
+  "date": "2024-07-04",
+  "results": {
+   "Labour": 33.7,
+   "Conservatives": 23.7,
+   "Reform UK": 14.3,
+   "Lib Dems": 12.2,
+   "Greens": 6.7,
+   "SNP": 2.5,
+   "Plaid Cymru": 0.7
+  },
+  "source": "https://commonslibrary.parliament.uk/research-briefings/cbp-10009/"
+ },
+ {
+  "country": "IT",
+  "date": "2022-09-25",
+  "results": {
+   "FdI": 26.0,
+   "PD": 19.1,
+   "M5S": 15.4,
+   "Lega": 8.8,
+   "FI": 8.1,
+   "AVS": 3.6,
+   "+Europa": 2.8,
+   "NM": 0.9,
+   "Azione-IV": 7.8
+  },
+  "source": "https://elezionistorico.interno.gov.it/",
+  "names": {
+   "Azione-IV": "Azione – Italia Viva"
+  }
+ },
+ {
+  "country": "ES",
+  "date": "2026-11-29",
+  "results": {
+   "PP": 32.53,
+   "PSOE": 28.87,
+   "Vox": 16.1,
+   "Frente Amplio": 5.07,
+   "ERC": 3.0,
+   "PNV": 0.9,
+   "CCa": 0.45,
+   "UPN": 0.41
+  },
+  "source": "https://resultados.generales26.es/",
+  "note": "vorläufiges Ergebnis (Ministerio del Interior)"
+ },
+ {
+  "country": "PL",
+  "date": "2023-10-15",
+  "results": {
+   "PiS": 35.38,
+   "KO": 30.7,
+   "Trzecia Droga": 14.4,
+   "Lewica": 8.61,
+   "Konfederacja": 7.16
+  },
+  "source": "https://sejmsenat2023.pkw.gov.pl/",
+  "names": {
+   "Trzecia Droga": "Trzecia Droga (PSL + Polska 2050)"
+  }
+ },
+ {
+  "country": "SE",
+  "date": "2026-09-13",
+  "results": {
+   "S": 28.0,
+   "M": 19.9,
+   "SD": 17.5,
+   "V": 8.4,
+   "C": 7.0,
+   "KD": 6.2,
+   "MP": 6.1,
+   "L": 5.3
+  },
+  "source": "https://www.val.se/"
+ },
+ {
+  "country": "NL",
+  "date": "2025-10-29",
+  "results": {
+   "PVV": 16.66,
+   "PRO": 12.79,
+   "VVD": 14.24,
+   "NSC": 0.37,
+   "D66": 16.94,
+   "BBB": 2.65,
+   "CDA": 11.79,
+   "SP": 1.89,
+   "Denk": 2.37,
+   "PvdD": 2.08,
+   "FvD": 4.54,
+   "SGP": 2.25,
+   "CU": 1.9,
+   "Volt": 1.1,
+   "JA21": 5.95,
+   "50PLUS": 1.43
+  },
+  "source": "https://zoek.officielebekendmakingen.nl/stcrt-2025-39501.pdf"
+ }
+]

@@ -17,8 +17,8 @@ API = "https://en.wikipedia.org/w/api.php"
 UA = "VotumData/1.0 (https://github.com/h3pdesign/votum-data; poll feed for the Votum app)"
 MONTHS = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
 STOP = re.compile(r"^(others?|lead|und\.?|undecided|don.?t know|dk|none|blank|gov(t|ernment)?\.?|opp(osition)?\.?|"
-                  r".*\bbloc\b.*|majority|abstention|n/a|net)$", re.I)
-FIRM = re.compile(r"^(polling (firm|company|organi[sz]ation)|pollster|firm|institute|agency)", re.I)
+                  r".*\bbloc\b.*|majority|abstention|n/a|net|csx|cdx|cx|centre-?left|centre-?right)$", re.I)
+FIRM = re.compile(r"^(polling (firm|company|organi[sz]ation)|pollster|firm|institute|agency|poll source)", re.I)
 DATE = re.compile(r"(fieldwork|date|conducted|period)", re.I)
 SAMPLE = re.compile(r"sample", re.I)
 SKIP_COLUMNS = re.compile(r"^(commissioner|client|commissioned|publisher|media|method|mode|area|scope|sample size|margin|responses?|error|moe|ref\.?|refs?|turnout|link|source)", re.I)
@@ -280,6 +280,8 @@ def parse_page(title, code, limit=15):
         if len(party_cols) < 2 or sum(1 for _, short in party_cols if APPROVAL.match(short)) >= 2:
             continue
         signature = tuple(sorted(short for _, short in party_cols))
+        sample_row = next((" ; ".join(clean(c.text())[:20] for c in l[:first + 3]) for l in g[len(header_rows):] if len(l) >= width), "–")
+        seen_tables[-1] += f" [Zeile: {sample_row}]"
         polls = groups.setdefault(signature, [])
         others_col = next((i for i, l in enumerate(labels) if i >= first and re.match(r"^others?$", l, re.I)), None)
         for col, short in party_cols:

@@ -471,7 +471,11 @@
    },
    "aliases": {
     "Motoristé sobě": "Motoristé",
-    "Piráti": "Piráti"
+    "Piráti": "Piráti",
+    "Motorists for Themselves": "Motoristé",
+    "Our Czechia": "Naše Česko",
+    "Tricolour": "Trikolóra",
+    "KDU–ČSL": "KDU-ČSL"
    },
    "wiki": {
     "adjective": "Czech",
@@ -772,6 +776,11 @@
      "Opinion polling for the 2030 Hungarian parliamentary election",
      "Opinion polling for the next Hungarian parliamentary election"
     ]
+   },
+   "aliases": {
+    "TISZA": "Tisza",
+    "Fidesz–KDNP": "Fidesz",
+    "MH": "Mi Hazánk"
    }
   },
   "PT": {
@@ -820,6 +829,11 @@
     "titles": [
      "Opinion polling for the next Portuguese legislative election"
     ]
+   },
+   "aliases": {
+    "CH": "Chega",
+    "L": "Livre",
+    "Together for the People": "JPP"
    }
   },
   "DK": {
@@ -828,7 +842,56 @@
    "election": "Folketingswahl",
    "seats": 179,
    "threshold": 2,
-   "parties": {},
+   "parties": {
+    "S": [
+     "Socialdemokratiet",
+     "C8102E"
+    ],
+    "RV": [
+     "Radikale Venstre",
+     "733280"
+    ],
+    "K": [
+     "Det Konservative Folkeparti",
+     "00583C"
+    ],
+    "SF": [
+     "Socialistisk Folkeparti",
+     "E07EA8"
+    ],
+    "BP": [
+     "Borgernes Parti",
+     "1A3E6F"
+    ],
+    "LA": [
+     "Liberal Alliance",
+     "12213F"
+    ],
+    "M": [
+     "Moderaterne",
+     "B48CD2"
+    ],
+    "DF": [
+     "Dansk Folkeparti",
+     "F2C200"
+    ],
+    "V": [
+     "Venstre",
+     "254264"
+    ],
+    "DD": [
+     "Danmarksdemokraterne",
+     "7EAFDC"
+    ],
+    "EL": [
+     "Enhedslisten",
+     "E6801A"
+    ],
+    "ALT": [
+     "Alternativet",
+     "2B8738"
+    ]
+   },
    "wiki": {
     "adjective": "Danish",
     "kind": "general election",
@@ -836,6 +899,20 @@
      "Opinion polling for the next Danish general election",
      "Next Danish general election"
     ]
+   },
+   "aliases": {
+    "Social Democrats": "S",
+    "Danish Social Liberal Party": "RV",
+    "Conservative People's Party": "K",
+    "Green Left": "SF",
+    "Citizens' Party": "BP",
+    "Liberal Alliance": "LA",
+    "Moderates": "M",
+    "Danish People's Party": "DF",
+    "Venstre": "V",
+    "Denmark Democrats": "DD",
+    "Red–Green Alliance": "EL",
+    "The Alternative": "ALT"
    }
   },
   "FR": {
@@ -980,17 +1057,7 @@
    "election": "Parlamentswahl",
    "seats": 0,
    "threshold": 0,
-   "parties": {},
-   "wiki": {
-    "adjective": "Maltese",
-    "kind": "general election",
-    "titles": [
-     "Next Maltese general election",
-     "2027 Maltese general election",
-     "Opinion polling for the next Maltese general election",
-     "Opinion polling for the 2027 Maltese general election"
-    ]
-   }
+   "parties": {}
   },
   "CY": {
    "parliament": 1027,
@@ -998,16 +1065,7 @@
    "election": "Parlamentswahl",
    "seats": 56,
    "threshold": 3.6,
-   "parties": {},
-   "wiki": {
-    "adjective": "Cypriot",
-    "kind": "legislative election",
-    "titles": [
-     "Next Cypriot legislative election",
-     "Opinion polling for the next Cypriot legislative election",
-     "Opinion polling for the 2031 Cypriot legislative election"
-    ]
-   }
+   "parties": {}
   }
  },
  "others": [
@@ -1018,6 +1076,11 @@
   "Övr",
   "Annat parti",
   "Übrige",
-  "Altri"
+  "Altri",
+  "O",
+  "Other CSX",
+  "Other CDX",
+  "Centre",
+  "Neither"
  ]
 }

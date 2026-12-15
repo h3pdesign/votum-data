@@ -42,13 +42,13 @@ SOCIAL = {"P2002": "x", "P2003": "instagram", "P2013": "facebook", "P7085": "tik
           "P12361": "bluesky"}
 
 
-def get(url, params=None):
+def get(url, params=None, timeout=60):
     if params:
         url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=60) as response:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
                 return json.loads(response.read().decode())
         except Exception:
             if attempt == 2:
@@ -342,13 +342,18 @@ def drucksachen(text):
     return set(re.findall(r"btd/\d+/\d+/\d+\.pdf", text or ""))
 
 
+def aw_all(endpoint, params):
+    """Up to 1000 rows of an abgeordnetenwatch list; large lists can take minutes to build, hence the long timeout."""
+    return get(AW + endpoint, {**params, "range_end": 1000}, timeout=180)["data"]
+
+
 def bundestag(cache):
     periods = get(AW + "parliament-periods", {"parliament": 5, "type": "legislature",
                                                "sort_by": "start_date_period", "sort_direction": "desc", "range_end": 1})
     period = periods["data"][0]
-    mandates = get(AW + "candidacies-mandates", {"parliament_period": period["id"], "type": "mandate", "range_end": 1000})
+    mandates = aw_all("candidacies-mandates", {"parliament_period": period["id"], "type": "mandate"})
     seats = {}
-    for mandate in mandates["data"]:
+    for mandate in mandates:
         if mandate.get("end_date"):
             continue
         current = [m for m in mandate.get("fraction_membership") or [] if not m.get("valid_until")]
@@ -365,13 +370,13 @@ def bundestag(cache):
                 for step in item.get("steps", []):
                     for doc in drucksachen(step.get("url")):
                         law_docs.setdefault(doc, item["id"])
-    polls = get(AW + "polls", {"field_legislature": period["id"], "range_end": 1000})["data"]
+    polls = aw_all("polls", {"field_legislature": period["id"]})
     out = []
     for poll in sorted(polls, key=lambda p: (p.get("field_poll_date") or "", p["id"]), reverse=True):
         key = str(poll["id"])
         if key not in cache:
             positions = {}
-            for vote in get(AW + "votes", {"poll": poll["id"], "range_end": 1000})["data"]:
+            for vote in aw_all("votes", {"poll": poll["id"]}):
                 pid = fraction_party((vote.get("fraction") or {}).get("label"))
                 if pid is None:
                     continue

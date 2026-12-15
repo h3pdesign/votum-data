@@ -75,5 +75,25 @@
    "PSL": 5.4
   },
   "source": "https://www.eska.pl/news/polityka/nowy-sondaz-wyborczy-prawica-moglaby-zdobyc-wiekszosc-w-sejmie-aa-wUYt-ZshT-CWVS.html"
+ },
+ {
+  "country": "CZ",
+  "institute": "STEM",
+  "tasker": "CNN Prima News",
+  "date": "2026-12-01",
+  "start": "2026-11-23",
+  "end": "2026-12-01",
+  "sample": 1354,
+  "results": {
+   "ANO": 31.6,
+   "STAN": 17.2,
+   "ODS": 10.7,
+   "SPD": 7.7,
+   "Piráti": 6.4,
+   "KDU-ČSL": 5.4,
+   "Motoristé": 3.5,
+   "TOP 09": 2.7
+  },
+  "source": "https://www.ceskenoviny.cz/zpravy/2911505"
  }
 ]

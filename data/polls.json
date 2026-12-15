@@ -19,6 +19,26 @@
   "tasker": null
  },
  {
+  "country": "CZ",
+  "date": "2026-12-01",
+  "end": "2026-12-01",
+  "institute": "STEM",
+  "results": {
+   "ANO": 31.6,
+   "KDU-ČSL": 5.4,
+   "Motoristé": 3.5,
+   "ODS": 10.7,
+   "Piráti": 6.4,
+   "SPD": 7.7,
+   "STAN": 17.2,
+   "TOP 09": 2.7
+  },
+  "sample": 1354,
+  "source": "https://www.ceskenoviny.cz/zpravy/2911505",
+  "start": "2026-11-23",
+  "tasker": "CNN Prima News"
+ },
+ {
   "country": "ES",
   "date": "2026-09-04",
   "end": "2026-09-04",

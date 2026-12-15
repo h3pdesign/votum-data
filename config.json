@@ -414,6 +414,51 @@
      "502379"
     ]
    }
+  },
+  "CZ": {
+   "parliament": 1008,
+   "name": "Tschechien",
+   "election": "Parlamentswahl",
+   "seats": 200,
+   "threshold": 5,
+   "parties": {
+    "ANO": [
+     "ANO 2011",
+     "261060"
+    ],
+    "STAN": [
+     "Starostové a nezávislí",
+     "5E9A3B"
+    ],
+    "ODS": [
+     "Občanská demokratická strana",
+     "1F4D9E"
+    ],
+    "SPD": [
+     "Svoboda a přímá demokracie",
+     "6B4423"
+    ],
+    "Piráti": [
+     "Česká pirátská strana",
+     "3A3A3A"
+    ],
+    "KDU-ČSL": [
+     "KDU-ČSL",
+     "F2B705"
+    ],
+    "Motoristé": [
+     "Motoristé sobě",
+     "E2001A"
+    ],
+    "TOP 09": [
+     "TOP 09",
+     "7B1FA2"
+    ]
+   },
+   "aliases": {
+    "Motoristé sobě": "Motoristé",
+    "Piráti": "Piráti"
+   }
   }
  },
  "others": [

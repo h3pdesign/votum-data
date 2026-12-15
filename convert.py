@@ -244,7 +244,7 @@ SOURCES = {"GB/YouGov": gb_yougov, "SE/Novus": se_novus, "NL/Peilingwijzer": nl_
            "PL/CBOS": pl_cbos, "ES/CIS": es_cis}
 
 # Days after which a country counts as stale (usual publication rhythm plus a buffer).
-STALE_DAYS = {"GB": 21, "NL": 45, "SE": 45, "PL": 45, "ES": 50, "IT": 60, "AT": 60}
+STALE_DAYS = {"GB": 21, "NL": 45, "SE": 45, "PL": 45, "ES": 50, "IT": 60, "AT": 60, "CZ": 45}
 
 
 # ---------------------------------------------------------------- feed

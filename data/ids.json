@@ -4,6 +4,7 @@
   "CIS": 20009,
   "Ipsos I&O": 20001,
   "Novus": 20006,
+  "STEM": 20010,
   "SWG": 20007,
   "Target Point": 20004,
   "Unique Research": 20003,
@@ -18,6 +19,14 @@
   "AT:NEOS": 100004,
   "AT:SPÖ": 100002,
   "AT:ÖVP": 100001,
+  "CZ:ANO": 100085,
+  "CZ:KDU-ČSL": 100090,
+  "CZ:Motoristé": 100091,
+  "CZ:ODS": 100087,
+  "CZ:Piráti": 100089,
+  "CZ:SPD": 100088,
+  "CZ:STAN": 100086,
+  "CZ:TOP 09": 100092,
   "ES:Adelante Andalucía": 100074,
   "ES:Aramés-Front Ampli": 100078,
   "ES:BNG": 100066,
@@ -100,6 +109,7 @@
  },
  "surveys": {
   "AT|Unique Research|2026-10-01": 500020,
+  "CZ|STEM|2026-12-01": 500041,
   "ES|CIS|2026-09-04": 500035,
   "ES|CIS|2026-10-06": 500036,
   "ES|CIS|2026-11-17": 500037,
@@ -142,6 +152,7 @@
   "SE|Novus|2026-12-06": 500031
  },
  "taskers": {
+  "CNN Prima News": 30005,
   "EenVandaag": 30000,
   "El Debate": 30002,
   "La7": 30004,

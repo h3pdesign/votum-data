@@ -1,1 +1,1 @@
-- AT: letzte Umfrage 2026-10-01 (74 Tage) – Quelle prüfen oder data/curated.json ergänzen
+- AT: letzte Umfrage 2026-10-01 (75 Tage) – Quelle prüfen oder data/curated.json ergänzen

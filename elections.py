@@ -51,7 +51,8 @@ def elections(country_ids):
     places = [GERMANY] + [COUNTRIES[c] for c in country_ids if c in COUNTRIES]
     rows, failed = [], []
     for place in places:
-        try:
+        for attempt in range(2):
+          try:
             rows += query(f"""
 SELECT ?e ?eLabel ?time ?country ?jur WHERE {{
   VALUES ?country {{ wd:{place} }}
@@ -61,8 +62,11 @@ SELECT ?e ?eLabel ?time ?country ?jur WHERE {{
   OPTIONAL {{ ?e wdt:P1001 ?jur }}
   SERVICE wikibase:label {{ bd:serviceParam wikibase:language "de,en". }}
 }}""")
-        except Exception:
-            failed.append(place)
+            break
+          except Exception:
+            if attempt:
+                failed.append(place)
+            time.sleep(3)
         time.sleep(1)
     if len(failed) == len(places):
         raise RuntimeError("keine Antwort von Wikidata")

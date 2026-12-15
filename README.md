@@ -64,3 +64,7 @@ Jeder Vorgang hat Titel, Kurzbeschreibung, Beratungsstand, Statusgruppe (`eingeb
 ## Regierungsparteien
 
 `data/governments.json` listet je Land die Regierungsparteien (Kurznamen wie in den Umfragen) mit Stand. Der Feed gibt sie als `Government` (Partei-IDs) und `GovernmentNote` aus; unbekannte Kurznamen erscheinen in `alerts.md`.
+
+## Wahltermine und Regierungswechsel (Wikidata)
+
+`elections.py` fragt bei jedem Lauf Wikidata (CC0) ab: künftige Bundestags- und Landtagswahlen sowie die nationalen Parlamentswahlen der Feed-Länder, mit Genauigkeit des Datums (Tag, Monat oder nur Jahr). Der Feed gibt sie als `Votum.Elections` aus. Außerdem wird der Amtsbeginn der Regierungschefs mit dem Stand von `data/governments.json` verglichen; ein neuer Regierungschef erscheint in `alerts.md`, damit die Regierungsparteien geprüft werden.

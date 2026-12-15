@@ -248,7 +248,7 @@ SOURCES = {"GB/YouGov": gb_yougov, "SE/Novus": se_novus, "NL/Peilingwijzer": nl_
            "PL/CBOS": pl_cbos, "ES/CIS": es_cis}
 
 # Days after which a country counts as stale (usual publication rhythm plus a buffer).
-STALE_DAYS = {"GB": 21, "NL": 45, "SE": 45, "PL": 45, "ES": 50, "IT": 60, "AT": 60, "CZ": 45, "FI": 45, "RO": 60, "GR": 45, "SK": 45, "IE": 45, "HU": 60, "PT": 45, "FR": 3650}
+STALE_DAYS = {"GB": 21, "NL": 45, "SE": 45, "PL": 45, "ES": 50, "IT": 60, "AT": 60, "CZ": 45, "FI": 45, "RO": 60, "GR": 45, "SK": 45, "IE": 45, "HU": 60, "PT": 45, "FR": 3650, "LU": 150, "LV": 120}
 
 
 # ---------------------------------------------------------------- feed
@@ -379,7 +379,7 @@ def state_result(land):
             for r in re.findall(r"<tr.*?</tr>", table, flags=re.S)]
     votes = [h for h in rows[0][1:] if h != "Sitze"]
     # Seats follow the list vote; Bremen reports its combined five votes as "Zusammen".
-    column = next((i for pattern in (r"zweit", r"landes", r"^listen", r"zusammen")
+    column = next((i for pattern in (r"zweit", r"landes", r"zusammen", r"^listen")
                    for i, h in enumerate(votes) if re.search(pattern, h, re.I)), len(votes) - 1)
     results, started = {}, False
     for r in rows[2:]:

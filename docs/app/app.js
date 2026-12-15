@@ -477,15 +477,24 @@ function layoutGrids() {
     const pos = best.r.pos;
     // A card with empty columns beside it (e.g. the last one in a row) grows sideways into them.
     const overlaps = (a, b) => a.col < b.col + b.w && b.col < a.col + a.w && a.row < b.row + b.h && b.row < a.row + a.h;
-    pos.forEach(p => {
-      while (p.col + p.w < cols && pos.every(q => q === p || !overlaps({ col: p.col + p.w, row: p.row, w: 1, h: p.h }, q))) p.w++;
-    });
-    // Stretch each card down to the next card (or the bottom edge) so the columns end evenly.
-    pos.forEach((p, i) => {
+    const room = (p, i) => {
       let below = best.r.height;
       pos.forEach((q, j) => { if (j !== i && q.row >= p.row + p.h && q.col < p.col + p.w && p.col < q.col + q.w) below = Math.min(below, q.row); });
-      p.h = below - p.row;
+      return below - p.row;
+    };
+    pos.forEach((p, i) => {
+      const w0 = p.w;
+      while (p.col + p.w < cols && pos.every(q => q === p || !overlaps({ col: p.col + p.w, row: p.row, w: 1, h: p.h }, q))) p.w++;
+      if (p.w === w0) return;
+      // Wider cards with charts get taller: keep the growth only if the new height still fits.
+      cards[i].style.gridColumn = `span ${p.w}`;
+      if (best.isWide.has(i)) cards[i].classList.add("wide");
+      const need = units(cards[i]);
+      cards[i].style.gridColumn = ""; cards[i].classList.remove("wide");
+      if (need > room(p, i)) p.w = w0; else p.h = Math.max(p.h, need);
     });
+    // Stretch each card down to the next card (or the bottom edge) so the columns end evenly.
+    pos.forEach((p, i) => { p.h = room(p, i); });
     best.isWide.forEach(i => cards[i].classList.add("wide"));
     grid.classList.add("packed");
     cards.forEach((c, i) => { const p = best.r.pos[i]; c.style.gridColumn = `${p.col + 1} / span ${p.w}`; c.style.gridRow = `${p.row + 1} / span ${p.h}`; });

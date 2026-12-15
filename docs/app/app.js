@@ -416,6 +416,90 @@ function seatsCard(a) {
   </section>`;
 }
 
+// MARK: - Forecast (ElectionForecast.swift / ForecastCard.swift)
+
+/** Days before a German election from which the forecast shows. `?forecastDays=n` previews it earlier, like the app's debug flag. */
+const FORECAST_DAYS = Number(new URLSearchParams(location.search).get("forecastDays")) || 30;
+function imminentElection(parl) {
+  if (!(DE[parl]?.code || parl === BUNDESTAG)) return null;
+  const e = D.elections.filter(x => x.parl === parl && x.precision === "day" && x.t >= today).sort((x, y) => x.t - y.t)[0];
+  return e && e.t <= today + FORECAST_DAYS ? e : null;
+}
+/** SplitMix64 with the app's seed and Box–Muller, so web and app draw the same numbers. */
+function seededGenerator(seed = 2026n) {
+  const M = (1n << 64n) - 1n;
+  let state = seed === 0n ? 0x9E3779B97F4A7C15n : seed;
+  const next = () => {
+    state = (state + 0x9E3779B97F4A7C15n) & M;
+    let z = state;
+    z = ((z ^ (z >> 30n)) * 0xBF58476D1CE4E5B9n) & M;
+    z = ((z ^ (z >> 27n)) * 0x94D049BB133111EBn) & M;
+    return z ^ (z >> 31n);
+  };
+  // Swift: Double.random(in: 0..<1) keeps the low 53 bits.
+  const uniform = () => Number(next() & ((1n << 53n) - 1n)) * 2 ** -53;
+  return { normal() { const u1 = Math.max(uniform(), Number.MIN_VALUE), u2 = uniform(); return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2); } };
+}
+const forecastSigma = share => Math.min(2.6, 0.55 + 0.075 * share);
+function electionForecast(trendShares, seats, threshold, gov, simulations = 2000) {
+  const parties = trendShares.filter(s => s.id !== P.others && s.pct > 0);
+  if (!parties.length || !seats) return null;
+  const others = Math.max(0, 100 - parties.reduce((t, p) => t + p.pct, 0));
+  const g = seededGenerator();
+  const samples = new Map(), seatSamples = new Map(), passes = new Map(), wins = new Map();
+  let govWins = 0;
+  const rel = parties.slice(0, 7).map(p => p.id), cands = [];
+  for (let i = 0; i < rel.length; i++) for (let j = i + 1; j < rel.length; j++) {
+    cands.push([rel[i], rel[j]]);
+    for (let k = j + 1; k < rel.length; k++) cands.push([rel[i], rel[j], rel[k]]);
+  }
+  const govSet = gov ? new Set(gov.map(canonical)) : null;
+  for (let n = 0; n < simulations; n++) {
+    let draw = parties.map(p => ({ id: p.id, pct: Math.max(0, p.pct + g.normal() * forecastSigma(p.pct)) }));
+    const total = draw.reduce((t, d) => t + d.pct, 0) + others;
+    draw = draw.map(d => ({ id: d.id, pct: d.pct / total * 100 }));
+    const alloc = allocate(draw, seats, threshold), by = new Map(alloc.map(a => [a.id, a.seats]));
+    const allocated = alloc.reduce((t, a) => t + a.seats, 0);
+    for (const d of draw) {
+      if (!samples.has(d.id)) { samples.set(d.id, []); seatSamples.set(d.id, []); }
+      samples.get(d.id).push(d.pct); seatSamples.get(d.id).push(by.get(d.id) || 0);
+      if (d.pct >= threshold) passes.set(d.id, (passes.get(d.id) || 0) + 1);
+    }
+    for (const c of cands) if (c.reduce((t, id) => t + (by.get(id) || 0), 0) * 2 > allocated) { const k = c.join(","); wins.set(k, (wins.get(k) || 0) + 1); }
+    if (govSet && alloc.filter(a => govSet.has(canonical(a.id))).reduce((t, a) => t + a.seats, 0) * 2 > allocated) govWins++;
+  }
+  const q = (arr, x) => arr.length ? arr[Math.min(arr.length - 1, Math.floor((arr.length - 1) * x))] : 0;
+  const forecasts = parties.map(p => {
+    const v = [...samples.get(p.id)].sort((a, b) => a - b), sv = [...seatSamples.get(p.id)].sort((a, b) => a - b);
+    return { id: p.id, share: p.pct, low: q(v, .05), high: q(v, .95), threshold: (passes.get(p.id) || 0) / simulations, seatsLow: q(sv, .05), seatsMedian: q(sv, .5), seatsHigh: q(sv, .95) };
+  }).sort((a, b) => b.share - a.share);
+  let chances = [...wins].map(([k, w]) => ({ ids: k.split(",").map(Number), p: w / simulations })).filter(c => c.p >= 0.05)
+    .sort((a, b) => b.p - a.p || a.ids.length - b.ids.length);
+  const likely = chances.filter(c => c.p >= 0.5).map(c => c.ids);
+  chances = chances.filter(c => !likely.some(l => l.length < c.ids.length && l.every(id => c.ids.includes(id))));
+  return { parties: forecasts, coalitions: chances.slice(0, 5), gov: govSet ? govWins / simulations : null, simulations, seats };
+}
+function forecastCard(a) {
+  const e = imminentElection(a.parl);
+  if (!e || a.stale) return "";
+  const key = "fc:" + a.parl;
+  const f = cache.get(key) ?? (cache.set(key, electionForecast(a.trend, a.rules.seats, a.rules.threshold, a.rules.gov)), cache.get(key));
+  if (!f) return "";
+  const prob = v => (v >= 0.99 ? "> 99 %" : v <= 0.01 ? "< 1 %" : `${Math.round(v * 100)} %`);
+  const max = Math.max(1, ...f.parties.map(p => p.high));
+  const rows = f.parties.slice(0, 8).map(p => `<div class="fc-row">
+      <div class="fc-head"><i class="dot" style="background:${color(p.id)}"></i><b>${esc(shortName(p.id))}</b><span class="grow"></span><b class="num">${pct(p.share)} %</b><span class="num faint small">(${pct(p.low)}–${pct(p.high)})</span></div>
+      <div class="fc-track"><i style="left:${p.low / max * 100}%;width:${Math.max(1, (p.high - p.low) / max * 100)}%;background:${color(p.id)}"></i><b style="left:${p.share / max * 100}%;background:${color(p.id)}"></b></div>
+      <div class="fc-foot tiny faint"><span>${p.threshold < 0.99 ? t("Einzug: {0}", prob(p.threshold)) : ""}</span><span class="num">${p.seatsLow === p.seatsHigh ? t("{0} Sitze", p.seatsMedian) : t("{0} Sitze ({1}–{2})", p.seatsMedian, p.seatsLow, p.seatsHigh)}</span></div></div>`).join("");
+  const coal = f.coalitions.length ? `<div class="label" style="margin:14px 0 6px">${t("Wahrscheinliche Mehrheiten")}</div>${f.coalitions.map(c => `<div class="fc-coal"><span>${c.ids.map(id => `<i class="dot" style="background:${color(id)}"></i>`).join("")}</span><span class="grow">${c.ids.map(id => esc(shortName(id))).join(" + ")}</span><b class="num">${prob(c.p)}</b></div>`).join("")}` : "";
+  return `<section class="card glass" data-grow="list">${cardTitle("target", t("Prognose zur Wahl"))}
+    <p class="small muted" style="margin:0 0 12px"><b>${t("Wahl am {0}", fmtDate(e.t, { day: "numeric", month: "long", year: "numeric" }))} · ${t("in {0} Tagen", e.t - today)}</b></p>
+    <div class="fc">${rows}</div>
+    ${f.gov != null ? `<div class="status na" style="margin-top:14px"><span class="ico">⌂</span><span><b>${t("Mehrheit der bisherigen Regierung: {0}", prob(f.gov))}</b></span></div>` : ""}
+    ${coal}
+    <p class="tiny faint" style="margin:12px 0 0">${t("Methode: gewichteter Wahltrend als Mittelwert, Spannen aus dem typischen Fehler der letzten Umfragen bei deutschen Wahlen (90 %-Intervall), {0} Simulationen mit Sperrklausel und Sainte-Laguë. Keine eigenen Annahmen über Wahlkampf oder Stimmungen – eine Prognose ist kein Ergebnis.", f.simulations.toLocaleString(LOCALE))}</p></section>`;
+}
+
 function coalitionsCard(a, limit = 8) {
   if (!a.coalitions.length) return "";
   const list = a.coalitions.slice(0, limit).map(c => {
@@ -664,7 +748,7 @@ PAGES.inland = () => {
     (next.length ? `<div class="label" style="margin:0 4px 4px">${t("Nächste Wahlen")}</div>${electionChips(next)}` : "") +
     `<div class="grid">
       ${bund ? trendCard(bund, { title: t("Wahltrend Bundestag"), open: false }) : ""}
-      ${bund ? seatsCard(bund) + historyCard(bund, historyRange[BUNDESTAG] || "1J") + coalitionsCard(bund) + moversCard(bund) + bundExtras.resultCard : ""}
+      ${bund ? forecastCard(bund) + seatsCard(bund) + historyCard(bund, historyRange[BUNDESTAG] || "1J") + coalitionsCard(bund) + moversCard(bund) + bundExtras.resultCard : ""}
       <section class="card glass" data-grow="map">${cardTitle("map", t("Deutschlandkarte"), t("führende Partei"))}${map}</section>
       <section class="card glass" data-grow="list">${cardTitle("list", t("Alle Bundesländer"))}<div class="rows split">${rows}</div></section>
       ${eu && !eu.stale ? trendCard(eu, { title: t("Europawahl-Trend Deutschland") }) : ""}
@@ -724,6 +808,7 @@ function parliamentPage(id) {
   const { resultCard, table } = parliamentExtras(id, a);
   return back + pageHead(esc(parliamentName(id)), sub) + `<div class="grid">
     ${trendCard(a, { title: t("Wahltrend"), open: false })}
+    ${forecastCard(a)}
     ${seatsCard(a)}
     ${historyCard(a, historyRange[id] || "1J")}
     ${coalitionsCard(a)}

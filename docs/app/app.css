@@ -234,3 +234,16 @@ td.inst { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
   .bar-labels b { font-size: .64rem; }
   .delta { font-size: .64rem; }
 }
+
+/* Forecast */
+.fc { display: flex; flex-direction: column; gap: 12px; }
+.fc-head { display: flex; align-items: center; gap: 6px; }
+.fc-head .grow { flex: 1; }
+.fc-track { position: relative; height: 10px; margin: 5px 0 3px; }
+.fc-track::before { content: ""; position: absolute; inset: 2px 0; border-radius: 99px; background: var(--hair); }
+.fc-track i { position: absolute; top: 2px; height: 6px; border-radius: 99px; opacity: .38; }
+.fc-track b { position: absolute; top: 0; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; box-shadow: 0 0 0 2px var(--bg); }
+.fc-foot { display: flex; justify-content: space-between; gap: 8px; }
+.fc-coal { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-top: 1px solid var(--hair); font-size: .86rem; }
+.fc-coal .grow { flex: 1; }
+.fc-coal .dot { margin-right: 2px; }

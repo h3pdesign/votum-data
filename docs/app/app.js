@@ -1358,10 +1358,11 @@ function pollCard(l, parl) {
   const signIn = POLL.auth !== "in" ? `<div class="signin"><span class="small muted">${t("Zum Abstimmen mit der Apple-ID anmelden – dieselbe Stimme wie in der App.")}</span><div id="apple-sign-in-button"></div></div>` : "";
   const status = mine != null ? `<p class="small" style="color:var(--up);margin:10px 0 0">${t("Du hast mit „{0}“ abgestimmt. Wähle eine andere Antwort, um deine Stimme zu ändern.", t(VOTES[mine][0]))}</p>` : "";
   return `<section class="card glass">${cardTitle("people", t("Deine Meinung"))}<b>${q}</b>${buttons}${signIn}${status}
+    <p class="privacy-note small"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>${t("Die Anmeldung dient nur dazu, dass jede Person einmal abstimmt; die Stimme lässt sich ändern. Es werden keine personenbezogenen Daten gespeichert, nur Gesetz, Stimme und Parlament.")}</span></p>
     ${c && votesTotal(c) ? resultBars(c) : state === "loaded" ? `<p class="small muted">${t("Noch keine Stimmen.")}</p>` : state === "failed" ? `<p class="small" style="color:orange">${t("Das Ergebnis konnte nicht geladen werden.")}</p>` : `<p class="small muted">${t("Ergebnis wird geladen …")}</p>`}
     ${POLL.message ? `<p class="small" style="color:orange">${esc(POLL.message)}</p>` : ""}
     ${POLL.auth === "in" ? '<div id="apple-sign-out-button" class="signout"></div>' : ""}
-    <p class="tiny faint" style="margin:12px 0 0">${t("Nicht repräsentativ: Stimmen der Votum-Nutzerinnen und -Nutzer, eine Stimme pro Apple-ID, anonym gespeichert.")} ${t("Gespeichert werden nur Gesetz, Stimme und Parlament, weder Name noch E-Mail-Adresse noch die Apple-ID selbst. Die Anmeldung verhindert nur doppelte Stimmen.")}</p></section>`;
+    <p class="tiny faint" style="margin:12px 0 0">${t("Nicht repräsentativ: Stimmen der Votum-Nutzerinnen und -Nutzer, eine Stimme pro Apple-ID, anonym gespeichert.")}</p></section>`;
 }
 function pollTeaserCard(parls) {
   if (!D.laws) return "";

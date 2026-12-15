@@ -745,7 +745,7 @@ function pageHead(title, sub = "", extra = "") {
 }
 function footNote() {
   return `<p class="foot-note">${t("Umfragen in Deutschland")}: <a href="https://dawum.de">DAWUM</a> (ODC-ODbL)${D.stand.de ? `, ${t("Stand {0}", "")}${new Date(D.stand.de).toLocaleString(LOCALE, { dateStyle: "medium", timeStyle: "short" })}` : ""}${D.stand.live ? " (live)" : ""}.
-    ${t("Ausland, Wahlergebnisse und Wahltermine")}: <a href="https://github.com/h3pdesign/votum-data">votum-data</a> ${t("mit Quelle je Umfrage. Wahltrend und Sitze sind Modellrechnungen der App Votum, keine Prognose.")}</p>`;
+    ${t("Ausland, Wahlergebnisse und Wahltermine")}: <a href="https://github.com/h3pdesign/votum-data">votum-data</a> ${t("mit Quelle je Umfrage. Wahltrend und Sitze sind Modellrechnungen der App Votum, keine Prognose.")} · <a href="../datenschutz.html">${t("Datenschutz")}</a></p>`;
 }
 
 // MARK: - Pages
@@ -1247,13 +1247,18 @@ function sachsenAnhaltTeaser() {
     <b class="round" style="font-size:1.15rem">Sachsen-Anhalt</b><span class="small muted">${t("Wahltrend, Landtag, Gesetzesvorhaben und Regierung")}</span>${a ? stack(a.trend) : ""}<span class="chev" style="align-self:flex-end">›</span></a>`;
 }
 
-// MARK: - User polls (CloudKit public database, same LawVote records as the app)
+// MARK: - User polls (CloudKit public database, same records as the app)
+/* Privacy: individual LawVote records are readable only by their creator. Everyone reads the totals from
+   LawTally ("tally-<lawID>": law, parliament, yes, no, abstain, total, updated), which only the
+   aggregator (GitHub Action with a server-to-server key) writes. Until the next aggregation, the client
+   adds its own newer vote locally. */
 
 /* Web API token "Votum Web" (CloudKit Console, iCloud.com.h3p.VotumApp, Production). It only works on
    https://h3pdesign.github.io and is meant to be public, like every CloudKit JS token. */
 const CK = { container: "iCloud.com.h3p.VotumApp", token: "67463cc98dbf7de0252be6ec4e6ea62e9d8b857690a46fe6f0b0b9fc5e2f86d0", environment: "production" };
-const POLL = { results: {}, states: {}, mine: {}, user: null, auth: "unknown", popular: null, popularState: "idle", message: null, sending: false };
+const POLL = { results: {}, tallies: {}, own: {}, states: {}, mine: {}, user: null, auth: "unknown", popular: null, popularState: "idle", message: null, sending: false };
 try { POLL.mine = JSON.parse(localStorage.getItem("votum.polls.myVotes.v1") || "{}"); } catch (e) {}
+try { POLL.own = JSON.parse(localStorage.getItem("votum.polls.pending.v1") || "{}"); } catch (e) {}
 const VOTES = [["Dafür", "var(--up)"], ["Dagegen", "var(--down)"], ["Enthaltung", "var(--text-3)"]];
 let ckPromise = null;
 function cloudKit() {
@@ -1275,6 +1280,22 @@ async function recordName(user, lawID) {
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${user}|${lawID}`)));
   return "vote-" + [...digest.slice(0, 20)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
+const TALLY_KEYS = ["yes", "no", "abstain"];
+const tallyCounts = rec => TALLY_KEYS.map(k => Number(rec?.fields?.[k]?.value) || 0);
+async function fetchOne(db, name) {
+  const r = await db.fetchRecords([name]);
+  const rec = (r.records || [])[0];
+  return rec && !rec.serverErrorCode && rec.fields ? rec : null;
+}
+/** Own vote not yet in the tally: take the earlier counted choice out and the new one in. */
+function withOwnVote(lawID, c, updated) {
+  const own = POLL.own[lawID];
+  if (!own || (updated && own.t <= updated)) return c;
+  const out = [...c];
+  if (own.counted != null && out[own.counted] > 0) out[own.counted]--;
+  if (own.choice != null) out[own.choice]++;
+  return out;
+}
 async function queryAll(db, query, keys, maxPages) {
   const out = [];
   let res = await db.performQuery(query, { desiredKeys: keys, resultsLimit: 200 });
@@ -1286,7 +1307,6 @@ async function queryAll(db, query, keys, maxPages) {
   }
   return out;
 }
-const tally = choices => { const c = [0, 0, 0]; for (const x of choices) if (c[x] != null) c[x]++; return c; };
 const votesTotal = c => c.reduce((s, x) => s + x, 0);
 /** Sets up Apple ID sign-in; CloudKit JS draws its button into #apple-sign-in-button, so this runs again after each render. */
 async function setUpAuth() {
@@ -1310,19 +1330,27 @@ async function loadPoll(lawID) {
     const container = await cloudKit(), db = container.publicCloudDatabase;
     await setUpAuth();
     if (POLL.user) {
-      const r = await db.fetchRecords([await recordName(POLL.user, lawID)]);
-      const rec = r.records?.[0];
-      if (rec?.fields?.choice) remember(lawID, rec.fields.choice.value);
+      const rec = await fetchOne(db, await recordName(POLL.user, lawID));
+      if (rec?.fields?.choice) remember(lawID, rec.fields.choice.value); else forget(lawID);
     }
-    const recs = await queryAll(db, { recordType: "LawVote", filterBy: [{ fieldName: "law", comparator: "EQUALS", fieldValue: { value: lawID } }] }, ["choice"], 20);
-    POLL.results[lawID] = tally(recs.map(r => r.fields.choice?.value));
+    const tallyRec = await fetchOne(db, "tally-" + lawID);
+    POLL.tallies[lawID] = { c: tallyCounts(tallyRec), updated: tallyRec?.fields?.updated?.value || 0 };
+    POLL.results[lawID] = withOwnVote(lawID, POLL.tallies[lawID].c, POLL.tallies[lawID].updated);
     POLL.states[lawID] = "loaded";
   } catch (e) { POLL.states[lawID] = "failed"; }
   if (route().page === "gesetz") render(false);
 }
-function remember(lawID, choice) {
-  POLL.mine[lawID] = choice;
-  try { localStorage.setItem("votum.polls.myVotes.v1", JSON.stringify(POLL.mine)); } catch (e) {}
+function saveMine() {
+  try { localStorage.setItem("votum.polls.myVotes.v1", JSON.stringify(POLL.mine)); localStorage.setItem("votum.polls.pending.v1", JSON.stringify(POLL.own)); } catch (e) {}
+}
+function remember(lawID, choice) { POLL.mine[lawID] = choice; saveMine(); }
+function forget(lawID) { delete POLL.mine[lawID]; saveMine(); }
+/** Records a change the tally does not know yet; counted = the choice the tally still holds for this user. */
+function pending(lawID, from, to) {
+  const before = POLL.own[lawID];
+  POLL.own[lawID] = { counted: before ? before.counted : from ?? null, choice: to, t: Date.now() };
+  const c = POLL.tallies[lawID]?.c || [0, 0, 0];
+  POLL.results[lawID] = withOwnVote(lawID, c, POLL.tallies[lawID]?.updated || 0);
 }
 async function sendVote(lawID, parl, choice) {
   if (!POLL.user) { POLL.message = t("Zum Abstimmen mit deiner Apple-ID anmelden."); return render(false); }
@@ -1338,11 +1366,21 @@ async function sendVote(lawID, parl, choice) {
     if (existing) record.recordChangeTag = existing.recordChangeTag;
     const res = await db.saveRecords([record]);
     if (res.hasErrors) throw res.errors[0];
-    remember(lawID, choice);
-    const c = POLL.results[lawID] || [0, 0, 0], old = earlier ?? previous;
-    if (old != null && c[old] > 0) c[old]--;
-    c[choice]++; POLL.results[lawID] = c; POLL.message = null;
+    pending(lawID, earlier ?? previous, choice);
+    remember(lawID, choice); POLL.message = null;
   } catch (e) { POLL.message = t("Die Stimme konnte nicht gespeichert werden. Bitte später erneut versuchen."); }
+  POLL.sending = false; render(false);
+}
+async function withdrawVote(lawID) {
+  if (!POLL.user || POLL.mine[lawID] == null) return;
+  POLL.sending = true; render(false);
+  try {
+    const db = (await cloudKit()).publicCloudDatabase;
+    const res = await db.deleteRecords([await recordName(POLL.user, lawID)]);
+    if (res.hasErrors && res.errors[0]?.ckErrorCode !== "NOT_FOUND") throw res.errors[0];
+    pending(lawID, POLL.mine[lawID], null);
+    forget(lawID); POLL.message = null;
+  } catch (e) { POLL.message = t("Die Stimme konnte nicht zurückgenommen werden. Bitte später erneut versuchen."); }
   POLL.sending = false; render(false);
 }
 function resultBars(c) {
@@ -1356,9 +1394,10 @@ function pollCard(l, parl) {
   const mine = POLL.mine[l.id], c = POLL.results[l.id], state = POLL.states[l.id];
   const buttons = `<div class="vote-buttons">${VOTES.map(([label, col], i) => `<button type="button" class="btn" data-vote="${i}" data-law="${esc(l.id)}" data-parl="${parl}" style="--c:${col}" aria-pressed="${mine === i}" ${POLL.sending || mine === i || POLL.auth !== "in" ? "disabled" : ""}>${t(label)}</button>`).join("")}</div>`;
   const signIn = POLL.auth !== "in" ? `<div class="signin"><span class="small muted">${t("Zum Abstimmen mit der Apple-ID anmelden – dieselbe Stimme wie in der App.")}</span><div id="apple-sign-in-button"></div><span class="tiny faint">${t("Zeigt Apple „Authentication Error“? Das liegt an Apple oder an den Kontoeinstellungen, oft am „Erweiterten Datenschutz für iCloud“. In der Votum-App kannst du immer abstimmen, es ist dieselbe Stimme.")}</span></div>` : "";
-  const status = mine != null ? `<p class="small" style="color:var(--up);margin:10px 0 0">${t("Du hast mit „{0}“ abgestimmt. Wähle eine andere Antwort, um deine Stimme zu ändern.", t(VOTES[mine][0]))}</p>` : "";
+  const status = mine != null ? `<p class="small" style="color:var(--up);margin:10px 0 0">${t("Du hast mit „{0}“ abgestimmt. Wähle eine andere Antwort, um deine Stimme zu ändern.", t(VOTES[mine][0]))}
+    ${POLL.auth === "in" ? ` <button type="button" class="linkish" data-withdraw="${esc(l.id)}" ${POLL.sending ? "disabled" : ""}>${t("Stimme zurücknehmen")}</button>` : ""}</p>` : "";
   return `<section class="card glass">${cardTitle("people", t("Deine Meinung"))}<b>${q}</b>${buttons}${signIn}${status}
-    <p class="privacy-note small"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>${t("Deine Stimme wird in Apples iCloud (CloudKit) mit einer pseudonymen, nur für Votum gültigen Kennung gespeichert, damit jede Person einmal abstimmt und ihre Stimme ändern kann. Name und E-Mail-Adresse erhält Votum nicht. Angezeigt werden nur Summen.")}</span></p>
+    <p class="privacy-note small"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>${t("Deine Stimme wird in Apples iCloud (CloudKit) mit einer pseudonymen, nur für Votum gültigen Kennung gespeichert, damit jede Person einmal abstimmt und ihre Stimme ändern kann. Name und E-Mail-Adresse erhält Votum nicht. Angezeigt werden nur Summen.")} <a href="../datenschutz.html#umfragen">${t("Mehr zum Datenschutz")}</a></span></p>
     ${c && votesTotal(c) ? resultBars(c) : state === "loaded" ? `<p class="small muted">${t("Noch keine Stimmen.")}</p>` : state === "failed" ? `<p class="small" style="color:orange">${t("Das Ergebnis konnte nicht geladen werden.")}</p>` : `<p class="small muted">${t("Ergebnis wird geladen …")}</p>`}
     ${POLL.message ? `<p class="small" style="color:orange">${esc(POLL.message)}</p>` : ""}
     ${POLL.auth === "in" ? '<div id="apple-sign-out-button" class="signout"></div>' : ""}
@@ -1375,16 +1414,16 @@ function pollTeaserCard(parls) {
       <span class="small" style="color:var(--accent);font-weight:600">${POLL.mine[l.id] != null ? t("Ergebnis") : t("Abstimmen")}</span></a>`).join("")}</div>
     <a class="small" href="#/meinungen" style="display:block;margin-top:10px;font-weight:600">${t("Vorhaben mit mehr als 10 Stimmen")} →</a></section>`;
 }
-/** All LawVote records; laws with more than 10 votes, most votes first (LawPollStore.loadPopular). */
+/** Laws with more than 10 votes, most votes first, from the aggregated LawTally records. */
 async function loadPopular() {
   if (POLL.popularState === "loading") return;
   POLL.popularState = "loading";
   try {
     const db = (await cloudKit()).publicCloudDatabase;
-    const recs = await queryAll(db, { recordType: "LawVote" }, ["law", "choice", "parliament"], 50);
-    const by = {};
-    for (const r of recs) { const law = r.fields.law?.value, choice = r.fields.choice?.value; if (!law || choice == null) continue; const x = (by[law] ??= { parl: null, choices: [] }); x.choices.push(choice); if (r.fields.parliament?.value != null) x.parl = r.fields.parliament.value; }
-    POLL.popular = Object.entries(by).map(([law, v]) => ({ law, parl: v.parl, c: tally(v.choices) })).filter(x => votesTotal(x.c) > 10 && x.parl != null)
+    const recs = await queryAll(db, { recordType: "LawTally", filterBy: [{ fieldName: "total", comparator: "GREATER_THAN", fieldValue: { value: 10 } }],
+      sortBy: [{ fieldName: "total", ascending: false }] }, ["law", "parliament", "yes", "no", "abstain", "total"], 10);
+    POLL.popular = recs.map(r => ({ law: r.fields.law?.value, parl: r.fields.parliament?.value, c: tallyCounts(r) }))
+      .filter(x => x.law && x.parl != null && votesTotal(x.c) > 10)
       .sort((a, b) => votesTotal(b.c) - votesTotal(a.c) || (a.law < b.law ? -1 : 1));
     POLL.popularState = "loaded";
   } catch (e) { POLL.popularState = "failed"; }
@@ -1666,7 +1705,7 @@ PAGES.info = () => pageHead(t("Mehr"), t("Über Votum und die Daten")) + `<div c
     <li>${t("Ausland, Wahlergebnisse und Termine")}: <a href="https://github.com/h3pdesign/votum-data">votum-data</a> – ${t("Quelle je Umfrage verlinkt; für einige Länder Wikipedia (CC BY-SA 4.0).")}</li>
     <li>${t("Karten: Natural Earth (gemeinfrei). Parteiprofile: Chapel Hill Expert Survey 2024.")}</li>
     <li>${t("Europawahl 2024")}: ${t("Europäisches Parlament")}.</li></ul>
-    <p class="small muted">${t("Votum ist kein Angebot einer Partei oder eines Umfrageinstituts. Kein Konto, keine Werbung, kein Tracking.")}</p></section>
+    <p class="small muted">${t("Votum ist kein Angebot einer Partei oder eines Umfrageinstituts. Kein Konto, keine Werbung, kein Tracking.")} <a href="../datenschutz.html">${t("Datenschutz")}</a></p></section>
   <section class="card glass">${cardTitle("target", t("Hauptland und Sprache"))}${homeSelect()}</section>
   <section class="card glass">${cardTitle("list", t("Mehr entdecken"))}<div class="rows">
     <a class="row" href="#/kalender"><span class="grow">${t("Wahlkalender")}</span><span class="chev">›</span></a>
@@ -1730,6 +1769,7 @@ document.addEventListener("click", e => {
     return;
   }
   if (b.dataset.vote != null) { sendVote(b.dataset.law, Number(b.dataset.parl), Number(b.dataset.vote)); return; }
+  if (b.dataset.withdraw != null) { withdrawVote(b.dataset.withdraw); return; }
   if (b.dataset.filter) { feedFilter = b.dataset.filter; feedLimit = 30; render(false); }
   else if (b.id === "moreBtn") { feedLimit += 30; render(false); }
   else if (b.dataset.range) {

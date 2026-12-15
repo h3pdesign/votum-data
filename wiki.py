@@ -21,7 +21,8 @@ STOP = re.compile(r"^(others?|lead|und\.?|undecided|don.?t know|dk|none|blank|ma
 FIRM = re.compile(r"^(polling (firm|company|organi[sz]ation)|pollster|firm|institute|agency)", re.I)
 DATE = re.compile(r"(fieldwork|date|conducted|period)", re.I)
 SAMPLE = re.compile(r"sample", re.I)
-SKIP_COLUMNS = re.compile(r"^(commissioner|client|commissioned|publisher|media|method|mode|area|scope|sample size)", re.I)
+SKIP_COLUMNS = re.compile(r"^(commissioner|client|commissioned|publisher|media|method|mode|area|scope|sample size|margin|responses?|error|moe)", re.I)
+APPROVAL = re.compile(r"^(y|n|yes|no|\?|approve|approval|disapprove|disapproval|neither|no opinion|favou?rable|unfavou?rable|satisfied|dissatisfied)$", re.I)
 
 
 def api(**params):
@@ -38,7 +39,9 @@ def resolve_title(spec):
         data = api(action="query", titles=title, redirects=1)
         page = data["query"]["pages"][0]
         if not page.get("missing"):
-            return page["title"]
+            m = re.search(r"\b(19|20)\d{2}\b", page["title"])
+            if not m or int(m.group(0)) >= dt.date.today().year:
+                return page["title"]
     hits = api(action="query", list="search", srlimit=20,
                srsearch=f'intitle:"Opinion polling" {spec["adjective"]} {spec.get("kind", "election")}')["query"]["search"]
     year = dt.date.today().year
@@ -55,7 +58,7 @@ def resolve_title(spec):
             if best is None or score < best[0]:
                 best = (score, t)
     if not best:
-        raise ValueError(f"keine Umfrageseite für {spec['adjective']} gefunden")
+        raise ValueError(f"keine Umfrageseite für {spec['adjective']} gefunden (Suche: {', '.join(h['title'] for h in hits[:6]) or 'nichts'})")
     return best[1]
 
 
@@ -211,7 +214,7 @@ def parse_page(title, code, limit=15):
     root = b.root
     refs = references(root)
     page_url = "https://en.wikipedia.org/wiki/" + urllib.parse.quote(data["parse"]["title"].replace(" ", "_"))
-    polls, meta = [], {}
+    groups, meta, seen_tables = {}, {}, []
     for table in root.find_all("table"):
         if "wikitable" not in table.attrs.get("class", ""):
             continue
@@ -245,6 +248,7 @@ def parse_page(title, code, limit=15):
             labels.append(label)
             colors.append(color)
             names.append(name)
+        seen_tables.append(" / ".join(l for l in labels if l)[:120])
         firm_col = next((i for i, l in enumerate(labels) if FIRM.match(l)), None)
         date_col = next((i for i, l in enumerate(labels) if DATE.search(l) and i != firm_col), None)
         if firm_col is None or date_col is None:
@@ -265,8 +269,10 @@ def parse_page(title, code, limit=15):
             if not short:
                 continue
             party_cols.append((col, short))
-        if len(party_cols) < 2:
+        if len(party_cols) < 2 or sum(1 for _, short in party_cols if APPROVAL.match(short)) >= 2:
             continue
+        signature = tuple(sorted(short for _, short in party_cols))
+        polls = groups.setdefault(signature, [])
         others_col = next((i for i, l in enumerate(labels) if i >= first and re.match(r"^others?$", l, re.I)), None)
         for col, short in party_cols:
             meta.setdefault(short, [re.sub(r"\s*\([^)]*\)$", "", names[col] or short), colors[col]])
@@ -305,8 +311,12 @@ def parse_page(title, code, limit=15):
             polls.append({"country": code, "institute": firm_name, "tasker": tasker, "date": end, "start": start,
                           "end": end, "sample": int(sample) if sample.isdigit() and 100 <= int(sample) <= 100000 else None,
                           "results": results, "source": source, "via": "wikipedia", "wiki": page_url})
-    if not polls:
-        raise ValueError(f"{title}: keine Umfragetabelle erkannt")
+    groups = {k: v for k, v in groups.items() if v}
+    if not groups:
+        raise ValueError(f"{title}: keine Umfragetabelle erkannt (Tabellenköpfe: {' | '.join(seen_tables[:4]) or 'keine'})")
+    # The vote-intention table is the one with the most recent poll; tables of earlier years share its header.
+    best = max(groups.values(), key=lambda ps: (max(p["date"] for p in ps), len(ps)))
+    polls = best
     latest = {}
     for p in sorted(polls, key=lambda p: p["date"]):
         latest[f"{p['institute']}|{p['date']}"] = p

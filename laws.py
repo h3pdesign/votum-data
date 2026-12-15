@@ -104,7 +104,7 @@ def bundestag(cache):
         for entry in v.get("verkuendung") or []:
             promulgation = entry.get("fundstelle") or entry.get("einleitungstext") or promulgation
         items.append({
-            "id": key, "title": v.get("titel", ""), "abstract": (v.get("abstract") or "").strip() or None,
+            "id": key, "title": v.get("titel", ""), "abstract": clean(v.get("abstract")) or None,
             "status": status, "group": group(status), "initiative": v.get("initiative") or [],
             "areas": v.get("sachgebiet") or [], "date": v.get("datum"), "updated": (v.get("aktualisiert") or "")[:10],
             "consent": (v.get("zustimmungsbeduerftigkeit") or [None])[0], "promulgation": promulgation,

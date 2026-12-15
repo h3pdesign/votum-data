@@ -7,6 +7,7 @@ Usage: python3 convert.py [--out docs] [--offline]
 """
 import argparse, datetime as dt, html, json, re, subprocess, sys, tempfile, urllib.request
 
+import laws
 import wiki
 from pathlib import Path
 
@@ -560,6 +561,8 @@ def main():
     feed_path = out / "international.json"
     feed = build_feed(polls, config, ids)
     result_failures = build_results(config, ids, feed, scrape=not args.offline)
+    if not args.offline:
+        result_failures += laws.build(out)
     if result_failures:
         with (ROOT / "data" / "alerts.md").open("a", encoding="utf-8") as alerts:
             alerts.write("".join(f"- {f}\n" for f in result_failures))

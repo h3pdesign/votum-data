@@ -51,3 +51,16 @@ Umfragewerte sind Tatsachenangaben. Jede Umfrage im Feed verlinkt die Veröffent
 - IDs sind stabil (`data/ids.json`): Parlamente ab 1001, Institute ab 20 000, Parteien ab 100 000, Umfragen ab 500 000.
 - Jede Umfrage wird geprüft (Summe 90–101,5 %, gültiges Datum), sonst verworfen.
 - Lokal testen: `python3 convert.py` (benötigt `pdftotext` aus poppler).
+
+## Gesetzgebung (docs/laws.json)
+
+`laws.py` (läuft mit `convert.py`) schreibt alle Gesetzgebungsvorgänge der laufenden Wahlperiode:
+
+- **Bundestag** – DIP-API von Bundestag und Bundesrat (dip.bundestag.de), Vorgänge und Vorgangspositionen. Genutzt wird der öffentliche API-Schlüssel (gültig bis Ende Mai 2027); ein eigener Schlüssel kann als Repository-Secret `DIP_API_KEY` hinterlegt werden.
+- **Landtag Sachsen-Anhalt** – Parlamentsdokumentation PADOKA (padoka.landtag.sachsen-anhalt.de), Vorgangstyp „Gesetzgebung“.
+
+Jeder Vorgang hat Titel, Kurzbeschreibung, Beratungsstand, Statusgruppe (`eingebracht`, `beratung`, `beschlossen`, `verkuendet`, `gescheitert`), Initiatoren, Sachgebiete, Link und die einzelnen Beratungsschritte. `data/laws_cache.json` hält die Schritte, damit nur geänderte Vorgänge neu abgefragt werden.
+
+## Regierungsparteien
+
+`data/governments.json` listet je Land die Regierungsparteien (Kurznamen wie in den Umfragen) mit Stand. Der Feed gibt sie als `Government` (Partei-IDs) und `GovernmentNote` aus; unbekannte Kurznamen erscheinen in `alerts.md`.

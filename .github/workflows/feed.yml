@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [convert.py, wiki.py, config.json]
+    paths: [convert.py, wiki.py, laws.py, config.json, data/governments.json, data/profiles.json, data/results.json]
 permissions:
   contents: write
   issues: write
@@ -13,11 +13,13 @@ concurrency: feed
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
       - run: python3 convert.py --out docs
+        env:
+          DIP_API_KEY: ${{ secrets.DIP_API_KEY }}
       - name: Commit new polls
         run: |
           git config user.name "votum-feed"

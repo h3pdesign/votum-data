@@ -1,2 +1,0 @@
-- LU: letzte Umfrage 2026-10-02 (74 Tage) – Quelle prüfen oder data/curated.json ergänzen
-- Wahlergebnis Land 4: Land 4: nur 54.5 % erkannt

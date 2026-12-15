@@ -68,3 +68,13 @@ Jeder Vorgang hat Titel, Kurzbeschreibung, Beratungsstand, Statusgruppe (`eingeb
 ## Wahltermine und Regierungswechsel (Wikidata)
 
 `elections.py` fragt bei jedem Lauf Wikidata (CC0) ab: künftige Bundestags- und Landtagswahlen sowie die nationalen Parlamentswahlen der Feed-Länder, mit Genauigkeit des Datums (Tag, Monat oder nur Jahr). Der Feed gibt sie als `Votum.Elections` aus. Außerdem wird der Amtsbeginn der Regierungschefs mit dem Stand von `data/governments.json` verglichen; ein neuer Regierungschef erscheint in `alerts.md`, damit die Regierungsparteien geprüft werden.
+
+## Parteien (docs/parties.json)
+
+`parties.py` (läuft mit `convert.py`) sammelt Daten für die Parteiseiten der App:
+
+- **Eckdaten aus Wikidata (CC0)** – Gründungsjahr, Website, Social Media, Logo, Ausrichtungen, Mitgliederzahl mit Jahr (nur wenn höchstens fünf Jahre alt) und europäische Partei mit der Fraktion im EU-Parlament. Gefunden wird jede Partei über ihren Wikipedia-Artikel; es zählt nur ein Eintrag, der in Wikidata zum richtigen Land gehört. Bündnisse und Sammelposten ohne eigenen Eintrag bleiben leer.
+- **Vorsitz (nur Deutschland)** – Vorsitzende und Generalsekretariat aus der Infobox der deutschsprachigen Wikipedia, mit dem Titelbild des Personenartikels (Wikimedia Commons). Stellvertretungen bleiben außen vor.
+- **Bundestag aus abgeordnetenwatch.de (CC0)** – Sitze je Fraktion und alle namentlichen Abstimmungen der laufenden Wahlperiode mit dem Stimmverhalten jeder Fraktion (Ja, Nein, Enthaltung, nicht abgegeben). Abstimmungen werden über die genannten Drucksachen den Vorgängen in `docs/laws.json` zugeordnet. `data/aw_cache.json` hält die Stimmen bereits abgeschlossener Abstimmungen.
+
+Fehlt eine Quelle, bleibt ihr letzter Stand stehen und der Fehler landet in `alerts.md`. Spitzenkandidaten, Fraktionsvorsitz und Wahlprogramme gibt es nicht aus einer verlässlichen automatischen Quelle; sie fehlen deshalb.

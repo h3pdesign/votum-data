@@ -9,6 +9,7 @@ import argparse, datetime as dt, html, json, re, subprocess, sys, tempfile, urll
 
 import elections
 import laws
+import parties
 import wiki
 from pathlib import Path
 
@@ -567,6 +568,7 @@ def main():
     result_failures = build_results(config, ids, feed, scrape=not args.offline)
     if not args.offline:
         result_failures += laws.build(out)
+        result_failures += parties.build(out)
         codes = {c["Code"]: int(pid) for pid, c in feed["Votum"]["Countries"].items()}
         upcoming, problems = elections.build(codes, load("governments.json", {}))
         if upcoming:

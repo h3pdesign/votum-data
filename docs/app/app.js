@@ -917,7 +917,7 @@ PAGES.analysen = () => {
   const effects = st ? st.effects.filter(e => a.trend.some(t => t.id === e.id)).sort((x, y) => (a.trend.find(t => t.id === y.id)?.pct || 0) - (a.trend.find(t => t.id === x.id)?.pct || 0)).slice(0, 9) : [];
   const emax = Math.max(1.5, ...effects.map(e => Math.abs(e.pct)));
   const house = `<section class="card glass">${cardTitle("target", t("Hauseffekte"), t("letzte 12 Monate"))}
-    <div class="seg" role="group" aria-label="${t("Institut")}" style="margin-bottom:14px">${stats.slice(0, 8).map(s => `<button type="button" data-inst="${s.inst}" aria-pressed="${s.inst === insightInst}">${esc(D.institutes[s.inst])}</button>`).join("")}</div>
+    <label class="inst-pick"><span class="small muted">${t("Institut")}</span><select class="pick" id="instPick" aria-label="${t("Institut")}">${stats.map(s => `<option value="${s.inst}" ${s.inst === insightInst ? "selected" : ""}>${esc(D.institutes[s.inst])} (${s.n})</option>`).join("")}</select></label>
     ${effects.map(e => `<div class="div-row"><span class="ellip">${esc(shortName(e.id))}</span><span class="div-track"><i style="background:${color(e.id)};${e.pct >= 0 ? `left:50%;width:${e.pct / emax * 50}%` : `right:50%;width:${-e.pct / emax * 50}%`}"></i></span><span class="v">${e.pct > 0 ? "+" : e.pct < 0 ? "−" : "±"}${pct(Math.abs(e.pct))}</span></div>`).join("") || `<p class="muted small">${t("Keine Umfragen in den letzten zwölf Monaten.")}</p>`}
     <p class="tiny faint" style="margin:10px 0 0">${t("Mittlere Abweichung der Umfragen von {0} vom Wahltrend am jeweiligen Tag.", esc(D.institutes[insightInst] || t("diesem Institut")))}</p></section>`;
   const consensus = `<section class="card glass" data-grow="list">${cardTitle("people", t("Nähe zum Konsens"))}
@@ -992,9 +992,27 @@ function momentumCard(a) {
 }
 
 /** Arithmetic net shifts: every loss is split among the gainers in proportion to their gains. Not a voter survey. */
+/** Trend in which each party is averaged only over the polls that list it. Institutes that fold a party
+    (e.g. BSW at Forsa) into "Sonstige" then no longer shift it there; Sonstige is the remainder to 100. */
+function listedTrend(surveys, asOf, windowDays = 45, halfLife = 14) {
+  const end = upperBound(surveys, asOf), latest = new Map();
+  for (let i = end - 1; i >= 0 && surveys[i].t >= asOf - windowDays; i--) if (!latest.has(surveys[i].inst)) latest.set(surveys[i].inst, surveys[i]);
+  if (!latest.size) return [];
+  const sums = new Map(), weights = new Map();
+  for (const s of latest.values()) {
+    const w = Math.pow(0.5, Math.max(0, asOf - s.t) / halfLife) * Math.sqrt(Math.max(s.n || 1000, 300) / 1000);
+    for (const r of s.results) if (r.id !== P.others) { sums.set(r.id, (sums.get(r.id) || 0) + r.pct * w); weights.set(r.id, (weights.get(r.id) || 0) + w); }
+  }
+  const parties = [...sums].map(([id, v]) => ({ id, pct: v / weights.get(id) }));
+  const rest = 100 - parties.reduce((t, p) => t + p.pct, 0);
+  return normalized([...parties, { id: P.others, pct: Math.max(0, rest) }]);
+}
 function netFlows(a, days = 90) {
-  const before = trend(a.surveys, today - days), ids = new Set([...a.trend, ...before].map(s => s.id));
-  const d = [...ids].map(id => ({ id, d: (a.trend.find(s => s.id === id)?.pct || 0) - (before.find(s => s.id === id)?.pct || 0) }));
+  const now = listedTrend(a.surveys, today), before = listedTrend(a.surveys, today - days);
+  // Only parties listed at both dates are compared; one listed at just one date counts as Sonstige on both sides.
+  const shared = now.filter(s => s.id !== P.others && before.some(b => b.id === s.id)).map(s => s.id);
+  const share = (list, id) => list.find(s => s.id === id)?.pct || 0, rest = list => 100 - shared.reduce((t, id) => t + share(list, id), 0);
+  const d = [...shared.map(id => ({ id, d: share(now, id) - share(before, id) })), { id: P.others, d: rest(now) - rest(before) }];
   const gain = d.reduce((t, x) => t + Math.max(0, x.d), 0), flows = [];
   if (!gain) return [];
   for (const l of d) if (l.d < 0) for (const g of d) if (g.d > 0) flows.push({ from: l.id, to: g.id, v: -l.d * g.d / gain });
@@ -1021,7 +1039,7 @@ function flowCard(a) {
   return `<section class="card glass">${cardTitle("people", t("Wählerwanderung"), t("90 Tage"))}
     <svg class="sankey" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t("Wählerwanderung")}">${bands}${nodes(L, x0, "end")}${nodes(R, x1, "start")}</svg>
     <div class="rows" style="margin-top:8px">${flows.slice(0, 5).map(f => `<div class="row small"><span class="grow"><i class="dot" style="background:${color(f.from)}"></i> ${esc(shortName(f.from))} → <i class="dot" style="background:${color(f.to)}"></i> ${esc(shortName(f.to))}</span><b class="num">${pct(f.v)}</b></div>`).join("")}</div>
-    <p class="tiny faint" style="margin:10px 0 0">${t("Rechnerische Netto-Verschiebung im Wahltrend in Prozentpunkten: Verluste werden anteilig auf die Gewinner verteilt. Keine Wählerbefragung.")}</p></section>`;
+    <p class="tiny faint" style="margin:10px 0 0">${t("Methode: Wahltrend heute verglichen mit vor 90 Tagen. Jede Partei zählt nur in den Umfragen, die sie ausweisen, und nur, wenn sie zu beiden Zeitpunkten ausgewiesen ist; Sonstige ist der Rest bis 100. Verluste werden anteilig auf die Gewinner verteilt (Verlust × Gewinn ÷ Summe aller Gewinne). Rechnerische Netto-Verschiebung in Prozentpunkten, keine Wählerbefragung.")}</p></section>`;
 }
 
 function accuracyCard() {
@@ -1739,6 +1757,7 @@ document.addEventListener("change", e => {
   if (e.target.id === "lawArea") { lawArea = e.target.value; const box = document.getElementById("lawList"); box.innerHTML = lawListBody(Number(box.dataset.parl), box.dataset.filter); return; }
   if (e.target.id === "langPick" || e.target.classList.contains("lang-select")) { const v = e.target.value; if (v) localStorage.setItem(LANG_KEY, v); else localStorage.removeItem(LANG_KEY); render(false); return; }
   if (e.target.id === "homePick") { const v = Number(e.target.value); if (v) localStorage.setItem(HOME_KEY, v); else localStorage.removeItem(HOME_KEY); render(false); return; }
+  if (e.target.id === "instPick") { insightInst = Number(e.target.value); const y = window.scrollY; render(false); window.scrollTo(0, y); return; }
   if (e.target.id === "bvlPick") { bvlParty = Number(e.target.value); const y = window.scrollY; render(false); window.scrollTo(0, y); return; }
   if (e.target.id === "parlPick") { insightParl = Number(e.target.value); insightInst = null; render(false); }
 });

@@ -342,3 +342,6 @@ td.inst { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
 .poll-result { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
 .poll-dot { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1.5px solid var(--hair); display: grid; place-items: center; font-size: .7rem; font-weight: 700; }
 .poll-dot.done { background: var(--up); border-color: var(--up); color: #fff; }
+/* Institute picker in Hauseffekte */
+.inst-pick { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.inst-pick .pick { flex: 1; min-width: 0; max-width: 100%; }

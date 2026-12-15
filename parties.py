@@ -342,9 +342,25 @@ def drucksachen(text):
     return set(re.findall(r"btd/\d+/\d+/\d+\.pdf", text or ""))
 
 
-def aw_all(endpoint, params):
-    """Up to 1000 rows of an abgeordnetenwatch list; large lists can take minutes to build, hence the long timeout."""
-    return get(AW + endpoint, {**params, "range_end": 1000}, timeout=180)["data"]
+def aw_all(endpoint, params, page=100):
+    """All rows of an abgeordnetenwatch list, fetched in pages: one request for 1000 rows ends in a 504.
+    The docs leave open whether range_end is a count or an end index, so both are tried; rows are
+    deduplicated by id."""
+    rows, seen, total = [], set(), None
+    while total is None or len(rows) < total:
+        new = []
+        for end in (page, len(rows) + page):
+            res = get(AW + endpoint, {**params, "range_start": len(rows), "range_end": end}, timeout=120)
+            total = res.get("meta", {}).get("result", {}).get("total", 0)
+            new = [r for r in res["data"] if r["id"] not in seen]
+            if new or not len(rows):
+                break
+        if not new:
+            break
+        rows += new
+        seen.update(r["id"] for r in new)
+        time.sleep(0.3)
+    return rows
 
 
 def bundestag(cache):

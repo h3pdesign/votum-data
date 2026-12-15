@@ -258,6 +258,10 @@
    "Estonian Greens",
    "96C93D"
   ],
+  "EERK": [
+   "ERK Party",
+   "CFA14A"
+  ],
   "EKRE": [
    "Conservative People's Party of Estonia",
    "0063AF"
@@ -701,6 +705,60 @@
    "F2AB14"
   ]
  },
+ "LT": {
+  "DP": [
+   "Labour Party",
+   "1D578C"
+  ],
+  "DSVL": [
+   "Union of Democrats \"For Lithuania\"",
+   "002060"
+  ],
+  "LLRA −KŠS": [
+   "Electoral Action of Poles in Lithuania – Christian Families Alliance",
+   "781323"
+  ],
+  "LP": [
+   "Freedom Party",
+   "E852CC"
+  ],
+  "LRP": [
+   "Lithuanian Regions Party",
+   "FFCC00"
+  ],
+  "LS": [
+   "Liberals' Movement",
+   "FF9300"
+  ],
+  "LSDP": [
+   "Social Democratic Party of Lithuania",
+   "E10514"
+  ],
+  "LV": [
+   "Lithuania – For Everyone",
+   "0FC65E"
+  ],
+  "LVŽS": [
+   "Lithuanian Farmers and Greens Union",
+   "00A54F"
+  ],
+  "NA": [
+   "Dawn of Nemunas",
+   "F25D23"
+  ],
+  "NS": [
+   "National Alliance",
+   "BB2212"
+  ],
+  "TS– LKD": [
+   "Homeland Union",
+   "00A59B"
+  ],
+  "TTS": [
+   "People and Justice Union",
+   "013861"
+  ]
+ },
  "LU": {
   "ADR": [
    "Alternative Democratic Reform Party",
@@ -929,6 +987,52 @@
   "Y": [
    "Florin Cîțu",
    "008000"
+  ]
+ },
+ "SI": {
+  "DEM": [
+   "Democrats. of Anže Logar",
+   "09115E"
+  ],
+  "GS": [
+   "Freedom Movement",
+   "00569D"
+  ],
+  "L": [
+   "The Left",
+   "FF4D4D"
+  ],
+  "MI!": [
+   "We, Socialists!",
+   "EE4323"
+  ],
+  "PIR": [
+   "Pirate Party",
+   "000000"
+  ],
+  "PVP": [
+   "Prerod",
+   "6E288F"
+  ],
+  "RES": [
+   "Resni.ca",
+   "7C5199"
+  ],
+  "SA": [
+   "NSi, SLS, FOKUS",
+   "009AC7"
+  ],
+  "SD": [
+   "Social Democrats",
+   "E3000F"
+  ],
+  "SDS": [
+   "Slovenian Democratic Party",
+   "FCDC00"
+  ],
+  "SNS": [
+   "Slovenian National Party",
+   "FEE520"
   ]
  },
  "SK": {

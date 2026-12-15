@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Datenschutz – Votum</title>
+<meta name="description" content="Datenschutzerklärung für die App Votum und die Votum-Website mit Web-Version.">
+<meta name="theme-color" content="#f4f7ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/icon-64.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+  .top { position: sticky; top: 12px; z-index: 5; margin: 12px auto 0; display: flex; align-items: center; gap: 16px; padding: 8px 10px 8px 14px; border-radius: 999px; max-width: 820px; }
+  .top .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font: 700 1.1rem var(--font-round); text-decoration: none; }
+  .top .brand img { border-radius: 8px; }
+  .top nav { margin-left: auto; display: flex; gap: 4px; align-items: center; }
+  .top .btn { padding: .5em 1.05em; font-size: .88rem; }
+  article { padding: 40px 0 8px; line-height: 1.6; }
+  article h1 { font-size: clamp(2rem, 5vw, 2.8rem); letter-spacing: -.02em; margin: 0 0 6px; }
+  article .stand { color: var(--text-3); margin: 0 0 24px; }
+  article section { padding: 22px 24px; border-radius: 22px; margin: 0 0 16px; }
+  article h2 { font-size: 1.2rem; margin: 0 0 8px; }
+  article p, article li { color: var(--text-2); }
+  article p { margin: 0 0 10px; }
+  article ul { margin: 0 0 10px; padding-left: 1.2em; }
+  article .key { padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--text); }
+  footer { padding: 32px 0 40px; color: var(--text-3); font-size: .85rem; display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+  footer a { color: var(--text-2); }
+  footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<header class="top glass">
+  <a class="brand" href="./"><img src="assets/icon-64.png" alt="" width="30" height="30">Votum</a>
+  <nav><a class="btn primary" href="app/">Web-Version öffnen</a></nav>
+</header>
+<main class="wrap">
+<article>
+  <h1>Datenschutz</h1>
+  <p class="stand">Für die App Votum (iPhone, iPad, Apple Watch) und diese Website mit Web-Version · Stand: 15. Dezember 2026</p>
+
+  <p class="key">Kurz gesagt: Votum braucht kein Konto, zeigt keine Werbung und nutzt keine Analyse- oder Tracking-Dienste. Einstellungen bleiben auf deinem Gerät. Nur wenn du bei einem Gesetzesvorhaben abstimmst, wird deine Stimme in Apples iCloud gespeichert. Öffentlich sichtbar sind dabei nur die Summen aller Stimmen, nie deine einzelne Stimme.</p>
+
+  <section class="glass" id="verantwortlich">
+    <h2>Verantwortlich</h2>
+    <p>Hilthart Pedersen (h3p), Entwickler von Votum. Für Fragen zum Datenschutz, Auskunft oder Löschung nutze bitte die <a href="https://apps-h3p.com/support/support-and-feedback">Support-Seite</a>.</p>
+  </section>
+
+  <section class="glass" id="geraet">
+    <h2>Daten auf deinem Gerät</h2>
+    <p>Gefolgte Parlamente, Hauptland, Sprache, Darstellung, Mitteilungs-Einstellungen, zwischengespeicherte Umfragedaten und deine eigenen Abstimmungen speichert die App lokal auf dem Gerät. Widgets und die Apple-Watch-App lesen nur diese Daten auf dem Gerät. Die Web-Version legt Sprache, Hauptland, Darstellung und deine eigenen Abstimmungen im lokalen Speicher deines Browsers ab. Diese Daten werden nicht an den Entwickler übertragen. Du kannst sie jederzeit löschen, indem du die App entfernst oder die Website-Daten im Browser löschst.</p>
+  </section>
+
+  <section class="glass" id="umfragen">
+    <h2>Nutzer-Umfragen zu Gesetzesvorhaben</h2>
+    <p>Die Abstimmung („Dafür“, „Dagegen“, „Enthaltung“) ist freiwillig. Damit jede Person nur einmal abstimmt und ihre Stimme ändern kann, meldest du dich mit deiner Apple-ID bei iCloud an. Votum erhält dabei weder deinen Namen noch deine E-Mail-Adresse.</p>
+    <ul>
+      <li><b>Was gespeichert wird:</b> ein Datensatz mit dem Gesetzesvorhaben, deiner Antwort und dem Parlament. Apple ergänzt automatisch eine pseudonyme Nutzerkennung, die nur für Votum gilt, und Zeitstempel. Der Name des Datensatzes ist ein Einweg-Hash aus dieser Kennung und dem Vorhaben.</li>
+      <li><b>Wo:</b> in der öffentlichen CloudKit-Datenbank von Votum bei Apple (iCloud).</li>
+      <li><b>Wer ihn lesen kann:</b> nur du selbst. Ein automatischer Zähldienst des Entwicklers liest alle Stimmen und berechnet daraus die Summen je Vorhaben. Öffentlich abrufbar sind nur diese Summen (Anzahl Dafür, Dagegen, Enthaltung). Der Entwickler wertet einzelne Stimmen nicht aus und gibt sie nicht weiter.</li>
+      <li><b>Rechtsgrundlage:</b> Eine Stimme zu einem Gesetzesvorhaben kann eine politische Meinung erkennen lassen. Sie wird nur mit deiner ausdrücklichen Einwilligung gespeichert, die du durch das Abstimmen erteilst (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO).</li>
+      <li><b>Widerruf und Löschung:</b> Mit „Stimme zurücknehmen“ in der App oder der Web-Version löschst du deinen Datensatz sofort. Die Summen werden beim nächsten Zähllauf angepasst, in der Regel innerhalb von 15 Minuten. Ansonsten bleibt die Stimme gespeichert, bis du sie zurücknimmst oder der Dienst eingestellt wird.</li>
+    </ul>
+    <p>Apple verarbeitet die Anmeldung und die Speicherung als Anbieter von iCloud nach der <a href="https://www.apple.com/legal/privacy/de-ww/">Datenschutzrichtlinie von Apple</a>.</p>
+  </section>
+
+  <section class="glass" id="website">
+    <h2>Website und Web-Version</h2>
+    <p>Diese Website wird über GitHub Pages bereitgestellt (GitHub Inc., USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse in Server-Protokollen, siehe die <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>. Die Website setzt keine Cookies und lädt keine Schriften oder Skripte von Dritten, mit diesen Ausnahmen:</p>
+    <ul>
+      <li><b>DAWUM</b> (api.dawum.de): Die Web-Version lädt aktuelle deutsche Umfragen direkt von DAWUM. Dabei wird deine IP-Adresse an DAWUM übertragen.</li>
+      <li><b>Apple CloudKit</b> (cdn.apple-cloudkit.com, api.apple-cloudkit.com): nur auf Seiten mit Nutzer-Umfragen, um die Summen zu laden und, wenn du dich anmeldest, deine Stimme zu speichern. Bei der Anmeldung setzt Apple eigene Cookies.</li>
+    </ul>
+    <p>Externe Links, etwa zu Parlamenten, Parteien oder sozialen Netzwerken, öffnen die jeweilige Seite erst nach deinem Klick.</p>
+  </section>
+
+  <section class="glass" id="app">
+    <h2>App, Käufe und Datenquellen</h2>
+    <p>Die App lädt Umfragen von DAWUM und den Votum-Datenfeed von GitHub Pages. Dabei werden technisch notwendige Verbindungsdaten wie die IP-Adresse an diese Server übertragen. Käufe in der App wickelt Apple über den App Store ab. Votum erhält dabei keine Zahlungsdaten. Votum enthält keine Werbung, keine Analyse-SDKs und kein Tracking über Apps und Websites hinweg.</p>
+  </section>
+
+  <section class="glass" id="rechte">
+    <h2>Deine Rechte</h2>
+    <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerruf deiner Einwilligung mit Wirkung für die Zukunft. Wende dich dafür an die <a href="https://apps-h3p.com/support/support-and-feedback">Support-Seite</a>. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>
+  </section>
+</article>
+<footer>
+  <span>© 2026 Hilthart Pedersen · Votum ist kein Angebot einer Partei oder eines Umfrageinstituts.</span>
+  <nav>
+    <a href="./">Startseite</a>
+    <a href="app/">Web-Version</a>
+    <a href="https://apps-h3p.com/support/support-and-feedback">Support</a>
+    <a href="https://github.com/h3pdesign/votum-data">Quellcode</a>
+  </nav>
+</footer>
+</main>
+</body>
+</html>

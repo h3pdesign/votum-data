@@ -593,7 +593,23 @@ PAGES.feed = () => {
     ${list.length > feedLimit ? '<div class="more"><button class="btn" type="button" id="moreBtn">Weitere Umfragen</button></div>' : ""}` + footNote();
 };
 
+// Home country: like the app, the first tab can show another country instead of Germany.
+const HOME_KEY = "votum.homeCountry";
+function homeParl() {
+  const v = Number(localStorage.getItem(HOME_KEY));
+  return v >= 1000 && D.byParl.has(v) ? v : BUNDESTAG;
+}
+function homeLabel() { const h = homeParl(); return h === BUNDESTAG ? "Inland" : parliamentName(h); }
+function homeSelect() {
+  const h = homeParl();
+  const ids = [...D.byParl.keys()].filter(id => id >= 1000).sort((x, y) => parliamentName(x).localeCompare(parliamentName(y), "de"));
+  return `<label class="label" for="homePick" style="display:block;margin-bottom:8px">Hauptland für den ersten Tab</label>
+    <select id="homePick"><option value="0"${h === BUNDESTAG ? " selected" : ""}>Deutschland</option>${ids.map(id => `<option value="${id}"${id === h ? " selected" : ""}>${esc(parliamentName(id))}</option>`).join("")}</select>
+    <p class="tiny faint" style="margin:10px 0 0">Wird nur in diesem Browser gespeichert. Deutschland bleibt unter Ausland erreichbar.</p>`;
+}
+
 PAGES.inland = () => {
+  if (homeParl() !== BUNDESTAG) return parliamentPage(homeParl());
   const bund = analytics(BUNDESTAG), eu = analytics(EUROPE);
   const bundExtras = bund ? parliamentExtras(BUNDESTAG, bund, " Bundestag") : { resultCard: "", table: "" };
   const leaderColor = code => { const id = STATE_IDS.find(i => DE[i].code === code); const a = id != null && analytics(id); return a?.leader ? color(a.leader.id) : null; };
@@ -662,7 +678,9 @@ function parliamentPage(id) {
   const p = D.parliaments[id];
   const next = D.elections.filter(e => e.parl === id && e.t >= today).sort((x, y) => x.t - y.t)[0];
   const sub = [p?.election, next ? `nächste Wahl ${electionDate(next)}` : null].filter(Boolean).map(esc).join(" · ");
-  const back = `<a class="back" href="#/${isGerman(id) ? "inland" : "ausland"}">‹ ${isGerman(id) ? "Inland" : "Ausland"}</a>`;
+  const toHome = isGerman(id) ? homeParl() === BUNDESTAG : false;
+  const back = id === homeParl() && id !== BUNDESTAG ? "" : id === BUNDESTAG && homeParl() !== BUNDESTAG ? `<a class="back" href="#/ausland">‹ Ausland</a>`
+    : `<a class="back" href="#/${toHome || isGerman(id) && id !== BUNDESTAG ? "inland" : "ausland"}">‹ ${toHome ? "Inland" : isGerman(id) && id !== BUNDESTAG ? "Bundestag" : "Ausland"}</a>`;
   const { resultCard, table } = parliamentExtras(id, a);
   return back + pageHead(esc(parliamentName(id)), sub) + `<div class="grid">
     ${trendCard(a, { title: "Wahltrend", open: false })}
@@ -797,6 +815,7 @@ PAGES.info = () => pageHead("Mehr", "Über Votum und die Daten") + `<div class="
     <li>Karten: Natural Earth (gemeinfrei). Parteiprofile: Chapel Hill Expert Survey 2024.</li>
     <li>Europawahl 2024: Europäisches Parlament.</li></ul>
     <p class="small muted">Votum ist kein Angebot einer Partei oder eines Umfrageinstituts. Kein Konto, keine Werbung, kein Tracking.</p></section>
+  <section class="card glass">${cardTitle("target", "Hauptland")}${homeSelect()}</section>
   <section class="card glass">${cardTitle("globe", "Darstellung")}
     <div class="seg" role="group" aria-label="Darstellung">${[["", "System"], ["light", "Hell"], ["dark", "Dunkel"]].map(([v, l]) => `<button type="button" data-theme-set="${v}" aria-pressed="${(document.documentElement.dataset.theme || "") === v}">${l}</button>`).join("")}</div></section>
 </div>` + footNote();
@@ -821,7 +840,9 @@ function route() {
 function render(scroll = true) {
   const { page, arg } = route();
   const view = document.getElementById("view");
-  const tab = page === "p" ? (arg != null && arg >= 1000 ? "ausland" : "inland") : page === "partei" ? "" : page;
+  const home = homeParl();
+  const tab = page === "p" ? (arg === home || home === BUNDESTAG && arg != null && arg < 1000 ? "inland" : "ausland") : page === "partei" ? "" : page;
+  document.querySelector('#tabs a[data-tab="inland"] span').textContent = homeLabel();
   document.querySelectorAll("#tabs a").forEach(a => { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   let html;
   if (page === "p" && arg != null) html = parliamentPage(arg);
@@ -854,6 +875,7 @@ document.addEventListener("click", e => {
   } else if (b.hasAttribute("data-theme-set")) setTheme(b.dataset.themeSet);
 });
 document.addEventListener("change", e => {
+  if (e.target.id === "homePick") { const v = Number(e.target.value); if (v) localStorage.setItem(HOME_KEY, v); else localStorage.removeItem(HOME_KEY); render(false); return; }
   if (e.target.id === "parlPick") { insightParl = Number(e.target.value); insightInst = null; render(false); }
 });
 window.addEventListener("hashchange", () => { appNavs++; render(); });

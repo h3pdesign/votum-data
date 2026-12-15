@@ -6,6 +6,8 @@ Polls accumulate in data/polls.json; a failing source never removes data. No Wik
 Usage: python3 convert.py [--out docs] [--offline]
 """
 import argparse, datetime as dt, html, json, re, subprocess, sys, tempfile, urllib.request
+
+import wiki
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -19,6 +21,8 @@ MONTHS = {**{m: i + 1 for i, m in enumerate(["january", "february", "march", "ap
           **{m: i + 1 for i, m in enumerate(["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
                                                "agosto", "septiembre", "octubre", "noviembre", "diciembre"])}}
 STATE = {}
+WIKI_PARTIES = {}  # country -> short -> [name, colour] from the Wikipedia table header
+WIKI_PAGES = {}
 
 
 def fetch(url, binary=False):
@@ -300,7 +304,7 @@ def build_feed(polls, config, ids):
         pid = str(c["parliament"])
         feed["Parliaments"][pid] = {"Shortcut": c["name"], "Name": c["name"], "Election": c["election"]}
         feed["Votum"]["Countries"][pid] = {"Code": code, "Seats": c["seats"], "Threshold": c["threshold"],
-                                           "Source": "https://h3pdesign.github.io/votum-data/"}
+                                           "Source": WIKI_PAGES.get(code, "https://github.com/h3pdesign/votum-data#quellen")}
         for short, (name, color) in c["parties"].items():
             party = str(next_id("parties", f"{code}:{short}", 100000))
             feed["Parties"][party] = {"Shortcut": short, "Name": name}
@@ -317,7 +321,11 @@ def build_feed(polls, config, ids):
                 continue
             if short not in config["countries"][code]["parties"]:
                 key = f"{code}:{short}"
-                feed["Parties"][str(next_id("parties", key, 100000))] = {"Shortcut": short, "Name": short}
+                party = str(next_id("parties", key, 100000))
+                name, color = WIKI_PARTIES.get(code, {}).get(short, [short, None])
+                feed["Parties"][party] = {"Shortcut": short, "Name": name or short}
+                if color:
+                    feed["Votum"]["PartyColors"][party] = int(color, 16)
             results[str(ids["parties"][f"{code}:{short}"])] = value
         sid = str(next_id("surveys", poll_key(p), 500000))
         survey = {"Date": p["date"], "Survey_Period": {"Date_Start": p.get("start") or p["date"], "Date_End": p.get("end") or p["date"]},
@@ -442,7 +450,8 @@ def write_alerts(failures, polls):
     for p in polls:
         latest[p["country"]] = max(latest.get(p["country"], ""), p["date"])
     lines = [f"- Quelle fehlgeschlagen: {f}" for f in failures]
-    for country, days in STALE_DAYS.items():
+    stale = {**{c: 60 for c in latest}, **STALE_DAYS}
+    for country, days in stale.items():
         last = latest.get(country)
         age = (today - dt.date.fromisoformat(last)).days if last else None
         if age is None or age > days:
@@ -474,6 +483,35 @@ def main():
             except Exception as error:  # a broken source must not break the feed
                 failures.append(f"{name}: {error}")
                 print(f"WARNUNG {name}: {error}", file=sys.stderr)
+    WIKI_PARTIES.update(load("wiki_parties.json", {}))
+    WIKI_PAGES.update(load("wiki_pages.json", {}))
+    if not args.offline:
+        report = []
+        for code, country in config["countries"].items():
+            spec = country.get("wiki")
+            if not spec:
+                continue
+            try:
+                found, meta, url = wiki.fetch_country(code, spec, limit=30)
+                found = [normalize(p, config) for p in found]
+                for p in found:
+                    validate(p)
+                # Wikipedia replaces any earlier hand-curated polls of this country (same party names throughout).
+                for key in [k for k, p in store.items() if p["country"] == code]:
+                    del store[key]
+                for p in found:
+                    store[poll_key(p)] = p
+                WIKI_PARTIES[code] = {**WIKI_PARTIES.get(code, {}), **meta}
+                WIKI_PAGES[code] = url
+                report.append(f"- {code}: {len(found)} Umfragen bis {found[-1]['date']}, Parteien {', '.join(meta)} – {url}")
+                print(f"{code}/Wikipedia: {len(found)} Umfragen")
+            except Exception as error:
+                failures.append(f"{code}/Wikipedia: {error}")
+                report.append(f"- {code}: FEHLER {error}")
+                print(f"WARNUNG {code}/Wikipedia: {error}", file=sys.stderr)
+        save("wiki_parties.json", WIKI_PARTIES)
+        save("wiki_pages.json", WIKI_PAGES)
+        (ROOT / "data" / "wiki-report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
     polls = [normalize(p, config) for p in store.values()]
     if not polls:
         sys.exit("Keine Umfragen – Feed bleibt unverändert.")
@@ -499,7 +537,7 @@ def main():
         print(f"Feed geschrieben: {len(feed['Surveys'])} Umfragen, {len(feed['Parliaments'])} Länder")
     else:
         print("Feed unverändert.")
-    if failures and len(failures) == len(SOURCES):
+    if len([f for f in failures if "/Wikipedia" not in f]) == len(SOURCES):
         sys.exit("Alle Quellen fehlgeschlagen: " + "; ".join(failures))
 
 

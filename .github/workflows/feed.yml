@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: "37 5,17 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [convert.py, wiki.py, config.json]
 permissions:
   contents: write
   issues: write

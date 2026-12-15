@@ -35,6 +35,12 @@ Weitere Länder: Funktion in `convert.py` ergänzen und in `SOURCES` eintragen, 
 
 Schlägt eine Ergebnisquelle fehl, bleibt das bisherige Ergebnis stehen und die Action meldet es im `feed-alert`-Issue.
 
+## Wikipedia als Ersatzquelle
+
+Für alle EU-Länder ohne eigene, maschinenlesbare Veröffentlichung der Institute (alle außer GB, SE, NL, PL, ES) liest `wiki.py` bei jedem Lauf die Tabelle „Opinion polling for the next … election“ der englischen Wikipedia. Je Umfrage bleiben Institut, Auftraggeber, Feldzeit und Stichprobe erhalten; zitiert die Tabelle die Veröffentlichung, verlinkt der Feed diese, sonst den Wikipedia-Artikel. Parteinamen und -farben stammen aus dem Tabellenkopf, neue Parteien erscheinen ohne Konfiguration. Findet sich nach einer Wahl der Artikel unter neuem Titel, sucht `wiki.py` ihn selbst. `data/wiki-report.md` zeigt das Ergebnis des letzten Laufs.
+
+Lizenz der so übernommenen Daten: Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) – die Zusammenstellung in diesem Feed steht für diese Länder unter derselben Lizenz.
+
 ## Nutzungsrechte
 
 Umfragewerte sind Tatsachenangaben. Jede Umfrage im Feed verlinkt die Veröffentlichung des Instituts (`Votum.SurveySources`), die App zeigt diesen Link an. CIS (Spanien) stellt seine Daten offen bereit, CBOS (Polen) erlaubt die Nutzung empirischer Daten mit Quellenangabe. Ein Institut, das widerspricht, wird aus `SOURCES` entfernt.

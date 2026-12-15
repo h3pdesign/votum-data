@@ -1,6 +1,6 @@
 {
  "publisher": "Votum (h3pdesign)",
- "license": "Umfragewerte sind Fakten aus den Veröffentlichungen der jeweiligen Institute; Quelle je Umfrage verlinkt.",
+ "license": "Umfragewerte sind Fakten aus den Veröffentlichungen der jeweiligen Institute; Quelle je Umfrage verlinkt. Für Länder ohne maschinenlesbare Institutsquelle aus den Umfragetabellen der englischen Wikipedia (CC BY-SA 4.0).",
  "countries": {
   "AT": {
    "parliament": 1001,
@@ -32,6 +32,13 @@
     "KPÖ": [
      "Kommunistische Partei Österreichs",
      "A6001B"
+    ]
+   },
+   "wiki": {
+    "adjective": "Austrian",
+    "kind": "legislative election",
+    "titles": [
+     "Opinion polling for the next Austrian legislative election"
     ]
    }
   },
@@ -154,6 +161,13 @@
     "Altri": "Sonstige",
     "Movimento 5 Stelle": "M5S",
     "Partito Democratico": "PD"
+   },
+   "wiki": {
+    "adjective": "Italian",
+    "kind": "general election",
+    "titles": [
+     "Opinion polling for the next Italian general election"
+    ]
    }
   },
   "ES": {
@@ -458,6 +472,13 @@
    "aliases": {
     "Motoristé sobě": "Motoristé",
     "Piráti": "Piráti"
+   },
+   "wiki": {
+    "adjective": "Czech",
+    "kind": "parliamentary election",
+    "titles": [
+     "Opinion polling for the next Czech parliamentary election"
+    ]
    }
   },
   "FI": {
@@ -499,6 +520,13 @@
      "Kristillisdemokraatit",
      "18359B"
     ]
+   },
+   "wiki": {
+    "adjective": "Finnish",
+    "kind": "parliamentary election",
+    "titles": [
+     "Opinion polling for the 2027 Finnish parliamentary election"
+    ]
    }
   },
   "RO": {
@@ -539,6 +567,13 @@
     "POT": [
      "Partidul Oamenilor Tineri",
      "6D4C41"
+    ]
+   },
+   "wiki": {
+    "adjective": "Romanian",
+    "kind": "parliamentary election",
+    "titles": [
+     "Opinion polling for the next Romanian parliamentary election"
     ]
    }
   },
@@ -584,6 +619,13 @@
     "Symmachia": [
      "Symmachia Ellinon",
      "34495E"
+    ]
+   },
+   "wiki": {
+    "adjective": "Greek",
+    "kind": "legislative election",
+    "titles": [
+     "Opinion polling for the next Greek legislative election"
     ]
    }
   },
@@ -634,6 +676,13 @@
      "Sme rodina",
      "F57C00"
     ]
+   },
+   "wiki": {
+    "adjective": "Slovak",
+    "kind": "parliamentary election",
+    "titles": [
+     "Opinion polling for the next Slovak parliamentary election"
+    ]
    }
   },
   "IE": {
@@ -683,6 +732,13 @@
      "Solidarity–People Before Profit",
      "8E2420"
     ]
+   },
+   "wiki": {
+    "adjective": "Irish",
+    "kind": "general election",
+    "titles": [
+     "Opinion polling for the next Irish general election"
+    ]
    }
   },
   "HU": {
@@ -703,6 +759,14 @@
     "Mi Hazánk": [
      "Mi Hazánk Mozgalom",
      "688D1B"
+    ]
+   },
+   "wiki": {
+    "adjective": "Hungarian",
+    "kind": "parliamentary election",
+    "titles": [
+     "Opinion polling for the 2030 Hungarian parliamentary election",
+     "Opinion polling for the next Hungarian parliamentary election"
     ]
    }
   },
@@ -744,6 +808,198 @@
     "PAN": [
      "Pessoas–Animais–Natureza",
      "008080"
+    ]
+   },
+   "wiki": {
+    "adjective": "Portuguese",
+    "kind": "legislative election",
+    "titles": [
+     "Opinion polling for the next Portuguese legislative election"
+    ]
+   }
+  },
+  "DK": {
+   "parliament": 1016,
+   "name": "Dänemark",
+   "election": "Folketingswahl",
+   "seats": 179,
+   "threshold": 2,
+   "parties": {},
+   "wiki": {
+    "adjective": "Danish",
+    "kind": "general election",
+    "titles": [
+     "Opinion polling for the next Danish general election",
+     "Next Danish general election"
+    ]
+   }
+  },
+  "FR": {
+   "parliament": 1017,
+   "name": "Frankreich",
+   "election": "Parlamentswahl",
+   "seats": 0,
+   "threshold": 0,
+   "parties": {},
+   "wiki": {
+    "adjective": "French",
+    "kind": "legislative election",
+    "titles": [
+     "Opinion polling for the next French legislative election",
+     "Next French legislative election"
+    ]
+   }
+  },
+  "BE": {
+   "parliament": 1018,
+   "name": "Belgien",
+   "election": "Föderalwahl",
+   "seats": 0,
+   "threshold": 0,
+   "parties": {},
+   "wiki": {
+    "adjective": "Belgian",
+    "kind": "federal election",
+    "titles": [
+     "Opinion polling for the next Belgian federal election"
+    ]
+   }
+  },
+  "BG": {
+   "parliament": 1019,
+   "name": "Bulgarien",
+   "election": "Parlamentswahl",
+   "seats": 240,
+   "threshold": 4,
+   "parties": {},
+   "wiki": {
+    "adjective": "Bulgarian",
+    "kind": "parliamentary election",
+    "titles": [
+     "Opinion polling for the next Bulgarian parliamentary election"
+    ]
+   }
+  },
+  "HR": {
+   "parliament": 1020,
+   "name": "Kroatien",
+   "election": "Parlamentswahl",
+   "seats": 0,
+   "threshold": 0,
+   "parties": {},
+   "wiki": {
+    "adjective": "Croatian",
+    "kind": "parliamentary election",
+    "titles": [
+     "Opinion polling for the next Croatian parliamentary election"
+    ]
+   }
+  },
+  "SI": {
+   "parliament": 1021,
+   "name": "Slowenien",
+   "election": "Parlamentswahl",
+   "seats": 90,
+   "threshold": 4,
+   "parties": {},
+   "wiki": {
+    "adjective": "Slovenian",
+    "kind": "parliamentary election",
+    "titles": [
+     "Opinion polling for the next Slovenian parliamentary election"
+    ]
+   }
+  },
+  "LT": {
+   "parliament": 1022,
+   "name": "Litauen",
+   "election": "Seimaswahl",
+   "seats": 0,
+   "threshold": 0,
+   "parties": {},
+   "wiki": {
+    "adjective": "Lithuanian",
+    "kind": "parliamentary election",
+    "titles": [
+     "Opinion polling for the 2028 Lithuanian parliamentary election"
+    ]
+   }
+  },
+  "LV": {
+   "parliament": 1023,
+   "name": "Lettland",
+   "election": "Saeimawahl",
+   "seats": 100,
+   "threshold": 5,
+   "parties": {},
+   "wiki": {
+    "adjective": "Latvian",
+    "kind": "parliamentary election",
+    "titles": [
+     "Opinion polling for the next Latvian parliamentary election",
+     "Opinion polling for the 2030 Latvian parliamentary election"
+    ]
+   }
+  },
+  "EE": {
+   "parliament": 1024,
+   "name": "Estland",
+   "election": "Riigikoguwahl",
+   "seats": 101,
+   "threshold": 5,
+   "parties": {},
+   "wiki": {
+    "adjective": "Estonian",
+    "kind": "parliamentary election",
+    "titles": [
+     "Opinion polling for the 2027 Estonian parliamentary election"
+    ]
+   }
+  },
+  "LU": {
+   "parliament": 1025,
+   "name": "Luxemburg",
+   "election": "Kammerwahl",
+   "seats": 0,
+   "threshold": 0,
+   "parties": {},
+   "wiki": {
+    "adjective": "Luxembourg",
+    "kind": "general election",
+    "titles": [
+     "Opinion polling for the 2028 Luxembourg general election"
+    ]
+   }
+  },
+  "MT": {
+   "parliament": 1026,
+   "name": "Malta",
+   "election": "Parlamentswahl",
+   "seats": 0,
+   "threshold": 0,
+   "parties": {},
+   "wiki": {
+    "adjective": "Maltese",
+    "kind": "general election",
+    "titles": [
+     "Opinion polling for the next Maltese general election",
+     "Opinion polling for the 2027 Maltese general election"
+    ]
+   }
+  },
+  "CY": {
+   "parliament": 1027,
+   "name": "Zypern",
+   "election": "Parlamentswahl",
+   "seats": 56,
+   "threshold": 3.6,
+   "parties": {},
+   "wiki": {
+    "adjective": "Cypriot",
+    "kind": "legislative election",
+    "titles": [
+     "Opinion polling for the next Cypriot legislative election",
+     "Opinion polling for the 2031 Cypriot legislative election"
     ]
    }
   }

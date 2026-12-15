@@ -995,20 +995,21 @@ function momentumCard(a) {
 }
 
 /** Arithmetic net shifts: every loss is split among the gainers in proportion to their gains. Not a voter survey. */
-function netFlows(a, days = 90) {
+/** Net change per party (percentage points, Sonstige last) and the flows between them. */
+function netChanges(a, days = 90) {
   const now = a.trend, before = trend(a.surveys, today - days);
   // Only parties listed at both dates are compared; one listed at just one date counts as Sonstige on both sides.
   const shared = now.filter(s => s.id !== P.others && before.some(b => b.id === s.id)).map(s => s.id);
   const share = (list, id) => list.find(s => s.id === id)?.pct || 0, rest = list => 100 - shared.reduce((t, id) => t + share(list, id), 0);
   const d = [...shared.map(id => ({ id, d: share(now, id) - share(before, id) })), { id: P.others, d: rest(now) - rest(before) }];
   const gain = d.reduce((t, x) => t + Math.max(0, x.d), 0), flows = [];
-  if (!gain) return [];
-  for (const l of d) if (l.d < 0) for (const g of d) if (g.d > 0) flows.push({ from: l.id, to: g.id, v: -l.d * g.d / gain });
-  return flows.filter(f => f.v >= 0.1).sort((x, y) => y.v - x.v).slice(0, 8);
+  if (gain) for (const l of d) if (l.d < 0) for (const g of d) if (g.d > 0) flows.push({ from: l.id, to: g.id, v: -l.d * g.d / gain });
+  return { deltas: d, flows: flows.filter(f => f.v >= 0.1).sort((x, y) => y.v - x.v) };
 }
 function flowCard(a) {
-  const flows = netFlows(a);
-  if (!flows.length) return `<section class="card glass">${cardTitle("people", t("Wählerwanderung"), t("90 Tage"))}<p class="muted small">${t("Keine Verschiebungen über 0,1 Punkte.")}</p></section>`;
+  const { deltas, flows } = netChanges(a);
+  const changes = `<div class="flow-deltas">${deltas.map(x => `<span class="flow-delta"><i class="dot" style="background:${color(x.id)}"></i>${esc(shortName(x.id))} <b class="num delta ${Math.abs(x.d) < 0.05 ? "flat" : x.d > 0 ? "up" : "down"}">${Math.abs(x.d) < 0.05 ? "±0" : (x.d > 0 ? "+" : "−") + pct(Math.abs(x.d))}</b></span>`).join("")}</div>`;
+  if (!flows.length) return `<section class="card glass">${cardTitle("people", t("Wählerwanderung"), t("90 Tage"))}${changes}<p class="muted small">${t("Keine Verschiebungen über 0,1 Punkte.")}</p></section>`;
   const W = 320, gap = 8, scaleH = 150, total = flows.reduce((t, f) => t + f.v, 0), k = scaleH / total;
   const side = key => { const m = new Map(); for (const f of flows) m.set(f[key], (m.get(f[key]) || 0) + f.v); return [...m].sort((x, y) => y[1] - x[1]); };
   const left = side("from"), right = side("to");
@@ -1025,9 +1026,9 @@ function flowCard(a) {
   const nodes = (pos, x, anchor) => [...pos].map(([id, p]) => `<rect x="${anchor === "end" ? x - 6 : x}" y="${p.y}" width="6" height="${Math.max(1.5, p.h)}" rx="2" fill="${color(id)}"/>
     <text x="${anchor === "end" ? x - 10 : x + 10}" y="${p.y + p.h / 2 + 4}" text-anchor="${anchor}" class="flow-label">${esc(shortName(id))}</text>`).join("");
   return `<section class="card glass">${cardTitle("people", t("Wählerwanderung"), t("90 Tage"))}
-    <svg class="sankey" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t("Wählerwanderung")}">${bands}${nodes(L, x0, "end")}${nodes(R, x1, "start")}</svg>
+    ${changes}<svg class="sankey" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t("Wählerwanderung")}">${bands}${nodes(L, x0, "end")}${nodes(R, x1, "start")}</svg>
     <div class="rows" style="margin-top:8px">${flows.slice(0, 5).map(f => `<div class="row small"><span class="grow"><i class="dot" style="background:${color(f.from)}"></i> ${esc(shortName(f.from))} → <i class="dot" style="background:${color(f.to)}"></i> ${esc(shortName(f.to))}</span><b class="num">${pct(f.v)}</b></div>`).join("")}</div>
-    <p class="tiny faint" style="margin:10px 0 0">${t("Methode: Wahltrend heute verglichen mit vor 90 Tagen. Jede Partei zählt nur in den Umfragen, die sie ausweisen, und nur, wenn sie zu beiden Zeitpunkten ausgewiesen ist; Sonstige ist der Rest bis 100. Verluste werden anteilig auf die Gewinner verteilt (Verlust × Gewinn ÷ Summe aller Gewinne). Rechnerische Netto-Verschiebung in Prozentpunkten, keine Wählerbefragung.")}</p></section>`;
+    <p class="tiny faint" style="margin:10px 0 0">${t("Methode: Wahltrend heute verglichen mit vor 90 Tagen. Jede Partei zählt nur in den Umfragen, die sie ausweisen, und nur, wenn sie zu beiden Zeitpunkten ausgewiesen ist; Sonstige ist der Rest bis 100. Verluste werden anteilig auf die Gewinner verteilt (Verlust × Gewinn ÷ Summe aller Gewinne). Rechnerische Netto-Verschiebung in Prozentpunkten, keine Wählerbefragung.")} ${t("Oben die Veränderung jeder Partei; Flüsse unter 0,1 Punkten sind nicht gezeichnet.")}</p></section>`;
 }
 
 function accuracyCard() {

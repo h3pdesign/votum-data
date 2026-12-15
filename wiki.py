@@ -156,12 +156,18 @@ def color_of(node):
     return (c if len(c) == 6 else "".join(ch * 2 for ch in c)).upper()
 
 
-def parse_date(text):
+def parse_date(text, context_year=None):
     t = clean(text).lower()
     years = re.findall(r"\b(20\d{2})\b", t)
     months = [(m.start(), MONTHS[m.group(1)[:3]]) for m in re.finditer(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?", t)]
-    if not years or not months:
+    if not months:
         return None, None
+    if not years:
+        # Tables grouped by year often omit it in the date ("18–28 Nov"); the section heading carries it.
+        year = context_year or dt.date.today().year
+        if dt.date(year, months[-1][1], 1) > dt.date.today() + dt.timedelta(days=7):
+            year -= 1
+        years = [str(year)]
     year, (pos, month) = int(years[-1]), months[-1]
     days = [int(d) for d in re.findall(r"\b(\d{1,2})\b", t[:pos])]
     day = days[-1] if days else 15
@@ -171,8 +177,7 @@ def parse_date(text):
     start_day = start_days[0] if start_days else day
     try:
         end = dt.date(year, month, day)
-        start = dt.date(start_year if start_month <= month or start_year < year else year - 1, start_month,
-                        min(start_day, 28) if start_day > 28 else start_day)
+        start = dt.date(start_year if start_month <= month or start_year < year else year - 1, start_month, start_day)
     except ValueError:
         return None, None
     if start > end:
@@ -217,6 +222,23 @@ def parse_page(title, code, limit=15):
     refs = references(root)
     page_url = "https://en.wikipedia.org/wiki/" + urllib.parse.quote(data["parse"]["title"].replace(" ", "_"))
     groups, meta, seen_tables = {}, {}, []
+    table_years, heading_year = {}, None
+
+    def walk(node):
+        nonlocal heading_year
+        for c in node.children:
+            if not isinstance(c, Node):
+                continue
+            if c.tag in ("h2", "h3", "h4", "h5"):
+                m = re.search(r"\b(20\d{2})\b", c.text())
+                heading_year = int(m.group(1)) if m else heading_year
+            if c.tag == "table":
+                cap = next(c.find_all("caption"), None)
+                m = re.search(r"\b(20\d{2})\b", cap.text()) if cap else None
+                table_years[id(c)] = int(m.group(1)) if m else heading_year
+                continue
+            walk(c)
+    walk(root)
     for table in root.find_all("table"):
         if "wikitable" not in table.attrs.get("class", ""):
             continue
@@ -294,7 +316,7 @@ def parse_page(title, code, limit=15):
             firm = clean(line[firm_col].text())
             if not firm or re.search(r"election|result", firm, re.I):
                 continue
-            start, end = parse_date(line[date_col].text())
+            start, end = parse_date(line[date_col].text(), table_years.get(id(table)))
             if not end:
                 continue
             results, seen = {}, set()

@@ -1,1 +1,0 @@
-- Gesetzgebung Landtag Sachsen-Anhalt: <urlopen error [Errno -3] Temporary failure in name resolution>

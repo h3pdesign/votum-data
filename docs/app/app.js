@@ -917,7 +917,7 @@ PAGES.analysen = () => {
   const effects = st ? st.effects.filter(e => a.trend.some(t => t.id === e.id)).sort((x, y) => (a.trend.find(t => t.id === y.id)?.pct || 0) - (a.trend.find(t => t.id === x.id)?.pct || 0)).slice(0, 9) : [];
   const emax = Math.max(1.5, ...effects.map(e => Math.abs(e.pct)));
   const house = `<section class="card glass">${cardTitle("target", t("Hauseffekte"), t("letzte 12 Monate"))}
-    <div class="seg" role="group" aria-label="${t("Institut")}" style="margin-bottom:14px">${stats.slice(0, 8).map(s => `<button type="button" data-inst="${s.inst}" aria-pressed="${s.inst === insightInst}">${esc(D.institutes[s.inst])}</button>`).join("")}</div>
+    <label class="inst-pick"><span class="small muted">${t("Institut")}</span><select class="pick" id="instPick" aria-label="${t("Institut")}">${stats.map(s => `<option value="${s.inst}" ${s.inst === insightInst ? "selected" : ""}>${esc(D.institutes[s.inst])} (${s.n})</option>`).join("")}</select></label>
     ${effects.map(e => `<div class="div-row"><span class="ellip">${esc(shortName(e.id))}</span><span class="div-track"><i style="background:${color(e.id)};${e.pct >= 0 ? `left:50%;width:${e.pct / emax * 50}%` : `right:50%;width:${-e.pct / emax * 50}%`}"></i></span><span class="v">${e.pct > 0 ? "+" : e.pct < 0 ? "−" : "±"}${pct(Math.abs(e.pct))}</span></div>`).join("") || `<p class="muted small">${t("Keine Umfragen in den letzten zwölf Monaten.")}</p>`}
     <p class="tiny faint" style="margin:10px 0 0">${t("Mittlere Abweichung der Umfragen von {0} vom Wahltrend am jeweiligen Tag.", esc(D.institutes[insightInst] || t("diesem Institut")))}</p></section>`;
   const consensus = `<section class="card glass" data-grow="list">${cardTitle("people", t("Nähe zum Konsens"))}
@@ -1739,6 +1739,7 @@ document.addEventListener("change", e => {
   if (e.target.id === "lawArea") { lawArea = e.target.value; const box = document.getElementById("lawList"); box.innerHTML = lawListBody(Number(box.dataset.parl), box.dataset.filter); return; }
   if (e.target.id === "langPick" || e.target.classList.contains("lang-select")) { const v = e.target.value; if (v) localStorage.setItem(LANG_KEY, v); else localStorage.removeItem(LANG_KEY); render(false); return; }
   if (e.target.id === "homePick") { const v = Number(e.target.value); if (v) localStorage.setItem(HOME_KEY, v); else localStorage.removeItem(HOME_KEY); render(false); return; }
+  if (e.target.id === "instPick") { insightInst = Number(e.target.value); const y = window.scrollY; render(false); window.scrollTo(0, y); return; }
   if (e.target.id === "bvlPick") { bvlParty = Number(e.target.value); const y = window.scrollY; render(false); window.scrollTo(0, y); return; }
   if (e.target.id === "parlPick") { insightParl = Number(e.target.value); insightInst = null; render(false); }
 });

@@ -205,7 +205,7 @@ def sachsen_anhalt():
             "dataSet": "1"}
     answer = json.loads(request(f"{PADOKA}/portal/browse.tt.json", data=json.dumps(body).encode(),
                                 headers={"Content-Type": "application/json"}, opener=opener))
-    count = answer.get("item_count") or 0
+    count = int(answer.get("item_count") or 0)
     if not answer.get("report_id"):
         raise RuntimeError(f"PADOKA: keine Trefferliste ({answer.get('merged_hits')} Treffer)")
     html = request(f"{PADOKA}/portal/report.tt.html?report_id={answer['report_id']}&start=0&chunksize={max(count, 50)}",

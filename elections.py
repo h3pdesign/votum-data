@@ -6,6 +6,7 @@
   data/governments.json is reported in alerts.md so the governing parties get checked.
 """
 import datetime as dt
+import time
 import json
 import re
 import urllib.parse
@@ -46,17 +47,25 @@ def precision(value):
 
 
 def elections(country_ids):
-    """country_ids: country code → parliament ID of the feed."""
-    places = " ".join(f"wd:{q}" for q in [GERMANY] + [COUNTRIES[c] for c in country_ids if c in COUNTRIES])
-    rows = query(f"""
+    """country_ids: country code → parliament ID of the feed. One query per country keeps each one fast."""
+    places = [GERMANY] + [COUNTRIES[c] for c in country_ids if c in COUNTRIES]
+    rows, failed = [], []
+    for place in places:
+        try:
+            rows += query(f"""
 SELECT ?e ?eLabel ?time ?country ?jur WHERE {{
-  VALUES ?country {{ {places} }}
-  ?e wdt:P17 ?country ; wdt:P585 ?time ; wdt:P31 ?class .
+  VALUES ?country {{ wd:{place} }}
+  ?e wdt:P17 ?country ; wdt:P585 ?time .
   FILTER(?time > NOW() && ?time < "2030-12-31T00:00:00Z"^^xsd:dateTime)
-  ?class wdt:P279* wd:Q40231 .
+  ?e wdt:P31/wdt:P279* wd:Q40231 .
   OPTIONAL {{ ?e wdt:P1001 ?jur }}
   SERVICE wikibase:label {{ bd:serviceParam wikibase:language "de,en". }}
 }}""")
+        except Exception:
+            failed.append(place)
+        time.sleep(1)
+    if len(failed) == len(places):
+        raise RuntimeError("keine Antwort von Wikidata")
     by_code = {COUNTRIES[c]: c for c in COUNTRIES}
     found = {}
     rows = [r for r in rows if r.get("time")]

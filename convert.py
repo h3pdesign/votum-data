@@ -473,7 +473,10 @@ def build_results(config, ids, feed, scrape=True):
         if members:
             country["Government"] = members
             if gov.get("note"):
-                country["GovernmentNote"] = gov["note"] + f" (Stand {governments.get('_stand', '')})".replace(" (Stand )", "")
+                stand = governments.get("_stand", "")
+                if re.fullmatch(r"\d{4}-\d\d-\d\d", stand):
+                    stand = f"{stand[8:10]}.{stand[5:7]}.{stand[:4]}"
+                country["GovernmentNote"] = gov["note"] + (f" (Stand {stand})" if stand else "")
     return failures
 
 

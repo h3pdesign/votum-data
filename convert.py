@@ -440,6 +440,21 @@ def build_results(config, ids, feed, scrape=True):
             feed["Votum"]["Countries"][pid] = {"Code": r["country"], "Seats": country["seats"], "Threshold": country["threshold"],
                                                "Source": "https://h3pdesign.github.io/votum-data/"}
     feed["Votum"]["Results"] = sorted(entries, key=lambda e: (int(e["Parliament_ID"]), e["Date"]))
+    # Short neutral party profiles ("CC:Short"); parties polling ≥ 3 % without one are reported.
+    profiles = load("profiles.json", {})
+    feed["Votum"]["PartyProfiles"] = profiles
+    codes = {str(c["parliament"]): code for code, c in config["countries"].items()}
+    latest = {}
+    for s in feed["Surveys"].values():
+        latest.setdefault(s["Parliament_ID"], []).append(s)
+    missing = set()
+    for pid, surveys in latest.items():
+        for s in sorted(surveys, key=lambda s: s["Date"])[-6:]:
+            for party, value in s["Results"].items():
+                key = f'{codes.get(pid)}:{feed["Parties"].get(party, {}).get("Shortcut")}'
+                if party != "0" and value >= 3 and key not in profiles:
+                    missing.add(key)
+    failures += [f"Parteibeschreibung fehlt: {k} (data/profiles.json ergänzen)" for k in sorted(missing)]
     return failures
 
 

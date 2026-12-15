@@ -609,6 +609,25 @@
  },
  {
   "country": "AT",
+  "date": "2026-10-01",
+  "end": "2026-10-01",
+  "institute": "Unique Research",
+  "results": {
+   "FPÖ": 38,
+   "Grüne": 12,
+   "KPÖ": 4,
+   "NEOS": 10,
+   "SPÖ": 15,
+   "Sonstige": 1,
+   "ÖVP": 20
+  },
+  "sample": 810,
+  "source": "https://www.heute.at/s/fpoe-bei-38-prozent-babler-spoe-stuerzt-auf-15-prozent-ab-120260151",
+  "start": "2026-09-28",
+  "tasker": "Heute"
+ },
+ {
+  "country": "AT",
   "date": "2026-12-10",
   "end": "2026-12-10",
   "institute": "Unique Research",
@@ -6641,6 +6660,21 @@
   "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2030_Hungarian_parliamentary_election"
  },
  {
+  "country": "HU",
+  "date": "2026-12-14",
+  "end": "2026-12-14",
+  "institute": "Závecz Research",
+  "results": {
+   "Fidesz": 18,
+   "Mi Hazánk": 9,
+   "Tisza": 71
+  },
+  "sample": null,
+  "source": "https://telex.hu/belfold/2026/12/14/zavecz-research-partpreferenciak-december-fidesz-tisza",
+  "start": "2026-12-01",
+  "tasker": null
+ },
+ {
   "country": "IE",
   "date": "2025-10-15",
   "end": "2025-10-15",
@@ -7076,6 +7110,28 @@
   "tasker": null,
   "via": "wikipedia",
   "wiki": "https://en.wikipedia.org/wiki/Next_Irish_general_election"
+ },
+ {
+  "country": "IE",
+  "date": "2026-12-05",
+  "end": "2026-12-05",
+  "institute": "Ireland Thinks",
+  "results": {
+   "Aontú": 9,
+   "FF": 18,
+   "FG": 17,
+   "Greens": 2,
+   "II": 7,
+   "Ind": 10,
+   "Lab": 3,
+   "PBP": 2,
+   "SD": 12,
+   "SF": 19
+  },
+  "sample": 1200,
+  "source": "https://www.thejournal.ie/irish-political-party-polls-7249434-Dec2026/",
+  "start": "2026-12-05",
+  "tasker": "Sunday Independent"
  },
  {
   "country": "IE",
@@ -10584,6 +10640,26 @@
   "tasker": null,
   "via": "wikipedia",
   "wiki": "https://en.wikipedia.org/wiki/Next_Romanian_parliamentary_election"
+ },
+ {
+  "country": "RO",
+  "date": "2026-11-17",
+  "end": "2026-11-17",
+  "institute": "INSCOP Research",
+  "results": {
+   "AUR": 34.6,
+   "PNL": 15.1,
+   "POT": 1.8,
+   "PSD": 24.6,
+   "SENS": 3.0,
+   "SOS": 2.1,
+   "UDMR": 3.9,
+   "USR": 11.9
+  },
+  "sample": null,
+  "source": "https://www.digi24.ro/stiri/actualitate/politica/cum-ar-vota-romanii-la-viitoarele-alegeri-aur-pierde-peste-5-din-increderea-electoratului-sondaj-inscop-4037909",
+  "start": "2026-11-17",
+  "tasker": "Informat.ro"
  },
  {
   "country": "RO",

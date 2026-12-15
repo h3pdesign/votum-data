@@ -1,0 +1,1295 @@
+{
+ "AT:FPÖ": {
+  "p": 3,
+  "f": "Rechtspopulistisch, nationalkonservativ",
+  "d": "Freiheitliche Partei Österreichs, 1956 gegründet; stärkste Kraft bei der Nationalratswahl 2024. Schwerpunkte Migration, Neutralität und EU-Kritik; EU-Fraktion Patrioten für Europa.",
+  "c": 9.3
+ },
+ "AT:Grüne": {
+  "p": -2,
+  "f": "Grün, ökologisch",
+  "d": "Die Grünen – Die Grüne Alternative, 2020–2025 Regierungspartei mit der ÖVP; EU-Fraktion Grüne/EFA.",
+  "c": 2.7
+ },
+ "AT:KPÖ": {
+  "p": null,
+  "f": "Kommunistisch",
+  "d": "Kommunistische Partei Österreichs, 1918 gegründet. Erfolge vor allem in Graz und Salzburg mit dem Schwerpunkt Wohnen."
+ },
+ "AT:NEOS": {
+  "p": 1,
+  "f": "Liberal",
+  "d": "NEOS – Das Neue Österreich, 2012 gegründet, wirtschafts- und gesellschaftsliberal; seit 2025 in der Bundesregierung; EU-Fraktion Renew Europe.",
+  "c": 5.8
+ },
+ "AT:SPÖ": {
+  "p": -1,
+  "f": "Sozialdemokratisch",
+  "d": "Sozialdemokratische Partei Österreichs, Regierungspartei seit 2025 und traditionell stärkste Kraft in Wien; EU-Fraktion S&D.",
+  "c": 3.2
+ },
+ "AT:ÖVP": {
+  "p": 1,
+  "f": "Christdemokratisch, konservativ",
+  "d": "Österreichische Volkspartei, stellt seit 2025 den Bundeskanzler in einer Koalition mit SPÖ und NEOS; EU-Fraktion EVP.",
+  "c": 7.2
+ },
+ "BG:APS": {
+  "f": "Liberal, Minderheitenpartei",
+  "d": "Allianz für Rechte und Freiheiten, 2024 entstandene Abspaltung der DPS um deren früheren Ehrenvorsitzenden Ahmed Dogan."
+ },
+ "BG:BSP": {
+  "f": "Sozialdemokratisch",
+  "d": "Bulgarische Sozialistische Partei, Nachfolgerin der früheren Kommunistischen Partei; tritt als BSP – Vereinigte Linke an. EU-Fraktion S&D."
+ },
+ "BG:DB": {
+  "f": "Liberal-konservativ, proeuropäisch",
+  "d": "Demokratisches Bulgarien, Bündnis bürgerlich-proeuropäischer Parteien (u. a. Ja, Bulgarien und DSB). EU-Fraktion EVP."
+ },
+ "BG:DPS": {
+  "f": "Liberal, Minderheitenpartei",
+  "d": "Bewegung für Rechte und Freiheiten, 1990 gegründet; vertritt vor allem die türkische und muslimische Minderheit. Wird heute von Deljan Peewski geführt."
+ },
+ "BG:GERB–SDS": {
+  "f": "Christdemokratisch, konservativ",
+  "d": "Bündnis aus GERB (Bürger für eine europäische Entwicklung Bulgariens) und SDS; GERB wurde 2006 von Bojko Borissow gegründet. EU-Fraktion EVP."
+ },
+ "BG:MECh": {
+  "f": "Nationalkonservativ, rechtspopulistisch",
+  "d": "Moral, Einheit, Ehre (MECh), 2024 erstmals im Parlament; nationalkonservativ und EU-kritisch, verfehlte 2026 die Vier-Prozent-Hürde."
+ },
+ "BG:PB": {
+  "f": "Sozialdemokratisch, populistisch",
+  "d": "Progressives Bulgarien, 2026 vom früheren Staatspräsidenten Rumen Radew gegründetes Bündnis mitte-linker Gruppen. Gewann die Parlamentswahl im April 2026 mit absoluter Sitzmehrheit und stellt die Regierung."
+ },
+ "BG:PP": {
+  "f": "Liberal, reformorientiert",
+  "d": "Wir setzen den Wandel fort (PP), 2021 gegründete Reformpartei mit Schwerpunkt Korruptionsbekämpfung; trat mehrfach im Bündnis mit Demokratisches Bulgarien an. EU-Fraktion Renew."
+ },
+ "BG:Siy": {
+  "f": "Sonstige",
+  "d": "Wahlbündnis Sijanie (Strahlen), 2026 erstmals in Umfragen erfasst."
+ },
+ "BG:Vaz.": {
+  "f": "Nationalistisch, rechtspopulistisch",
+  "d": "Wiedergeburt (Wasraschdane), 2014 gegründet; nationalistisch, EU- und NATO-kritisch, prorussische Positionen. EU-Fraktion ESN."
+ },
+ "BG:Veli.": {
+  "f": "Nationalistisch, rechtspopulistisch",
+  "d": "Größe (Welitschie), nationalistische Partei; zog 2024 nach Neuauszählung ins Parlament ein und verfehlte 2026 die Hürde."
+ },
+ "CZ:ANO": {
+  "f": "Rechtspopulistisch, liberal-konservativ",
+  "d": "ANO, 2011 von Andrej Babiš gegründete Bewegung; seit der Wahl 2025 stärkste Kraft und Regierungspartei. EU-Fraktion Patrioten für Europa."
+ },
+ "CZ:KDU-ČSL": {
+  "f": "Christdemokratisch",
+  "d": "Christlich-Demokratische Union – Tschechoslowakische Volkspartei, eine der ältesten Parteien des Landes. EU-Fraktion EVP."
+ },
+ "CZ:KSČM": {
+  "f": "Kommunistisch",
+  "d": "Kommunistische Partei Böhmens und Mährens, Nachfolgerin der früheren Staatspartei; seit 2021 nicht mehr im Parlament."
+ },
+ "CZ:Motoristé": {
+  "f": "Rechtsliberal, EU-kritisch",
+  "d": "Motoristen für sich, 2022 gegründet; gegen EU-Klimaauflagen und Verbrenner-Aus, seit 2025 an der Regierung beteiligt. EU-Fraktion Patrioten für Europa."
+ },
+ "CZ:Naše Česko": {
+  "f": "Nationalkonservativ",
+  "d": "Naše Česko (Unser Tschechien), kleinere nationalkonservative Partei."
+ },
+ "CZ:ODS": {
+  "f": "Konservativ, wirtschaftsliberal",
+  "d": "Demokratische Bürgerpartei, 1991 von Václav Klaus gegründet; führte bis 2025 die Regierung unter Petr Fiala. EU-Fraktion EKR."
+ },
+ "CZ:PRO": {
+  "f": "Rechtspopulistisch",
+  "d": "PRO (Recht – Respekt – Fachwissen) des Anwalts Jindřich Rajchl; Protestpartei, die während der Corona-Zeit entstand."
+ },
+ "CZ:Piráti": {
+  "f": "Liberal, Piratenpartei",
+  "d": "Tschechische Piratenpartei, 2009 gegründet; Schwerpunkte Transparenz, Digitalisierung und Bürgerrechte. EU-Fraktion Grüne/EFA."
+ },
+ "CZ:Přísaha": {
+  "f": "Populistisch, Anti-Korruption",
+  "d": "Přísaha (Eid), 2021 vom früheren Polizeiermittler Robert Šlachta gegründet."
+ },
+ "CZ:SOCDEM": {
+  "f": "Sozialdemokratisch",
+  "d": "SOCDEM, bis 2023 ČSSD; traditionsreiche sozialdemokratische Partei, seit 2021 nicht mehr im Parlament. EU-Partei SPE."
+ },
+ "CZ:SPD": {
+  "f": "Rechtspopulistisch, nationalistisch",
+  "d": "Freiheit und direkte Demokratie (SPD) von Tomio Okamura, 2015 gegründet; migrations- und EU-kritisch, seit 2025 an der Regierung beteiligt. EU-Fraktion ESN."
+ },
+ "CZ:STAN": {
+  "f": "Liberal, kommunalpolitisch geprägt",
+  "d": "Bürgermeister und Unabhängige (STAN), Bewegung mit Wurzeln in der Kommunalpolitik; proeuropäisch. EU-Fraktion EVP."
+ },
+ "CZ:Stačilo!": {
+  "f": "Linkspopulistisch, EU-kritisch",
+  "d": "Stačilo! (Es reicht!), 2024 gegründetes Bündnis um die KSČM; NATO- und EU-kritisch."
+ },
+ "CZ:Svobodní": {
+  "f": "Libertär, EU-kritisch",
+  "d": "Partei der freien Bürger (Svobodní), 2009 gegründet; wirtschaftsliberal und EU-kritisch."
+ },
+ "CZ:TOP 09": {
+  "f": "Liberal-konservativ",
+  "d": "TOP 09, 2009 gegründet; proeuropäisch und wirtschaftsliberal. EU-Fraktion EVP."
+ },
+ "CZ:Tricolour": {
+  "f": "Nationalkonservativ",
+  "d": "Trikolóra, 2019 gegründet; nationalkonservativ und EU-kritisch."
+ },
+ "CZ:Trikolóra": {
+  "f": "Nationalkonservativ",
+  "d": "Trikolóra, 2019 gegründet; nationalkonservativ und EU-kritisch."
+ },
+ "CZ:Z": {
+  "f": "Sonstige",
+  "d": "Kleinere Partei, in Umfragen unter dem Kürzel „Z“ ausgewiesen."
+ },
+ "DK:ALT": {
+  "f": "Grün",
+  "d": "Alternativet, 2013 gegründete grüne Partei. EU-Fraktion Grüne/EFA."
+ },
+ "DK:BP": {
+  "f": "Rechtspopulistisch",
+  "d": "Borgernes Parti, 2024 von Lars Boje Mathiesen gegründet; migrations- und steuerkritisch."
+ },
+ "DK:DD": {
+  "f": "Rechtspopulistisch, nationalkonservativ",
+  "d": "Danmarksdemokraterne, 2022 von Inger Støjberg gegründet; migrationskritisch. EU-Fraktion EKR."
+ },
+ "DK:DF": {
+  "f": "Rechtspopulistisch, nationalkonservativ",
+  "d": "Dansk Folkeparti, 1995 gegründet; migrations- und EU-kritisch. EU-Fraktion Patrioten für Europa."
+ },
+ "DK:EL": {
+  "f": "Sozialistisch",
+  "d": "Enhedslisten – Die Rot-Grünen, 1989 gegründetes Bündnis linker Parteien. EU-Fraktion Die Linke."
+ },
+ "DK:K": {
+  "f": "Konservativ",
+  "d": "Det Konservative Folkeparti, bürgerlich-konservative Traditionspartei. EU-Fraktion EVP."
+ },
+ "DK:LA": {
+  "f": "Wirtschaftsliberal, libertär",
+  "d": "Liberal Alliance, 2007 gegründet; für niedrigere Steuern und einen schlanken Staat. EU-Fraktion EVP."
+ },
+ "DK:M": {
+  "f": "Liberal, zentristisch",
+  "d": "Moderaterne, 2022 vom früheren Ministerpräsidenten Lars Løkke Rasmussen gegründet; Regierungspartei. EU-Fraktion Renew."
+ },
+ "DK:RV": {
+  "f": "Sozialliberal",
+  "d": "Radikale Venstre, sozialliberale Partei der Mitte; seit 2026 Teil der Regierung. EU-Fraktion Renew."
+ },
+ "DK:S": {
+  "f": "Sozialdemokratisch",
+  "d": "Socialdemokratiet, älteste Partei des Landes; stellt mit Mette Frederiksen die Regierungschefin. EU-Fraktion S&D."
+ },
+ "DK:SF": {
+  "f": "Grün-links, sozialistisch",
+  "d": "Socialistisk Folkeparti, 1959 gegründet; seit 2026 Teil der Regierung. EU-Fraktion Grüne/EFA."
+ },
+ "DK:V": {
+  "f": "Liberal, bürgerlich",
+  "d": "Venstre, Dänemarks Liberale Partei, traditionell eine der großen bürgerlichen Parteien. EU-Fraktion Renew."
+ },
+ "EE:E200": {
+  "f": "Liberal",
+  "d": "Eesti 200, 2018 gegründete liberale Partei; bis 2025 Regierungspartner."
+ },
+ "EE:EER": {
+  "f": "Grün",
+  "d": "Estnische Grüne. EU-Partei Europäische Grüne."
+ },
+ "EE:EERK": {
+  "f": "Sonstige",
+  "d": "Kleinere Partei, in Umfragen gesondert ausgewiesen."
+ },
+ "EE:EKRE": {
+  "f": "Rechtspopulistisch, nationalistisch",
+  "d": "Estnische Konservative Volkspartei (EKRE), 2012 gegründet. EU-Fraktion Patrioten für Europa."
+ },
+ "EE:ERK": {
+  "f": "Sonstige",
+  "d": "Kleinere Partei, in Umfragen gesondert ausgewiesen."
+ },
+ "EE:EÜVP": {
+  "f": "Sonstige",
+  "d": "Kleinere Partei, in Umfragen gesondert ausgewiesen."
+ },
+ "EE:Isamaa": {
+  "f": "Christdemokratisch, nationalkonservativ",
+  "d": "Isamaa (Vaterland), bürgerlich-konservative Partei. EU-Fraktion EVP."
+ },
+ "EE:Kesk": {
+  "f": "Zentristisch, sozialliberal",
+  "d": "Estnische Zentrumspartei, 1991 gegründet; traditionell stark unter russischsprachigen Wählern. EU-Fraktion Renew."
+ },
+ "EE:Koos": {
+  "f": "Sonstige",
+  "d": "Koos (Gemeinsam), kleinere Partei."
+ },
+ "EE:Parem": {
+  "f": "Liberal-konservativ",
+  "d": "Parempoolsed (Die Rechten), 2022 von früheren Isamaa-Politikern gegründet."
+ },
+ "EE:Ref": {
+  "f": "Wirtschaftsliberal",
+  "d": "Estnische Reformpartei, 1994 gegründet; stellt seit 2021 den Regierungschef. EU-Fraktion Renew."
+ },
+ "EE:SDE": {
+  "f": "Sozialdemokratisch",
+  "d": "Sozialdemokratische Partei Estlands. EU-Fraktion S&D."
+ },
+ "EE:VL": {
+  "f": "Sonstige",
+  "d": "Kleinere Partei, in Umfragen gesondert ausgewiesen."
+ },
+ "ES:Adelante Andalucía": {
+  "p": null,
+  "f": "Andalusisch, links",
+  "d": "Adelante Andalucía, andalusische Linkspartei."
+ },
+ "ES:BNG": {
+  "p": -2,
+  "f": "Galicisch-nationalistisch, links",
+  "d": "Bloque Nacionalista Galego, Partei der galicischen Linken.",
+  "c": 2.7
+ },
+ "ES:CCa": {
+  "p": 1,
+  "f": "Kanarisch-regionalistisch",
+  "d": "Coalición Canaria, Regionalpartei der Kanarischen Inseln.",
+  "c": 6.0
+ },
+ "ES:Compromís": {
+  "p": null,
+  "f": "Valencianisch, ökologisch-links",
+  "d": "Compromís, Bündnis valencianischer Linksparteien."
+ },
+ "ES:EH Bildu": {
+  "p": -2,
+  "f": "Baskisch-separatistisch, links",
+  "d": "EH Bildu, Bündnis der baskischen Linken für die Unabhängigkeit des Baskenlandes.",
+  "c": 2.4
+ },
+ "ES:ERC": {
+  "p": -1,
+  "f": "Katalanisch-separatistisch, links",
+  "d": "Esquerra Republicana de Catalunya, strebt die Unabhängigkeit Kataloniens an.",
+  "c": 3.4
+ },
+ "ES:ERC-Podemos": {
+  "f": "Links, regionalistisch",
+  "d": "Vom CIS gemeinsam ausgewiesene Werte für ERC und Podemos."
+ },
+ "ES:Frente Amplio": {
+  "p": null,
+  "f": "Links, ökologisch",
+  "d": "Frente Amplio, Bündnis linker Parteien (u. a. Sumar) für die Parlamentswahl 2026."
+ },
+ "ES:Junts": {
+  "p": 1,
+  "f": "Katalanisch-separatistisch, bürgerlich",
+  "d": "Junts per Catalunya, Partei von Carles Puigdemont, strebt die Unabhängigkeit Kataloniens an.",
+  "c": 6.6
+ },
+ "ES:PNV": {
+  "p": 1,
+  "f": "Baskisch-nationalistisch, christdemokratisch",
+  "d": "Partido Nacionalista Vasco, regiert seit Jahrzehnten im Baskenland.",
+  "c": 6.1
+ },
+ "ES:PP": {
+  "p": 1,
+  "f": "Christdemokratisch, konservativ",
+  "d": "Partido Popular, größte Partei der rechten Mitte Spaniens; EU-Fraktion EVP.",
+  "c": 7.2
+ },
+ "ES:PSOE": {
+  "p": -1,
+  "f": "Sozialdemokratisch",
+  "d": "Partido Socialista Obrero Español, Partei von Ministerpräsident Pedro Sánchez; EU-Fraktion S&D.",
+  "c": 3.8
+ },
+ "ES:Podemos": {
+  "p": -2,
+  "f": "Links, linkspopulistisch",
+  "d": "Podemos, 2014 aus der Protestbewegung 15-M entstanden.",
+  "c": 1.6
+ },
+ "ES:SALF": {
+  "p": 3,
+  "f": "Rechtspopulistisch",
+  "d": "Se Acabó la Fiesta, 2024 vom Influencer Alvise Pérez gegründete Protestliste.",
+  "c": 8.9
+ },
+ "ES:Sumar": {
+  "p": -2,
+  "f": "Links, ökologisch",
+  "d": "Sumar, 2023 gegründetes Bündnis linker Parteien um Yolanda Díaz.",
+  "c": 2.3
+ },
+ "ES:UPN": {
+  "p": 2,
+  "f": "Navarresisch-regionalistisch, konservativ",
+  "d": "Unión del Pueblo Navarro, Regionalpartei in Navarra.",
+  "c": 7.6
+ },
+ "ES:Vox": {
+  "p": 3,
+  "f": "Rechtspopulistisch, nationalkonservativ",
+  "d": "Vox, 2013 von ehemaligen PP-Mitgliedern gegründet. Betont nationale Einheit und Migrationsbegrenzung; EU-Fraktion Patrioten für Europa.",
+  "c": 9.4
+ },
+ "FI:KD": {
+  "f": "Christdemokratisch",
+  "d": "Christdemokraten Finnlands; Regierungspartei. EU-Fraktion EVP."
+ },
+ "FI:KESK": {
+  "f": "Zentristisch, agrarisch",
+  "d": "Finnische Zentrumspartei, traditionell im ländlichen Raum verankert. EU-Fraktion Renew."
+ },
+ "FI:KOK": {
+  "f": "Liberal-konservativ",
+  "d": "Nationale Sammlungspartei (Kokoomus), stellt mit Petteri Orpo den Ministerpräsidenten. EU-Fraktion EVP."
+ },
+ "FI:LIIK": {
+  "f": "Liberal, populistisch",
+  "d": "Liike Nyt (Bewegung Jetzt), 2018 von Hjallis Harkimo gegründet."
+ },
+ "FI:PS": {
+  "f": "Rechtspopulistisch, nationalkonservativ",
+  "d": "Perussuomalaiset (Die Finnen), Regierungspartei unter Riikka Purra; migrations- und EU-kritisch. EU-Fraktion EKR."
+ },
+ "FI:SDP": {
+  "f": "Sozialdemokratisch",
+  "d": "Sozialdemokratische Partei Finnlands, größte Oppositionspartei. EU-Fraktion S&D."
+ },
+ "FI:SFP": {
+  "f": "Liberal, Minderheitenpartei",
+  "d": "Schwedische Volkspartei, vertritt die schwedischsprachige Minderheit; Regierungspartei. EU-Fraktion Renew."
+ },
+ "FI:VAS": {
+  "f": "Sozialistisch, grün-links",
+  "d": "Linksbündnis (Vasemmistoliitto), 1990 gegründet. EU-Fraktion Die Linke."
+ },
+ "FI:VIHR": {
+  "f": "Grün",
+  "d": "Grüner Bund (Vihreä liitto). EU-Fraktion Grüne/EFA."
+ },
+ "FR:DLF": {
+  "f": "Souveränistisch, nationalkonservativ",
+  "d": "Debout la France von Nicolas Dupont-Aignan, gaullistisch-souveränistisch."
+ },
+ "FR:DVC": {
+  "f": "Sonstige Mitte",
+  "d": "Verschiedene Kandidaturen der Mitte (divers centre)."
+ },
+ "FR:DVD": {
+  "f": "Sonstige rechts",
+  "d": "Verschiedene Kandidaturen der Rechten (divers droite) außerhalb der großen Parteien."
+ },
+ "FR:DVG": {
+  "f": "Sonstige links",
+  "d": "Verschiedene Kandidaturen der Linken (divers gauche) außerhalb der großen Bündnisse."
+ },
+ "FR:ENS": {
+  "f": "Liberal, zentristisch",
+  "d": "Ensemble, Bündnis der Parteien von Präsident Macron (Renaissance, MoDem, Horizons). EU-Fraktion Renew."
+ },
+ "FR:EXG": {
+  "f": "Linksradikal",
+  "d": "Kandidaturen der äußersten Linken, u. a. Lutte ouvrière und NPA."
+ },
+ "FR:LE": {
+  "f": "Grün",
+  "d": "Les Écologistes, bis 2023 EELV. EU-Fraktion Grüne/EFA."
+ },
+ "FR:LE+PCF+PS": {
+  "f": "Mitte-links, grün",
+  "d": "Gemeinsame Kandidaturen von Parti socialiste, Les Écologistes und PCF ohne La France insoumise."
+ },
+ "FR:LFI": {
+  "f": "Linkspopulistisch, sozialistisch",
+  "d": "La France insoumise, 2016 von Jean-Luc Mélenchon gegründet. EU-Fraktion Die Linke."
+ },
+ "FR:LFI+LE": {
+  "f": "Links, grün-links",
+  "d": "Gemeinsame Kandidaturen von La France insoumise und Les Écologistes."
+ },
+ "FR:LR": {
+  "f": "Konservativ, gaullistisch",
+  "d": "Les Républicains, bürgerlich-konservative Partei in gaullistischer Tradition. EU-Fraktion EVP."
+ },
+ "FR:PCF": {
+  "f": "Kommunistisch",
+  "d": "Parti communiste français, 1920 gegründet. EU-Fraktion Die Linke."
+ },
+ "FR:PCF+PS": {
+  "f": "Sozialdemokratisch, sozialistisch",
+  "d": "Gemeinsame Kandidaturen von Parti socialiste (und Place publique) mit der Kommunistischen Partei PCF."
+ },
+ "FR:PS": {
+  "f": "Sozialdemokratisch",
+  "d": "Parti socialiste, traditionsreiche sozialdemokratische Partei. EU-Fraktion S&D."
+ },
+ "FR:REC": {
+  "f": "Rechtsnationalistisch",
+  "d": "Reconquête, 2021 von Éric Zemmour gegründet; migrationskritisch."
+ },
+ "FR:RN": {
+  "f": "Rechtspopulistisch, nationalistisch",
+  "d": "Rassemblement National, bis 2018 Front National; stärkste Partei bei der Europawahl 2024. EU-Fraktion Patrioten für Europa."
+ },
+ "FR:UDR": {
+  "f": "Rechtskonservativ",
+  "d": "Union des droites pour la République, 2024 von Éric Ciotti nach seinem Bruch mit Les Républicains gegründet; verbündet mit dem RN."
+ },
+ "FR:UDR+RN": {
+  "f": "Rechtspopulistisch, nationalistisch",
+  "d": "Gemeinsame Kandidaturen von Rassemblement National (Marine Le Pen, Jordan Bardella) und der UDR um Éric Ciotti. EU-Fraktion Patrioten für Europa."
+ },
+ "GB:Conservatives": {
+  "p": 2,
+  "f": "Konservativ",
+  "d": "Conservative and Unionist Party, regierte 2010–2024. Größte Oppositionspartei im Unterhaus.",
+  "c": 7.7
+ },
+ "GB:Greens": {
+  "p": -2,
+  "f": "Grün, links",
+  "d": "Green Party of England and Wales, ökologisch und sozialpolitisch links.",
+  "c": 2.0
+ },
+ "GB:Labour": {
+  "p": -1,
+  "f": "Sozialdemokratisch",
+  "d": "Labour Party, seit der Unterhauswahl 2024 Regierungspartei. Traditionell eng mit den Gewerkschaften verbunden.",
+  "c": 3.8
+ },
+ "GB:Lib Dems": {
+  "p": -1,
+  "f": "Liberal",
+  "d": "Liberal Democrats, sozialliberale Partei der Mitte und proeuropäisch; drittgrößte Fraktion im Unterhaus seit 2024.",
+  "c": 3.9
+ },
+ "GB:Plaid Cymru": {
+  "p": -1,
+  "f": "Walisisch-nationalistisch, links der Mitte",
+  "d": "Plaid Cymru, Partei der walisischen Eigenständigkeit.",
+  "c": 3.1
+ },
+ "GB:Reform UK": {
+  "p": 3,
+  "f": "Rechtspopulistisch",
+  "d": "Reform UK, Nachfolger der Brexit Party unter Nigel Farage. Schwerpunkte Migration und Steuersenkungen.",
+  "c": 9.2
+ },
+ "GB:Restore Britain": {
+  "p": null,
+  "f": "Nationalkonservativ",
+  "d": "Restore Britain, junge Partei rechts der Konservativen mit Schwerpunkt Migration."
+ },
+ "GB:SNP": {
+  "p": -1,
+  "f": "Sozialdemokratisch, schottisch-nationalistisch",
+  "d": "Scottish National Party, regiert in Schottland und strebt die Unabhängigkeit Schottlands an.",
+  "c": 3.3
+ },
+ "GB:Your Party": {
+  "p": null,
+  "f": "Sozialistisch",
+  "d": "Your Party, 2025 von Jeremy Corbyn und Zarah Sultana gegründete Linkspartei."
+ },
+ "GR:DPK": {
+  "f": "Mitte-links",
+  "d": "Bewegung für Demokratie, 2024 vom früheren SYRIZA-Vorsitzenden Stefanos Kasselakis gegründet."
+ },
+ "GR:EL": {
+  "f": "Nationalkonservativ, rechtspopulistisch",
+  "d": "Griechische Lösung (Elliniki Lysi) von Kyriakos Velopoulos, 2016 gegründet. EU-Fraktion EKR."
+ },
+ "GR:ELAS": {
+  "f": "Links, sozialdemokratisch",
+  "d": "Griechische Linke Allianz (ELAS), im Mai 2026 vom früheren Ministerpräsidenten Alexis Tsipras gegründet; will Sozialdemokraten, Linke und Grüne sammeln."
+ },
+ "GR:ELPIDA": {
+  "f": "Protestbewegung",
+  "d": "Hoffnung für die Demokratie, 2026 von Maria Karystianou gegründet, die nach dem Zugunglück von Tempi die Bewegung der Angehörigen vertrat."
+ },
+ "GR:FL": {
+  "f": "Rechtspopulistisch, nationalistisch",
+  "d": "Foni Logikis (Stimme der Vernunft) von Afroditi Latinopoulou. EU-Fraktion Patrioten für Europa."
+ },
+ "GR:KKE": {
+  "f": "Kommunistisch",
+  "d": "Kommunistische Partei Griechenlands, 1918 gegründet; keiner EU-Fraktion angeschlossen."
+ },
+ "GR:M25": {
+  "f": "Links, EU-kritisch",
+  "d": "MeRA25, 2018 von Yanis Varoufakis gegründet; Teil der Bewegung DiEM25."
+ },
+ "GR:NA": {
+  "f": "Links",
+  "d": "Nea Aristera (Neue Linke), 2023 von früheren SYRIZA-Abgeordneten gegründet."
+ },
+ "GR:ND": {
+  "f": "Konservativ, christdemokratisch",
+  "d": "Nea Dimokratia, 1974 gegründet; regiert seit 2019 unter Kyriakos Mitsotakis. EU-Fraktion EVP."
+ },
+ "GR:NIKI": {
+  "f": "Religiös-konservativ",
+  "d": "Niki (Sieg), 2019 gegründete religiös-konservative Partei."
+ },
+ "GR:PASOK": {
+  "f": "Sozialdemokratisch",
+  "d": "PASOK – Bewegung für Wandel, 1974 von Andreas Papandreou gegründet. EU-Fraktion S&D."
+ },
+ "GR:PE": {
+  "f": "Linkspopulistisch",
+  "d": "Plefsi Eleftherias (Kurs der Freiheit) von Zoi Konstantopoulou, 2016 gegründet."
+ },
+ "GR:SE": {
+  "f": "Sonstige",
+  "d": "Symmachia Ellinon (Allianz der Griechen), kleinere Partei."
+ },
+ "GR:SYRIZA": {
+  "f": "Links",
+  "d": "SYRIZA, Koalition der Radikalen Linken; regierte 2015–2019 unter Alexis Tsipras, der sie 2023 verließ. EU-Fraktion Die Linke."
+ },
+ "GR:Samaras": {
+  "f": "Konservativ",
+  "d": "Mögliche neue Partei um den früheren Ministerpräsidenten Antonis Samaras, in Umfragen gesondert abgefragt."
+ },
+ "HR:Centar": {
+  "f": "Liberal, zentristisch",
+  "d": "Centar, liberale Partei der Mitte mit Basis in Split."
+ },
+ "HR:DOMiNO": {
+  "f": "Rechtsnationalistisch",
+  "d": "DOMiNO (Heim und nationale Versammlung), rechtsnationale Partei."
+ },
+ "HR:DP": {
+  "f": "Rechtsnationalistisch",
+  "d": "Domovinski pokret (Heimatbewegung), 2020 gegründet; seit 2024 Regierungspartner der HDZ. EU-Fraktion EKR."
+ },
+ "HR:Drito": {
+  "f": "Konservativ",
+  "d": "Drito, junge konservative Partei."
+ },
+ "HR:Fokus": {
+  "f": "Liberal",
+  "d": "Fokus, kleine liberale Partei."
+ },
+ "HR:HDZ": {
+  "f": "Christdemokratisch, konservativ",
+  "d": "Kroatische Demokratische Union, 1989 gegründet; regiert unter Andrej Plenković. EU-Fraktion EVP."
+ },
+ "HR:HNS": {
+  "f": "Liberal",
+  "d": "Kroatische Volkspartei – Liberale Demokraten; Regierungspartner der HDZ."
+ },
+ "HR:HS": {
+  "f": "Nationalkonservativ",
+  "d": "Hrvatski suverenisti (Kroatische Souveränisten), nationalkonservativ."
+ },
+ "HR:HSS": {
+  "f": "Agrarisch, Mitte",
+  "d": "Kroatische Bauernpartei, eine der ältesten Parteien des Landes."
+ },
+ "HR:HSU": {
+  "f": "Rentnerpartei",
+  "d": "Kroatische Partei der Rentner; Regierungspartner der HDZ."
+ },
+ "HR:IDS": {
+  "f": "Regionalistisch, liberal",
+  "d": "Istrische Demokratische Versammlung, Regionalpartei Istriens."
+ },
+ "HR:Most": {
+  "f": "Konservativ, Anti-Korruption",
+  "d": "Most (Brücke), 2012 gegründet; konservativ und reformorientiert."
+ },
+ "HR:Možemo": {
+  "f": "Grün-links",
+  "d": "Možemo! (Wir können!), 2019 gegründet; stellt den Bürgermeister von Zagreb. EU-Fraktion Grüne/EFA."
+ },
+ "HR:NPS": {
+  "f": "Regionalistisch",
+  "d": "Unabhängige Plattform des Nordens, Regionalbewegung aus Nordkroatien."
+ },
+ "HR:PiP": {
+  "f": "Rechtspopulistisch",
+  "d": "Pravo i Pravda (Recht und Gerechtigkeit), kleinere Partei."
+ },
+ "HR:RF": {
+  "f": "Liberal",
+  "d": "Republika, kleinere liberale Partei."
+ },
+ "HR:SDP": {
+  "f": "Sozialdemokratisch",
+  "d": "Sozialdemokratische Partei Kroatiens. EU-Fraktion S&D."
+ },
+ "HU:DK": {
+  "f": "Sozialliberal",
+  "d": "Demokratische Koalition, 2011 von Ferenc Gyurcsány gegründet. EU-Fraktion S&D."
+ },
+ "HU:Fidesz": {
+  "f": "Nationalkonservativ, rechtspopulistisch",
+  "d": "Fidesz – Ungarischer Bürgerbund mit der KDNP; regierte 2010–2026 unter Viktor Orbán. EU-Fraktion Patrioten für Europa."
+ },
+ "HU:MKKP": {
+  "f": "Satirepartei",
+  "d": "Ungarische Partei des Zweischwänzigen Hundes, satirische Partei."
+ },
+ "HU:Mi Hazánk": {
+  "f": "Rechtsnationalistisch",
+  "d": "Mi Hazánk (Unsere Heimat), 2018 als Abspaltung von Jobbik gegründet. EU-Fraktion ESN."
+ },
+ "HU:Tisza": {
+  "f": "Mitte-rechts, proeuropäisch",
+  "d": "Tisza (Respekt und Freiheit), seit 2024 von Péter Magyar geführt; gewann die Parlamentswahl im April 2026 und stellt die Regierung. EU-Fraktion EVP."
+ },
+ "IE:Aontú": {
+  "f": "Konservativ, republikanisch",
+  "d": "Aontú, 2019 von früheren Sinn-Féin-Mitgliedern gegründet; gesellschaftspolitisch konservativ."
+ },
+ "IE:FF": {
+  "f": "Zentristisch, liberal-konservativ",
+  "d": "Fianna Fáil, 1926 gegründet; stellt mit Micheál Martin den Taoiseach. EU-Fraktion Renew."
+ },
+ "IE:FG": {
+  "f": "Christdemokratisch, liberal-konservativ",
+  "d": "Fine Gael, Regierungspartei. EU-Fraktion EVP."
+ },
+ "IE:Greens": {
+  "f": "Grün",
+  "d": "Green Party; regierte 2020–2025 mit."
+ },
+ "IE:II": {
+  "f": "Rechtspopulistisch, ländlich",
+  "d": "Independent Ireland, 2023 gegründet; vor allem im ländlichen Raum verankert. EU-Fraktion Renew."
+ },
+ "IE:Ind": {
+  "f": "Unabhängige",
+  "d": "Unabhängige Kandidatinnen und Kandidaten sowie kleinere Gruppen, die in Irland traditionell viele Sitze gewinnen."
+ },
+ "IE:Lab": {
+  "f": "Sozialdemokratisch",
+  "d": "Labour Party, 1912 gegründet. EU-Fraktion S&D."
+ },
+ "IE:PBP": {
+  "f": "Sozialistisch",
+  "d": "Solidarity–People Before Profit, Bündnis trotzkistischer Gruppen."
+ },
+ "IE:SD": {
+  "f": "Sozialdemokratisch",
+  "d": "Social Democrats, 2015 gegründet."
+ },
+ "IE:SF": {
+  "f": "Linksnational, sozialistisch",
+  "d": "Sinn Féin, republikanische Partei für die Vereinigung Irlands; stärkste Oppositionspartei. EU-Fraktion Die Linke."
+ },
+ "IT:+E": {
+  "f": "Liberal, proeuropäisch",
+  "d": "Più Europa, 2017 gegründete liberale Partei. EU-Partei ALDE."
+ },
+ "IT:+Europa": {
+  "p": 0,
+  "f": "Liberal, proeuropäisch",
+  "d": "Più Europa, liberale und proeuropäische Partei.",
+  "c": 4.3
+ },
+ "IT:A": {
+  "f": "Liberal, zentristisch",
+  "d": "Azione von Carlo Calenda, 2019 gegründet. EU-Fraktion Renew."
+ },
+ "IT:AVS": {
+  "p": null,
+  "f": "Grün und links",
+  "d": "Alleanza Verdi e Sinistra, Bündnis aus Europa Verde und Sinistra Italiana."
+ },
+ "IT:Azione": {
+  "p": 0,
+  "f": "Liberal",
+  "d": "Azione unter Carlo Calenda, liberale Partei der Mitte; EU-Fraktion Renew Europe.",
+  "c": 4.4
+ },
+ "IT:FI": {
+  "p": 1,
+  "f": "Christdemokratisch, liberal-konservativ",
+  "d": "Forza Italia, von Silvio Berlusconi gegründet, heute unter Antonio Tajani Teil der Regierungskoalition; EU-Fraktion EVP.",
+  "c": 6.7
+ },
+ "IT:FN": {
+  "p": null,
+  "f": "Rechtsnational",
+  "d": "Futuro Nazionale, 2026 vom ehemaligen General Roberto Vannacci gegründete Partei rechts der Lega."
+ },
+ "IT:FdI": {
+  "p": 2,
+  "f": "Nationalkonservativ",
+  "d": "Fratelli d'Italia, Partei von Ministerpräsidentin Giorgia Meloni und stärkste Kraft der Mitte-rechts-Koalition; EU-Fraktion EKR.",
+  "c": 8.5
+ },
+ "IT:IV": {
+  "p": null,
+  "f": "Liberal, Mitte",
+  "d": "Italia Viva, 2019 von Matteo Renzi gegründete Partei der Mitte; EU-Fraktion Renew Europe."
+ },
+ "IT:Lega": {
+  "p": 2,
+  "f": "Rechtspopulistisch, regionalistisch",
+  "d": "Lega unter Matteo Salvini, ursprünglich norditalienische Regionalpartei; Teil der Regierungskoalition; EU-Fraktion Patrioten für Europa.",
+  "c": 8.7
+ },
+ "IT:M5S": {
+  "p": -1,
+  "f": "Populistisch, links der Mitte",
+  "d": "Movimento 5 Stelle unter Giuseppe Conte, ursprünglich Protestbewegung; heute Teil des Mitte-links-Lagers; EU-Fraktion Die Linke.",
+  "c": 3.3
+ },
+ "IT:NM": {
+  "p": null,
+  "f": "Christdemokratisch, Mitte",
+  "d": "Noi Moderati, kleine Partei der Mitte innerhalb der Regierungskoalition."
+ },
+ "IT:PD": {
+  "p": -1,
+  "f": "Sozialdemokratisch",
+  "d": "Partito Democratico, größte Partei der Mitte-links-Opposition; EU-Fraktion S&D.",
+  "c": 2.9
+ },
+ "IT:PLD": {
+  "f": "Liberal",
+  "d": "Partito Liberaldemocratico, kleine liberale Partei."
+ },
+ "IT:ScN": {
+  "f": "Regionalistisch",
+  "d": "Sud chiama Nord von Cateno De Luca, Regionalbewegung aus Sizilien."
+ },
+ "LT:DP": {
+  "f": "Populistisch, Mitte-links",
+  "d": "Arbeitspartei (Darbo partija), 2003 von Viktor Uspaskich gegründet."
+ },
+ "LT:DSVL": {
+  "f": "Mitte-links",
+  "d": "Demokraten „Für Litauen“ des früheren Ministerpräsidenten Saulius Skvernelis; Regierungspartner seit 2024."
+ },
+ "LT:LLRA −KŠS": {
+  "f": "Minderheitenpartei, christlich-konservativ",
+  "d": "Wahlaktion der Polen in Litauen – Bund christlicher Familien. EU-Fraktion EKR."
+ },
+ "LT:LP": {
+  "f": "Liberal, gesellschaftsliberal",
+  "d": "Freiheitspartei (Laisvės partija), 2019 gegründet; gesellschaftsliberal."
+ },
+ "LT:LRP": {
+  "f": "Mitte-links, regional",
+  "d": "Partei der Regionen Litauens, kleinere Mitte-links-Partei."
+ },
+ "LT:LS": {
+  "f": "Liberal",
+  "d": "Liberale Bewegung der Republik Litauen. EU-Fraktion Renew."
+ },
+ "LT:LSDP": {
+  "f": "Sozialdemokratisch",
+  "d": "Sozialdemokratische Partei Litauens; stellt seit 2024 den Regierungschef. EU-Fraktion S&D."
+ },
+ "LT:LV": {
+  "f": "Sonstige",
+  "d": "Kleinere Partei, in Umfragen gesondert ausgewiesen."
+ },
+ "LT:LVŽS": {
+  "f": "Agrarisch, gesellschaftlich konservativ",
+  "d": "Bund der Bauern und Grünen Litauens; regierte 2016–2020."
+ },
+ "LT:NA": {
+  "f": "Rechtspopulistisch",
+  "d": "Nemuno aušra (Morgenröte an der Memel) von Remigijus Žemaitaitis, 2024 gegründet; Regierungspartner seit 2024."
+ },
+ "LT:NS": {
+  "f": "Nationalkonservativ",
+  "d": "Nationale Allianz (Nacionalinis susivienijimas), kleinere nationalkonservative Partei."
+ },
+ "LT:TS– LKD": {
+  "f": "Konservativ, christdemokratisch",
+  "d": "Vaterlandsbund – Litauische Christdemokraten, größte bürgerliche Partei. EU-Fraktion EVP."
+ },
+ "LT:TTS": {
+  "f": "Rechtspopulistisch",
+  "d": "Volks- und Gerechtigkeitsunion (Tautos ir teisingumo sąjunga), kleinere Partei."
+ },
+ "LU:ADR": {
+  "f": "Nationalkonservativ, rechtspopulistisch",
+  "d": "Alternativ Demokratesch Reformpartei. EU-Fraktion EKR."
+ },
+ "LU:CSV": {
+  "f": "Christdemokratisch",
+  "d": "Christlich-Soziale Volkspartei; stellt mit Luc Frieden den Premierminister. EU-Fraktion EVP."
+ },
+ "LU:DG": {
+  "f": "Grün",
+  "d": "Déi Gréng (Die Grünen). EU-Fraktion Grüne/EFA."
+ },
+ "LU:DL": {
+  "f": "Sozialistisch",
+  "d": "Déi Lénk (Die Linke). EU-Partei Europäische Linke."
+ },
+ "LU:DP": {
+  "f": "Liberal",
+  "d": "Demokratische Partei; Regierungspartner der CSV. EU-Fraktion Renew."
+ },
+ "LU:KPL": {
+  "f": "Kommunistisch",
+  "d": "Kommunistische Partei Luxemburgs."
+ },
+ "LU:LSAP": {
+  "f": "Sozialdemokratisch",
+  "d": "Luxemburger Sozialistische Arbeiterpartei. EU-Fraktion S&D."
+ },
+ "LU:PPLU": {
+  "f": "Piratenpartei",
+  "d": "Piratenpartei Luxemburg."
+ },
+ "LV:AS": {
+  "f": "Liberal-konservativ, zentristisch",
+  "d": "Vereinigte Liste (Apvienotais saraksts); gewann die Wahl im Oktober 2026 deutlich und stellt mit Andris Kulbergs den Ministerpräsidenten."
+ },
+ "LV:ASL": {
+  "f": "Sonstige",
+  "d": "Kleinere Partei, in Umfragen gesondert ausgewiesen."
+ },
+ "LV:JV": {
+  "f": "Liberal-konservativ",
+  "d": "Jaunā Vienotība (Neue Einheit); stellte bis 2026 die Regierungschefin. EU-Fraktion EVP."
+ },
+ "LV:LA": {
+  "f": "Liberal",
+  "d": "Für Lettlands Entwicklung (Latvijas attīstībai), liberale Partei."
+ },
+ "LV:LPV": {
+  "f": "Rechtspopulistisch",
+  "d": "Latvija pirmajā vietā (Lettland zuerst) von Ainārs Šlesers. EU-Fraktion Patrioten für Europa."
+ },
+ "LV:MMN": {
+  "f": "Populistisch",
+  "d": "Mēs mainām noteikumus (Wir ändern die Regeln), 2021 gegründet."
+ },
+ "LV:NA": {
+  "f": "Nationalkonservativ",
+  "d": "Nationale Allianz, nationalkonservative Partei. EU-Fraktion EKR."
+ },
+ "LV:PRO": {
+  "f": "Sozialdemokratisch, grün",
+  "d": "Die Progressiven, 2017 gegründet. EU-Fraktion S&D."
+ },
+ "LV:ST!": {
+  "f": "Linkspopulistisch, prorussisch",
+  "d": "Stabilitātei! (Für Stabilität!), 2021 gegründet."
+ },
+ "LV:SV": {
+  "f": "Linkspopulistisch, prorussisch",
+  "d": "Suverēnā vara (Souveräne Macht), kritisch gegenüber Militärhilfe für die Ukraine; stark unter russischsprachigen Wählern."
+ },
+ "LV:ZZS": {
+  "f": "Agrarisch, Mitte",
+  "d": "Bund der Grünen und Bauern, ländlich geprägte Partei der Mitte."
+ },
+ "NL:50PLUS": {
+  "p": null,
+  "f": "Seniorenpartei",
+  "d": "50PLUS, Partei mit Schwerpunkt Renten und Interessen älterer Menschen."
+ },
+ "NL:BBB": {
+  "p": 2,
+  "f": "Agrarpopulistisch",
+  "d": "BoerBurgerBeweging, 2019 aus den Bauernprotesten entstanden; EU-Fraktion EVP.",
+  "c": 7.8
+ },
+ "NL:CDA": {
+  "p": 0,
+  "f": "Christdemokratisch",
+  "d": "Christen-Democratisch Appèl; EU-Fraktion EVP.",
+  "c": 5.8
+ },
+ "NL:CU": {
+  "p": 0,
+  "f": "Christlich-sozial",
+  "d": "ChristenUnie, christlich-soziale Partei; EU-Fraktion EVP.",
+  "c": 4.6
+ },
+ "NL:D66": {
+  "p": 0,
+  "f": "Sozialliberal",
+  "d": "Democraten 66, Partei von Ministerpräsident Rob Jetten; EU-Fraktion Renew Europe.",
+  "c": 4.7
+ },
+ "NL:Denk": {
+  "p": -1,
+  "f": "Minderheitenpartei",
+  "d": "DENK, 2015 gegründet, vertritt vor allem Wähler mit Migrationsgeschichte.",
+  "c": 3.9
+ },
+ "NL:FvD": {
+  "p": 3,
+  "f": "Nationalistisch, rechtspopulistisch",
+  "d": "Forum voor Democratie, 2016 gegründet, EU-kritisch; EU-Fraktion ESN.",
+  "c": 9.8
+ },
+ "NL:JA21": {
+  "p": null,
+  "f": "Konservativ-liberal, rechts",
+  "d": "JA21, 2020 als Abspaltung vom Forum voor Democratie gegründet; EU-Fraktion EKR."
+ },
+ "NL:PRO": {
+  "p": null,
+  "f": "Sozialdemokratisch-grün",
+  "d": "Progressief Nederland, Zusammenschluss von GroenLinks und PvdA."
+ },
+ "NL:PVV": {
+  "p": 3,
+  "f": "Rechtspopulistisch",
+  "d": "Partij voor de Vrijheid von Geert Wilders, Schwerpunkte Migration und Islamkritik; EU-Fraktion Patrioten für Europa.",
+  "c": 9.1
+ },
+ "NL:PvdD": {
+  "p": -2,
+  "f": "Tierrechte, ökologisch",
+  "d": "Partij voor de Dieren, Tierrechtspartei; EU-Fraktion Die Linke.",
+  "c": 1.5
+ },
+ "NL:SGP": {
+  "p": 2,
+  "f": "Christlich-orthodox",
+  "d": "Staatkundig Gereformeerde Partij, älteste Partei der Niederlande, reformiert-protestantisch; EU-Fraktion EKR.",
+  "c": 8.0
+ },
+ "NL:SP": {
+  "p": -3,
+  "f": "Sozialistisch",
+  "d": "Socialistische Partij; EU-Fraktion Die Linke.",
+  "c": 1.2
+ },
+ "NL:VVD": {
+  "p": 2,
+  "f": "Rechtsliberal",
+  "d": "Volkspartij voor Vrijheid en Democratie, wirtschaftsliberale Partei; EU-Fraktion Renew Europe.",
+  "c": 7.7
+ },
+ "NL:Volt": {
+  "p": 0,
+  "f": "Paneuropäisch, progressiv-liberal",
+  "d": "Volt Nederland; EU-Fraktion Grüne/EFA.",
+  "c": 4.5
+ },
+ "PL:KKP": {
+  "p": null,
+  "f": "Nationalistisch, ultrakonservativ",
+  "d": "Konfederacja Korony Polskiej, Partei von Grzegorz Braun, 2025 aus der Konfederacja ausgeschieden."
+ },
+ "PL:KO": {
+  "p": 0,
+  "f": "Liberal-konservativ",
+  "d": "Koalicja Obywatelska um Ministerpräsident Donald Tusk, getragen von der Bürgerplattform; EU-Fraktion EVP.",
+  "c": 4.9
+ },
+ "PL:Konfederacja": {
+  "p": 3,
+  "f": "Nationalistisch, wirtschaftslibertär",
+  "d": "Konfederacja Wolność i Niepodległość, Bündnis rechter und libertärer Gruppen; EU-Fraktion ESN.",
+  "c": 9.4
+ },
+ "PL:Lewica": {
+  "p": -2,
+  "f": "Sozialdemokratisch",
+  "d": "Nowa Lewica, sozialdemokratische Partei und Teil der Regierungskoalition; EU-Fraktion S&D.",
+  "c": 2.4
+ },
+ "PL:PSL": {
+  "p": 1,
+  "f": "Agrarisch, christdemokratisch",
+  "d": "Polskie Stronnictwo Ludowe, Bauernpartei und Teil der Regierungskoalition; EU-Fraktion EVP.",
+  "c": 6.5
+ },
+ "PL:PiS": {
+  "p": 2,
+  "f": "Nationalkonservativ",
+  "d": "Prawo i Sprawiedliwość, regierte 2015–2023; Vorsitzender Jarosław Kaczyński; EU-Fraktion EKR.",
+  "c": 7.6
+ },
+ "PL:Polska 2050": {
+  "p": 0,
+  "f": "Christlich-liberal, Mitte",
+  "d": "Polska 2050, von Szymon Hołownia gegründete Partei der Mitte; Teil der Regierungskoalition.",
+  "c": 5.6
+ },
+ "PL:Polska 2050 Szymona Hołowni": {
+  "f": "Christdemokratisch, liberal",
+  "d": "Polska 2050, 2020 von Szymon Hołownia gegründet. EU-Fraktion Renew."
+ },
+ "PL:Razem": {
+  "p": -3,
+  "f": "Links, sozialistisch",
+  "d": "Partia Razem, linke Partei, die 2024 die gemeinsame Fraktion mit der Lewica verlassen hat.",
+  "c": 1.0
+ },
+ "PL:Rozwój Plus": {
+  "p": null,
+  "f": "Konservativ",
+  "d": "Rozwój Plus, Partei um den früheren Ministerpräsidenten Mateusz Morawiecki."
+ },
+ "PT:AD": {
+  "f": "Mitte-rechts, liberal-konservativ",
+  "d": "Demokratische Allianz aus PSD und CDS-PP; regiert unter Luís Montenegro. EU-Fraktion EVP."
+ },
+ "PT:BE": {
+  "f": "Linkssozialistisch",
+  "d": "Bloco de Esquerda (Linksblock), 1999 gegründet. EU-Fraktion Die Linke."
+ },
+ "PT:CDU": {
+  "f": "Kommunistisch",
+  "d": "Demokratische Einheitskoalition aus Kommunistischer Partei (PCP) und Grünen (PEV). EU-Fraktion Die Linke."
+ },
+ "PT:Chega": {
+  "f": "Rechtspopulistisch, nationalistisch",
+  "d": "Chega, 2019 von André Ventura gegründet; seit 2025 zweitgrößte Fraktion im Parlament. EU-Fraktion Patrioten für Europa."
+ },
+ "PT:IL": {
+  "f": "Wirtschaftsliberal",
+  "d": "Iniciativa Liberal, 2017 gegründet. EU-Fraktion Renew."
+ },
+ "PT:JPP": {
+  "f": "Regionalistisch",
+  "d": "Juntos pelo Povo, Regionalpartei aus Madeira."
+ },
+ "PT:Livre": {
+  "f": "Grün-links, proeuropäisch",
+  "d": "Livre, 2014 gegründet; grün-links und proeuropäisch."
+ },
+ "PT:PAN": {
+  "f": "Tierschutz, grün",
+  "d": "Pessoas–Animais–Natureza, Tierschutz- und Umweltpartei."
+ },
+ "PT:PS": {
+  "f": "Sozialdemokratisch",
+  "d": "Partido Socialista, 1973 gegründet; führt unter José Luís Carneiro die Opposition. EU-Fraktion S&D."
+ },
+ "RO:AUR": {
+  "f": "Rechtsnationalistisch",
+  "d": "Allianz für die Vereinigung der Rumänen (AUR), 2019 gegründet; nationalistisch und EU-kritisch, stärkste Kraft in Umfragen. EU-Fraktion EKR."
+ },
+ "RO:DREPT": {
+  "f": "Mitte-rechts",
+  "d": "Partidul Dreptății, kleinere Partei."
+ },
+ "RO:FD": {
+  "f": "Liberal",
+  "d": "Forța Dreptei (Kraft der Rechten), kleinere bürgerliche Partei."
+ },
+ "RO:PMP": {
+  "f": "Mitte-rechts",
+  "d": "Partei der Volksbewegung, vom früheren Präsidenten Traian Băsescu inspiriert. EU-Fraktion EVP."
+ },
+ "RO:PNL": {
+  "f": "Liberal-konservativ",
+  "d": "Nationalliberale Partei, eine der großen bürgerlichen Parteien; stellte 2025 mit Ilie Bolojan den Ministerpräsidenten. EU-Fraktion EVP."
+ },
+ "RO:POT": {
+  "f": "Rechtspopulistisch",
+  "d": "Partei der jungen Leute (POT), unterstützte 2024 Călin Georgescu."
+ },
+ "RO:PSD": {
+  "f": "Sozialdemokratisch",
+  "d": "Sozialdemokratische Partei, größte Partei der Nachwendezeit. EU-Fraktion S&D."
+ },
+ "RO:REPER": {
+  "f": "Liberal, proeuropäisch",
+  "d": "REPER, 2022 von früheren USR-Politikern gegründet. EU-Fraktion Renew."
+ },
+ "RO:SENS": {
+  "f": "Sozialliberal, grün",
+  "d": "Partidul SENS, 2024 gegründete progressive Partei."
+ },
+ "RO:SOS": {
+  "f": "Rechtsnationalistisch",
+  "d": "S.O.S. România von Diana Șoșoacă; nationalistisch und EU-kritisch."
+ },
+ "RO:UDMR": {
+  "f": "Minderheitenpartei, christdemokratisch",
+  "d": "Demokratischer Verband der Ungarn in Rumänien. EU-Fraktion EVP."
+ },
+ "RO:USR": {
+  "f": "Liberal, reformorientiert",
+  "d": "Union Rettet Rumänien, 2016 aus einer Anti-Korruptions-Bewegung entstanden. EU-Fraktion Renew."
+ },
+ "SE:C": {
+  "p": 1,
+  "f": "Liberal, agrarisch",
+  "d": "Centerpartiet, aus der Bauernbewegung entstandene liberale Partei der Mitte; EU-Fraktion Renew Europe.",
+  "c": 5.9
+ },
+ "SE:KD": {
+  "p": 2,
+  "f": "Christdemokratisch",
+  "d": "Kristdemokraterna; EU-Fraktion EVP.",
+  "c": 8.0
+ },
+ "SE:L": {
+  "p": 1,
+  "f": "Liberal",
+  "d": "Liberalerna, sozialliberale Partei; EU-Fraktion Renew Europe.",
+  "c": 6.7
+ },
+ "SE:M": {
+  "p": 2,
+  "f": "Liberal-konservativ",
+  "d": "Moderaterna, größte Partei der bürgerlichen Seite; EU-Fraktion EVP.",
+  "c": 7.6
+ },
+ "SE:MP": {
+  "p": -2,
+  "f": "Grün, ökologisch",
+  "d": "Miljöpartiet de gröna; EU-Fraktion Grüne/EFA.",
+  "c": 2.7
+ },
+ "SE:S": {
+  "p": -1,
+  "f": "Sozialdemokratisch",
+  "d": "Socialdemokraterna, historisch stärkste Partei Schwedens; EU-Fraktion S&D.",
+  "c": 3.7
+ },
+ "SE:SD": {
+  "p": 2,
+  "f": "Nationalkonservativ, rechtspopulistisch",
+  "d": "Sverigedemokraterna, Schwerpunkte Migration und Kriminalität; EU-Fraktion EKR.",
+  "c": 8.5
+ },
+ "SE:V": {
+  "p": -2,
+  "f": "Sozialistisch",
+  "d": "Vänsterpartiet, Linkspartei; EU-Fraktion Die Linke.",
+  "c": 1.6
+ },
+ "SI:DEM": {
+  "f": "Mitte-rechts",
+  "d": "Demokraten von Anže Logar, 2024 gegründet."
+ },
+ "SI:GS": {
+  "f": "Liberal, grün",
+  "d": "Freiheitsbewegung (Gibanje Svoboda) von Robert Golob, 2022 gegründet; stellte ab 2022 den Ministerpräsidenten. EU-Fraktion Renew."
+ },
+ "SI:L": {
+  "f": "Sozialistisch, grün-links",
+  "d": "Levica (Die Linke). EU-Partei Europäische Linke."
+ },
+ "SI:MI!": {
+  "f": "Sozialistisch",
+  "d": "Mi, socialisti! (Wir, Sozialisten!), kleine Linkspartei."
+ },
+ "SI:PIR": {
+  "f": "Piratenpartei",
+  "d": "Piratenpartei Sloweniens."
+ },
+ "SI:PVP": {
+  "f": "Mitte",
+  "d": "Prerod, Partei um den Europaabgeordneten Vladimir Prebilič."
+ },
+ "SI:RES": {
+  "f": "Populistisch, Anti-Establishment",
+  "d": "Resni.ca (Die Wahrheit), 2021 von Zoran Stevanović gegründet."
+ },
+ "SI:SA": {
+  "f": "Christdemokratisch, Mitte-rechts",
+  "d": "Gemeinsames Bündnis aus NSi, SLS und FOKUS. EU-Fraktion EVP."
+ },
+ "SI:SD": {
+  "f": "Sozialdemokratisch",
+  "d": "Sozialdemokraten. EU-Fraktion S&D."
+ },
+ "SI:SDS": {
+  "f": "Nationalkonservativ",
+  "d": "Slowenische Demokratische Partei von Janez Janša. EU-Fraktion EVP."
+ },
+ "SI:SNS": {
+  "f": "Nationalistisch",
+  "d": "Slowenische Nationalpartei von Zmago Jelinčič."
+ },
+ "SK:Alliance": {
+  "f": "Minderheitenpartei",
+  "d": "Ungarische Allianz, vertritt die ungarische Minderheit."
+ },
+ "SK:Democrats": {
+  "f": "Mitte-rechts, proeuropäisch",
+  "d": "Demokraten (Demokrati), 2022 vom früheren Ministerpräsidenten Eduard Heger mitgegründet."
+ },
+ "SK:Hlas": {
+  "f": "Sozialdemokratisch, populistisch",
+  "d": "Hlas – Sozialdemokratie, 2020 von Peter Pellegrini gegründet; Regierungspartner von Smer, fraktionslos."
+ },
+ "SK:KDH": {
+  "f": "Christdemokratisch",
+  "d": "Christlich-Demokratische Bewegung. EU-Fraktion EVP."
+ },
+ "SK:KÚ": {
+  "f": "Christlich-konservativ",
+  "d": "Kresťanská únia (Christliche Union), kleinere Partei."
+ },
+ "SK:MA": {
+  "f": "Minderheitenpartei",
+  "d": "Ungarische Allianz, vertritt die ungarische Minderheit."
+ },
+ "SK:PNP": {
+  "f": "Rechtspopulistisch",
+  "d": "Právo na pravdu (Recht auf Wahrheit), kleinere Partei."
+ },
+ "SK:PS": {
+  "f": "Liberal, proeuropäisch",
+  "d": "Progressive Slowakei, 2017 gegründet; größte Oppositionspartei. EU-Fraktion Renew."
+ },
+ "SK:PS+Democrats": {
+  "f": "Liberal, proeuropäisch",
+  "d": "Gemeinsame Kandidatur von Progressive Slowakei und Demokraten."
+ },
+ "SK:Republika": {
+  "f": "Rechtsnationalistisch",
+  "d": "Hnutie Republika, 2021 als Abspaltung der ĽSNS gegründet. EU-Fraktion ESN."
+ },
+ "SK:SNS": {
+  "f": "Nationalistisch",
+  "d": "Slowakische Nationalpartei; Regierungspartner von Smer."
+ },
+ "SK:SR": {
+  "f": "Rechtspopulistisch",
+  "d": "Sme rodina (Wir sind Familie) von Boris Kollár."
+ },
+ "SK:SaS": {
+  "f": "Wirtschaftsliberal",
+  "d": "Freiheit und Solidarität (SaS), 2009 gegründet; wirtschaftsliberal."
+ },
+ "SK:Slovakia": {
+  "f": "Populistisch, Anti-Korruption",
+  "d": "Hnutie Slovensko (früher OĽaNO) von Igor Matovič; regierte 2020–2023."
+ },
+ "SK:Sme rodina": {
+  "f": "Rechtspopulistisch",
+  "d": "Sme rodina (Wir sind Familie) von Boris Kollár."
+ },
+ "SK:Smer": {
+  "f": "Linkspopulistisch, nationalkonservativ",
+  "d": "Smer – sozialdemokratische Partei von Robert Fico; führt seit 2023 die Regierung. Aus der S&D-Fraktion ausgeschlossen, fraktionslos."
+ },
+ "SK:ZĽ": {
+  "f": "Mitte-rechts",
+  "d": "Za ľudí (Für die Menschen), 2019 vom früheren Präsidenten Andrej Kiska gegründet."
+ },
+ "SK:ĽSNS": {
+  "f": "Rechtsextrem",
+  "d": "Volkspartei Unsere Slowakei, rechtsextreme Partei."
+ }
+}

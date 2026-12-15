@@ -992,9 +992,27 @@ function momentumCard(a) {
 }
 
 /** Arithmetic net shifts: every loss is split among the gainers in proportion to their gains. Not a voter survey. */
+/** Trend in which each party is averaged only over the polls that list it. Institutes that fold a party
+    (e.g. BSW at Forsa) into "Sonstige" then no longer shift it there; Sonstige is the remainder to 100. */
+function listedTrend(surveys, asOf, windowDays = 45, halfLife = 14) {
+  const end = upperBound(surveys, asOf), latest = new Map();
+  for (let i = end - 1; i >= 0 && surveys[i].t >= asOf - windowDays; i--) if (!latest.has(surveys[i].inst)) latest.set(surveys[i].inst, surveys[i]);
+  if (!latest.size) return [];
+  const sums = new Map(), weights = new Map();
+  for (const s of latest.values()) {
+    const w = Math.pow(0.5, Math.max(0, asOf - s.t) / halfLife) * Math.sqrt(Math.max(s.n || 1000, 300) / 1000);
+    for (const r of s.results) if (r.id !== P.others) { sums.set(r.id, (sums.get(r.id) || 0) + r.pct * w); weights.set(r.id, (weights.get(r.id) || 0) + w); }
+  }
+  const parties = [...sums].map(([id, v]) => ({ id, pct: v / weights.get(id) }));
+  const rest = 100 - parties.reduce((t, p) => t + p.pct, 0);
+  return normalized([...parties, { id: P.others, pct: Math.max(0, rest) }]);
+}
 function netFlows(a, days = 90) {
-  const before = trend(a.surveys, today - days), ids = new Set([...a.trend, ...before].map(s => s.id));
-  const d = [...ids].map(id => ({ id, d: (a.trend.find(s => s.id === id)?.pct || 0) - (before.find(s => s.id === id)?.pct || 0) }));
+  const now = listedTrend(a.surveys, today), before = listedTrend(a.surveys, today - days);
+  // Only parties listed at both dates are compared; one listed at just one date counts as Sonstige on both sides.
+  const shared = now.filter(s => s.id !== P.others && before.some(b => b.id === s.id)).map(s => s.id);
+  const share = (list, id) => list.find(s => s.id === id)?.pct || 0, rest = list => 100 - shared.reduce((t, id) => t + share(list, id), 0);
+  const d = [...shared.map(id => ({ id, d: share(now, id) - share(before, id) })), { id: P.others, d: rest(now) - rest(before) }];
   const gain = d.reduce((t, x) => t + Math.max(0, x.d), 0), flows = [];
   if (!gain) return [];
   for (const l of d) if (l.d < 0) for (const g of d) if (g.d > 0) flows.push({ from: l.id, to: g.id, v: -l.d * g.d / gain });
@@ -1021,7 +1039,7 @@ function flowCard(a) {
   return `<section class="card glass">${cardTitle("people", t("Wählerwanderung"), t("90 Tage"))}
     <svg class="sankey" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t("Wählerwanderung")}">${bands}${nodes(L, x0, "end")}${nodes(R, x1, "start")}</svg>
     <div class="rows" style="margin-top:8px">${flows.slice(0, 5).map(f => `<div class="row small"><span class="grow"><i class="dot" style="background:${color(f.from)}"></i> ${esc(shortName(f.from))} → <i class="dot" style="background:${color(f.to)}"></i> ${esc(shortName(f.to))}</span><b class="num">${pct(f.v)}</b></div>`).join("")}</div>
-    <p class="tiny faint" style="margin:10px 0 0">${t("Rechnerische Netto-Verschiebung im Wahltrend in Prozentpunkten: Verluste werden anteilig auf die Gewinner verteilt. Keine Wählerbefragung.")}</p></section>`;
+    <p class="tiny faint" style="margin:10px 0 0">${t("Methode: Wahltrend heute verglichen mit vor 90 Tagen. Jede Partei zählt nur in den Umfragen, die sie ausweisen, und nur, wenn sie zu beiden Zeitpunkten ausgewiesen ist; Sonstige ist der Rest bis 100. Verluste werden anteilig auf die Gewinner verteilt (Verlust × Gewinn ÷ Summe aller Gewinne). Rechnerische Netto-Verschiebung in Prozentpunkten, keine Wählerbefragung.")}</p></section>`;
 }
 
 function accuracyCard() {

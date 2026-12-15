@@ -1359,7 +1359,7 @@ function pollCard(l, parl) {
     ${c && votesTotal(c) ? resultBars(c) : state === "loaded" ? `<p class="small muted">${t("Noch keine Stimmen.")}</p>` : state === "failed" ? `<p class="small" style="color:orange">${t("Das Ergebnis konnte nicht geladen werden.")}</p>` : `<p class="small muted">${t("Ergebnis wird geladen …")}</p>`}
     ${POLL.message ? `<p class="small" style="color:orange">${esc(POLL.message)}</p>` : ""}
     ${POLL.auth === "in" ? '<div id="apple-sign-out-button" class="signout"></div>' : ""}
-    <p class="tiny faint" style="margin:12px 0 0">${t("Nicht repräsentativ: Stimmen der Votum-Nutzerinnen und -Nutzer, eine Stimme pro Apple-ID, anonym gespeichert.")}</p></section>`;
+    <p class="tiny faint" style="margin:12px 0 0">${t("Nicht repräsentativ: Stimmen der Votum-Nutzerinnen und -Nutzer, eine Stimme pro Apple-ID, anonym gespeichert.")} ${t("Gespeichert werden nur Gesetz, Stimme und Parlament, weder Name noch E-Mail-Adresse noch die Apple-ID selbst. Die Anmeldung verhindert nur doppelte Stimmen.")}</p></section>`;
 }
 function pollTeaserCard(parls) {
   if (!D.laws) return "";

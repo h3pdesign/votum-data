@@ -16,12 +16,12 @@ from html.parser import HTMLParser
 API = "https://en.wikipedia.org/w/api.php"
 UA = "VotumData/1.0 (https://github.com/h3pdesign/votum-data; poll feed for the Votum app)"
 MONTHS = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
-STOP = re.compile(r"^(others?|lead|und\.?|undecided|don.?t know|dk|none|blank|margin|gov(t|ernment)?\.?|opp(osition)?\.?|"
-                  r".*\bbloc\b.*|majority|abstention|turnout|n/a|ref\.?)$", re.I)
+STOP = re.compile(r"^(others?|lead|und\.?|undecided|don.?t know|dk|none|blank|gov(t|ernment)?\.?|opp(osition)?\.?|"
+                  r".*\bbloc\b.*|majority|abstention|n/a|net)$", re.I)
 FIRM = re.compile(r"^(polling (firm|company|organi[sz]ation)|pollster|firm|institute|agency)", re.I)
 DATE = re.compile(r"(fieldwork|date|conducted|period)", re.I)
 SAMPLE = re.compile(r"sample", re.I)
-SKIP_COLUMNS = re.compile(r"^(commissioner|client|commissioned|publisher|media|method|mode|area|scope|sample size|margin|responses?|error|moe)", re.I)
+SKIP_COLUMNS = re.compile(r"^(commissioner|client|commissioned|publisher|media|method|mode|area|scope|sample size|margin|responses?|error|moe|ref\.?|refs?|turnout|link|source)", re.I)
 APPROVAL = re.compile(r"^(y|n|yes|no|\?|approve|approval|disapprove|disapproval|neither|no opinion|favou?rable|unfavou?rable|satisfied|dissatisfied)$", re.I)
 
 
@@ -35,12 +35,14 @@ def api(**params):
 
 def resolve_title(spec):
     """First existing title of the configured ones, else a search (titles change after each election)."""
-    for title in spec.get("titles", []):
+    adj, kind = spec["adjective"], spec.get("kind", "election")
+    candidates = spec.get("titles", []) + [f"Opinion polling for the next {adj} {kind}", f"Next {adj} {kind}"]
+    for title in candidates:
         data = api(action="query", titles=title, redirects=1)
         page = data["query"]["pages"][0]
         if not page.get("missing"):
             m = re.search(r"\b(19|20)\d{2}\b", page["title"])
-            if not m or int(m.group(0)) >= dt.date.today().year:
+            if (not m or int(m.group(0)) >= dt.date.today().year) and not page["title"].startswith("Elections in"):
                 return page["title"]
     hits = api(action="query", list="search", srlimit=20,
                srsearch=f'intitle:"Opinion polling" {spec["adjective"]} {spec.get("kind", "election")}')["query"]["search"]
@@ -48,7 +50,7 @@ def resolve_title(spec):
     best = None
     for hit in hits:
         t = hit["title"]
-        if not t.startswith("Opinion polling for the") or spec["adjective"] not in t:
+        if not (t.startswith("Opinion polling for the") or t.startswith("Next ") or re.match(r"^20\d\d ", t)) or spec["adjective"] not in t:
             continue
         if re.search(r"European|presidential|local|municipal|regional|mayoral|referendum|leadership", t, re.I):
             continue
@@ -234,17 +236,23 @@ def parse_page(title, code, limit=15):
         labels, colors, names = [], [], []
         for col in range(width):
             label, color, name = "", None, None
-            for line in header_rows:
-                if col < len(line):
-                    cell = line[col]
-                    text = clean(cell.text())
-                    if text:
-                        label = text
-                        for a in cell.find_all("a"):
-                            if a.attrs.get("title") and not a.attrs.get("href", "").startswith("#"):
-                                name = a.attrs["title"]
-                                break
-                    color = color_of(cell) or color
+            for line in reversed(header_rows):
+                if col >= len(line):
+                    continue
+                cell = line[col]
+                spans = sum(1 for c in line if c is cell)
+                if spans == 1:
+                    color = color or color_of(cell)
+                text = clean(cell.text())
+                link = next((a.attrs["title"] for a in cell.find_all("a")
+                              if a.attrs.get("title") and not a.attrs.get("href", "").startswith("#")), None)
+                if not link:
+                    link = next((i.attrs.get("alt") for i in cell.find_all("img") if i.attrs.get("alt")), None)
+                if spans > 1 and (label or name or len(header_rows) > 1 and line is not header_rows[0]):
+                    continue  # group header ("Parties") above the individual party cells
+                if text or link:
+                    label, name = text, link
+                    break
             labels.append(label)
             colors.append(color)
             names.append(name)
@@ -265,7 +273,7 @@ def parse_page(title, code, limit=15):
             if SKIP_COLUMNS.match(label or ""):
                 continue
             # A colour-only header (logo cell): fall back to the linked party name.
-            short = label or (names[col] or "").split(" (")[0]
+            short = label or re.sub(r"\s*\([^)]*\)$", "", names[col] or "").replace(" logo", "").strip()
             if not short:
                 continue
             party_cols.append((col, short))
@@ -299,8 +307,10 @@ def parse_page(title, code, limit=15):
             total = sum(results.values())
             if others_col is not None and line[others_col] not in seen:
                 total += number(line[others_col].text()) or 0
-            if len(results) < 2 or not 80 <= total <= 101.5:
+            if len(results) < 2 or not 50 <= total <= 101.5:
                 continue
+            if total < 95:  # raw shares including undecided voters: rescale to valid votes
+                results = {k: round(v * 100 / total, 2) for k, v in results.items()}
             sample = re.sub(r"\D", "", clean(line[sample_col].text())) if sample_col is not None else ""
             source = cell_ref(line[firm_col], refs) or cell_ref(line[date_col], refs) or page_url
             firm_name = re.sub(r"\s*\[.*?\]", "", firm).split("/")[0].strip()
@@ -315,7 +325,9 @@ def parse_page(title, code, limit=15):
     if not groups:
         raise ValueError(f"{title}: keine Umfragetabelle erkannt (Tabellenköpfe: {' | '.join(seen_tables[:4]) or 'keine'})")
     # The vote-intention table is the one with the most recent poll; tables of earlier years share its header.
-    best = max(groups.values(), key=lambda ps: (max(p["date"] for p in ps), len(ps)))
+    newest = max(p["date"] for ps in groups.values() for p in ps)
+    cutoff = (dt.date.fromisoformat(newest) - dt.timedelta(days=90)).isoformat()
+    best = max(groups.values(), key=lambda ps: (sum(p["date"] >= cutoff for p in ps), max(p["date"] for p in ps)))
     polls = best
     latest = {}
     for p in sorted(polls, key=lambda p: p["date"]):

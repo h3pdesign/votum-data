@@ -477,6 +477,8 @@
     "adjective": "Czech",
     "kind": "parliamentary election",
     "titles": [
+     "Next Czech parliamentary election",
+     "Opinion polling for the 2029 Czech parliamentary election",
      "Opinion polling for the next Czech parliamentary election"
     ]
    }
@@ -573,6 +575,8 @@
     "adjective": "Romanian",
     "kind": "parliamentary election",
     "titles": [
+     "Next Romanian parliamentary election",
+     "Opinion polling for the 2028 Romanian parliamentary election",
      "Opinion polling for the next Romanian parliamentary election"
     ]
    }
@@ -856,14 +860,7 @@
    "election": "Föderalwahl",
    "seats": 0,
    "threshold": 0,
-   "parties": {},
-   "wiki": {
-    "adjective": "Belgian",
-    "kind": "federal election",
-    "titles": [
-     "Opinion polling for the next Belgian federal election"
-    ]
-   }
+   "parties": {}
   },
   "BG": {
    "parliament": 1019,
@@ -876,6 +873,7 @@
     "adjective": "Bulgarian",
     "kind": "parliamentary election",
     "titles": [
+     "Next Bulgarian parliamentary election",
      "Opinion polling for the next Bulgarian parliamentary election"
     ]
    }
@@ -921,6 +919,8 @@
     "adjective": "Lithuanian",
     "kind": "parliamentary election",
     "titles": [
+     "Next Lithuanian parliamentary election",
+     "2028 Lithuanian parliamentary election",
      "Opinion polling for the 2028 Lithuanian parliamentary election"
     ]
    }
@@ -936,6 +936,7 @@
     "adjective": "Latvian",
     "kind": "parliamentary election",
     "titles": [
+     "Next Latvian parliamentary election",
      "Opinion polling for the next Latvian parliamentary election",
      "Opinion polling for the 2030 Latvian parliamentary election"
     ]
@@ -967,6 +968,8 @@
     "adjective": "Luxembourg",
     "kind": "general election",
     "titles": [
+     "Next Luxembourg general election",
+     "2028 Luxembourg general election",
      "Opinion polling for the 2028 Luxembourg general election"
     ]
    }
@@ -982,6 +985,8 @@
     "adjective": "Maltese",
     "kind": "general election",
     "titles": [
+     "Next Maltese general election",
+     "2027 Maltese general election",
      "Opinion polling for the next Maltese general election",
      "Opinion polling for the 2027 Maltese general election"
     ]
@@ -998,6 +1003,7 @@
     "adjective": "Cypriot",
     "kind": "legislative election",
     "titles": [
+     "Next Cypriot legislative election",
      "Opinion polling for the next Cypriot legislative election",
      "Opinion polling for the 2031 Cypriot legislative election"
     ]

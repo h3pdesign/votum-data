@@ -1103,8 +1103,9 @@ function bundLaenderCard() {
   const select = `<select class="pick" id="bvlPick" aria-label="${t("Partei")}">${parties.map(id => `<option value="${id}" ${id === bvlParty ? "selected" : ""}>${esc(shortName(id))}</option>`).join("")}</select>`;
   return `<section class="card glass" data-grow="map">${cardTitle("map", t("Bund und Länder"))}
     <div style="margin-bottom:10px">${select} <span class="small muted">${t("Bund: {0} %", pct(base))}</span></div>${map}
-    <div class="rows split" style="margin-top:10px">${list.map(x => `<a class="row small" href="#/p/${x.id}"><span class="grow ellip">${DE[x.id].name}</span><span class="num muted">${x.v == null ? "–" : pct(x.v) + " %"}</span><b class="num">${x.v == null ? "–" : signed(x.d)}</b></a>`).join("")}</div>
-    <p class="tiny faint" style="margin:10px 0 0">${t("Wahltrend der Partei im Land minus Wahltrend im Bund, in Prozentpunkten. Kräftige Farbe: stärker als im Bund, grau: schwächer.")}</p></section>`;
+    <div class="row tiny faint bvl-head" style="margin-top:10px"><span class="grow">${t("Land")}</span><span class="num">${t("Wahltrend")}</span><b class="num">${t("vs. Bund")}</b></div>
+    <div class="rows split">${list.map(x => `<a class="row small" href="#/p/${x.id}"><span class="grow ellip">${DE[x.id].name}</span><span class="num muted">${x.v == null ? "–" : pct(x.v) + " %"}</span><b class="num" title="${t("vs. Bund")}">${x.v == null ? "–" : signed(x.d)}</b></a>`).join("")}</div>
+    <p class="tiny faint" style="margin:10px 0 0">${t("Wahltrend der Partei im Land minus Wahltrend im Bund, in Prozentpunkten. Kräftige Farbe: stärker als im Bund, grau: schwächer.")} ${t("Die Zahl ist der Abstand zum Bund, keine Veränderung über die Zeit.")}</p></section>`;
 }
 
 // EU groups of German parties (EUGroup.group(for:) in the app).

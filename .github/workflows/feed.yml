@@ -20,6 +20,7 @@ jobs:
       - run: python3 convert.py --out docs
         env:
           DIP_API_KEY: ${{ secrets.DIP_API_KEY }}
+      - run: python3 germany.py docs
       - name: Commit new polls
         run: |
           git config user.name "votum-feed"

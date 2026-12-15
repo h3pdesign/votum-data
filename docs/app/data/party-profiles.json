@@ -1,0 +1,571 @@
+{
+ "1": {
+  "p": 1,
+  "f": "Christdemokratisch, konservativ",
+  "d": "Unionsparteien CDU und CSU, die im Bundestag eine gemeinsame Fraktion bilden. Volkspartei der rechten Mitte mit christlich-sozialen, liberalen und konservativen Wurzeln; EU-Fraktion EVP.",
+  "c": 6.6
+ },
+ "101": {
+  "p": 1,
+  "f": "Christdemokratisch, konservativ",
+  "d": "Christlich Demokratische Union, gegründet 1945. Tritt in allen Ländern außer Bayern an und bildet mit der CSU die Unionsfraktion; EU-Fraktion EVP.",
+  "c": 6.6
+ },
+ "102": {
+  "p": 2,
+  "f": "Christsozial, konservativ",
+  "d": "Christlich-Soziale Union, tritt nur in Bayern an und stellt dort seit 1957 den Ministerpräsidenten. Bildet mit der CDU die Unionsfraktion im Bundestag; EU-Fraktion EVP.",
+  "c": 7.6
+ },
+ "2": {
+  "p": -1,
+  "f": "Sozialdemokratisch",
+  "d": "Älteste Partei Deutschlands (Wurzeln 1863). Setzt auf Sozialstaat, Arbeitnehmerrechte und Tarifbindung; EU-Fraktion S&D.",
+  "c": 3.5
+ },
+ "3": {
+  "p": 1,
+  "f": "Liberal",
+  "d": "Freie Demokratische Partei, wirtschafts- und bürgerrechtsliberal. Betont Marktwirtschaft, Steuerentlastung und Digitalisierung; EU-Fraktion Renew Europe.",
+  "c": 6.1
+ },
+ "4": {
+  "p": -1,
+  "f": "Grün, ökologisch",
+  "d": "Bündnis 90/Die Grünen, 1993 aus West-Grünen und ostdeutscher Bürgerbewegung entstanden. Schwerpunkte Klimaschutz, Europa und Bürgerrechte; EU-Fraktion Grüne/EFA.",
+  "c": 3.1
+ },
+ "5": {
+  "p": -2,
+  "f": "Sozialistisch, demokratischer Sozialismus",
+  "d": "Die Linke, 2007 aus PDS und WASG hervorgegangen. Fordert Umverteilung, höhere Löhne, Mietendeckel und eine friedenspolitische Außenpolitik; EU-Fraktion Die Linke.",
+  "c": 1.4
+ },
+ "6": {
+  "p": null,
+  "f": "Piraten, digitalpolitisch",
+  "d": "Piratenpartei, 2006 gegründet. Schwerpunkte Netzpolitik, Transparenz, Datenschutz und Bürgerrechte."
+ },
+ "7": {
+  "p": 3,
+  "f": "Rechtspopulistisch, nationalkonservativ",
+  "d": "Alternative für Deutschland, 2013 gegründet. Positioniert sich gegen Migration und EU-Integration. Im Europaparlament Fraktion ESN.",
+  "c": 9.3
+ },
+ "8": {
+  "p": 1,
+  "f": "Bürgerlich, wertkonservativ",
+  "d": "Freie Wähler, aus kommunalen Wählergemeinschaften entstanden; in Bayern Regierungspartei. Betont Kommunen, Mittelstand und ländlichen Raum; EU-Fraktion Renew Europe.",
+  "c": 6.8
+ },
+ "9": {
+  "p": null,
+  "f": "Rechtsextrem",
+  "d": "Nationaldemokratische Partei Deutschlands, 2023 in „Die Heimat“ umbenannt. Vom Bundesverfassungsgericht als verfassungsfeindlich eingestuft und von staatlicher Parteienfinanzierung ausgeschlossen."
+ },
+ "10": {
+  "p": null,
+  "f": "Regionalpartei, Minderheitenpartei",
+  "d": "Südschleswigscher Wählerverband, Partei der dänischen Minderheit und der Friesen in Schleswig-Holstein; von der Fünf-Prozent-Hürde befreit."
+ },
+ "11": {
+  "p": null,
+  "f": "Regionalpartei, bayerisch-föderalistisch",
+  "d": "Bayernpartei, 1946 gegründet. Tritt für mehr Eigenständigkeit bis hin zur Unabhängigkeit Bayerns ein."
+ },
+ "12": {
+  "p": null,
+  "f": "Ökologisch, christlich-wertorientiert",
+  "d": "Ökologisch-Demokratische Partei, 1982 gegründet. Verbindet Umweltschutz mit wertkonservativer Familienpolitik; lehnt Firmenspenden ab."
+ },
+ "13": {
+  "p": null,
+  "f": "Satirepartei",
+  "d": "Die PARTEI, 2004 vom Satiremagazin Titanic gegründet. Nutzt Wahlkämpfe für Satire und politische Aktionen."
+ },
+ "14": {
+  "p": null,
+  "f": "Regionale Wählervereinigung",
+  "d": "Brandenburger Vereinigte Bürgerbewegungen/Freie Wähler, Zusammenschluss kommunaler Bürgerinitiativen in Brandenburg."
+ },
+ "15": {
+  "p": null,
+  "f": "Tierschutz, Einthemenpartei",
+  "d": "Partei Mensch Umwelt Tierschutz, 1993 gegründet. Schwerpunkt Tierrechte und Umweltschutz; im Europaparlament bei der Linken."
+ },
+ "16": {
+  "p": null,
+  "f": "Rechtspopulistisch",
+  "d": "Bürger in Wut, Wählervereinigung mit Schwerpunkt in Bremen und Bremerhaven. Themen innere Sicherheit und Migration."
+ },
+ "17": {
+  "p": null,
+  "f": "Familienpolitisch",
+  "d": "Familienpartei Deutschlands, 1981 gegründet. Schwerpunkt Familien- und Kinderpolitik."
+ },
+ "18": {
+  "p": null,
+  "f": "Paneuropäisch, progressiv-liberal",
+  "d": "Volt Deutschland, Teil der europaweiten Partei Volt (2017). Setzt auf europäische Integration und Digitalisierung; EU-Fraktion Grüne/EFA."
+ },
+ "21": {
+  "p": null,
+  "f": "Sozial-ökologisch",
+  "d": "bunt.saar, sozial-ökologische Wählerliste im Saarland."
+ },
+ "22": {
+  "p": null,
+  "f": "Regionale Wählervereinigung",
+  "d": "Bürger für Thüringen, regionale Wählervereinigung in Thüringen."
+ },
+ "23": {
+  "p": -1,
+  "f": "Linkskonservativ, populistisch",
+  "d": "Bündnis Sahra Wagenknecht, 2024 von ehemaligen Linken-Mitgliedern gegründet. Verbindet linke Wirtschafts- und Sozialpolitik mit restriktiver Migrationspolitik und Kritik an Waffenlieferungen.",
+  "c": 3.6
+ },
+ "24": {
+  "p": null,
+  "f": "Listenvereinigung",
+  "d": "Plus Brandenburg, gemeinsame Liste von Piratenpartei, ÖDP und Volt zur Landtagswahl in Brandenburg."
+ },
+ "25": {
+  "p": null,
+  "f": "Nationalkonservativ",
+  "d": "WerteUnion, ursprünglich Verein konservativer Unionsmitglieder, 2024 als Partei gegründet."
+ },
+ "29": {
+  "p": null,
+  "f": "Wählerliste",
+  "d": "Thüringen.Gerecht, Wählerliste zur Landtagswahl in Thüringen."
+ },
+ "AT:FPÖ": {
+  "p": 3,
+  "f": "Rechtspopulistisch, nationalkonservativ",
+  "d": "Freiheitliche Partei Österreichs, 1956 gegründet; stärkste Kraft bei der Nationalratswahl 2024. Schwerpunkte Migration, Neutralität und EU-Kritik; EU-Fraktion Patrioten für Europa.",
+  "c": 9.3
+ },
+ "AT:ÖVP": {
+  "p": 1,
+  "f": "Christdemokratisch, konservativ",
+  "d": "Österreichische Volkspartei, stellt seit 2025 den Bundeskanzler in einer Koalition mit SPÖ und NEOS; EU-Fraktion EVP.",
+  "c": 7.2
+ },
+ "AT:SPÖ": {
+  "p": -1,
+  "f": "Sozialdemokratisch",
+  "d": "Sozialdemokratische Partei Österreichs, Regierungspartei seit 2025 und traditionell stärkste Kraft in Wien; EU-Fraktion S&D.",
+  "c": 3.2
+ },
+ "AT:Grüne": {
+  "p": -2,
+  "f": "Grün, ökologisch",
+  "d": "Die Grünen – Die Grüne Alternative, 2020–2025 Regierungspartei mit der ÖVP; EU-Fraktion Grüne/EFA.",
+  "c": 2.7
+ },
+ "AT:NEOS": {
+  "p": 1,
+  "f": "Liberal",
+  "d": "NEOS – Das Neue Österreich, 2012 gegründet, wirtschafts- und gesellschaftsliberal; seit 2025 in der Bundesregierung; EU-Fraktion Renew Europe.",
+  "c": 5.8
+ },
+ "AT:KPÖ": {
+  "p": null,
+  "f": "Kommunistisch",
+  "d": "Kommunistische Partei Österreichs, 1918 gegründet. Erfolge vor allem in Graz und Salzburg mit dem Schwerpunkt Wohnen."
+ },
+ "GB:Labour": {
+  "p": -1,
+  "f": "Sozialdemokratisch",
+  "d": "Labour Party, seit der Unterhauswahl 2024 Regierungspartei. Traditionell eng mit den Gewerkschaften verbunden.",
+  "c": 3.8
+ },
+ "GB:Conservatives": {
+  "p": 2,
+  "f": "Konservativ",
+  "d": "Conservative and Unionist Party, regierte 2010–2024. Größte Oppositionspartei im Unterhaus.",
+  "c": 7.7
+ },
+ "GB:Reform UK": {
+  "p": 3,
+  "f": "Rechtspopulistisch",
+  "d": "Reform UK, Nachfolger der Brexit Party unter Nigel Farage. Schwerpunkte Migration und Steuersenkungen.",
+  "c": 9.2
+ },
+ "GB:Lib Dems": {
+  "p": -1,
+  "f": "Liberal",
+  "d": "Liberal Democrats, sozialliberale Partei der Mitte und proeuropäisch; drittgrößte Fraktion im Unterhaus seit 2024.",
+  "c": 3.9
+ },
+ "GB:Greens": {
+  "p": -2,
+  "f": "Grün, links",
+  "d": "Green Party of England and Wales, ökologisch und sozialpolitisch links.",
+  "c": 2.0
+ },
+ "GB:SNP": {
+  "p": -1,
+  "f": "Sozialdemokratisch, schottisch-nationalistisch",
+  "d": "Scottish National Party, regiert in Schottland und strebt die Unabhängigkeit Schottlands an.",
+  "c": 3.3
+ },
+ "GB:Plaid Cymru": {
+  "p": -1,
+  "f": "Walisisch-nationalistisch, links der Mitte",
+  "d": "Plaid Cymru, Partei der walisischen Eigenständigkeit.",
+  "c": 3.1
+ },
+ "GB:Restore Britain": {
+  "p": null,
+  "f": "Nationalkonservativ",
+  "d": "Restore Britain, junge Partei rechts der Konservativen mit Schwerpunkt Migration."
+ },
+ "GB:Your Party": {
+  "p": null,
+  "f": "Sozialistisch",
+  "d": "Your Party, 2025 von Jeremy Corbyn und Zarah Sultana gegründete Linkspartei."
+ },
+ "IT:FdI": {
+  "p": 2,
+  "f": "Nationalkonservativ",
+  "d": "Fratelli d'Italia, Partei von Ministerpräsidentin Giorgia Meloni und stärkste Kraft der Mitte-rechts-Koalition; EU-Fraktion EKR.",
+  "c": 8.5
+ },
+ "IT:PD": {
+  "p": -1,
+  "f": "Sozialdemokratisch",
+  "d": "Partito Democratico, größte Partei der Mitte-links-Opposition; EU-Fraktion S&D.",
+  "c": 2.9
+ },
+ "IT:M5S": {
+  "p": -1,
+  "f": "Populistisch, links der Mitte",
+  "d": "Movimento 5 Stelle unter Giuseppe Conte, ursprünglich Protestbewegung; heute Teil des Mitte-links-Lagers; EU-Fraktion Die Linke.",
+  "c": 3.3
+ },
+ "IT:FI": {
+  "p": 1,
+  "f": "Christdemokratisch, liberal-konservativ",
+  "d": "Forza Italia, von Silvio Berlusconi gegründet, heute unter Antonio Tajani Teil der Regierungskoalition; EU-Fraktion EVP.",
+  "c": 6.7
+ },
+ "IT:AVS": {
+  "p": null,
+  "f": "Grün und links",
+  "d": "Alleanza Verdi e Sinistra, Bündnis aus Europa Verde und Sinistra Italiana."
+ },
+ "IT:Lega": {
+  "p": 2,
+  "f": "Rechtspopulistisch, regionalistisch",
+  "d": "Lega unter Matteo Salvini, ursprünglich norditalienische Regionalpartei; Teil der Regierungskoalition; EU-Fraktion Patrioten für Europa.",
+  "c": 8.7
+ },
+ "IT:NM": {
+  "p": null,
+  "f": "Christdemokratisch, Mitte",
+  "d": "Noi Moderati, kleine Partei der Mitte innerhalb der Regierungskoalition."
+ },
+ "IT:Azione": {
+  "p": 0,
+  "f": "Liberal",
+  "d": "Azione unter Carlo Calenda, liberale Partei der Mitte; EU-Fraktion Renew Europe.",
+  "c": 4.4
+ },
+ "IT:FN": {
+  "p": null,
+  "f": "Rechtsnational",
+  "d": "Futuro Nazionale, 2026 vom ehemaligen General Roberto Vannacci gegründete Partei rechts der Lega."
+ },
+ "IT:IV": {
+  "p": null,
+  "f": "Liberal, Mitte",
+  "d": "Italia Viva, 2019 von Matteo Renzi gegründete Partei der Mitte; EU-Fraktion Renew Europe."
+ },
+ "IT:+Europa": {
+  "p": 0,
+  "f": "Liberal, proeuropäisch",
+  "d": "Più Europa, liberale und proeuropäische Partei.",
+  "c": 4.3
+ },
+ "ES:PP": {
+  "p": 1,
+  "f": "Christdemokratisch, konservativ",
+  "d": "Partido Popular, größte Partei der rechten Mitte Spaniens; EU-Fraktion EVP.",
+  "c": 7.2
+ },
+ "ES:PSOE": {
+  "p": -1,
+  "f": "Sozialdemokratisch",
+  "d": "Partido Socialista Obrero Español, Partei von Ministerpräsident Pedro Sánchez; EU-Fraktion S&D.",
+  "c": 3.8
+ },
+ "ES:Vox": {
+  "p": 3,
+  "f": "Rechtspopulistisch, nationalkonservativ",
+  "d": "Vox, 2013 von ehemaligen PP-Mitgliedern gegründet. Betont nationale Einheit und Migrationsbegrenzung; EU-Fraktion Patrioten für Europa.",
+  "c": 9.4
+ },
+ "ES:Sumar": {
+  "p": -2,
+  "f": "Links, ökologisch",
+  "d": "Sumar, 2023 gegründetes Bündnis linker Parteien um Yolanda Díaz.",
+  "c": 2.3
+ },
+ "ES:Frente Amplio": {
+  "p": null,
+  "f": "Links, ökologisch",
+  "d": "Frente Amplio, Bündnis linker Parteien (u. a. Sumar) für die Parlamentswahl 2026."
+ },
+ "ES:Podemos": {
+  "p": -2,
+  "f": "Links, linkspopulistisch",
+  "d": "Podemos, 2014 aus der Protestbewegung 15-M entstanden.",
+  "c": 1.6
+ },
+ "ES:ERC": {
+  "p": -1,
+  "f": "Katalanisch-separatistisch, links",
+  "d": "Esquerra Republicana de Catalunya, strebt die Unabhängigkeit Kataloniens an.",
+  "c": 3.4
+ },
+ "ES:Junts": {
+  "p": 1,
+  "f": "Katalanisch-separatistisch, bürgerlich",
+  "d": "Junts per Catalunya, Partei von Carles Puigdemont, strebt die Unabhängigkeit Kataloniens an.",
+  "c": 6.6
+ },
+ "ES:EH Bildu": {
+  "p": -2,
+  "f": "Baskisch-separatistisch, links",
+  "d": "EH Bildu, Bündnis der baskischen Linken für die Unabhängigkeit des Baskenlandes.",
+  "c": 2.4
+ },
+ "ES:PNV": {
+  "p": 1,
+  "f": "Baskisch-nationalistisch, christdemokratisch",
+  "d": "Partido Nacionalista Vasco, regiert seit Jahrzehnten im Baskenland.",
+  "c": 6.1
+ },
+ "ES:BNG": {
+  "p": -2,
+  "f": "Galicisch-nationalistisch, links",
+  "d": "Bloque Nacionalista Galego, Partei der galicischen Linken.",
+  "c": 2.7
+ },
+ "ES:SALF": {
+  "p": 3,
+  "f": "Rechtspopulistisch",
+  "d": "Se Acabó la Fiesta, 2024 vom Influencer Alvise Pérez gegründete Protestliste.",
+  "c": 8.9
+ },
+ "ES:CCa": {
+  "p": 1,
+  "f": "Kanarisch-regionalistisch",
+  "d": "Coalición Canaria, Regionalpartei der Kanarischen Inseln.",
+  "c": 6.0
+ },
+ "ES:UPN": {
+  "p": 2,
+  "f": "Navarresisch-regionalistisch, konservativ",
+  "d": "Unión del Pueblo Navarro, Regionalpartei in Navarra.",
+  "c": 7.6
+ },
+ "ES:Compromís": {
+  "p": null,
+  "f": "Valencianisch, ökologisch-links",
+  "d": "Compromís, Bündnis valencianischer Linksparteien."
+ },
+ "ES:Adelante Andalucía": {
+  "p": null,
+  "f": "Andalusisch, links",
+  "d": "Adelante Andalucía, andalusische Linkspartei."
+ },
+ "PL:KO": {
+  "p": 0,
+  "f": "Liberal-konservativ",
+  "d": "Koalicja Obywatelska um Ministerpräsident Donald Tusk, getragen von der Bürgerplattform; EU-Fraktion EVP.",
+  "c": 4.9
+ },
+ "PL:PiS": {
+  "p": 2,
+  "f": "Nationalkonservativ",
+  "d": "Prawo i Sprawiedliwość, regierte 2015–2023; Vorsitzender Jarosław Kaczyński; EU-Fraktion EKR.",
+  "c": 7.6
+ },
+ "PL:Konfederacja": {
+  "p": 3,
+  "f": "Nationalistisch, wirtschaftslibertär",
+  "d": "Konfederacja Wolność i Niepodległość, Bündnis rechter und libertärer Gruppen; EU-Fraktion ESN.",
+  "c": 9.4
+ },
+ "PL:KKP": {
+  "p": null,
+  "f": "Nationalistisch, ultrakonservativ",
+  "d": "Konfederacja Korony Polskiej, Partei von Grzegorz Braun, 2025 aus der Konfederacja ausgeschieden."
+ },
+ "PL:Lewica": {
+  "p": -2,
+  "f": "Sozialdemokratisch",
+  "d": "Nowa Lewica, sozialdemokratische Partei und Teil der Regierungskoalition; EU-Fraktion S&D.",
+  "c": 2.4
+ },
+ "PL:Razem": {
+  "p": -3,
+  "f": "Links, sozialistisch",
+  "d": "Partia Razem, linke Partei, die 2024 die gemeinsame Fraktion mit der Lewica verlassen hat.",
+  "c": 1.0
+ },
+ "PL:PSL": {
+  "p": 1,
+  "f": "Agrarisch, christdemokratisch",
+  "d": "Polskie Stronnictwo Ludowe, Bauernpartei und Teil der Regierungskoalition; EU-Fraktion EVP.",
+  "c": 6.5
+ },
+ "PL:Polska 2050": {
+  "p": 0,
+  "f": "Christlich-liberal, Mitte",
+  "d": "Polska 2050, von Szymon Hołownia gegründete Partei der Mitte; Teil der Regierungskoalition.",
+  "c": 5.6
+ },
+ "PL:Rozwój Plus": {
+  "p": null,
+  "f": "Konservativ",
+  "d": "Rozwój Plus, Partei um den früheren Ministerpräsidenten Mateusz Morawiecki."
+ },
+ "SE:S": {
+  "p": -1,
+  "f": "Sozialdemokratisch",
+  "d": "Socialdemokraterna, historisch stärkste Partei Schwedens; EU-Fraktion S&D.",
+  "c": 3.7
+ },
+ "SE:M": {
+  "p": 2,
+  "f": "Liberal-konservativ",
+  "d": "Moderaterna, größte Partei der bürgerlichen Seite; EU-Fraktion EVP.",
+  "c": 7.6
+ },
+ "SE:SD": {
+  "p": 2,
+  "f": "Nationalkonservativ, rechtspopulistisch",
+  "d": "Sverigedemokraterna, Schwerpunkte Migration und Kriminalität; EU-Fraktion EKR.",
+  "c": 8.5
+ },
+ "SE:V": {
+  "p": -2,
+  "f": "Sozialistisch",
+  "d": "Vänsterpartiet, Linkspartei; EU-Fraktion Die Linke.",
+  "c": 1.6
+ },
+ "SE:C": {
+  "p": 1,
+  "f": "Liberal, agrarisch",
+  "d": "Centerpartiet, aus der Bauernbewegung entstandene liberale Partei der Mitte; EU-Fraktion Renew Europe.",
+  "c": 5.9
+ },
+ "SE:MP": {
+  "p": -2,
+  "f": "Grün, ökologisch",
+  "d": "Miljöpartiet de gröna; EU-Fraktion Grüne/EFA.",
+  "c": 2.7
+ },
+ "SE:KD": {
+  "p": 2,
+  "f": "Christdemokratisch",
+  "d": "Kristdemokraterna; EU-Fraktion EVP.",
+  "c": 8.0
+ },
+ "SE:L": {
+  "p": 1,
+  "f": "Liberal",
+  "d": "Liberalerna, sozialliberale Partei; EU-Fraktion Renew Europe.",
+  "c": 6.7
+ },
+ "NL:PRO": {
+  "p": null,
+  "f": "Sozialdemokratisch-grün",
+  "d": "Progressief Nederland, Zusammenschluss von GroenLinks und PvdA."
+ },
+ "NL:PVV": {
+  "p": 3,
+  "f": "Rechtspopulistisch",
+  "d": "Partij voor de Vrijheid von Geert Wilders, Schwerpunkte Migration und Islamkritik; EU-Fraktion Patrioten für Europa.",
+  "c": 9.1
+ },
+ "NL:D66": {
+  "p": 0,
+  "f": "Sozialliberal",
+  "d": "Democraten 66, Partei von Ministerpräsident Rob Jetten; EU-Fraktion Renew Europe.",
+  "c": 4.7
+ },
+ "NL:VVD": {
+  "p": 2,
+  "f": "Rechtsliberal",
+  "d": "Volkspartij voor Vrijheid en Democratie, wirtschaftsliberale Partei; EU-Fraktion Renew Europe.",
+  "c": 7.7
+ },
+ "NL:CDA": {
+  "p": 0,
+  "f": "Christdemokratisch",
+  "d": "Christen-Democratisch Appèl; EU-Fraktion EVP.",
+  "c": 5.8
+ },
+ "NL:JA21": {
+  "p": null,
+  "f": "Konservativ-liberal, rechts",
+  "d": "JA21, 2020 als Abspaltung vom Forum voor Democratie gegründet; EU-Fraktion EKR."
+ },
+ "NL:FvD": {
+  "p": 3,
+  "f": "Nationalistisch, rechtspopulistisch",
+  "d": "Forum voor Democratie, 2016 gegründet, EU-kritisch; EU-Fraktion ESN.",
+  "c": 9.8
+ },
+ "NL:BBB": {
+  "p": 2,
+  "f": "Agrarpopulistisch",
+  "d": "BoerBurgerBeweging, 2019 aus den Bauernprotesten entstanden; EU-Fraktion EVP.",
+  "c": 7.8
+ },
+ "NL:Denk": {
+  "p": -1,
+  "f": "Minderheitenpartei",
+  "d": "DENK, 2015 gegründet, vertritt vor allem Wähler mit Migrationsgeschichte.",
+  "c": 3.9
+ },
+ "NL:SGP": {
+  "p": 2,
+  "f": "Christlich-orthodox",
+  "d": "Staatkundig Gereformeerde Partij, älteste Partei der Niederlande, reformiert-protestantisch; EU-Fraktion EKR.",
+  "c": 8.0
+ },
+ "NL:PvdD": {
+  "p": -2,
+  "f": "Tierrechte, ökologisch",
+  "d": "Partij voor de Dieren, Tierrechtspartei; EU-Fraktion Die Linke.",
+  "c": 1.5
+ },
+ "NL:CU": {
+  "p": 0,
+  "f": "Christlich-sozial",
+  "d": "ChristenUnie, christlich-soziale Partei; EU-Fraktion EVP.",
+  "c": 4.6
+ },
+ "NL:SP": {
+  "p": -3,
+  "f": "Sozialistisch",
+  "d": "Socialistische Partij; EU-Fraktion Die Linke.",
+  "c": 1.2
+ },
+ "NL:50PLUS": {
+  "p": null,
+  "f": "Seniorenpartei",
+  "d": "50PLUS, Partei mit Schwerpunkt Renten und Interessen älterer Menschen."
+ },
+ "NL:Volt": {
+  "p": 0,
+  "f": "Paneuropäisch, progressiv-liberal",
+  "d": "Volt Nederland; EU-Fraktion Grüne/EFA.",
+  "c": 4.5
+ }
+}

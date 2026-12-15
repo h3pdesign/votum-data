@@ -5,6 +5,11 @@ Automatischer Feed mit Umfragen aus dem Ausland für die iOS-App **Votum – Pol
 - Feed: https://h3pdesign.github.io/votum-data/international.json (DAWUM-Format + `Votum`-Block)
 - Änderungsmarke: https://h3pdesign.github.io/votum-data/last_update.txt
 - Aktualisierung: GitHub Action zweimal täglich (`.github/workflows/feed.yml`)
+- Website mit Web-Version der App: https://h3pdesign.github.io/votum-data/ (`docs/index.html`, `docs/app/`)
+
+## Web-Version (docs/app)
+
+Statische Seite ohne Build-Schritt: `app.js` rechnet Wahltrend, Sitzverteilung, Koalitionen, Momentum und Hauseffekte mit denselben Regeln wie die App (`Sources/Core`). Deutsche Umfragen kommen aus `docs/germany.json`, einer Kopie der letzten drei Jahre von DAWUM, die `germany.py` bei jedem Lauf der Action schreibt; danach versucht die Seite, frischere Daten direkt von api.dawum.de zu laden. Ausland, Ergebnisse und Wahltermine kommen aus `international.json`. Karten, Parteiprofile und die Europawahl 2024 liegen als Kopie der App-Ressourcen in `docs/app/data/`. Lokal testen: `python3 -m http.server -d docs` und http://localhost:8000/app/ öffnen.
 
 ## Quellen
 

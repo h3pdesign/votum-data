@@ -1,5 +1,201 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Votum Daten</title><body style="font-family:-apple-system,system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.5">
-<h1>Votum Daten</h1><p>Umfragen aus dem Ausland für die App „Votum – Politik &amp; Umfragen“, automatisch aus den Veröffentlichungen der Institute gelesen.</p>
-<p><a href="international.json">international.json</a> · <a href="last_update.txt">last_update.txt</a> · <a href="https://github.com/h3pdesign/votum-data">Quellcode</a></p>
-<p>Quellen: YouGov (UK), Novus (Schweden), Ipsos I&amp;O und Verian/EenVandaag über die Peilingwijzer (Niederlande) sowie recherchierte Einzelumfragen. Die Quelle jeder Umfrage ist im Repository verlinkt.</p></body></html>
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Votum – Politik &amp; Umfragen</title>
+<meta name="description" content="Votum zeigt die aktuelle politische Stimmung: Wahltrend, Sitzverteilung und Koalitionen für Bundestag, alle Landtage und Europa – als App für iPhone und iPad und im Browser.">
+<meta property="og:title" content="Votum – Politik & Umfragen">
+<meta property="og:description" content="Sonntagsfrage & Wahltrend für Bund, Länder und Europa – jetzt auch im Browser.">
+<meta property="og:image" content="https://h3pdesign.github.io/votum-data/assets/icon-512.png">
+<meta name="theme-color" content="#f4f7ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/icon-64.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+  .top { position: sticky; top: 12px; z-index: 5; margin: 12px auto 0; display: flex; align-items: center; gap: 16px; padding: 8px 10px 8px 14px; border-radius: 999px; max-width: 1120px; }
+  .top .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font: 700 1.1rem var(--font-round); text-decoration: none; }
+  .top .brand img { border-radius: 8px; }
+  .top nav { margin-left: auto; display: flex; gap: 4px; align-items: center; }
+  .top nav a:not(.btn) { color: var(--text); padding: 6px 12px; border-radius: 999px; font-weight: 550; font-size: .92rem; text-decoration: none; }
+  .top nav a:not(.btn):hover { background: var(--hair); }
+  .top .btn { padding: .5em 1.05em; font-size: .88rem; }
+  @media (max-width: 720px) { .top nav a:not(.btn) { display: none; } }
+
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding: 64px 0 40px; }
+  .hero-icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 18px 40px -16px rgba(20, 30, 80, .55); }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.02; margin: 22px 0 14px; letter-spacing: -.03em; }
+  .hero h1 span { background: linear-gradient(100deg, var(--accent), #8b5cf6 60%, #e3000f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { font-size: 1.18rem; color: var(--text-2); max-width: 34em; margin: 0 0 26px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .soon { display: inline-flex; align-items: center; gap: 10px; padding: .55em 1.1em; border-radius: 14px; background: var(--text); color: var(--bg); font-weight: 600; font-size: .85rem; line-height: 1.15; }
+  .soon svg { width: 20px; height: 20px; fill: currentColor; }
+  .soon small { display: block; font-weight: 500; opacity: .7; font-size: .7rem; }
+  .facts { display: flex; gap: 22px; margin-top: 30px; flex-wrap: wrap; }
+  .facts div b { display: block; font: 800 1.5rem var(--font-round); }
+  .facts div small { color: var(--text-2); font-size: .8rem; }
+  .phones { position: relative; height: 560px; }
+  .phones img { position: absolute; width: 250px; border-radius: 38px; box-shadow: 0 30px 60px -24px rgba(16, 24, 64, .5); border: 6px solid #0d0f17; background: #0d0f17; }
+  .phones img:nth-child(1) { left: 6%; top: 40px; transform: rotate(-6deg); }
+  .phones img:nth-child(2) { left: 32%; top: 0; z-index: 2; }
+  .phones img:nth-child(3) { left: 58%; top: 40px; transform: rotate(6deg); }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 40px; }
+    .phones { height: 430px; } .phones img { width: 190px; border-radius: 30px; }
+    .phones img:nth-child(1) { left: 2%; } .phones img:nth-child(2) { left: calc(50% - 95px); } .phones img:nth-child(3) { left: auto; right: 2%; }
+  }
+  @media (max-width: 480px) { .phones { height: 360px; } .phones img { width: 160px; } .phones img:nth-child(2) { left: calc(50% - 80px); } }
+
+  section.block { padding: 56px 0 8px; }
+  .block > h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); margin: 0 0 8px; letter-spacing: -.02em; }
+  .block > p.sub { color: var(--text-2); margin: 0 0 26px; max-width: 44em; font-size: 1.05rem; }
+  .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .feature { padding: 22px; }
+  .feature .ic { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 14px; }
+  .feature .ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .feature h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .feature p { margin: 0; color: var(--text-2); font-size: .93rem; }
+  a.feature { color: inherit; text-decoration: none; transition: transform .15s ease; display: block; }
+  a.feature:hover { transform: translateY(-3px); }
+  a.feature .go { margin-top: 12px; color: var(--accent); font-weight: 600; font-size: .9rem; }
+
+  .web { display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px; align-items: center; padding: 32px; }
+  .web img { width: 100%; border-radius: 20px; box-shadow: 0 24px 50px -24px rgba(16, 24, 64, .45); }
+  .web ul { padding: 0; margin: 18px 0 24px; list-style: none; }
+  .web li { padding: 6px 0 6px 28px; position: relative; color: var(--text-2); }
+  .web li::before { content: "✓"; position: absolute; left: 0; color: var(--up); font-weight: 800; }
+  @media (max-width: 900px) { .web { grid-template-columns: 1fr; padding: 22px; } }
+
+  .gallery { display: flex; gap: 18px; overflow-x: auto; padding: 6px 4px 22px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+  .gallery figure { margin: 0; flex: none; scroll-snap-align: start; text-align: center; }
+  .gallery img { width: 230px; border-radius: 30px; border: 5px solid #0d0f17; background: #0d0f17; box-shadow: var(--shadow); display: block; }
+  .gallery figcaption { margin-top: 10px; font-size: .85rem; color: var(--text-2); font-weight: 550; }
+
+  .data { padding: 26px; }
+  .data table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  .data td { padding: 10px 6px; border-top: 1px solid var(--hair); vertical-align: top; }
+  .data tr:first-child td { border-top: 0; }
+  .data td:first-child { font-weight: 600; white-space: nowrap; }
+  .data code { font-size: .85em; background: var(--hair); padding: 1px 6px; border-radius: 6px; }
+
+  footer { padding: 48px 0 40px; color: var(--text-3); font-size: .85rem; display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+  footer a { color: var(--text-2); }
+  footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<header class="top glass">
+  <a class="brand" href="./"><img src="assets/icon-64.png" alt="" width="30" height="30">Votum</a>
+  <nav>
+    <a href="#funktionen">Funktionen</a>
+    <a href="#web">Web-Version</a>
+    <a href="#app">App</a>
+    <a href="#daten">Daten</a>
+    <a class="btn primary" href="app/">Web-Version öffnen</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <img class="hero-icon" src="assets/icon-512.png" alt="App-Icon von Votum" width="96" height="96">
+      <h1>Die politische Stimmung. <span>Auf einen Blick.</span></h1>
+      <p class="lead">Votum fasst die Sonntagsfragen aller großen Institute zu einem gewichteten Wahltrend zusammen – für den Bundestag, alle 16 Landtage, das Europaparlament und Länder in ganz Europa. Mit Sitzverteilung, Koalitionsrechner und offen gelegten Quellen.</p>
+      <div class="cta">
+        <a class="btn primary" href="app/">Web-Version öffnen →</a>
+        <span class="soon" aria-label="Bald im App Store für iPhone und iPad">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.6 1.2-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-.9-2.4-4.3zM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.6 2.9-1.4z"/></svg>
+          <span>Bald im App Store<small>für iPhone und iPad</small></span>
+        </span>
+      </div>
+      <div class="facts">
+        <div><b>18</b><small>Parlamente in Deutschland</small></div>
+        <div><b>24</b><small>Länder in Europa</small></div>
+        <div><b>2×</b><small>täglich aktualisiert</small></div>
+      </div>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <img src="assets/shots/umfragen.webp" alt="" loading="eager">
+      <img src="assets/shots/inland.webp" alt="" loading="eager">
+      <img src="assets/shots/bundestag.webp" alt="" loading="eager">
+    </div>
+  </section>
+
+  <section class="block" id="funktionen">
+    <h2>Alles, was eine Umfrage bedeutet</h2>
+    <p class="sub">Nicht nur die nächste Zahl, sondern was sie für Sitze, Koalitionen und Regierungen heißt.</p>
+    <div class="cards">
+      <div class="feature glass"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 20V11M10 20V5M15 20v-8M20 20V8"/></svg></div><h3>Wahltrend statt Einzelumfrage</h3><p>Die neuesten Umfragen aller Institute, gewichtet nach Alter und Befragtenzahl. Jede einzelne Umfrage bleibt mit Institut, Datum und Quelle einsehbar.</p></div>
+      <div class="feature glass"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 18a9 9 0 0 1 18 0"/><path d="M7 18a5 5 0 0 1 10 0"/></svg></div><h3>Sitze und Koalitionen</h3><p>Sitzverteilung als Halbkreis nach Sainte-Laguë mit Sperrklausel, alle Koalitionen mit Mehrheit – und ob die Regierung noch eine hätte.</p></div>
+      <div class="feature glass"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></div><h3>Deutschland- und Europakarte</h3><p>Bundesländer und Staaten Europas nach führender Partei, dazu das Europaparlament mit allen Fraktionen.</p></div>
+      <div class="feature glass"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg></div><h3>Analysen</h3><p>Gewinner und Verlierer der letzten Wochen, Hauseffekte jedes Instituts und seine Nähe zum Konsens.</p></div>
+      <div class="feature glass"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5a3 3 0 0 1 0 6M18 20a6 6 0 0 0-3-5.2"/></svg></div><h3>Parteien im Überblick</h3><p>Kurzporträts mit Einordnung, Verlauf und Werten in jedem Parlament, in dem die Partei antritt.</p></div>
+      <div class="feature glass"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Unabhängig und privat</h3><p>Kein Angebot einer Partei oder eines Instituts. Kein Konto, keine Werbung, kein Tracking – in der App wie im Browser.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="web">
+    <h2>Votum im Browser</h2>
+    <p class="sub">Die Web-Version rechnet mit denselben Regeln wie die App und läuft auf jedem Gerät – vom Smartphone bis zum großen Bildschirm.</p>
+    <div class="web glass">
+      <div>
+        <h3 style="margin:0;font-size:1.4rem" class="round">Gleiche Daten. Gleiche Rechnung.</h3>
+        <ul>
+          <li>Wahltrend, Sitzverteilung und Koalitionen für 18 Parlamente in Deutschland</li>
+          <li>Wahltrends aus 24 Ländern Europas mit Europakarte</li>
+          <li>Verlauf über drei Jahre, Hauseffekte und Parteiseiten</li>
+          <li>Hell und dunkel, ohne Installation und ohne Konto</li>
+        </ul>
+        <div class="cta"><a class="btn primary" href="app/">Web-Version öffnen →</a><a class="btn" href="app/#/feed">Neueste Umfragen</a></div>
+      </div>
+      <a href="app/"><img src="assets/shots/web.webp" alt="Die Web-Version von Votum: Wahltrend Bundestag, Parteien im Trend und Deutschlandkarte" loading="lazy"></a>
+    </div>
+    <div class="cards" style="margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))">
+      <a class="feature glass" href="app/#/inland"><h3>Inland</h3><p>Bundestag, alle Landtage und die Deutschlandkarte.</p><div class="go">Öffnen →</div></a>
+      <a class="feature glass" href="app/#/ausland"><h3>Ausland</h3><p>Europa auf einen Blick und das Europaparlament.</p><div class="go">Öffnen →</div></a>
+      <a class="feature glass" href="app/#/feed"><h3>Feed</h3><p>Jede neue Umfrage, nach Bund, Ländern, EU und Ausland gefiltert.</p><div class="go">Öffnen →</div></a>
+      <a class="feature glass" href="app/#/analysen"><h3>Analysen</h3><p>Momentum, Hauseffekte und die größten Bewegungen.</p><div class="go">Öffnen →</div></a>
+    </div>
+  </section>
+
+  <section class="block" id="app">
+    <h2>Die App für iPhone und iPad</h2>
+    <p class="sub">Gestaltet für iOS 26 mit Liquid Glass. Dazu Widgets mit Wahltrend und nächster Wahl, Mitteilungen bei neuen Umfragen, ein Wahlkalender mit Erinnerungen, drei App-Icons und Farbthemen. Alle Umfragen, Karten und Analysen sind kostenlos.</p>
+    <div class="gallery">
+      <figure><img src="assets/shots/inland.webp" alt="Inland mit Wahltrend Bundestag" loading="lazy" width="230"><figcaption>Inland</figcaption></figure>
+      <figure><img src="assets/shots/bundestag.webp" alt="Bundestag mit Sitzverteilung und Verlauf" loading="lazy" width="230"><figcaption>Parlament</figcaption></figure>
+      <figure><img src="assets/shots/umfragen.webp" alt="Neueste Umfragen" loading="lazy" width="230"><figcaption>Neueste Umfragen</figcaption></figure>
+      <figure><img src="assets/shots/insights.webp" alt="Insights mit Momentum und Hauseffekten" loading="lazy" width="230"><figcaption>Insights</figcaption></figure>
+      <figure><img src="assets/shots/ausland.webp" alt="Ausland mit Europakarte" loading="lazy" width="230"><figcaption>Ausland</figcaption></figure>
+      <figure><img src="assets/shots/partei.webp" alt="Parteiseite der SPD" loading="lazy" width="230"><figcaption>Parteien</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block" id="daten">
+    <h2>Offene Daten</h2>
+    <p class="sub">Die Umfragen aus dem Ausland liest eine GitHub Action zweimal täglich direkt aus den Veröffentlichungen der Institute. Die Quelle jeder Umfrage ist verlinkt.</p>
+    <div class="data glass">
+      <table>
+        <tr><td>Ausland</td><td><a href="international.json"><code>international.json</code></a> im DAWUM-Format mit <code>Votum</code>-Block · Änderungsmarke <a href="last_update.txt"><code>last_update.txt</code></a></td></tr>
+        <tr><td>Deutschland</td><td><a href="https://dawum.de">DAWUM</a> (ODC-ODbL); Kopie der letzten drei Jahre für die Web-Version: <a href="germany.json"><code>germany.json</code></a></td></tr>
+        <tr><td>Gesetzgebung</td><td><a href="laws.json"><code>laws.json</code></a> – Vorgänge der laufenden Wahlperiode aus der DIP-API des Bundestags</td></tr>
+        <tr><td>Quellen</td><td>YouGov (UK), Novus (Schweden), Ipsos I&amp;O und Verian/EenVandaag über die Peilingwijzer (Niederlande), CBOS (Polen), CIS (Spanien) sowie recherchierte Einzelumfragen; für weitere Länder Wikipedia (CC BY-SA 4.0). Ergebnisse: Bundeswahlleiterin und nationale Wahlbehörden.</td></tr>
+        <tr><td>Code</td><td><a href="https://github.com/h3pdesign/votum-data">github.com/h3pdesign/votum-data</a></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Hilthart Pedersen · Votum ist kein Angebot einer Partei oder eines Umfrageinstituts.</span>
+    <nav>
+      <a href="app/">Web-Version</a>
+      <a href="https://apps-h3p.com/apps/votum/privacy-policy">Datenschutz</a>
+      <a href="https://apps-h3p.com/support/support-and-feedback">Support</a>
+      <a href="https://github.com/h3pdesign/votum-data">Quellcode</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>

@@ -8070,12 +8070,13 @@
  },
  {
   "country": "IT",
-  "date": "2026-12-12",
-  "end": "2026-12-12",
+  "date": "2026-12-07",
+  "end": "2026-12-07",
   "institute": "Tecnè",
   "results": {
    "+E": 1.2,
-   "0": 7.8,
+   "0": 4.8,
+   "A": 3.0,
    "AVS": 6.1,
    "FI": 8.0,
    "FN": 5.9,
@@ -8087,9 +8088,9 @@
    "PD": 20.3,
    "ScN": 1.0
   },
-  "sample": null,
+  "sample": 3001,
   "source": "https://www.ilroma.net/news/politica/868217/sondaggio-di-tecne-centrodestra-e-campo-largo-testa-a-testa.html",
-  "start": "2026-12-12",
+  "start": "2026-11-26",
   "tasker": null,
   "via": "wikipedia",
   "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Italian_general_election"

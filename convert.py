@@ -509,6 +509,10 @@ def main():
                 failures.append(f"{code}/Wikipedia: {error}")
                 report.append(f"- {code}: FEHLER {error}")
                 print(f"WARNUNG {code}/Wikipedia: {error}", file=sys.stderr)
+        # Countries without a working source keep no Wikipedia polls (e.g. after a source was switched off).
+        wiki_countries = {c for c, v in config["countries"].items() if v.get("wiki")}
+        for key in [k for k, p in store.items() if p.get("via") == "wikipedia" and p["country"] not in wiki_countries]:
+            del store[key]
         save("wiki_parties.json", WIKI_PARTIES)
         save("wiki_pages.json", WIKI_PAGES)
         (ROOT / "data" / "wiki-report.md").write_text("\n".join(report) + "\n", encoding="utf-8")

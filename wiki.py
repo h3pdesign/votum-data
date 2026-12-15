@@ -21,7 +21,7 @@ STOP = re.compile(r"^(others?|lead|und\.?|undecided|don.?t know|dk|none|blank|go
 FIRM = re.compile(r"^(polling (firm|company|organi[sz]ation)|pollster|firm|institute|agency|poll source)", re.I)
 DATE = re.compile(r"(fieldwork|date|conducted|period)", re.I)
 SAMPLE = re.compile(r"sample", re.I)
-SKIP_COLUMNS = re.compile(r"^(commissioner|client|commissioned|publisher|media|method|mode|area|scope|sample size|margin|responses?|error|moe|ref\.?|refs?|turnout|link|source)", re.I)
+SKIP_COLUMNS = re.compile(r"^(commissioner|client|commissioned|publisher|media|method|mode|area|scope|sample size|margin|responses?|error|moe|turnout|link|source)", re.I)
 APPROVAL = re.compile(r"^(y|n|yes|no|\?|approve|approval|disapprove|disapproval|neither|no opinion|favou?rable|unfavou?rable|satisfied|dissatisfied)$", re.I)
 
 
@@ -221,7 +221,7 @@ def parse_page(title, code, limit=15):
     root = b.root
     refs = references(root)
     page_url = "https://en.wikipedia.org/wiki/" + urllib.parse.quote(data["parse"]["title"].replace(" ", "_"))
-    groups, meta, seen_tables = {}, {}, []
+    groups, meta, seen_tables, joint = {}, {}, [], {}
     table_years, heading_year = {}, None
 
     def walk(node):
@@ -326,8 +326,13 @@ def parse_page(title, code, limit=15):
                     continue
                 seen.add(id(cell))
                 v = number(cell.text())
-                if v is not None:
-                    results[short] = round(results.get(short, 0) + v, 2)
+                if v is None:
+                    continue
+                members = [sh for c2, sh in party_cols if line[c2] is cell]
+                if len(members) > 1:
+                    short = "+".join(members)
+                    joint.setdefault(short, members)
+                results[short] = round(results.get(short, 0) + v, 2)
             total = sum(results.values())
             if others_col is not None and line[others_col] not in seen:
                 total += number(line[others_col].text()) or 0
@@ -357,6 +362,14 @@ def parse_page(title, code, limit=15):
     for p in sorted(polls, key=lambda p: p["date"]):
         latest[f"{p['institute']}|{p['date']}"] = p
     polls = sorted(latest.values(), key=lambda p: p["date"])[-limit:]
+    alone = {}
+    for p in polls:
+        for sh, v in p["results"].items():
+            alone[sh] = alone.get(sh, 0) + v
+    for short, members in joint.items():
+        lead = max(members, key=lambda m: alone.get(m, 0))
+        names_ = [meta.get(m, [m, None])[0] for m in members]
+        meta[short] = [" + ".join(names_), meta.get(lead, [None, None])[1]]
     used = {s for p in polls for s in p["results"]}
     return polls, {s: v for s, v in meta.items() if s in used}, page_url
 

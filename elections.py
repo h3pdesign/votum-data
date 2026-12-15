@@ -28,6 +28,17 @@ NATIONAL = re.compile(r"(parliamentary|legislative|general|federal|national coun
                       r"folketing|riksdag|sejm|storting|snap) election", re.I)
 EXCLUDED = re.compile(r"presiden|local|regional|municipal|mayor|council|senate|by-election|primary|"
                       r"european parliament|state election|county|provincial|leadership|referendum", re.I)
+# Next regular election year of each German parliament (feed ID → (year, name)), used only when
+# Wikidata has no item yet, so every Land stays in the calendar. Update after each election.
+REGULAR = {"0": (2029, "Bundestagswahl 2029"), "1": (2031, "Landtagswahl in Baden-Württemberg 2031"),
+           "2": (2028, "Landtagswahl in Bayern 2028"), "3": (2031, "Wahl zum Abgeordnetenhaus von Berlin 2031"),
+           "4": (2029, "Landtagswahl in Brandenburg 2029"), "5": (2027, "Bürgerschaftswahl in Bremen 2027"),
+           "6": (2030, "Bürgerschaftswahl in Hamburg 2030"), "7": (2028, "Landtagswahl in Hessen 2028"),
+           "8": (2031, "Landtagswahl in Mecklenburg-Vorpommern 2031"), "9": (2027, "Landtagswahl in Niedersachsen 2027"),
+           "10": (2027, "Landtagswahl in Nordrhein-Westfalen 2027"), "11": (2031, "Landtagswahl in Rheinland-Pfalz 2031"),
+           "12": (2027, "Landtagswahl im Saarland 2027"), "13": (2029, "Landtagswahl in Sachsen 2029"),
+           "14": (2031, "Landtagswahl in Sachsen-Anhalt 2031"), "15": (2027, "Landtagswahl in Schleswig-Holstein 2027"),
+           "16": (2029, "Landtagswahl in Thüringen 2029")}
 GERMAN = re.compile(r"Landtag|Bürgerschaft|Abgeordnetenhaus|Bundestag", re.I)
 
 
@@ -57,7 +68,7 @@ def elections(country_ids):
 SELECT ?e ?eLabel ?time ?country ?jur WHERE {{
   VALUES ?country {{ wd:{place} }}
   ?e wdt:P17 ?country ; wdt:P585 ?time .
-  FILTER(?time > NOW() && ?time < "2030-12-31T00:00:00Z"^^xsd:dateTime)
+  FILTER(?time > NOW() && ?time < "2033-12-31T00:00:00Z"^^xsd:dateTime)
   ?e wdt:P31/wdt:P279* wd:Q40231 .
   OPTIONAL {{ ?e wdt:P1001 ?jur }}
   SERVICE wikibase:label {{ bd:serviceParam wikibase:language "de,en". }}
@@ -101,6 +112,11 @@ SELECT ?e ?eLabel ?time ?country ?jur WHERE {{
         if (not old or entry["Date"][:4] < old["Date"][:4]
                 or (entry["Date"][:4] == old["Date"][:4] and rank[entry["Precision"]] < rank[old["Precision"]])):
             found[parliament] = entry
+    if GERMANY not in failed:
+        for parliament, (year, name) in REGULAR.items():
+            if parliament not in found and year > dt.date.today().year:
+                found[parliament] = {"Parliament_ID": parliament, "Date": f"{year}-01-01", "Precision": "year",
+                                     "Name": name, "Source": "regulärer Wahltermin"}
     return sorted(found.values(), key=lambda e: (e["Date"], int(e["Parliament_ID"])))
 
 

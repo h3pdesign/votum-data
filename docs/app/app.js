@@ -685,8 +685,9 @@ function bindCharts() {
 /** Official elections of this parliament, and Bundestag elections on every German chart. No hand-picked events. */
 function eventMarkers(parl) {
   const seen = new Set();
-  return D.results.filter(r => r.parl === parl || (isGerman(parl) && r.parl === BUNDESTAG)).filter(r => !seen.has(r.t) && seen.add(r.t))
-    .map(r => ({ t: r.t, short: t("Wahl"), label: `${r.parl === BUNDESTAG ? t("Bundestagswahl") : t("Wahl")} ${fmtDate(r.t)}` }));
+  if (!isGerman(parl)) return [];
+  return D.results.filter(r => r.parl === parl || r.parl === BUNDESTAG).filter(r => !seen.has(r.t) && seen.add(r.t))
+    .map(r => ({ t: r.t, short: r.parl === BUNDESTAG ? t("BTW") : t("Wahl"), label: `${r.parl === BUNDESTAG ? t("Bundestagswahl") : t("Wahl")} ${fmtDate(r.t)}` }));
 }
 function historyCard(a, range = "1J") {
   const days = { "3M": 92, "1J": 365, "Alle": 9999 }[range];
@@ -976,7 +977,7 @@ function momentumSignificance(a, days = 28) {
     const q = sq.get(x.id), sigma = Math.max(0.5, q ? Math.sqrt(q[0] / q[1]) : 0.5);
     const d = x.pct - old.pct, se = sigma * Math.sqrt(1 / kNow + 1 / kThen);
     return { id: x.id, d, z: d / se, sigma };
-  }).filter(Boolean).sort((x, y) => Math.abs(y.d) - Math.abs(x.d));
+  }).filter(Boolean).sort((x, y) => Math.abs(y.z) - Math.abs(x.z));
   cache.set(key, out);
   return out;
 }
@@ -1088,15 +1089,14 @@ function bundLaenderCard() {
   const parties = bund.trend.filter(s => s.id !== P.others && s.pct >= 3).map(s => s.id);
   if (!parties.some(id => canonical(id) === canonical(bvlParty))) bvlParty = parties[0];
   const base = shareOf(bund.trend, bvlParty), diff = {};
-  for (const id of STATE_IDS) { const a = analytics(id); if (a && !a.stale) { const v = shareOf(a.trend, bvlParty); if (v > 0) diff[DE[id].code] = { id, v, d: v - base }; } }
-  const max = Math.max(2, ...Object.values(diff).map(x => Math.abs(x.d)));
-  const fill = code => { const x = diff[code]; if (!x) return null; const w = Math.round(15 + 75 * Math.abs(x.d) / max); return `color-mix(in srgb, ${x.d >= 0 ? color(bvlParty) : "var(--text-3)"} ${w}%, transparent)`; };
-  const map = mapSVG("germany", fill, code => (diff[code] ? `#/p/${diff[code].id}` : null), code => { const x = diff[code]; return x ? `${DE[x.id].name}: ${pct(x.v)} % (${signed(x.d)})` : code; });
-  const list = Object.values(diff).sort((x, y) => y.d - x.d);
+  for (const id of STATE_IDS) { const a = analytics(id); diff[DE[id].code] = a && !a.stale ? { id, v: shareOf(a.trend, bvlParty), d: shareOf(a.trend, bvlParty) - base } : { id, v: null, d: null }; }
+  const fill = code => { const x = diff[code]; if (!x || x.v == null) return null; const w = Math.round((0.18 + 0.82 * Math.min(1, Math.abs(x.d) / 10)) * 100); return `color-mix(in srgb, ${x.d >= 0 ? color(bvlParty) : "var(--text-3)"} ${w}%, transparent)`; };
+  const map = mapSVG("germany", fill, code => (diff[code] ? `#/p/${diff[code].id}` : null), code => { const x = diff[code]; return x ? `${DE[x.id].name}: ${x.v == null ? "–" : `${pct(x.v)} % (${signed(x.d)})`}` : code; });
+  const list = Object.values(diff).sort((x, y) => (y.d ?? -999) - (x.d ?? -999));
   const select = `<select class="pick" id="bvlPick" aria-label="${t("Partei")}">${parties.map(id => `<option value="${id}" ${id === bvlParty ? "selected" : ""}>${esc(shortName(id))}</option>`).join("")}</select>`;
   return `<section class="card glass" data-grow="map">${cardTitle("map", t("Bund und Länder"))}
     <div style="margin-bottom:10px">${select} <span class="small muted">${t("Bund: {0} %", pct(base))}</span></div>${map}
-    <div class="rows split" style="margin-top:10px">${list.map(x => `<a class="row small" href="#/p/${x.id}"><span class="grow ellip">${DE[x.id].name}</span><span class="num muted">${pct(x.v)} %</span><b class="num">${signed(x.d)}</b></a>`).join("")}</div>
+    <div class="rows split" style="margin-top:10px">${list.map(x => `<a class="row small" href="#/p/${x.id}"><span class="grow ellip">${DE[x.id].name}</span><span class="num muted">${x.v == null ? "–" : pct(x.v) + " %"}</span><b class="num">${x.v == null ? "–" : signed(x.d)}</b></a>`).join("")}</div>
     <p class="tiny faint" style="margin:10px 0 0">${t("Wahltrend der Partei im Land minus Wahltrend im Bund, in Prozentpunkten. Kräftige Farbe: stärker als im Bund, grau: schwächer.")}</p></section>`;
 }
 
@@ -1122,20 +1122,29 @@ function partyAliases(short = "", name = "") {
 function europeGroups() {
   if (cache.has("eugroups")) return cache.get("eugroups");
   if (!D.eu) return null;
-  const countries = [];
+  const byName = Object.fromEntries(Object.entries(EU_GROUPS).map(([code, m]) => [m[0], code]));
+  const facts = D.partyData?.Facts || {}, countries = [];
   for (const [cc, c] of Object.entries(D.eu.countries)) {
     const id = cc === "DE" ? BUNDESTAG : Number(Object.keys(D.countries).find(k => D.countries[k].Code === cc));
     const a = id != null && !Number.isNaN(id) ? analytics(id) : null;
-    if (!a || a.stale) continue;
+    if (!a) continue;
     const byAlias = new Map();
     for (const p of [...c.parties].filter(p => p.g).sort((x, y) => (y.s || 0) - (x.s || 0))) for (const k of partyAliases(p.a, p.n)) if (!byAlias.has(k)) byAlias.set(k, p.g);
-    const group = pid => { for (const k of partyAliases(D.parties[pid]?.short, D.parties[pid]?.name)) if (byAlias.has(k)) return byAlias.get(k); return "NI"; };
+    // Wikidata first (parties.json), then the 2024 lists by normalised keys.
+    const group = pid => {
+      const wd = byName[facts[`${cc}:${D.parties[pid]?.short}`]?.europarty?.group];
+      if (wd) return wd;
+      for (const k of partyAliases(D.parties[pid]?.short, D.parties[pid]?.name)) if (byAlias.has(k)) return byAlias.get(k);
+      return "NI";
+    };
     countries.push({ cc, a, seats: c.parties.reduce((t, p) => t + (p.s || 0), 0), group: cc === "DE" ? euGroupOf : group });
   }
-  const at = when => {
+  // A country counts at a date when it has a poll in the 120 days before it.
+  const counts = (c, when) => c.a.surveys.some(s => s.t <= when && s.t >= when - 120);
+  const at = (when, list) => {
     const sums = Object.fromEntries(EU_ORDER.map(g => [g, 0]));
     let seats = 0;
-    for (const c of countries) {
+    for (const c of list) {
       const tr = when === today ? c.a.trend : trend(c.a.surveys, when);
       if (!tr.length) continue;
       seats += c.seats;
@@ -1143,26 +1152,27 @@ function europeGroups() {
     }
     return seats ? EU_ORDER.map(g => ({ id: g, pct: sums[g] / seats * 100 })) : [];
   };
-  const now = new Date(today * DAY), points = [];
-  for (let i = 24; i >= 0; i--) { const t = Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1) / DAY; const s = at(t); if (s.length) points.push({ t, shares: s }); }
-  points.push({ t: today, shares: at(today) });
-  const out = { points, countries: countries.length };
+  const now = new Date(today * DAY), dates = [];
+  for (let i = 5; i >= 0; i--) dates.push(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1) / DAY);
+  dates.push(today);
+  const fixed = countries.filter(c => dates.every(d => counts(c, d))), current = countries.filter(c => counts(c, today));
+  const out = { points: dates.map(t => ({ t, shares: at(t, fixed) })).filter(p => p.shares.length), countries: fixed.length, today: at(today, current), todayCountries: current.length };
   cache.set("eugroups", out);
   return out;
 }
 function europeCompareCard() {
   const e = europeGroups();
   if (!e || e.points.length < 2) return "";
-  const nowShares = e.points[e.points.length - 1].shares, total = Object.values(D.eu.eu).reduce((t, n) => t + n, 0);
+  const nowShares = e.today, total = Object.values(D.eu.eu).reduce((t, n) => t + n, 0);
   // lineChart colours by party id: register the groups under temporary negative ids.
   const fid = g => -100 - EU_ORDER.indexOf(g);
   for (const g of EU_ORDER) D.colors[fid(g)] = (EU_GROUPS[g] || EU_GROUPS.NI)[2];
   const pts = e.points.map(p => ({ t: p.t, shares: p.shares.map(s => ({ id: fid(s.id), pct: s.pct })) }));
-  return `<section class="card glass span-2">${cardTitle("globe", t("Europa-Vergleich"), t("{0} Länder, gewichtet nach EP-Sitzen", e.countries))}
+  return `<section class="card glass span-2">${cardTitle("globe", t("Europa-Vergleich"), t("6 Monate, {0} Länder", e.countries))}
     ${lineChart(pts, EU_ORDER.map(fid), { id: "eu-groups", height: 220 })}
-    <div class="rows split" style="margin-top:10px">${EU_ORDER.map(g => { const v = nowShares.find(s => s.id === g)?.pct || 0, seat = (D.eu.eu[g] || 0) / total * 100;
+    <div class="label" style="margin:12px 0 4px">${t("Heute, {0} Länder", e.todayCountries)}</div><div class="rows split">${EU_ORDER.map(g => { const v = nowShares.find(s => s.id === g)?.pct || 0, seat = (D.eu.eu[g] || 0) / total * 100;
       return `<a class="row small" href="#/eu/${g}"><i class="dot" style="background:${euHex(g)}"></i><span class="grow ellip">${esc(t(EU_GROUPS[g][0]))}</span><b class="num">${pct(v)} %</b><span class="num faint">${signed(v - seat)}</span><span class="chev">›</span></a>`; }).join("")}</div>
-    <p class="tiny faint" style="margin:10px 0 0">${t("Nationale Wahltrends, Parteien ihrer Fraktion im Europaparlament zugeordnet (Stand 2024), je Land gewichtet mit seinen Sitzen. Monatswerte am Monatsersten. Rechts: Abstand zum Sitzanteil 2024. Nicht zugeordnete Parteien zählen zu Fraktionslose & Sonstige.")}</p></section>`;
+    <p class="tiny faint" style="margin:10px 0 0">${t("Nationale Wahltrends, Parteien ihrer Fraktion im Europaparlament zugeordnet (Wikidata, sonst Listen der Europawahl 2024), je Land gewichtet mit seinen Sitzen. Ein Land zählt mit einer Umfrage in den 120 Tagen davor; der Verlauf nutzt nur Länder, die an allen Monatsersten zählen. Rechts: Abstand zum Sitzanteil 2024. Nicht zugeordnete Parteien zählen zu Fraktionslose & Sonstige.")}</p></section>`;
 }
 
 // MARK: - EU groups, election calendar
@@ -1174,7 +1184,7 @@ function euGroupPage(code) {
   const name = cc => { try { return new Intl.DisplayNames([LOCALE], { type: "region" }).of(cc === "EL" ? "GR" : cc) || cc; } catch (e) { return cc; } };
   const members = Object.entries(D.eu.countries).map(([cc, c]) => ({ cc, parties: c.parties.filter(p => seatsIn(p) > 0).sort((a, b) => seatsIn(b) - seatsIn(a)) }))
     .filter(x => x.parties.length).map(x => ({ ...x, n: x.parties.reduce((s, p) => s + seatsIn(p), 0) })).sort((a, b) => b.n - a.n || name(a.cc).localeCompare(name(b.cc), LOCALE));
-  const now = europeGroups()?.points.at(-1)?.shares.find(s => s.id === code)?.pct;
+  const now = europeGroups()?.today.find(s => s.id === code)?.pct;
   return `<a class="back" href="#/ausland" data-back>‹ ${t("Zurück")}</a><div class="party-hero"><span class="party-badge" style="background:${euHex(code)};color:#fff">${esc(t(meta[0]))}</span><h1 style="margin:4px 0 0;font-size:1.35rem">${esc(t(meta[1]))}</h1>
     <div class="facts"><div class="fact"><b>${D.eu.eu[code] || 0}</b><small>${t("Sitze")}</small></div><div class="fact"><b>${members.length}</b><small>${t("Länder")}</small></div>
     <div class="fact"><b>${members.reduce((s, x) => s + x.parties.length, 0)}</b><small>${t("Parteien")}</small></div>${now != null ? `<div class="fact"><b>${pct(now)} %</b><small>${t("im EU-Trend")}</small></div>` : ""}</div></div>
@@ -1580,7 +1590,7 @@ async function boot() {
     for (const x of v.Parliaments || []) D.laws[Number(x.ID)] = { id: Number(x.ID), name: x.Name, period: x.Period, source: x.Source, items: x.Items || [] };
     D.lawsState = "loaded";
   }).catch(() => { D.lawsState = "failed"; }).finally(() => { const y = window.scrollY; render(false); window.scrollTo(0, y); });
-  getJSON("../parties.json").then(v => { D.partyData = v; if (route().page === "partei") { const y = window.scrollY; render(false); window.scrollTo(0, y); } }).catch(() => {});
+  getJSON("../parties.json").then(v => { D.partyData = v; cache.delete("eugroups"); if (route().page === "partei" || route().page === "analysen") { const y = window.scrollY; render(false); window.scrollTo(0, y); } }).catch(() => {});
   // Fresher German polls straight from DAWUM when the browser may read them.
   try {
     const live = await getJSON("https://api.dawum.de/", 25000);

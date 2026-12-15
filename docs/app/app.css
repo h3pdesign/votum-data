@@ -247,3 +247,15 @@ td.inst { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
 .fc-coal { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-top: 1px solid var(--hair); font-size: .86rem; }
 .fc-coal .grow { flex: 1; }
 .fc-coal .dot { margin-right: 2px; }
+
+/* Party details */
+.initials { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font: 800 .8rem var(--font); flex: none; }
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--hair); font-size: .9rem; }
+.kv:first-of-type { border-top: 0; }
+.kv > span:last-child { text-align: right; }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.flow > span { padding: 4px 10px; border-radius: 99px; background: var(--hair); font-size: .78rem; }
+.chip-link { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--hair); font-size: .8rem; font-weight: 600; text-decoration: none !important; color: var(--accent); }
+.chip-link:hover { background: var(--hair); }
+.clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vote-pill { flex: none; padding: 3px 10px; border-radius: 99px; font: 700 .74rem var(--font); color: #fff; background: var(--c); }

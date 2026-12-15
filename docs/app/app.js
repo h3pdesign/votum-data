@@ -890,6 +890,68 @@ PAGES.analysen = () => {
     `<div class="grid">${momentum}${house}${winners}${consensus}${historyCard(a, historyRange[insightParl] || "1J")}</div>` + footNote();
 };
 
+// MARK: - Party details (parties.json: Wikidata, Wikipedia, abgeordnetenwatch)
+
+function partyFacts(id) {
+  const f = D.partyData?.Facts || {};
+  if (id < 100000) return f[`DE:${id}`] || f[`DE:${canonical(id)}`] || (id === P.union ? f["DE:101"] : null);
+  const cc = countryOfParty(id), short = D.parties[id]?.short;
+  return cc && short ? f[`${cc}:${short}`] || null : null;
+}
+const SOCIAL = [["x", "X", "https://x.com/"], ["instagram", "Instagram", "https://www.instagram.com/"], ["facebook", "Facebook", "https://www.facebook.com/"],
+  ["tiktok", "TikTok", "https://www.tiktok.com/@"], ["youtube", "YouTube", "https://www.youtube.com/channel/"], ["bluesky", "Bluesky", "https://bsky.app/profile/"]];
+const ROLES = { Vorsitz: 1, Generalsekretariat: 1 };
+function partyDetailCards(id) {
+  const f = partyFacts(id);
+  let html = "";
+  if (f?.people?.length) {
+    html += `<section class="card glass">${cardTitle("people", t("Personen"))}<div class="rows">${f.people.map(p => `<${p.wiki ? `a href="${esc(p.wiki)}" rel="noopener"` : "div"} class="row">
+      <span class="initials" style="background:${color(id)};color:${textOn(id)}">${esc(p.name.split(/\s+/).map(w => w[0]).slice(0, 2).join(""))}</span>
+      <span class="grow"><b>${esc(p.name)}</b><br><small class="muted">${esc(ROLES[p.role] ? t(p.role) : p.role)}</small></span>${p.wiki ? '<span class="chev">↗</span>' : ""}</${p.wiki ? "a" : "div"}>`).join("")}</div>
+      <p class="tiny faint" style="margin:10px 0 0">${t("Quelle: Wikipedia (Infobox der Partei). Spitzenkandidaturen und Fraktionsvorsitz gibt es aus keiner verlässlichen automatischen Quelle.")}</p></section>`;
+  }
+  if (f) {
+    const row = (k, v) => (v ? `<div class="kv"><span class="muted">${k}</span><span>${esc(v)}</span></div>` : "");
+    const links = SOCIAL.filter(([k]) => f.social?.[k]).map(([k, name, base]) => `<a class="chip-link" href="${esc(base + f.social[k])}" rel="noopener">${name}</a>`).join("");
+    html += `<section class="card glass">${cardTitle("list", t("Eckdaten"))}${row(t("Gegründet"), f.founded)}${row(t("Mitglieder"), f.members ? `${f.members.count.toLocaleString(LOCALE)} (${f.members.year})` : "")}${row(t("Europapartei"), f.europarty?.name)}
+      ${f.europarty?.group && EU_GROUPS[f.europarty.group] ? row(t("Fraktion im Europaparlament"), t(EU_GROUPS[f.europarty.group][1])) : ""}
+      ${f.ideologies?.length ? `<div class="flow">${f.ideologies.map(i => `<span>${esc(i)}</span>`).join("")}</div>` : ""}
+      ${f.website || links ? `<div class="flow links">${f.website ? `<a class="chip-link" href="${esc(f.website)}" rel="noopener">${t("Website")}</a>` : ""}${links}</div>` : ""}
+      <p class="tiny faint" style="margin:10px 0 0">${t("Quelle")}: Wikidata (CC0)${f.wiki ? ` · <a href="${esc(f.wiki)}" rel="noopener">Wikipedia</a>` : ""}</p></section>`;
+  }
+  // Latest official result per parliament, with the gap to today's trend.
+  const latest = {};
+  for (const r of D.results) if (!latest[r.parl] || latest[r.parl].t < r.t) latest[r.parl] = r;
+  const res = Object.values(latest).map(r => ({ r, v: r.shares.filter(s => canonical(s.id) === canonical(id)).reduce((t, x) => t + x.pct, 0) })).filter(x => x.v > 0).sort((a, b) => b.r.t - a.r.t);
+  const seats = id < 100000 ? D.partyData?.Bundestag?.Seats?.[String(canonical(id))] : null;
+  if (res.length || seats) {
+    html += `<section class="card glass" data-grow="list">${cardTitle("ballot", t("Parlament und Wahlen"))}${seats ? `<div class="facts" style="justify-content:flex-start;margin-bottom:10px"><div class="fact"><b>${seats}</b><small>${t("Sitze im Bundestag")}</small></div></div>` : ""}
+      ${res.length ? `<div class="label" style="margin-bottom:4px">${t("Letzte Wahlergebnisse")}</div><div class="rows split">${res.slice(0, 12).map(({ r, v }) => {
+        const a = analytics(r.parl), now = a && !a.stale ? a.trend.filter(s => canonical(s.id) === canonical(id)).reduce((t, x) => t + x.pct, 0) : 0;
+        return `<a class="row" href="#/p/${r.parl}"><span class="grow ellip">${esc(parliamentName(r.parl))}<br><small class="muted">${fmtDate(r.t, { month: "short", year: "numeric" })}</small></span><b class="num">${pct(v)} %</b>${now ? delta(now - v) : ""}</a>`; }).join("")}</div>
+      <p class="tiny faint" style="margin:10px 0 0">${t("Amtliche Ergebnisse; ± zeigt den Abstand des heutigen Wahltrends zum Ergebnis.")}</p>` : ""}</section>`;
+  }
+  const bt = D.partyData?.Bundestag;
+  if (bt && id < 100000) {
+    const pos = poll => poll.positions[String(canonical(id))];
+    const majority = p => { const cast = p.yes + p.no + p.abstain; if (!cast) return null; const m = Math.max(p.yes, p.no, p.abstain); return p.yes === m ? 0 : p.no === m ? 1 : 2; };
+    const polls = bt.Polls.filter(x => pos(x) && majority(pos(x)) != null);
+    if (polls.length) {
+      const coh = polls.map(x => { const p = pos(x); return Math.max(p.yes, p.no, p.abstain) / (p.yes + p.no + p.abstain) * 100; });
+      const cohesion = coh.reduce((t, x) => t + x, 0) / coh.length;
+      const winning = polls.filter(x => x.accepted != null && majority(pos(x)) !== 2 && (majority(pos(x)) === 0) === x.accepted).length;
+      const pills = [[t("Ja"), "var(--up)"], [t("Nein"), "var(--down)"], [t("Enth."), "var(--text-3)"]];
+      html += `<section class="card glass" data-grow="list">${cardTitle("people", t("Abstimmungsverhalten"))}
+        <div class="facts" style="justify-content:flex-start;margin-bottom:10px"><div class="fact"><b>${pct(cohesion, 0)} %</b><small>${t("Geschlossenheit")}</small></div><div class="fact"><b>${t("{0} von {1}", winning, polls.length)}</b><small>${t("Mit der Mehrheit")}</small></div></div>
+        <div class="rows split">${polls.slice(0, 8).map(x => { const p = pos(x), m = majority(p);
+          return `<a class="row" href="${esc(x.url || "#")}" rel="noopener"><span class="grow"><span class="clamp2 small">${esc(x.title.trim())}</span><small class="muted">${x.date ? fmtDate(dayNum(x.date)) : ""} · ${x.accepted ? t("angenommen") : t("abgelehnt")} · <span class="num">${p.yes} : ${p.no} : ${p.abstain}</span></small></span>
+          <span class="vote-pill" style="--c:${pills[m][1]}">${pills[m][0]}</span></a>`; }).join("")}</div>
+        <p class="tiny faint" style="margin:10px 0 0">${t("Namentliche Abstimmungen im {0}. Geschlossenheit: Anteil der abgegebenen Stimmen, die der Mehrheit der eigenen Fraktion folgten. Quelle: abgeordnetenwatch.de (CC0).", esc(bt.Period))}</p></section>`;
+    }
+  }
+  return html;
+}
+
 function partyPage(id) {
   const party = D.parties[id];
   if (!party) return pageHead(t("Partei")) + `<p class="empty">${t("Unbekannte Partei.")}</p>`;
@@ -918,6 +980,7 @@ function partyPage(id) {
         ${step != null ? `<div class="spectrum" aria-label="${t("Einordnung")}: ${t(SPECTRUM[step + 3])}">${SPECTRUM.map((_, i) => `<i class="${i === step + 3 ? "on" : ""}"></i>`).join("")}</div>
         <div class="spectrum-labels"><span>${t("links")}</span><b style="color:var(--text)">${t(SPECTRUM[step + 3])}</b><span>${t("rechts")}</span></div>
         <p class="tiny faint" style="margin:10px 0 0">${t("Links-rechts-Wert {0}auf einer Skala von 0 bis 10 laut Chapel Hill Expert Survey 2024, in sieben Stufen; Regeln des Herausgebers wie in der App.", pr.c != null ? pct(pr.c) + " " : "")}</p>` : ""}</section>` : ""}
+      ${partyDetailCards(id)}
       <section class="card glass" data-grow="list">${cardTitle("ballot", t("In den Parlamenten"))}<div class="rows split">${rows.map(r => `<a class="row" href="#/p/${r.parl}"><span class="grow ellip">${esc(parliamentName(r.parl))}${r.gov ? `<span class="tag">${t("Regierung")}</span>` : ""}</span>
         <span class="num"><b>${pct(r.pct)} %</b></span>${delta(r.d)}<span class="num faint small" style="width:52px;text-align:right">${r.seats != null ? r.seats + " " + t("S.") : ""}</span></a>`).join("") || `<p class="muted small">${t("Derzeit in keinem Wahltrend.")}</p>`}</div></section>
       ${ma ? `<section class="card glass span-all">${cardTitle("line", t("Verlauf") + ": " + esc(parliamentName(main.parl)))}${lineChart(pts, [main.pid], { id: "party-" + id, height: 200 })}</section>` : ""}
@@ -1030,6 +1093,7 @@ async function boot() {
   if (profiles.status === "fulfilled") D.profiles = profiles.value;
   if (eu.status === "fulfilled") D.eu = eu.value;
   render();
+  getJSON("../parties.json").then(v => { D.partyData = v; if (route().page === "partei") { const y = window.scrollY; render(false); window.scrollTo(0, y); } }).catch(() => {});
   // Fresher German polls straight from DAWUM when the browser may read them.
   try {
     const live = await getJSON("https://api.dawum.de/", 25000);

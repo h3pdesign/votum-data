@@ -83,6 +83,214 @@
    "FF2900"
   ]
  },
+ "BG": {
+  "APS": [
+   "Alliance for Rights and Freedoms",
+   "C55AD3"
+  ],
+  "BSP": [
+   "Bulgarian Socialist Party",
+   "D61920"
+  ],
+  "DB": [
+   "Democratic Bulgaria",
+   "004A80"
+  ],
+  "DPS": [
+   "Movement for Rights and Freedoms",
+   "0065B7"
+  ],
+  "GERB–SDS": [
+   "GERB–SDS",
+   "0054A6"
+  ],
+  "MECh": [
+   "Morality, Unity, Honour",
+   "1A2C44"
+  ],
+  "PB": [
+   "Progressive Bulgaria",
+   "034A3F"
+  ],
+  "PP": [
+   "We Continue the Change",
+   "FFC300"
+  ],
+  "Siy": [
+   "Siyanie",
+   "0C4EA5"
+  ],
+  "Vaz.": [
+   "Revival",
+   "C09F62"
+  ],
+  "Veli.": [
+   "Velichie",
+   "AC2225"
+  ]
+ },
+ "CZ": {
+  "ANO": [
+   "ANO",
+   "261060"
+  ],
+  "KDU–ČSL": [
+   "KDU–ČSL",
+   "FFDC00"
+  ],
+  "KSČM": [
+   "KSČM",
+   "C10506"
+  ],
+  "Motorists for Themselves": [
+   "Motorists for Themselves",
+   "009EE3"
+  ],
+  "ODS": [
+   "ODS",
+   "034EA2"
+  ],
+  "Our Czechia": [
+   "Our Czechia",
+   "0054CF"
+  ],
+  "PRO": [
+   "PRO",
+   "009FBF"
+  ],
+  "Piráti": [
+   "Piráti",
+   "000000"
+  ],
+  "Přísaha": [
+   "Přísaha",
+   "0033FF"
+  ],
+  "SOCDEM": [
+   "SOCDEM",
+   "FF5F61"
+  ],
+  "SPD": [
+   "SPD",
+   "004C82"
+  ],
+  "STAN": [
+   "STAN",
+   "CD0F69"
+  ],
+  "Stačilo!": [
+   "Stačilo!",
+   "C4161C"
+  ],
+  "Svobodní": [
+   "Svobodní",
+   "009682"
+  ],
+  "TOP 09": [
+   "TOP 09",
+   "993366"
+  ],
+  "Tricolour": [
+   "Tricolour",
+   "2738CD"
+  ],
+  "Z": [
+   "Z",
+   "00AD43"
+  ]
+ },
+ "DK": {
+  "Citizens' Party": [
+   "Citizens' Party",
+   "2B72FD"
+  ],
+  "Conservative People's Party": [
+   "Conservative People's Party",
+   "6B9249"
+  ],
+  "Danish People's Party": [
+   "Danish People's Party",
+   "FCD03B"
+  ],
+  "Danish Social Liberal Party": [
+   "Danish Social Liberal Party",
+   "733280"
+  ],
+  "Denmark Democrats": [
+   "Denmark Democrats",
+   "668DD1"
+  ],
+  "Green Left": [
+   "Green Left",
+   "EB94D1"
+  ],
+  "Liberal Alliance": [
+   "Liberal Alliance",
+   "3FB2BE"
+  ],
+  "Moderates": [
+   "Moderates",
+   "B48CD2"
+  ],
+  "Red–Green Alliance": [
+   "Red–Green Alliance",
+   "F7660D"
+  ],
+  "Social Democrats": [
+   "Social Democrats",
+   "C82518"
+  ],
+  "The Alternative": [
+   "The Alternative",
+   "18942D"
+  ],
+  "Venstre": [
+   "Venstre",
+   "01438E"
+  ]
+ },
+ "EE": {
+  "E200": [
+   "Estonia 200",
+   "2F2A95"
+  ],
+  "EER": [
+   "Estonian Greens",
+   "96C93D"
+  ],
+  "EKRE": [
+   "Conservative People's Party of Estonia",
+   "0063AF"
+  ],
+  "ERK": [
+   "Estonian Nationalists and Conservatives",
+   "CFA14A"
+  ],
+  "Isamaa": [
+   "Isamaa",
+   "009CE2"
+  ],
+  "Kesk": [
+   "Estonian Centre Party",
+   "007557"
+  ],
+  "Koos": [
+   "Together",
+   "015AAC"
+  ],
+  "Parem": [
+   "Parempoolsed",
+   "FA6100"
+  ],
+  "SDE": [
+   "Social Democratic Party",
+   "E10600"
+  ],
+  "VL": [
+   "Left Alliance",
+   "78003C"
+  ]
+ },
  "FI": {
   "KD": [
    "Christian Democrats",
@@ -324,9 +532,29 @@
    "Péter Magyar",
    "88E8FF"
   ],
+  "DK": [
+   "DK",
+   "2A61A4"
+  ],
+  "Fidesz–KDNP": [
+   "Fidesz–KDNP",
+   "FF6A00"
+  ],
+  "MH": [
+   "Our Homeland Movement",
+   "688D1B"
+  ],
+  "MKKP": [
+   "MKKP",
+   "808080"
+  ],
   "N": [
    "Péter Magyar",
    "FF0000"
+  ],
+  "TISZA": [
+   "TISZA",
+   "88E8FF"
   ],
   "Y": [
    "Péter Magyar",
@@ -473,14 +701,140 @@
    "F2AB14"
   ]
  },
+ "LU": {
+  "ADR": [
+   "Alternative Democratic Reform Party",
+   null
+  ],
+  "CSV": [
+   "Christian Social People's Party",
+   null
+  ],
+  "DG": [
+   "The Greens",
+   null
+  ],
+  "DL": [
+   "The Left",
+   null
+  ],
+  "DP": [
+   "Democratic Party",
+   null
+  ],
+  "KPL": [
+   "Communist Party of Luxembourg",
+   null
+  ],
+  "LSAP": [
+   "Luxembourg Socialist Workers' Party",
+   null
+  ],
+  "PPLU": [
+   "Pirate Party Luxembourg",
+   null
+  ]
+ },
+ "LV": {
+  "AS": [
+   "United List",
+   "FFAC01"
+  ],
+  "ASL": [
+   "Rising Sun for Latvia",
+   "9D2235"
+  ],
+  "JV": [
+   "New Unity",
+   "6AB647"
+  ],
+  "LA": [
+   "For Latvia's Development",
+   "FFDD00"
+  ],
+  "LPV": [
+   "Latvia First",
+   "A8343C"
+  ],
+  "MMN": [
+   "We Change the Rules",
+   "19191E"
+  ],
+  "NA": [
+   "National Alliance",
+   "932330"
+  ],
+  "PRO": [
+   "The Progressives",
+   "E64632"
+  ],
+  "ST!": [
+   "For Stability!",
+   "F08418"
+  ],
+  "SV": [
+   "Sovereign Power",
+   "6767AB"
+  ],
+  "ZZS": [
+   "Union of Greens and Farmers",
+   "02723A"
+  ]
+ },
+ "MT": {
+  "Abela": [
+   "Robert Abela",
+   "EE3224"
+  ],
+  "Borg": [
+   "Alex Borg",
+   "5087B2"
+  ],
+  "Gauci": [
+   "Sandra Gauci",
+   "20AA63"
+  ],
+  "Grech": [
+   "Bernard Grech",
+   "5087B2"
+  ],
+  "Neither": [
+   "Neither",
+   null
+  ]
+ },
  "PT": {
+  "AD": [
+   "AD",
+   "3777BC"
+  ],
   "Approve": [
    "XXV Constitutional Government of Portugal",
    "008142"
   ],
+  "BE": [
+   "BE",
+   "8B0000"
+  ],
+  "CDU": [
+   "CDU",
+   "FF0000"
+  ],
+  "CH": [
+   "CH",
+   "202056"
+  ],
   "Disapprove": [
    "XXV Constitutional Government of Portugal",
    "DC241F"
+  ],
+  "IL": [
+   "IL",
+   "00ADEF"
+  ],
+  "L": [
+   "L",
+   "C2D216"
   ],
   "Neither": [
    "XXV Constitutional Government of Portugal",
@@ -489,6 +843,22 @@
   "No opinion": [
    "XXV Constitutional Government of Portugal",
    "3777BC"
+  ],
+  "O": [
+   "O",
+   null
+  ],
+  "PAN": [
+   "PAN",
+   "008080"
+  ],
+  "PS": [
+   "PS",
+   "FF66FF"
+  ],
+  "Together for the People": [
+   "Together for the People",
+   "00A28B"
   ]
  },
  "RO": {

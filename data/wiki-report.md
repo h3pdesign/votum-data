@@ -4,16 +4,16 @@
 - FI: 30 Umfragen bis 2026-12-01, Parteien KOK, PS, SDP, KESK, VAS, VIHR, SFP, KD, LIIK – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Finnish_parliamentary_election
 - RO: 30 Umfragen bis 2026-12-06, Parteien PSD, AUR, PNL, USR, SOS, POT, UDMR, SENS, PMP, FD, REPER, DREPT – https://en.wikipedia.org/wiki/Next_Romanian_parliamentary_election
 - GR: 30 Umfragen bis 2026-12-09, Parteien ND, SYRIZA, PASOK, KKE, SP, EL, NIKI, PE, M25, FL, NA, SE, DPK, ELPIDA, ELAS – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Greek_parliamentary_election
-- SK: 30 Umfragen bis 2026-12-07, Parteien Smer, PS, Democrats, Hlas, Slovakia, ZĽ, KÚ, KDH, SaS, SNS, Republika, Alliance, SR, ĽSNS – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Slovak_parliamentary_election
+- SK: 30 Umfragen bis 2026-12-07, Parteien Smer, PS, Democrats, Hlas, Slovakia, ZĽ, KÚ, KDH, SaS, SNS, Republika, Alliance, SR, ĽSNS, PS+Democrats – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Slovak_parliamentary_election
 - IE: 30 Umfragen bis 2026-12-04, Parteien FF, FG, SF, SD, Lab, Aon, II, GP, PBP–S, O/I – https://en.wikipedia.org/wiki/Next_Irish_general_election
 - HU: 30 Umfragen bis 2026-12-11, Parteien TISZA, Fidesz–KDNP, MH, DK, MKKP – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2030_Hungarian_parliamentary_election
 - PT: 30 Umfragen bis 2026-12-14, Parteien AD, PS, CH, IL, L, CDU, BE, PAN, Together for the People, O – https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Portuguese_legislative_election
 - DK: 30 Umfragen bis 2026-12-13, Parteien Social Democrats, Danish Social Liberal Party, Conservative People's Party, Green Left, Citizens' Party, Liberal Alliance, Moderates, Danish People's Party, Venstre, Denmark Democrats, Red–Green Alliance, The Alternative – https://en.wikipedia.org/wiki/Next_Danish_general_election
-- FR: 10 Umfragen bis 2025-10-08, Parteien EXG, LFI, LE, PCF, PS, DVG, ENS, DVC, LR, DVD, DLF, UDR, RN, REC – https://en.wikipedia.org/wiki/Next_French_legislative_election
-- BG: 12 Umfragen bis 2026-11-30, Parteien PB, GERB–SDS, PP, DB, DPS, Vaz., MECh, Veli., BSP, APS, Siy – https://en.wikipedia.org/wiki/Next_Bulgarian_parliamentary_election
+- FR: 10 Umfragen bis 2025-10-08, Parteien EXG, LFI, LE, PCF, PS, DVG, ENS, DVC, LR, DVD, DLF, UDR, RN, REC, LE+PCF+PS, UDR+RN, LFI+LE, PCF+PS – https://en.wikipedia.org/wiki/Next_French_legislative_election
+- BG: 12 Umfragen bis 2026-11-30, Parteien PB, GERB–SDS, PP, DB, DPS, Vaz., MECh, Veli., BSP, APS, Siy, PP+DB – https://en.wikipedia.org/wiki/Next_Bulgarian_parliamentary_election
 - HR: 30 Umfragen bis 2026-12-06, Parteien HDZ, SDP, DP, DOMiNO, PiP, Možemo, Most, HS, Fokus, IDS, NPS, RF, Centar, HSS, HSU, HNS, Drito – https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Croatian_parliamentary_election
 - SI: 30 Umfragen bis 2026-11-20, Parteien GS, SDS, SA, SD, DEM, L, RES, PVP, PIR, SNS, MI! – https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Slovenian_parliamentary_election
 - LT: 19 Umfragen bis 2026-11-28, Parteien LSDP, TS– LKD, NA, DSVL, LS, LVŽS, LP, LLRA −KŠS, NS, DP, LRP, TTS, LV – https://en.wikipedia.org/wiki/2028_Lithuanian_parliamentary_election
 - LV: 1 Umfragen bis 2026-11-23, Parteien AS, LPV, SV, NA, PRO, JV, ZZS, MMN, LA, ST!, ASL – https://en.wikipedia.org/wiki/Next_Latvian_parliamentary_election
-- EE: 30 Umfragen bis 2026-11-29, Parteien EKRE, Kesk, E200, SDE, Isamaa, VL, Koos, Parem, EER, EERK – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Estonian_parliamentary_election
+- EE: 30 Umfragen bis 2026-11-29, Parteien Ref, EKRE, Kesk, E200, SDE, Isamaa, VL, Koos, Parem, EER, EERK – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Estonian_parliamentary_election
 - LU: 5 Umfragen bis 2026-10-02, Parteien CSV, LSAP, DP, DG, ADR, PPLU, DL, KPL – https://en.wikipedia.org/wiki/Next_Luxembourg_general_election

@@ -1,4 +1,2 @@
-- BE: letzte Umfrage 2026-09-15 (91 Tage) – Quelle prüfen oder data/curated.json ergänzen
-- MT: letzte Umfrage 2026-05-20 (209 Tage) – Quelle prüfen oder data/curated.json ergänzen
 - LU: letzte Umfrage 2026-10-02 (74 Tage) – Quelle prüfen oder data/curated.json ergänzen
 - Wahlergebnis Land 4: Land 4: nur 54.5 % erkannt

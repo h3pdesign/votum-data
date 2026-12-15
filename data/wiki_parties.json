@@ -116,6 +116,10 @@
    "We Continue the Change",
    "FFC300"
   ],
+  "PP+DB": [
+   "We Continue the Change + Democratic Bulgaria",
+   "FFC300"
+  ],
   "Siy": [
    "Siyanie",
    "0C4EA5"
@@ -286,6 +290,10 @@
    "Parempoolsed",
    "FA6100"
   ],
+  "Ref": [
+   "Estonian Reform Party",
+   "FFE200"
+  ],
   "SDE": [
    "Social Democratic Party",
    "E10600"
@@ -362,8 +370,16 @@
    "The Ecologists",
    "4BB166"
   ],
+  "LE+PCF+PS": [
+   "The Ecologists + French Communist Party + Socialist Party",
+   "E3265B"
+  ],
   "LFI": [
    "La France Insoumise",
+   "56277E"
+  ],
+  "LFI+LE": [
+   "La France Insoumise + The Ecologists",
    "56277E"
   ],
   "LR": [
@@ -373,6 +389,10 @@
   "PCF": [
    "French Communist Party",
    "E4002A"
+  ],
+  "PCF+PS": [
+   "French Communist Party + Socialist Party",
+   "E3265B"
   ],
   "PS": [
    "Socialist Party",
@@ -389,6 +409,10 @@
   "UDR": [
    "Union of the Right for the Republic",
    "213045"
+  ],
+  "UDR+RN": [
+   "Union of the Right for the Republic + National Rally",
+   "254671"
   ]
  },
  "GR": {
@@ -1058,6 +1082,10 @@
   ],
   "PS": [
    "Progressive Slovakia",
+   "00BDFF"
+  ],
+  "PS+Democrats": [
+   "Progressive Slovakia + Democrats",
    "00BDFF"
   ],
   "Republika": [

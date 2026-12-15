@@ -49,22 +49,23 @@ def elections(country_ids):
     """country_ids: country code → parliament ID of the feed."""
     places = " ".join(f"wd:{q}" for q in [GERMANY] + [COUNTRIES[c] for c in country_ids if c in COUNTRIES])
     rows = query(f"""
-SELECT DISTINCT ?e ?enLabel ?deLabel ?time ?country ?jur WHERE {{
+SELECT ?e ?eLabel ?time ?country ?jur WHERE {{
   VALUES ?country {{ {places} }}
   ?e wdt:P17 ?country ; wdt:P585 ?time ; wdt:P31 ?class .
-  FILTER(?time > NOW() && ?time < "2031-12-31T00:00:00Z"^^xsd:dateTime)
+  FILTER(?time > NOW() && ?time < "2030-12-31T00:00:00Z"^^xsd:dateTime)
   ?class wdt:P279* wd:Q40231 .
   OPTIONAL {{ ?e wdt:P1001 ?jur }}
-  OPTIONAL {{ ?e rdfs:label ?enLabel FILTER(LANG(?enLabel) = "en") }}
-  OPTIONAL {{ ?e rdfs:label ?deLabel FILTER(LANG(?deLabel) = "de") }}
+  SERVICE wikibase:label {{ bd:serviceParam wikibase:language "de,en". }}
 }}""")
     by_code = {COUNTRIES[c]: c for c in COUNTRIES}
     found = {}
     rows = [r for r in rows if r.get("time")]
     precisions = precisions_of({qid(r, "e") for r in rows})
+    english = english_labels({qid(r, "e") for r in rows})
     for row in rows:
         row["precision"] = {"value": precisions.get(qid(row, "e"), "9")}
-        en, de = row.get("enLabel", {}).get("value", ""), row.get("deLabel", {}).get("value", "")
+        de = row.get("eLabel", {}).get("value", "")
+        en = english.get(qid(row, "e"), de)
         country, jur = qid(row, "country"), qid(row, "jur")
         parliament = None
         if country == GERMANY:
@@ -98,6 +99,16 @@ def precisions_of(items):
         values = " ".join(f"wd:{q}" for q in items[start:start + 150])
         for row in query(f"SELECT ?e ?p WHERE {{ VALUES ?e {{ {values} }} ?e p:P585/psv:P585/wikibase:timePrecision ?p }}"):
             result[qid(row, "e")] = max(result.get(qid(row, "e"), "0"), row["p"]["value"], key=int)
+    return result
+
+
+def english_labels(items):
+    result = {}
+    items = sorted(items)
+    for start in range(0, len(items), 150):
+        values = " ".join(f"wd:{q}" for q in items[start:start + 150])
+        for row in query(f'SELECT ?e ?l WHERE {{ VALUES ?e {{ {values} }} ?e rdfs:label ?l FILTER(LANG(?l) = "en") }}'):
+            result[qid(row, "e")] = row["l"]["value"]
     return result
 
 

@@ -200,7 +200,7 @@ function normalized(shares) {
   return shares.filter(x => x.pct > 0).map(x => ({ id: x.id, pct: x.pct / total * 100 }))
     .sort((a, b) => ((a.id === P.others) - (b.id === P.others)) || b.pct - a.pct);
 }
-function trend(surveys, asOf, windowDays = 45, halfLife = 14) {
+function trend(surveys, asOf, windowDays = 45, halfLife = 14, weights = null) {
   const end = upperBound(surveys, asOf);
   if (!end) return [];
   const latest = new Map();
@@ -208,7 +208,7 @@ function trend(surveys, asOf, windowDays = 45, halfLife = 14) {
   if (!latest.size) return normalized(surveys[end - 1].results);
   const sums = new Map(); let total = 0;
   for (const s of latest.values()) {
-    const w = Math.pow(0.5, Math.max(0, asOf - s.t) / halfLife) * Math.sqrt(Math.max(s.n || 1000, 300) / 1000);
+    const w = Math.pow(0.5, Math.max(0, asOf - s.t) / halfLife) * Math.sqrt(Math.max(s.n || 1000, 300) / 1000) * (weights?.get(s.inst) ?? 1);
     total += w;
     for (const r of s.results) sums.set(r.id, (sums.get(r.id) || 0) + r.pct * w);
   }
@@ -419,7 +419,7 @@ function seatsCard(a) {
 // MARK: - Forecast (ElectionForecast.swift / ForecastCard.swift)
 
 /** Days before a German election from which the forecast shows. `?forecastDays=n` previews it earlier, like the app's debug flag. */
-const FORECAST_DAYS = Number(new URLSearchParams(location.search).get("forecastDays")) || 30;
+const FORECAST_DAYS = Number(new URLSearchParams(location.search).get("forecastDays")) || 60;
 function imminentElection(parl) {
   if (!(DE[parl]?.code || parl === BUNDESTAG)) return null;
   const e = D.elections.filter(x => x.parl === parl && x.precision === "day" && x.t >= today).sort((x, y) => x.t - y.t)[0];
@@ -436,15 +436,48 @@ function seededGenerator(seed = 2026n) {
     z = ((z ^ (z >> 27n)) * 0x94D049BB133111EBn) & M;
     return z ^ (z >> 31n);
   };
-  // Swift: Double.random(in: 0..<1) keeps the low 53 bits.
-  const uniform = () => Number(next() & ((1n << 53n) - 1n)) * 2 ** -53;
-  return { normal() { const u1 = Math.max(uniform(), Number.MIN_VALUE), u2 = uniform(); return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2); } };
+  const uniform = () => Number(next() >> 11n) * 2 ** -53;
+  return { uniform, normal() { const u1 = Math.max(uniform(), 5e-324), u2 = uniform(); return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2); } };
 }
 const forecastSigma = share => Math.min(2.6, 0.55 + 0.075 * share);
-function electionForecast(trendShares, seats, threshold, gov, simulations = 2000) {
+const horizonFactor = days => Math.sqrt(1 + Math.max(0, days) / 45);
+/** AccuracyAnalyzer: per institute, mean absolute error of its last survey ≤ 21 days before each official result. */
+function instituteAccuracy(windowDays = 21, minimumShare = 3) {
+  if (cache.has("accuracy")) return cache.get("accuracy");
+  const errors = new Map();
+  for (const r of D.results) {
+    const surveys = D.byParl.get(r.parl);
+    if (!surveys) continue;
+    const latest = new Map();
+    for (const s of surveys) if (s.t >= r.t - windowDays && s.t < r.t && !(latest.get(s.inst)?.t >= s.t)) latest.set(s.inst, s);
+    const relevant = r.shares.filter(x => x.id !== P.others && x.pct >= minimumShare);
+    for (const [inst, s] of latest) {
+      const polled = new Map();
+      for (const x of s.results) polled.set(canonical(x.id), (polled.get(canonical(x.id)) || 0) + x.pct);
+      const dev = relevant.filter(x => polled.has(canonical(x.id))).map(x => Math.abs(polled.get(canonical(x.id)) - x.pct));
+      if (dev.length < 3) continue;
+      if (!errors.has(inst)) errors.set(inst, []);
+      errors.get(inst).push(dev.reduce((a, b) => a + b, 0) / dev.length);
+    }
+  }
+  const out = [...errors].map(([inst, e]) => ({ inst, elections: e.length, mae: e.reduce((a, b) => a + b, 0) / e.length })).sort((a, b) => a.mae - b.mae);
+  cache.set("accuracy", out);
+  return out;
+}
+/** Trend weight per institute: median error / own error, limited to 0.67…1.5; only institutes with ≥ 2 measured elections. */
+function accuracyWeights(accuracy, minimumElections = 2) {
+  const measured = accuracy.filter(a => a.elections >= minimumElections && a.mae > 0);
+  if (!measured.length) return new Map();
+  const e = measured.map(a => a.mae).sort((x, y) => x - y), m = e.length;
+  const median = m % 2 ? e[(m - 1) / 2] : (e[m / 2 - 1] + e[m / 2]) / 2;
+  return new Map(measured.map(a => [a.inst, Math.min(1.5, Math.max(0.67, median / a.mae))]));
+}
+/** Errors are compositional: the sum of all errors is taken back from every party (incl. others) in proportion to its share. */
+function electionForecast(trendShares, seats, threshold, gov, days = 0, simulations = 2000) {
   const parties = trendShares.filter(s => s.id !== P.others && s.pct > 0);
   if (!parties.length || !seats) return null;
   const others = Math.max(0, 100 - parties.reduce((t, p) => t + p.pct, 0));
+  const horizon = horizonFactor(days);
   const g = seededGenerator();
   const samples = new Map(), seatSamples = new Map(), passes = new Map(), wins = new Map();
   let govWins = 0;
@@ -455,8 +488,9 @@ function electionForecast(trendShares, seats, threshold, gov, simulations = 2000
   }
   const govSet = gov ? new Set(gov.map(canonical)) : null;
   for (let n = 0; n < simulations; n++) {
-    let draw = parties.map(p => ({ id: p.id, pct: Math.max(0, p.pct + g.normal() * forecastSigma(p.pct)) }));
-    const total = draw.reduce((t, d) => t + d.pct, 0) + others;
+    const errs = parties.map(p => g.normal() * forecastSigma(p.pct) * horizon), sum = errs.reduce((t, e) => t + e, 0);
+    let draw = parties.map((p, i) => ({ id: p.id, pct: Math.max(0, p.pct + errs[i] - p.pct / 100 * sum) }));
+    const total = draw.reduce((t, d) => t + d.pct, 0) + Math.max(0, others - others / 100 * sum);
     draw = draw.map(d => ({ id: d.id, pct: d.pct / total * 100 }));
     const alloc = allocate(draw, seats, threshold), by = new Map(alloc.map(a => [a.id, a.seats]));
     const allocated = alloc.reduce((t, a) => t + a.seats, 0);
@@ -479,11 +513,15 @@ function electionForecast(trendShares, seats, threshold, gov, simulations = 2000
   chances = chances.filter(c => !likely.some(l => l.length < c.ids.length && l.every(id => c.ids.includes(id))));
   return { parties: forecasts, coalitions: chances.slice(0, 5), gov: govSet ? govWins / simulations : null, simulations, seats };
 }
-function forecastCard(a) {
-  const e = imminentElection(a.parl);
+function forecastCard(a, named = false) {
+  const e = a && imminentElection(a.parl);
   if (!e || a.stale) return "";
-  const key = "fc:" + a.parl;
-  const f = cache.get(key) ?? (cache.set(key, electionForecast(a.trend, a.rules.seats, a.rules.threshold, a.rules.gov)), cache.get(key));
+  const key = "fc:" + a.parl, days = e.t - today;
+  if (!cache.has(key)) {
+    const weighted = trend(a.surveys, today, 45, 14, accuracyWeights(instituteAccuracy()));
+    cache.set(key, electionForecast(weighted.length ? weighted : a.trend, a.rules.seats, a.rules.threshold, a.rules.gov, days));
+  }
+  const f = cache.get(key);
   if (!f) return "";
   const prob = v => (v >= 0.99 ? "> 99 %" : v <= 0.01 ? "< 1 %" : `${Math.round(v * 100)} %`);
   const max = Math.max(1, ...f.parties.map(p => p.high));
@@ -492,12 +530,12 @@ function forecastCard(a) {
       <div class="fc-track"><i style="left:${p.low / max * 100}%;width:${Math.max(1, (p.high - p.low) / max * 100)}%;background:${color(p.id)}"></i><b style="left:${p.share / max * 100}%;background:${color(p.id)}"></b></div>
       <div class="fc-foot tiny faint"><span>${p.threshold < 0.99 ? t("Einzug: {0}", prob(p.threshold)) : ""}</span><span class="num">${p.seatsLow === p.seatsHigh ? t("{0} Sitze", p.seatsMedian) : t("{0} Sitze ({1}–{2})", p.seatsMedian, p.seatsLow, p.seatsHigh)}</span></div></div>`).join("");
   const coal = f.coalitions.length ? `<div class="label" style="margin:14px 0 6px">${t("Wahrscheinliche Mehrheiten")}</div>${f.coalitions.map(c => `<div class="fc-coal"><span>${c.ids.map(id => `<i class="dot" style="background:${color(id)}"></i>`).join("")}</span><span class="grow">${c.ids.map(id => esc(shortName(id))).join(" + ")}</span><b class="num">${prob(c.p)}</b></div>`).join("")}` : "";
-  return `<section class="card glass" data-grow="list">${cardTitle("target", t("Prognose zur Wahl"))}
-    <p class="small muted" style="margin:0 0 12px"><b>${t("Wahl am {0}", fmtDate(e.t, { day: "numeric", month: "long", year: "numeric" }))} · ${t("in {0} Tagen", e.t - today)}</b></p>
+  return `<section class="card glass" data-grow="list">${cardTitle("target", t("Prognose zur Wahl"), named ? esc(parliamentName(a.parl)) : "")}
+    <p class="small muted" style="margin:0 0 12px"><b>${t("Wahl am {0}", fmtDate(e.t, { day: "numeric", month: "long", year: "numeric" }))} · ${t("in {0} Tagen", days)}</b></p>
     <div class="fc">${rows}</div>
     ${f.gov != null ? `<div class="status na" style="margin-top:14px"><span class="ico">⌂</span><span><b>${t("Mehrheit der bisherigen Regierung: {0}", prob(f.gov))}</b></span></div>` : ""}
     ${coal}
-    <p class="tiny faint" style="margin:12px 0 0">${t("Methode: gewichteter Wahltrend als Mittelwert, Spannen aus dem typischen Fehler der letzten Umfragen bei deutschen Wahlen (90 %-Intervall), {0} Simulationen mit Sperrklausel und Sainte-Laguë. Keine eigenen Annahmen über Wahlkampf oder Stimmungen – eine Prognose ist kein Ergebnis.", f.simulations.toLocaleString(LOCALE))}</p></section>`;
+    <p class="tiny faint" style="margin:12px 0 0">${t("Methode: Wahltrend mit Instituten gewichtet nach ihrer Treffsicherheit bei früheren Wahlen, Spannen aus dem typischen Fehler der letzten Umfragen (90 %-Intervall), breiter je weiter die Wahl entfernt ist. Fehler hängen zusammen: Was eine Partei gewinnt, verlieren andere. {0} Simulationen mit Sperrklausel und Sainte-Laguë. Keine eigenen Annahmen über Wahlkampf oder Stimmungen – eine Prognose ist kein Ergebnis.", f.simulations.toLocaleString(LOCALE))}</p></section>`;
 }
 
 function coalitionsCard(a, limit = 8) {
@@ -513,7 +551,7 @@ function coalitionsCard(a, limit = 8) {
     <p class="tiny faint" style="margin:10px 0 0">${t("Bis zu vier Parteien, die eine Mehrheit der Sitze erreichen; zuerst Bündnisse ohne überzählige Partner.")}</p></section>`;
 }
 
-function lineChart(points, ids, { height = 240, id = "lc" } = {}) {
+function lineChart(points, ids, { height = 240, id = "lc", markers = [] } = {}) {
   if (points.length < 2) return `<p class="muted small">${t("Zu wenige Umfragen für einen Verlauf.")}</p>`;
   const W = chartWidth(), H = height, L = 28, Rm = 8, T = 10, B = 24;
   const t0 = points[0].t, t1 = points[points.length - 1].t;
@@ -537,6 +575,7 @@ function lineChart(points, ids, { height = 240, id = "lc" } = {}) {
     const label = span > 500 ? fmtDate(t, { year: "numeric" }) : fmtDate(t, { month: "short" });
     grid += `<text x="${x(t)}" y="${H - 6}" text-anchor="middle">${label}</text>`;
   }
+  for (const m of markers) if (m.t > t0 && m.t <= t1) grid += `<line class="event-line" x1="${x(m.t)}" x2="${x(m.t)}" y1="${T}" y2="${H - B}"><title>${esc(m.label)}</title></line><text class="event-label" x="${x(m.t) + 3}" y="${T + 9}">${esc(m.short)}</text>`;
   const lines = ids.map(pid => {
     let d = "", pen = false;
     for (const p of points) { const v = val(p, pid); if (v == null) { pen = false; continue; } d += `${pen ? "L" : "M"}${x(p.t).toFixed(1)},${y(v).toFixed(1)}`; pen = true; }
@@ -643,13 +682,19 @@ function bindCharts() {
   });
 }
 
+/** Official elections of this parliament, and Bundestag elections on every German chart. No hand-picked events. */
+function eventMarkers(parl) {
+  const seen = new Set();
+  return D.results.filter(r => r.parl === parl || (isGerman(parl) && r.parl === BUNDESTAG)).filter(r => !seen.has(r.t) && seen.add(r.t))
+    .map(r => ({ t: r.t, short: t("Wahl"), label: `${r.parl === BUNDESTAG ? t("Bundestagswahl") : t("Wahl")} ${fmtDate(r.t)}` }));
+}
 function historyCard(a, range = "1J") {
   const days = { "3M": 92, "1J": 365, "Alle": 9999 }[range];
   const pts = a.history.filter(p => p.t >= today - days);
   const ids = a.trend.filter(s => s.id !== P.others).slice(0, 8).map(s => s.id);
   return `<section class="card glass span-2" id="history">${cardTitle("line", t("Verlauf"))}
     <div class="seg" role="group" aria-label="${t("Zeitraum")}" style="margin-bottom:14px">${["3M", "1J", "Alle"].map(r => `<button type="button" data-range="${r}" aria-pressed="${r === range}">${t(r === "Alle" ? "3 Jahre" : r === "1J" ? "1 Jahr" : "3 Monate")}</button>`).join("")}</div>
-    ${lineChart(pts, ids, { id: "hist-" + a.parl })}${legend(a.trend, 8)}</section>`;
+    ${lineChart(pts, ids, { id: "hist-" + a.parl, markers: eventMarkers(a.parl) })}${legend(a.trend, 8)}</section>`;
 }
 
 function surveyCard(s) {
@@ -745,12 +790,13 @@ PAGES.inland = () => {
   }).join("");
   const next = upcoming(p => p < 1000);
   return pageHead(t("Inland"), t("Bundestag, alle 16 Landtage und das Europaparlament")) +
-    (next.length ? `<div class="label" style="margin:0 4px 4px">${t("Nächste Wahlen")}</div>${electionChips(next)}` : "") +
+    (next.length ? `<div class="label" style="margin:0 4px 4px">${t("Nächste Wahlen")} · <a href="#/kalender">${t("Wahlkalender")}</a></div>${electionChips(next)}` : "") +
     `<div class="grid">
       ${bund ? trendCard(bund, { title: t("Wahltrend Bundestag"), open: false }) : ""}
       ${bund ? forecastCard(bund) + legislationCard(BUNDESTAG, t("Gesetzgebung im Bundestag")) + seatsCard(bund) + historyCard(bund, historyRange[BUNDESTAG] || "1J") + coalitionsCard(bund) + moversCard(bund) + bundExtras.resultCard : ""}
       <section class="card glass" data-grow="map">${cardTitle("map", t("Deutschlandkarte"), t("führende Partei"))}${map}</section>
       <section class="card glass" data-grow="list">${cardTitle("list", t("Alle Bundesländer"))}<div class="rows split">${rows}</div></section>
+      ${sachsenAnhaltTeaser()}
       ${eu && !eu.stale ? trendCard(eu, { title: t("Europawahl-Trend Deutschland") }) : ""}
       ${bundExtras.table}
     </div>` + footNote();
@@ -807,6 +853,7 @@ function parliamentPage(id) {
     : `<a class="back" href="#/${toHome || isGerman(id) && id !== BUNDESTAG ? "inland" : "ausland"}">‹ ${t(toHome ? "Inland" : isGerman(id) && id !== BUNDESTAG ? "Bundestag" : "Ausland")}</a>`;
   const { resultCard, table } = parliamentExtras(id, a);
   return back + pageHead(esc(parliamentName(id)), sub) + `<div class="grid">
+    ${id === SACHSEN_ANHALT ? sachsenAnhaltTeaser() : ""}
     ${trendCard(a, { title: t("Wahltrend"), open: false })}
     ${forecastCard(a)}
     ${legislationCard(id)}
@@ -834,7 +881,7 @@ PAGES.ausland = () => {
   }).join("");
   const next = upcoming(p => p >= 1000);
   return pageHead(t("Ausland"), t("Wahltrends aus {0} Ländern Europas", ids.length)) +
-    (next.length ? `<div class="label" style="margin:0 4px 4px">${t("Nächste Wahlen")}</div>${electionChips(next)}` : "") +
+    (next.length ? `<div class="label" style="margin:0 4px 4px">${t("Nächste Wahlen")} · <a href="#/kalender">${t("Wahlkalender")}</a></div>${electionChips(next)}` : "") +
     `<div class="grid">
       <section class="card glass span-2">${cardTitle("globe", t("Europa auf einen Blick"), t("führende Partei im Trend"))}${map}</section>
       ${cards}
@@ -852,7 +899,7 @@ function euCard() {
   let k = 0, i = 0;
   const html = hemicycle(fake, total, t("Abgeordnete")).replace(/fill="[^"]*"/g, () => { while (k >= fake[i].seats) { k = 0; i++; } k++; return `fill="${hex[i]}"`; });
   return `<section class="card glass" data-grow="list">${cardTitle("ballot", t("Europaparlament"), t("Europawahl 2024"))}${html}
-    <div class="rows split">${groups.map(x => `<div class="row"><i class="dot" style="background:#${x.meta[2].toString(16).padStart(6, "0")}"></i><span class="grow">${esc(t(x.meta[1]))}</span><b class="num">${x.n}</b></div>`).join("")}</div>
+    <div class="rows split">${groups.map(x => `<a class="row" href="#/eu/${x.g}"><i class="dot" style="background:#${x.meta[2].toString(16).padStart(6, "0")}"></i><span class="grow">${esc(t(x.meta[1]))}</span><b class="num">${x.n}</b><span class="chev">›</span></a>`).join("")}</div>
     <p class="tiny faint" style="margin:10px 0 0">${t("Konstituierende Sitzung 2024. Quelle: Europäisches Parlament.")}</p></section>`;
 }
 
@@ -862,11 +909,7 @@ PAGES.analysen = () => {
   if (!options.includes(insightParl)) insightParl = options[0];
   const a = analytics(insightParl);
   const select = `<select class="pick" id="parlPick" aria-label="${t("Parlament")}">${options.map(id => `<option value="${id}" ${id === insightParl ? "selected" : ""}>${esc(parliamentName(id))}</option>`).join("")}</select>`;
-  const mom = a.momentum.slice(0, 10), mmax = Math.max(2, ...mom.map(m => Math.abs(m.d90)));
-  const momentum = `<section class="card glass">${cardTitle("bolt", t("Momentum"), t("90 Tage"))}
-    ${mom.map(m => `<a class="div-row" href="${partyLink(m.id)}" style="color:inherit;text-decoration:none"><span class="ellip">${esc(shortName(m.id))}</span>
-      <span class="div-track"><i style="background:${color(m.id)};${m.d90 >= 0 ? `left:50%;width:${m.d90 / mmax * 50}%` : `right:50%;width:${-m.d90 / mmax * 50}%`}"></i></span><span class="v">${m.d90 > 0 ? "+" : m.d90 < 0 ? "−" : "±"}${pct(Math.abs(m.d90))}</span></a>`).join("")}
-    <p class="tiny faint" style="margin:10px 0 0">${t("Veränderung im Wahltrend über 90 Tage, in Prozentpunkten.")}</p></section>`;
+  const momentum = momentumCard(a);
   const stats = instituteStats(insightParl);
   if (!stats.some(s => s.inst === insightInst)) insightInst = stats[0]?.inst ?? null;
   const st = stats.find(s => s.inst === insightInst);
@@ -887,9 +930,303 @@ PAGES.analysen = () => {
   const winners = `<section class="card glass">${cardTitle("trend", t("Gewinner und Verlierer"), t("30 Tage, alle Parlamente"))}
     <div class="rows">${moves.slice(0, 8).map(m => `<a class="row" href="#/p/${m.parl}"><span class="pill" style="background:${color(m.id)};color:${textOn(m.id)}">${esc(shortName(m.id))}</span>
       <span class="grow ellip">${esc(parliamentName(m.parl))}</span>${delta(m.d30)}</a>`).join("") || `<p class="muted small">${t("Keine Veränderungen über 0,5 Punkte.")}</p>`}</div></section>`;
-  return pageHead(t("Analysen"), t("Momentum, Hauseffekte der Institute und die größten Bewegungen"), select) +
-    `<div class="grid">${momentum}${house}${winners}${consensus}${historyCard(a, historyRange[insightParl] || "1J")}</div>` + footNote();
+  return pageHead(t("Analysen"), t("Prognosen, Momentum, Institute, Wählerwanderung und Vergleiche"), select) +
+    `<div class="grid">${forecastsSection()}${momentum}${flowCard(a)}${house}${accuracyCard()}${spreadCard(a)}${consensus}${volumeCard(a)}${winners}${governmentBonusCard()}${bundLaenderCard()}${europeCompareCard()}${historyCard(a, historyRange[insightParl] || "1J")}</div>` + footNote();
 };
+
+// MARK: - Analysen (rules agreed with the app; Votum/docs/analysen-methode.md)
+
+/** Forecast cards for every German election within FORECAST_DAYS, by date; otherwise a note when the next one starts. */
+function forecastsSection() {
+  const list = [BUNDESTAG, ...STATE_IDS].map(id => ({ id, e: imminentElection(id) })).filter(x => x.e).sort((x, y) => x.e.t - y.e.t);
+  if (list.length) return list.map(x => forecastCard(analytics(x.id), true)).join("");
+  const next = D.elections.filter(e => (e.parl === BUNDESTAG || DE[e.parl]?.code) && e.precision === "day" && e.t >= today).sort((x, y) => x.t - y.t)[0];
+  if (!next) return "";
+  return `<section class="card glass">${cardTitle("target", t("Prognose zur Wahl"))}
+    <p class="small" style="margin:0">${t("Die Prognose erscheint {0} Tage vor einer Wahl in Deutschland.", FORECAST_DAYS)}</p>
+    <a class="row" href="#/p/${next.parl}" style="margin-top:10px"><span class="grow"><b>${esc(parliamentName(next.parl))}</b><br><small class="muted">${t("Wahl am {0}", fmtDate(next.t, { day: "numeric", month: "long", year: "numeric" }))}</small></span>
+      <span class="small muted">${t("ab {0}", fmtDate(next.t - FORECAST_DAYS))}</span><span class="chev">›</span></a></section>`;
+}
+
+/** Share of one party in a list of shares, CDU and CSU counted as Union. */
+const shareOf = (shares, id) => shares.filter(s => canonical(s.id) === canonical(id)).reduce((t, s) => t + s.pct, 0);
+const signed = (v, d = 1) => { const r = Math.round(v * 10 ** d) / 10 ** d; return `${r > 0 ? "+" : r < 0 ? "−" : "±"}${pct(Math.abs(r), d)}`; };
+
+/** Momentum over 28 days with a z-test against the usual scatter of single polls around the trend. */
+function momentumSignificance(a, days = 28) {
+  const key = "momz:" + a.parl;
+  if (cache.has(key)) return cache.get(key);
+  const s = a.surveys, then = today - days, before = trend(s, then);
+  const k = at => new Set(s.filter(x => x.t <= at && x.t >= at - 45).map(x => x.inst)).size;
+  const kNow = k(today), kThen = k(then);
+  const refs = new Map(), sq = new Map();
+  for (const x of s) {
+    if (x.t <= today - 365 || x.t > today) continue;
+    const ref = refs.get(x.t) ?? (refs.set(x.t, trend(s, x.t)), refs.get(x.t));
+    for (const r of x.results) {
+      const m = ref.find(y => y.id === r.id);
+      if (!m) continue;
+      const q = sq.get(r.id) || [0, 0];
+      q[0] += (r.pct - m.pct) ** 2; q[1]++; sq.set(r.id, q);
+    }
+  }
+  const out = a.trend.filter(x => x.id !== P.others).map(x => {
+    const old = before.find(y => y.id === x.id);
+    if (!old || !kNow || !kThen) return null;
+    const q = sq.get(x.id), sigma = Math.max(0.5, q ? Math.sqrt(q[0] / q[1]) : 0.5);
+    const d = x.pct - old.pct, se = sigma * Math.sqrt(1 / kNow + 1 / kThen);
+    return { id: x.id, d, z: d / se, sigma };
+  }).filter(Boolean).sort((x, y) => Math.abs(y.d) - Math.abs(x.d));
+  cache.set(key, out);
+  return out;
+}
+function momentumCard(a) {
+  const list = momentumSignificance(a).slice(0, 10), max = Math.max(1.5, ...list.map(m => Math.abs(m.d)));
+  return `<section class="card glass">${cardTitle("bolt", t("Momentum"), t("4 Wochen"))}
+    ${list.map(m => { const sig = Math.abs(m.z) >= 1.96;
+      return `<a class="div-row" href="${partyLink(m.id)}" style="color:inherit;text-decoration:none"><span class="ellip">${esc(shortName(m.id))}</span>
+      <span class="div-track"><i style="background:${color(m.id)};opacity:${sig ? 1 : .35};${m.d >= 0 ? `left:50%;width:${m.d / max * 50}%` : `right:50%;width:${-m.d / max * 50}%`}"></i></span>
+      <span class="v">${signed(m.d)}<small class="sig ${sig ? (m.d > 0 ? "up" : "down") : ""}">${sig ? t("deutlich") : t("Rauschen")}</small></span></a>`; }).join("") || `<p class="muted small">${t("Zu wenige Umfragen für einen Verlauf.")}</p>`}
+    <p class="tiny faint" style="margin:10px 0 0">${t("Veränderung im Wahltrend über 28 Tage. „Deutlich“ heißt: größer als das 1,96-Fache des Standardfehlers aus der üblichen Streuung einzelner Umfragen um den Trend (letzte 12 Monate) und der Zahl der Institute.")}</p></section>`;
+}
+
+/** Arithmetic net shifts: every loss is split among the gainers in proportion to their gains. Not a voter survey. */
+function netFlows(a, days = 90) {
+  const before = trend(a.surveys, today - days), ids = new Set([...a.trend, ...before].map(s => s.id));
+  const d = [...ids].map(id => ({ id, d: (a.trend.find(s => s.id === id)?.pct || 0) - (before.find(s => s.id === id)?.pct || 0) }));
+  const gain = d.reduce((t, x) => t + Math.max(0, x.d), 0), flows = [];
+  if (!gain) return [];
+  for (const l of d) if (l.d < 0) for (const g of d) if (g.d > 0) flows.push({ from: l.id, to: g.id, v: -l.d * g.d / gain });
+  return flows.filter(f => f.v >= 0.1).sort((x, y) => y.v - x.v).slice(0, 8);
+}
+function flowCard(a) {
+  const flows = netFlows(a);
+  if (!flows.length) return `<section class="card glass">${cardTitle("people", t("Wählerwanderung"), t("90 Tage"))}<p class="muted small">${t("Keine Verschiebungen über 0,1 Punkte.")}</p></section>`;
+  const W = 320, gap = 8, scaleH = 150, total = flows.reduce((t, f) => t + f.v, 0), k = scaleH / total;
+  const side = key => { const m = new Map(); for (const f of flows) m.set(f[key], (m.get(f[key]) || 0) + f.v); return [...m].sort((x, y) => y[1] - x[1]); };
+  const left = side("from"), right = side("to");
+  const H = scaleH + gap * (Math.max(left.length, right.length) - 1) + 4;
+  const place = list => { let y = 2; const pos = new Map(); for (const [id, v] of list) { pos.set(id, { y, h: v * k, used: 0 }); y += v * k + gap; } return pos; };
+  const L = place(left), R = place(right), x0 = 74, x1 = W - 74;
+  let bands = "";
+  for (const f of flows) {
+    const a0 = L.get(f.from), b0 = R.get(f.to), h = f.v * k, ya = a0.y + a0.used, yb = b0.y + b0.used;
+    a0.used += h; b0.used += h;
+    const mx = (x0 + x1) / 2;
+    bands += `<path d="M${x0},${ya}C${mx},${ya} ${mx},${yb} ${x1},${yb}L${x1},${yb + h}C${mx},${yb + h} ${mx},${ya + h} ${x0},${ya + h}Z" fill="${color(f.from)}" opacity=".38"><title>${esc(shortName(f.from))} → ${esc(shortName(f.to))}: ${pct(f.v)}</title></path>`;
+  }
+  const nodes = (pos, x, anchor) => [...pos].map(([id, p]) => `<rect x="${anchor === "end" ? x - 6 : x}" y="${p.y}" width="6" height="${Math.max(1.5, p.h)}" rx="2" fill="${color(id)}"/>
+    <text x="${anchor === "end" ? x - 10 : x + 10}" y="${p.y + p.h / 2 + 4}" text-anchor="${anchor}" class="flow-label">${esc(shortName(id))}</text>`).join("");
+  return `<section class="card glass">${cardTitle("people", t("Wählerwanderung"), t("90 Tage"))}
+    <svg class="sankey" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t("Wählerwanderung")}">${bands}${nodes(L, x0, "end")}${nodes(R, x1, "start")}</svg>
+    <div class="rows" style="margin-top:8px">${flows.slice(0, 5).map(f => `<div class="row small"><span class="grow"><i class="dot" style="background:${color(f.from)}"></i> ${esc(shortName(f.from))} → <i class="dot" style="background:${color(f.to)}"></i> ${esc(shortName(f.to))}</span><b class="num">${pct(f.v)}</b></div>`).join("")}</div>
+    <p class="tiny faint" style="margin:10px 0 0">${t("Rechnerische Netto-Verschiebung im Wahltrend in Prozentpunkten: Verluste werden anteilig auf die Gewinner verteilt. Keine Wählerbefragung.")}</p></section>`;
+}
+
+function accuracyCard() {
+  const list = instituteAccuracy(), weights = accuracyWeights(list);
+  if (!list.length) return "";
+  return `<section class="card glass" data-grow="list">${cardTitle("target", t("Trefferquote der Institute"))}<div class="rows split">
+    ${list.slice(0, 12).map(x => `<div class="row"><span class="grow ellip"><b>${esc(D.institutes[x.inst] || "?")}</b><br><small class="muted">${t("Ø {0} Punkte daneben", pct(x.mae))} · ${x.elections === 1 ? t("1 Wahl") : t("{0} Wahlen", x.elections)}</small></span>
+      ${weights.has(x.inst) ? `<span class="num small muted" title="${t("Gewicht in der Prognose")}">×${pct(weights.get(x.inst), 2)}</span>` : ""}</div>`).join("")}</div>
+    <p class="tiny faint" style="margin:10px 0 0">${t("Letzte Umfrage jedes Instituts in den 21 Tagen vor einer Wahl, verglichen mit dem amtlichen Ergebnis (Parteien ab 3 %). ×: Gewicht in der Prognose, ab zwei gemessenen Wahlen.")}</p></section>`;
+}
+
+/** Spread of the institutes: latest poll per institute in 45 days, parties ≥ 3 %, at least 3 institutes. */
+function spreadCard(a) {
+  const latest = new Map();
+  for (let i = a.surveys.length - 1; i >= 0 && a.surveys[i].t >= today - 45; i--) if (a.surveys[i].t <= today && !latest.has(a.surveys[i].inst)) latest.set(a.surveys[i].inst, a.surveys[i]);
+  if (latest.size < 3) return "";
+  const rows = a.trend.filter(s => s.id !== P.others && s.pct >= 3).map(s => {
+    const v = [...latest.values()].map(x => shareOf(x.results, s.id)).filter(x => x > 0);
+    if (v.length < 3) return null;
+    const m = v.reduce((t, x) => t + x, 0) / v.length;
+    return { id: s.id, min: Math.min(...v), max: Math.max(...v), sd: Math.sqrt(v.reduce((t, x) => t + (x - m) ** 2, 0) / v.length) };
+  }).filter(Boolean);
+  if (!rows.length) return "";
+  const top = Math.max(...rows.map(r => r.max)) + 2, mean = rows.reduce((t, r) => t + r.sd, 0) / rows.length;
+  return `<section class="card glass">${cardTitle("chart", t("Streuung der Institute"), t("Ø {0} Punkte", pct(mean)))}
+    ${rows.map(r => `<div class="spread-row"><span class="ellip">${esc(shortName(r.id))}</span><span class="spread-track"><i style="left:${r.min / top * 100}%;width:${Math.max(1, (r.max - r.min) / top * 100)}%;background:${color(r.id)}"></i></span><span class="num small">${pct(r.min, 0)}–${pct(r.max, 0)}<small class="faint"> σ ${pct(r.sd)}</small></span></div>`).join("")}
+    <p class="tiny faint" style="margin:10px 0 0">${t("Neueste Umfrage von {0} Instituten aus den letzten 45 Tagen: Spanne von niedrigstem bis höchstem Wert und Standardabweichung je Partei.", latest.size)}</p></section>`;
+}
+
+function volumeCard(a) {
+  const now = new Date(today * DAY), months = [];
+  for (let i = 11; i >= 0; i--) { const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1)); months.push({ y: d.getUTCFullYear(), m: d.getUTCMonth(), n: 0 }); }
+  const year = a.surveys.filter(s => s.t > today - 365 && s.t <= today), per = new Map();
+  for (const s of a.surveys) { const d = new Date(s.t * DAY), m = months.find(x => x.y === d.getUTCFullYear() && x.m === d.getUTCMonth()); if (m) m.n++; }
+  for (const s of year) per.set(s.inst, (per.get(s.inst) || 0) + 1);
+  const max = Math.max(1, ...months.map(m => m.n)), insts = [...per].sort((x, y) => y[1] - x[1]).slice(0, 6);
+  return `<section class="card glass">${cardTitle("calendar", t("Umfragevolumen"), t("{0} in 12 Monaten", year.length))}
+    <div class="mini-bars">${months.map(m => `<div title="${m.n}"><span class="num tiny faint">${m.n || ""}</span><i style="height:${m.n / max * 100}%"></i><small>${new Date(Date.UTC(m.y, m.m, 1)).toLocaleDateString(LOCALE, { month: "narrow", timeZone: "UTC" })}</small></div>`).join("")}</div>
+    <div class="rows split" style="margin-top:12px">${insts.map(([inst, n]) => `<div class="row small"><span class="grow ellip">${esc(D.institutes[inst] || "?")}</span><b class="num">${n}</b></div>`).join("")}</div></section>`;
+}
+
+/** Vote share of the governing parties now versus at the last election, for every German parliament with a known result. */
+function governmentBonusCard() {
+  const rows = [BUNDESTAG, ...STATE_IDS].map(id => {
+    const a = analytics(id), gov = rulesFor(id).gov, r = D.results.filter(x => x.parl === id).sort((x, y) => y.t - x.t)[0];
+    if (!a || a.stale || !gov?.length || !r) return null;
+    const ids = [...new Set(gov.map(canonical))];
+    const then = ids.reduce((t, g) => t + shareOf(r.shares, g), 0), now = ids.reduce((t, g) => t + shareOf(a.trend, g), 0);
+    return { id, ids, then, now, d: now - then, days: today - r.t };
+  }).filter(Boolean).sort((x, y) => y.d - x.d);
+  if (!rows.length) return "";
+  const max = Math.max(2, ...rows.map(r => Math.abs(r.d)));
+  return `<section class="card glass" data-grow="list">${cardTitle("ballot", t("Regierungsbonus"), t("seit der letzten Wahl"))}
+    ${rows.map(r => `<a class="div-row gov-row" href="#/p/${r.id}" style="color:inherit;text-decoration:none"><span class="ellip">${r.ids.map(id => `<i class="dot" style="background:${color(id)}"></i>`).join("")} ${esc(r.id === BUNDESTAG ? t("Bund") : DE[r.id].code)}</span>
+      <span class="div-track"><i style="background:${r.d >= 0 ? "var(--up)" : "var(--down)"};${r.d >= 0 ? `left:50%;width:${r.d / max * 50}%` : `right:50%;width:${-r.d / max * 50}%`}"></i></span>
+      <span class="v" title="${pct(r.then)} → ${pct(r.now)} · ${t("{0} Tage seit der Wahl", r.days)}">${signed(r.d)}</span></a>`).join("")}
+    <p class="tiny faint" style="margin:10px 0 0">${t("Summe der Regierungsparteien im Wahltrend minus ihr gemeinsames Ergebnis bei der letzten Wahl, in Prozentpunkten.")}</p></section>`;
+}
+
+let bvlParty = P.afd;
+/** Party strength in each Land relative to the Bundestag trend. */
+function bundLaenderCard() {
+  const bund = analytics(BUNDESTAG);
+  if (!bund || !D.maps?.germany) return "";
+  const parties = bund.trend.filter(s => s.id !== P.others && s.pct >= 3).map(s => s.id);
+  if (!parties.some(id => canonical(id) === canonical(bvlParty))) bvlParty = parties[0];
+  const base = shareOf(bund.trend, bvlParty), diff = {};
+  for (const id of STATE_IDS) { const a = analytics(id); if (a && !a.stale) { const v = shareOf(a.trend, bvlParty); if (v > 0) diff[DE[id].code] = { id, v, d: v - base }; } }
+  const max = Math.max(2, ...Object.values(diff).map(x => Math.abs(x.d)));
+  const fill = code => { const x = diff[code]; if (!x) return null; const w = Math.round(15 + 75 * Math.abs(x.d) / max); return `color-mix(in srgb, ${x.d >= 0 ? color(bvlParty) : "var(--text-3)"} ${w}%, transparent)`; };
+  const map = mapSVG("germany", fill, code => (diff[code] ? `#/p/${diff[code].id}` : null), code => { const x = diff[code]; return x ? `${DE[x.id].name}: ${pct(x.v)} % (${signed(x.d)})` : code; });
+  const list = Object.values(diff).sort((x, y) => y.d - x.d);
+  const select = `<select class="pick" id="bvlPick" aria-label="${t("Partei")}">${parties.map(id => `<option value="${id}" ${id === bvlParty ? "selected" : ""}>${esc(shortName(id))}</option>`).join("")}</select>`;
+  return `<section class="card glass" data-grow="map">${cardTitle("map", t("Bund und Länder"))}
+    <div style="margin-bottom:10px">${select} <span class="small muted">${t("Bund: {0} %", pct(base))}</span></div>${map}
+    <div class="rows split" style="margin-top:10px">${list.map(x => `<a class="row small" href="#/p/${x.id}"><span class="grow ellip">${DE[x.id].name}</span><span class="num muted">${pct(x.v)} %</span><b class="num">${signed(x.d)}</b></a>`).join("")}</div>
+    <p class="tiny faint" style="margin:10px 0 0">${t("Wahltrend der Partei im Land minus Wahltrend im Bund, in Prozentpunkten. Kräftige Farbe: stärker als im Bund, grau: schwächer.")}</p></section>`;
+}
+
+// EU groups of German parties (EUGroup.group(for:) in the app).
+function euGroupOf(id) {
+  switch (canonical(id)) {
+    case P.union: return "EPP"; case P.spd: return "SD"; case P.greens: case P.volt: return "GREENSEFA";
+    case P.fdp: case P.fw: return "Renew"; case P.afd: return "ESN"; case P.left: return "Theleft"; default: return "NI";
+  }
+}
+const EU_ORDER = ["Theleft", "SD", "GREENSEFA", "Renew", "EPP", "ECR", "PfE", "ESN", "NI"];
+const euHex = g => "#" + (EU_GROUPS[g] || EU_GROUPS.NI)[2].toString(16).padStart(6, "0");
+/** Matching keys for a party: short and long name, and the parts of the short name (split at / ( ) + - – and spaces),
+    without accents, case or punctuation; parts need two characters. */
+function partyAliases(short = "", name = "") {
+  const norm = x => (x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const keys = new Set([norm(short), norm(name)]);
+  for (const part of (short || "").split(/[\/()+\-–\s]+/)) { const k = norm(part); if (k.length >= 2) keys.add(k); }
+  keys.delete("");
+  return keys;
+}
+/** EP group strength across the EU: national trends mapped to groups, weighted by each country's EP seats. */
+function europeGroups() {
+  if (cache.has("eugroups")) return cache.get("eugroups");
+  if (!D.eu) return null;
+  const countries = [];
+  for (const [cc, c] of Object.entries(D.eu.countries)) {
+    const id = cc === "DE" ? BUNDESTAG : Number(Object.keys(D.countries).find(k => D.countries[k].Code === cc));
+    const a = id != null && !Number.isNaN(id) ? analytics(id) : null;
+    if (!a || a.stale) continue;
+    const byAlias = new Map();
+    for (const p of [...c.parties].filter(p => p.g).sort((x, y) => (y.s || 0) - (x.s || 0))) for (const k of partyAliases(p.a, p.n)) if (!byAlias.has(k)) byAlias.set(k, p.g);
+    const group = pid => { for (const k of partyAliases(D.parties[pid]?.short, D.parties[pid]?.name)) if (byAlias.has(k)) return byAlias.get(k); return "NI"; };
+    countries.push({ cc, a, seats: c.parties.reduce((t, p) => t + (p.s || 0), 0), group: cc === "DE" ? euGroupOf : group });
+  }
+  const at = when => {
+    const sums = Object.fromEntries(EU_ORDER.map(g => [g, 0]));
+    let seats = 0;
+    for (const c of countries) {
+      const tr = when === today ? c.a.trend : trend(c.a.surveys, when);
+      if (!tr.length) continue;
+      seats += c.seats;
+      for (const s of tr) { const g = s.id === P.others ? "NI" : c.group(s.id); sums[g] += c.seats * s.pct / 100; }
+    }
+    return seats ? EU_ORDER.map(g => ({ id: g, pct: sums[g] / seats * 100 })) : [];
+  };
+  const now = new Date(today * DAY), points = [];
+  for (let i = 24; i >= 0; i--) { const t = Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1) / DAY; const s = at(t); if (s.length) points.push({ t, shares: s }); }
+  points.push({ t: today, shares: at(today) });
+  const out = { points, countries: countries.length };
+  cache.set("eugroups", out);
+  return out;
+}
+function europeCompareCard() {
+  const e = europeGroups();
+  if (!e || e.points.length < 2) return "";
+  const nowShares = e.points[e.points.length - 1].shares, total = Object.values(D.eu.eu).reduce((t, n) => t + n, 0);
+  // lineChart colours by party id: register the groups under temporary negative ids.
+  const fid = g => -100 - EU_ORDER.indexOf(g);
+  for (const g of EU_ORDER) D.colors[fid(g)] = (EU_GROUPS[g] || EU_GROUPS.NI)[2];
+  const pts = e.points.map(p => ({ t: p.t, shares: p.shares.map(s => ({ id: fid(s.id), pct: s.pct })) }));
+  return `<section class="card glass span-2">${cardTitle("globe", t("Europa-Vergleich"), t("{0} Länder, gewichtet nach EP-Sitzen", e.countries))}
+    ${lineChart(pts, EU_ORDER.map(fid), { id: "eu-groups", height: 220 })}
+    <div class="rows split" style="margin-top:10px">${EU_ORDER.map(g => { const v = nowShares.find(s => s.id === g)?.pct || 0, seat = (D.eu.eu[g] || 0) / total * 100;
+      return `<a class="row small" href="#/eu/${g}"><i class="dot" style="background:${euHex(g)}"></i><span class="grow ellip">${esc(t(EU_GROUPS[g][0]))}</span><b class="num">${pct(v)} %</b><span class="num faint">${signed(v - seat)}</span><span class="chev">›</span></a>`; }).join("")}</div>
+    <p class="tiny faint" style="margin:10px 0 0">${t("Nationale Wahltrends, Parteien ihrer Fraktion im Europaparlament zugeordnet (Stand 2024), je Land gewichtet mit seinen Sitzen. Monatswerte am Monatsersten. Rechts: Abstand zum Sitzanteil 2024. Nicht zugeordnete Parteien zählen zu Fraktionslose & Sonstige.")}</p></section>`;
+}
+
+// MARK: - EU groups, election calendar
+
+function euGroupPage(code) {
+  const meta = EU_GROUPS[code];
+  if (!meta || !D.eu) return pageHead(t("Europaparlament")) + `<p class="empty">${t("Unbekannte Fraktion.")}</p>`;
+  const seatsIn = p => (p.g === code ? p.s || 0 : 0);
+  const name = cc => { try { return new Intl.DisplayNames([LOCALE], { type: "region" }).of(cc === "EL" ? "GR" : cc) || cc; } catch (e) { return cc; } };
+  const members = Object.entries(D.eu.countries).map(([cc, c]) => ({ cc, parties: c.parties.filter(p => seatsIn(p) > 0).sort((a, b) => seatsIn(b) - seatsIn(a)) }))
+    .filter(x => x.parties.length).map(x => ({ ...x, n: x.parties.reduce((s, p) => s + seatsIn(p), 0) })).sort((a, b) => b.n - a.n || name(a.cc).localeCompare(name(b.cc), LOCALE));
+  const now = europeGroups()?.points.at(-1)?.shares.find(s => s.id === code)?.pct;
+  return `<a class="back" href="#/ausland" data-back>‹ ${t("Zurück")}</a><div class="party-hero"><span class="party-badge" style="background:${euHex(code)};color:#fff">${esc(t(meta[0]))}</span><h1 style="margin:4px 0 0;font-size:1.35rem">${esc(t(meta[1]))}</h1>
+    <div class="facts"><div class="fact"><b>${D.eu.eu[code] || 0}</b><small>${t("Sitze")}</small></div><div class="fact"><b>${members.length}</b><small>${t("Länder")}</small></div>
+    <div class="fact"><b>${members.reduce((s, x) => s + x.parties.length, 0)}</b><small>${t("Parteien")}</small></div>${now != null ? `<div class="fact"><b>${pct(now)} %</b><small>${t("im EU-Trend")}</small></div>` : ""}</div></div>
+    <div class="grid">${members.map(m => `<section class="card glass">${cardTitle("ballot", esc(name(m.cc)), t("{0} Sitze", m.n))}<div class="rows">
+      ${m.parties.map(p => `<div class="row"><span class="grow"><b>${esc(p.a.trim())}</b>${p.n && p.n !== p.a ? `<br><small class="muted clamp2">${esc(p.n)}</small>` : ""}</span><span class="num small muted">${pct(p.p)} %</span><b class="num">${seatsIn(p)}</b></div>`).join("")}</div></section>`).join("")}
+    <section class="card glass span-all"><p class="tiny faint" style="margin:0">${t("Nationale Listen der Europawahl 2024 mit Sitzen in dieser Fraktion (konstituierende Sitzung). Prozent: Ergebnis der Liste im eigenen Land. Spätere Fraktionswechsel sind nicht berücksichtigt. Quelle: Europäisches Parlament.")}</p></section></div>` + footNote();
+}
+
+PAGES.kalender = () => {
+  const list = D.elections.filter(e => e.t >= today).sort((a, b) => a.t - b.t);
+  const rows = list.map(e => {
+    const a = analytics(e.parl), d = new Date(e.t * DAY);
+    return `<a class="row cal" href="#/p/${e.parl}"><span class="cal-tile">${e.precision === "day" ? `<b>${d.getUTCDate()}</b><small>${fmtDate(e.t, { month: "short" })}</small>` : `<small>${e.precision === "month" ? fmtDate(e.t, { month: "short" }) : ""}</small><b class="yr">${d.getUTCFullYear()}</b>`}</span>
+      <span class="grow"><b>${esc(parliamentName(e.parl))}</b><br><small class="muted">${esc(LANG === "de" && e.name ? e.name : t(e.parl === BUNDESTAG ? "Bundestagswahl" : isGerman(e.parl) ? "Landtagswahl" : "Parlamentswahl"))}${e.precision === "day" ? " · " + t("in {0} Tagen", e.t - today) : e.precision === "month" ? " · " + electionDate(e) : ""}</small></span>
+      ${a?.leader && !a.stale ? `<span class="pill" style="background:${color(a.leader.id)};color:${textOn(a.leader.id)}">${esc(shortName(a.leader.id))}</span>` : ""}</a>`;
+  }).join("");
+  return pageHead(t("Wahlkalender"), t("{0} anstehende Wahlen in Deutschland und Europa", list.length)) + `<div class="grid"><section class="card glass span-all"><div class="rows split">${rows}</div>
+    <p class="tiny faint" style="margin:10px 0 0">${t("Termine: Wikidata und Wahlleitungen, über den votum-data-Feed. Ungefähre Termine stehen mit Jahr oder Monat.")}</p></section></div>` + footNote();
+};
+
+// MARK: - Sachsen-Anhalt
+
+const SACHSEN_ANHALT = 14;
+PAGES["sachsen-anhalt"] = () => {
+  const id = SACHSEN_ANHALT, a = analytics(id);
+  const result = D.results.filter(r => r.parl === id).sort((x, y) => y.t - x.t)[0];
+  const next = D.elections.filter(e => e.parl === id && e.t >= today).sort((x, y) => x.t - y.t)[0];
+  const laws = D.laws?.[id], running = laws ? laws.items.filter(isRunning).length : null;
+  const extras = a ? parliamentExtras(id, a) : { resultCard: "", table: "" };
+  return `<div class="st-hero glass"><div><div class="tiny faint" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700">${t("Sonderteil")}</div><h1>Sachsen-Anhalt</h1>
+      <p class="muted" style="margin:6px 0 0">${t("Wahltrend, Sitze und Regierung, dazu alle Gesetzesvorhaben des Landtags von Sachsen-Anhalt aus der Parlamentsdokumentation PADOKA.")}</p></div>
+    <div class="facts" style="justify-content:flex-start">
+      ${a?.leader && !a.stale ? `<div class="fact"><b>${esc(shortName(a.leader.id))} ${pct(a.leader.pct)} %</b><small>${t("vorn im Trend")}</small></div>` : ""}
+      <div class="fact"><b>${DE[id].seats}</b><small>${t("Sitze im Landtag")}</small></div>
+      ${result ? `<div class="fact"><b>${fmtDate(result.t, { month: "short", year: "numeric" })}</b><small>${t("letzte Wahl")}</small></div>` : ""}
+      ${running != null ? `<div class="fact"><b>${running}</b><small>${t("laufende Gesetze")}</small></div>` : ""}
+      ${next ? `<div class="fact"><b>${electionDate(next)}</b><small>${t("nächste Wahl")}</small></div>` : ""}</div></div>
+    <div class="grid">
+      ${a ? trendCard(a, { title: t("Wahltrend Sachsen-Anhalt"), open: false }) + forecastCard(a) : ""}
+      ${legislationCard(id, t("Gesetzgebung im Landtag"))}
+      ${a ? seatsCard(a) + historyCard(a, historyRange[id] || "1J") + coalitionsCard(a, 6) + moversCard(a) + momentumCard(a) + extras.resultCard : ""}
+      <section class="card glass">${cardTitle("info", t("Landtag und Regierung"))}
+        ${DE[id].note ? `<p class="small" style="margin:0 0 8px">${esc(t(DE[id].note))}</p>` : ""}
+        <div class="flow links"><a class="chip-link" href="https://www.landtag.sachsen-anhalt.de" rel="noopener">${t("Landtag")}</a><a class="chip-link" href="https://padoka.landtag.sachsen-anhalt.de" rel="noopener">PADOKA</a><a class="chip-link" href="https://wahlergebnisse.sachsen-anhalt.de" rel="noopener">${t("Wahlergebnisse")}</a></div></section>
+      ${extras.table}
+    </div>` + footNote();
+};
+function sachsenAnhaltTeaser() {
+  const a = analytics(SACHSEN_ANHALT);
+  return `<a class="card glass st-teaser" href="#/sachsen-anhalt"><div class="tiny faint" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700">${t("Sonderteil")}</div>
+    <b class="round" style="font-size:1.15rem">Sachsen-Anhalt</b><span class="small muted">${t("Wahltrend, Landtag, Gesetzesvorhaben und Regierung")}</span>${a ? stack(a.trend) : ""}<span class="chev" style="align-self:flex-end">›</span></a>`;
+}
 
 // MARK: - Party details (parties.json: Wikidata, Wikipedia, abgeordnetenwatch)
 
@@ -915,7 +1252,7 @@ function partyDetailCards(id) {
     const row = (k, v) => (v ? `<div class="kv"><span class="muted">${k}</span><span>${esc(v)}</span></div>` : "");
     const links = SOCIAL.filter(([k]) => f.social?.[k]).map(([k, name, base]) => `<a class="chip-link" href="${esc(base + f.social[k])}" rel="noopener">${name}</a>`).join("");
     html += `<section class="card glass">${cardTitle("list", t("Eckdaten"))}${row(t("Gegründet"), f.founded)}${row(t("Mitglieder"), f.members ? `${f.members.count.toLocaleString(LOCALE)} (${f.members.year})` : "")}${row(t("Europapartei"), f.europarty?.name)}
-      ${f.europarty?.group && EU_GROUPS[f.europarty.group] ? row(t("Fraktion im Europaparlament"), t(EU_GROUPS[f.europarty.group][1])) : ""}
+      ${f.europarty?.group && EU_GROUPS[f.europarty.group] ? row(t("Fraktion im Europaparlament"), `<a href="#/eu/${f.europarty.group}">${esc(t(EU_GROUPS[f.europarty.group][1]))}</a>`) : ""}
       ${f.ideologies?.length ? `<div class="flow">${f.ideologies.map(i => `<span>${esc(i)}</span>`).join("")}</div>` : ""}
       ${f.website || links ? `<div class="flow links">${f.website ? `<a class="chip-link" href="${esc(f.website)}" rel="noopener">${t("Website")}</a>` : ""}${links}</div>` : ""}
       <p class="tiny faint" style="margin:10px 0 0">${t("Quelle")}: Wikidata (CC0)${f.wiki ? ` · <a href="${esc(f.wiki)}" rel="noopener">Wikipedia</a>` : ""}</p></section>`;
@@ -1130,6 +1467,10 @@ PAGES.info = () => pageHead(t("Mehr"), t("Über Votum und die Daten")) + `<div c
     <li>${t("Europawahl 2024")}: ${t("Europäisches Parlament")}.</li></ul>
     <p class="small muted">${t("Votum ist kein Angebot einer Partei oder eines Umfrageinstituts. Kein Konto, keine Werbung, kein Tracking.")}</p></section>
   <section class="card glass">${cardTitle("target", t("Hauptland und Sprache"))}${homeSelect()}</section>
+  <section class="card glass">${cardTitle("list", t("Mehr entdecken"))}<div class="rows">
+    <a class="row" href="#/kalender"><span class="grow">${t("Wahlkalender")}</span><span class="chev">›</span></a>
+    <a class="row" href="#/sachsen-anhalt"><span class="grow">${t("Sonderteil Sachsen-Anhalt")}</span><span class="chev">›</span></a>
+    <a class="row" href="#/gesetze/0/laufend"><span class="grow">${t("Gesetzgebung im Bundestag")}</span><span class="chev">›</span></a></div></section>
   <section class="card glass">${cardTitle("globe", t("Darstellung"))}
     <div class="seg" role="group" aria-label="${t("Darstellung")}">${[["", "System"], ["light", "Hell"], ["dark", "Dunkel"]].map(([v, l]) => [v, t(l)]).map(([v, l]) => `<button type="button" data-theme-set="${v}" aria-pressed="${(document.documentElement.dataset.theme || "") === v}">${l}</button>`).join("")}</div></section>
 </div>` + footNote();
@@ -1149,13 +1490,13 @@ function setTheme(t) {
 
 function route() {
   const parts = location.hash.replace(/^#\/?/, "").split("/");
-  return { page: parts[0] || "inland", arg: parts[1] != null ? Number(parts[1]) : null, rest: parts.slice(2).map(decodeURIComponent) };
+  return { page: parts[0] || "inland", arg: parts[1] != null ? Number(parts[1]) : null, raw: parts[1], rest: parts.slice(2).map(decodeURIComponent) };
 }
 function render(scroll = true) {
-  const { page, arg, rest } = route();
+  const { page, arg, raw, rest } = route();
   const view = document.getElementById("view");
   const home = homeParl();
-  const tab = page === "gesetze" || page === "gesetz" ? (arg === home || home === BUNDESTAG && arg < 1000 ? "inland" : "ausland") : page === "p" ? (arg === home || home === BUNDESTAG && arg != null && arg < 1000 ? "inland" : "ausland") : page === "partei" ? "" : page;
+  const tab = page === "gesetze" || page === "gesetz" ? (arg === home || home === BUNDESTAG && arg < 1000 ? "inland" : "ausland") : page === "p" ? (arg === home || home === BUNDESTAG && arg != null && arg < 1000 ? "inland" : "ausland") : page === "partei" || page === "kalender" ? "" : page === "eu" ? "ausland" : page === "sachsen-anhalt" ? "inland" : page;
   applyLanguage();
   document.querySelectorAll("#tabs a").forEach(a => { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   let html;
@@ -1163,6 +1504,7 @@ function render(scroll = true) {
   else if (page === "partei" && arg != null) html = partyPage(arg);
   else if (page === "gesetze" && arg != null) html = lawListPage(arg, rest[0]);
   else if (page === "gesetz" && arg != null) html = lawPage(arg, rest.join("/"));
+  else if (page === "eu" && raw) html = euGroupPage(raw);
   else html = (PAGES[page] || PAGES.inland)();
   view.innerHTML = html;
   document.getElementById("themeBtn").innerHTML = themeButton().replace(/^<button[^>]*>|<\/button>$/g, "");
@@ -1203,6 +1545,7 @@ document.addEventListener("change", e => {
   if (e.target.id === "lawArea") { lawArea = e.target.value; const box = document.getElementById("lawList"); box.innerHTML = lawListBody(Number(box.dataset.parl), box.dataset.filter); return; }
   if (e.target.id === "langPick" || e.target.classList.contains("lang-select")) { const v = e.target.value; if (v) localStorage.setItem(LANG_KEY, v); else localStorage.removeItem(LANG_KEY); render(false); return; }
   if (e.target.id === "homePick") { const v = Number(e.target.value); if (v) localStorage.setItem(HOME_KEY, v); else localStorage.removeItem(HOME_KEY); render(false); return; }
+  if (e.target.id === "bvlPick") { bvlParty = Number(e.target.value); const y = window.scrollY; render(false); window.scrollTo(0, y); return; }
   if (e.target.id === "parlPick") { insightParl = Number(e.target.value); insightInst = null; render(false); }
 });
 window.addEventListener("hashchange", () => { appNavs++; render(); });

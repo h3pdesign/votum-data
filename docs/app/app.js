@@ -302,7 +302,9 @@ function trendBars(a, max = window.innerWidth < 520 ? 7 : 9) {
   const cols = shares.map(s => {
     const h = Math.max(2, s.pct / top * 100);
     const others = s.id === P.others;
-    return `<div class="bar" title="${esc(D.parties[s.id]?.name || shortName(s.id))}"><i style="height:${h}%;background:${color(s.id)};${others ? "opacity:.45" : ""}"></i></div>`;
+    const link = partyLink(s.id), bar = `<i style="height:${h}%;background:${color(s.id)};${others ? "opacity:.45" : ""}"></i>`;
+    const title = esc(D.parties[s.id]?.name || shortName(s.id));
+    return link ? `<a class="bar" href="${link}" title="${title}: ${pct(s.pct)} %">${bar}</a>` : `<div class="bar" title="${title}">${bar}</div>`;
   }).join("");
   const labels = shares.map(s => {
     const link = partyLink(s.id);
@@ -624,14 +626,26 @@ function parliamentPage(id) {
   }
   const recent = [...a.surveys].reverse().slice(0, 25);
   const cols = a.trend.filter(s => s.id !== P.others).slice(0, 7).map(s => s.id);
-  const table = `<section class="card glass span-all">${cardTitle("list", "Umfragen", `${a.surveys.length} in drei Jahren`)}
-    <div class="table-wrap"><table><thead><tr><th>Institut</th><th>Datum</th>${cols.map(c => `<th><i class="dot" style="background:${color(c)}"></i> ${esc(shortName(c))}</th>`).join("")}<th>Befragte</th></tr></thead><tbody>
+  const colMax = Object.fromEntries(cols.map(c => [c, 0])), colMin = Object.fromEntries(cols.map(c => [c, 100]));
+  const cellVal = (s, c) => s.results.filter(r => r.id === c || (c === P.union && canonical(r.id) === P.union)).reduce((t, r) => t + r.pct, 0);
+  for (const s of recent) for (const c of cols) { const v = cellVal(s, c); if (v) { colMax[c] = Math.max(colMax[c], v); colMin[c] = Math.min(colMin[c], v); } }
+  const trendOf = Object.fromEntries(a.trend.map(t => [t.id, t.pct]));
+  const cell = (s, c, lead) => {
+    const v = cellVal(s, c);
+    if (!v) return '<td class="faint">–</td>';
+    const w = Math.round(8 + 46 * (colMax[c] > colMin[c] ? (v - colMin[c]) / (colMax[c] - colMin[c]) : .5)), off = v - (trendOf[c] ?? v);
+    const mark = off >= 2 ? '<b class="dev up" title="mind. 2 Punkte über dem Trend">▲</b>' : off <= -2 ? '<b class="dev down" title="mind. 2 Punkte unter dem Trend">▼</b>' : "";
+    return `<td><span class="heat${v === lead ? " lead" : ""}" style="background:color-mix(in srgb, ${color(c)} ${w}%, transparent)">${mark}${pct(v, v % 1 ? 1 : 0)}</span></td>`;
+  };
+  const table = `<section class="card glass span-all">${cardTitle("list", "Umfragen", `${a.surveys.length} in drei Jahren · Angaben in %`)}
+    <div class="table-wrap"><table class="heat-table"><thead><tr><th>Institut</th><th>Datum</th>${cols.map(c => `<th><i class="dot" style="background:${color(c)}"></i> ${esc(shortName(c))}</th>`).join("")}<th>Befragte</th></tr></thead><tbody>
     ${recent.map(s => {
       const src = D.sources[s.id];
       return `<tr><td class="inst">${src ? `<a href="${esc(src)}" rel="noopener">${esc(D.institutes[s.inst])}</a>` : esc(D.institutes[s.inst])}${D.taskers[s.tasker] ? `<span class="faint"> · ${esc(D.taskers[s.tasker])}</span>` : ""}</td>
-      <td>${fmtDate(s.t, { day: "2-digit", month: "2-digit", year: "2-digit" })}</td>${cols.map(c => { const v = s.results.filter(r => r.id === c || (c === P.union && canonical(r.id) === P.union)).reduce((t, r) => t + r.pct, 0); return `<td>${v ? pct(v, v % 1 ? 1 : 0) : "–"}</td>`; }).join("")}
+      <td>${fmtDate(s.t, { day: "2-digit", month: "2-digit", year: "2-digit" })}</td>${(lead => cols.map(c => cell(s, c, lead)).join(""))(Math.max(...cols.map(c => cellVal(s, c))))}
       <td class="faint">${s.n ? s.n.toLocaleString("de-DE") : "–"}</td></tr>`;
-    }).join("")}</tbody></table></div></section>`;
+    }).join("")}</tbody></table></div>
+    <div class="heat-legend tiny faint"><span><b>%</b> Alle Werte in Prozent der Stimmen</span><span><i class="heat-scale"></i> Je kräftiger die Farbe, desto höher der Wert im Vergleich der Umfragen</span><span><span class="heat lead">28</span> Stärkste Partei der Umfrage</span><span><b class="dev up">▲</b><b class="dev down">▼</b> mind. 2 Punkte über/unter dem aktuellen Trend</span></div></section>`;
   return back + pageHead(esc(parliamentName(id)), sub) + `<div class="grid">
     ${trendCard(a, { title: "Wahltrend", open: false })}
     ${seatsCard(a)}

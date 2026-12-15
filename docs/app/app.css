@@ -83,6 +83,7 @@ select.pick {
 /* Trend bars */
 .bars { display: flex; align-items: flex-end; gap: 6px; height: 190px; }
 .bar { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; text-decoration: none !important; color: inherit; }
+a.bar:hover i, a.bar:focus-visible i { filter: brightness(1.12) saturate(1.1); transform: scaleY(1.02); transform-origin: bottom; }
 .bar i { display: block; width: 100%; max-width: 46px; border-radius: 10px 10px 6px 6px; min-height: 3px; transition: height .5s cubic-bezier(.2, .8, .2, 1); }
 .bar-labels { display: flex; gap: 6px; margin-top: 8px; }
 .bar-labels > a, .bar-labels > div { flex: 1 1 0; min-width: 0; text-align: center; color: inherit; text-decoration: none !important; }
@@ -177,6 +178,15 @@ th, td { padding: 7px 6px; text-align: right; white-space: nowrap; border-top: 1
 th { font-weight: 650; color: var(--text-2); border-top: 0; font-size: .74rem; }
 th:first-child, td:first-child { text-align: left; }
 td.inst { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+.heat-table td { padding-top: 4px; padding-bottom: 4px; }
+.heat { display: inline-flex; align-items: center; justify-content: flex-end; gap: 3px; min-width: 50px; padding: 4px 9px; border-radius: 9px; font-weight: 550; }
+.heat.lead { font-weight: 800; box-shadow: inset 0 0 0 1.5px var(--text-3); }
+.dev { font-size: .58rem; line-height: 1; }
+.dev.up { color: var(--up); } .dev.down { color: var(--down); }
+.heat-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; align-items: center; }
+.heat-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.heat-legend .heat { min-width: 0; padding: 2px 7px; background: var(--hair); }
+.heat-scale { display: inline-block; width: 44px; height: 10px; border-radius: 99px; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 8%, transparent), color-mix(in srgb, var(--accent) 54%, transparent)); }
 
 /* Party page */
 .party-hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 10px 0 18px; }

@@ -866,17 +866,65 @@
    "Florin Cîțu",
    "FAE800"
   ],
+  "AUR": [
+   "Alliance for the Union of Romanians",
+   "FCB21F"
+  ],
   "Approved": [
    "Romania",
    "008000"
+  ],
+  "DREPT": [
+   "Justice and Respect in Europe for All Party",
+   "1BBFFF"
   ],
   "Disapproval": [
    "Romania",
    "FF0000"
   ],
+  "FD": [
+   "Force of the Right",
+   "08510A"
+  ],
   "N": [
    "Florin Cîțu",
    "FF0000"
+  ],
+  "PMP": [
+   "People's Movement Party",
+   "A7CF35"
+  ],
+  "PNL": [
+   "National Liberal Party",
+   "FDE000"
+  ],
+  "POT": [
+   "Party of Young People",
+   "330099"
+  ],
+  "PSD": [
+   "Social Democratic Party",
+   "EF3340"
+  ],
+  "REPER": [
+   "Renewing Romania's European Project",
+   "C40075"
+  ],
+  "SENS": [
+   "Health Education Nature Sustainability Party",
+   "A2DA5A"
+  ],
+  "SOS": [
+   "S.O.S. Romania",
+   "4DA9DA"
+  ],
+  "UDMR": [
+   "Democratic Union of Hungarians in Romania",
+   "00833E"
+  ],
+  "USR": [
+   "Save Romania Union",
+   "002A59"
   ],
   "Y": [
    "Florin Cîțu",

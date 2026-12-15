@@ -459,6 +459,293 @@
     "Motoristé sobě": "Motoristé",
     "Piráti": "Piráti"
    }
+  },
+  "FI": {
+   "parliament": 1009,
+   "name": "Finnland",
+   "election": "Parlamentswahl",
+   "seats": 200,
+   "threshold": 0,
+   "parties": {
+    "SDP": [
+     "Suomen Sosialidemokraattinen Puolue",
+     "E11931"
+    ],
+    "PS": [
+     "Perussuomalaiset",
+     "D4AF37"
+    ],
+    "KOK": [
+     "Kansallinen Kokoomus",
+     "006288"
+    ],
+    "KESK": [
+     "Suomen Keskusta",
+     "349A2B"
+    ],
+    "VAS": [
+     "Vasemmistoliitto",
+     "F00A64"
+    ],
+    "VIHR": [
+     "Vihreä liitto",
+     "61BF1A"
+    ],
+    "RKP": [
+     "Svenska folkpartiet",
+     "FFC20E"
+    ],
+    "KD": [
+     "Kristillisdemokraatit",
+     "18359B"
+    ]
+   }
+  },
+  "RO": {
+   "parliament": 1010,
+   "name": "Rumänien",
+   "election": "Parlamentswahl",
+   "seats": 331,
+   "threshold": 5,
+   "parties": {
+    "AUR": [
+     "Alianța pentru Unirea Românilor",
+     "C99700"
+    ],
+    "PSD": [
+     "Partidul Social Democrat",
+     "ED1C24"
+    ],
+    "PNL": [
+     "Partidul Național Liberal",
+     "FFE600"
+    ],
+    "USR": [
+     "Uniunea Salvați România",
+     "00A6E0"
+    ],
+    "UDMR": [
+     "Uniunea Democrată Maghiară din România",
+     "2E8B57"
+    ],
+    "SENS": [
+     "Partidul SENS",
+     "8E44AD"
+    ],
+    "SOS": [
+     "S.O.S. România",
+     "1F3A93"
+    ],
+    "POT": [
+     "Partidul Oamenilor Tineri",
+     "6D4C41"
+    ]
+   }
+  },
+  "GR": {
+   "parliament": 1011,
+   "name": "Griechenland",
+   "election": "Parlamentswahl",
+   "seats": 300,
+   "threshold": 3,
+   "parties": {
+    "ND": [
+     "Nea Dimokratia",
+     "1F5CA8"
+    ],
+    "ELAS": [
+     "Elliniki Aristeri Symparataxi",
+     "C2185B"
+    ],
+    "PASOK": [
+     "PASOK – Kinima Allagis",
+     "0B8A3E"
+    ],
+    "EL": [
+     "Elliniki Lysi",
+     "0D3C80"
+    ],
+    "KKE": [
+     "Kommounistiko Komma Elladas",
+     "E30613"
+    ],
+    "Plefsi": [
+     "Plefsi Eleftherias",
+     "9B1B30"
+    ],
+    "Foni Logikis": [
+     "Foni Logikis",
+     "5D6D7E"
+    ],
+    "Elpida": [
+     "Elpida",
+     "F39C12"
+    ],
+    "Symmachia": [
+     "Symmachia Ellinon",
+     "34495E"
+    ]
+   }
+  },
+  "SK": {
+   "parliament": 1012,
+   "name": "Slowakei",
+   "election": "Parlamentswahl",
+   "seats": 150,
+   "threshold": 5,
+   "parties": {
+    "PS+D": [
+     "Progresívne Slovensko a Demokrati",
+     "00BDFF"
+    ],
+    "Smer": [
+     "Smer – sociálna demokracia",
+     "D82222"
+    ],
+    "Republika": [
+     "Hnutie Republika",
+     "1D3A6E"
+    ],
+    "Slovensko": [
+     "Hnutie Slovensko",
+     "8BC34A"
+    ],
+    "Hlas": [
+     "Hlas – sociálna demokracia",
+     "7B2D26"
+    ],
+    "SaS": [
+     "Sloboda a Solidarita",
+     "A6CE39"
+    ],
+    "KDH": [
+     "Kresťanskodemokratické hnutie",
+     "0A3B7C"
+    ],
+    "MA": [
+     "Maďarská aliancia",
+     "3E8E41"
+    ],
+    "PNP": [
+     "Právo na pravdu",
+     "6A1B9A"
+    ],
+    "Sme rodina": [
+     "Sme rodina",
+     "F57C00"
+    ]
+   }
+  },
+  "IE": {
+   "parliament": 1013,
+   "name": "Irland",
+   "election": "Dáil-Wahl",
+   "seats": 174,
+   "threshold": 0,
+   "parties": {
+    "SF": [
+     "Sinn Féin",
+     "326760"
+    ],
+    "FF": [
+     "Fianna Fáil",
+     "66BB6A"
+    ],
+    "FG": [
+     "Fine Gael",
+     "6699FF"
+    ],
+    "SD": [
+     "Social Democrats",
+     "752F8B"
+    ],
+    "Ind": [
+     "Unabhängige",
+     "9E9E9E"
+    ],
+    "Aontú": [
+     "Aontú",
+     "44532A"
+    ],
+    "II": [
+     "Independent Ireland",
+     "1E3A5F"
+    ],
+    "Lab": [
+     "Labour Party",
+     "CC0000"
+    ],
+    "Greens": [
+     "Green Party",
+     "22AC6F"
+    ],
+    "PBP": [
+     "Solidarity–People Before Profit",
+     "8E2420"
+    ]
+   }
+  },
+  "HU": {
+   "parliament": 1014,
+   "name": "Ungarn",
+   "election": "Parlamentswahl",
+   "seats": 199,
+   "threshold": 5,
+   "parties": {
+    "Tisza": [
+     "Tisztelet és Szabadság Párt",
+     "E21D3A"
+    ],
+    "Fidesz": [
+     "Fidesz–KDNP",
+     "FD8100"
+    ],
+    "Mi Hazánk": [
+     "Mi Hazánk Mozgalom",
+     "688D1B"
+    ]
+   }
+  },
+  "PT": {
+   "parliament": 1015,
+   "name": "Portugal",
+   "election": "Parlamentswahl",
+   "seats": 230,
+   "threshold": 0,
+   "parties": {
+    "PS": [
+     "Partido Socialista",
+     "FF66CC"
+    ],
+    "Chega": [
+     "Chega",
+     "202056"
+    ],
+    "AD": [
+     "Aliança Democrática (PSD/CDS)",
+     "FF9900"
+    ],
+    "IL": [
+     "Iniciativa Liberal",
+     "00ADEF"
+    ],
+    "Livre": [
+     "Livre",
+     "8FC43F"
+    ],
+    "CDU": [
+     "CDU (PCP-PEV)",
+     "E2001A"
+    ],
+    "BE": [
+     "Bloco de Esquerda",
+     "8B0000"
+    ],
+    "PAN": [
+     "Pessoas–Animais–Natureza",
+     "008080"
+    ]
+   }
   }
  },
  "others": [

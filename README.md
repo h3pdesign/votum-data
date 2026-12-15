@@ -18,8 +18,11 @@ Es werden ausschließlich die Veröffentlichungen der Institute selbst gelesen �
 | Polen | CBOS (monatlich) | CBOS-Flash-PDFs „Preferencje partyjne“ (ohne Unentschlossene umgerechnet) |
 | Spanien | CIS (monatlich) | Barómetro-PDF, „Estimación de voto CIS“ |
 | Italien, Österreich | recherchierte Einzelumfragen | `data/curated.json` – keine frei nutzbare, maschinenlesbare Quelle gefunden (die Supermedia von YouTrend/Agi ist ein abgeleitetes Produkt und wird bewusst nicht verwendet) |
+| Tschechien, Finnland, Rumänien, Griechenland, Slowakei, Irland, Ungarn, Portugal | recherchierte Einzelumfragen (STEM, Taloustutkimus/Yle, INSCOP, GPO, NMS, Ireland Thinks, Závecz, Pitagórica) | `data/curated.json`, je Umfrage mit Link auf die Veröffentlichung; das Alert-Issue meldet, wenn ein Land veraltet |
 
 Probleme (fehlgeschlagene Quelle, Land länger ohne neue Umfrage) meldet die Action als Issue mit dem Label `feed-alert`; es schließt sich wieder, wenn alles aktuell ist.
+
+Frankreich und Belgien fehlen bewusst: In Frankreich werden derzeit nur Präsidentschafts-, keine Parlamentsumfragen veröffentlicht; in Belgien gibt es nur Umfragen je Region. Dänemark folgt, sobald eine vollständige Veröffentlichung einer Umfrage vorliegt.
 
 Weitere Länder: Funktion in `convert.py` ergänzen und in `SOURCES` eintragen, Parteien in `config.json`.
 

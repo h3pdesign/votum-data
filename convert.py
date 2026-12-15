@@ -244,7 +244,7 @@ SOURCES = {"GB/YouGov": gb_yougov, "SE/Novus": se_novus, "NL/Peilingwijzer": nl_
            "PL/CBOS": pl_cbos, "ES/CIS": es_cis}
 
 # Days after which a country counts as stale (usual publication rhythm plus a buffer).
-STALE_DAYS = {"GB": 21, "NL": 45, "SE": 45, "PL": 45, "ES": 50, "IT": 60, "AT": 60, "CZ": 45}
+STALE_DAYS = {"GB": 21, "NL": 45, "SE": 45, "PL": 45, "ES": 50, "IT": 60, "AT": 60, "CZ": 45, "FI": 45, "RO": 60, "GR": 45, "SK": 45, "IE": 45, "HU": 60, "PT": 45}
 
 
 # ---------------------------------------------------------------- feed
@@ -447,7 +447,7 @@ def write_alerts(failures, polls):
         age = (today - dt.date.fromisoformat(last)).days if last else None
         if age is None or age > days:
             lines.append(f"- {country}: letzte Umfrage {last or 'keine'} ({age if age is not None else '–'} Tage) – Quelle prüfen"
-                         + (" oder data/curated.json ergänzen" if country == "AT" else ""))
+                         + (" oder data/curated.json ergänzen" if country not in ("GB", "SE", "NL", "PL", "ES") else ""))
     (ROOT / "data" / "alerts.md").write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
 
 

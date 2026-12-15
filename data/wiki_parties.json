@@ -1,0 +1,574 @@
+{
+ "AT": {
+  "FPÖ": [
+   "Freedom Party of Austria",
+   "0056A2"
+  ],
+  "Grüne": [
+   "The Greens",
+   "87B529"
+  ],
+  "KPÖ": [
+   "Communist Party of Austria",
+   "AA0000"
+  ],
+  "NEOS": [
+   "NEOS",
+   "CB1667"
+  ],
+  "SPÖ": [
+   "Social Democratic Party of Austria",
+   "E42712"
+  ],
+  "ÖVP": [
+   "Austrian People's Party",
+   "63C3D0"
+  ]
+ },
+ "BE": {
+  "Anders": [
+   "Anders",
+   "3D35FF"
+  ],
+  "CD&V": [
+   "Christian Democratic and Flemish",
+   "FF6200"
+  ],
+  "DéFI": [
+   "DéFI",
+   "DD0081"
+  ],
+  "Eco": [
+   "Ecolo",
+   "5AAD39"
+  ],
+  "Groen": [
+   "Groen",
+   "01796F"
+  ],
+  "LE": [
+   "Les Engagés",
+   "02E5D2"
+  ],
+  "MR": [
+   "Reformist Movement",
+   "0047AB"
+  ],
+  "N-VA": [
+   "New Flemish Alliance",
+   "F9CE19"
+  ],
+  "PS": [
+   "Socialist Party",
+   "FF0000"
+  ],
+  "PTB": [
+   "Workers' Party of Belgium",
+   "8B0000"
+  ],
+  "PVDA": [
+   "Workers' Party of Belgium",
+   "8B0000"
+  ],
+  "TFA": [
+   "Team Fouad Ahidar",
+   "5E17EC"
+  ],
+  "VB": [
+   "Vlaams Belang",
+   "FFE500"
+  ],
+  "Vooruit": [
+   "Vooruit",
+   "FF2900"
+  ]
+ },
+ "FI": {
+  "KD": [
+   "Christian Democrats",
+   "2B67C9"
+  ],
+  "KESK": [
+   "Centre Party",
+   "3AAD2E"
+  ],
+  "KOK": [
+   "National Coalition Party",
+   "006288"
+  ],
+  "LIIK": [
+   "Movement Now",
+   "AE2375"
+  ],
+  "PS": [
+   "Finns Party",
+   "FFDE55"
+  ],
+  "SDP": [
+   "Social Democratic Party of Finland",
+   "F54B4B"
+  ],
+  "SFP": [
+   "Swedish People's Party of Finland",
+   "FFDD93"
+  ],
+  "VAS": [
+   "Left Alliance",
+   "F00A64"
+  ],
+  "VIHR": [
+   "Green League",
+   "006845"
+  ]
+ },
+ "FR": {
+  "DLF": [
+   "Debout la France",
+   "0087CD"
+  ],
+  "DVC": [
+   "Miscellaneous centre",
+   "FCDAA8"
+  ],
+  "DVD": [
+   "Miscellaneous right",
+   "ADC1FD"
+  ],
+  "DVG": [
+   "Miscellaneous left",
+   "FFC0C0"
+  ],
+  "ENS": [
+   "Ensemble",
+   "FFEB00"
+  ],
+  "EXG": [
+   "Far-left politics in France",
+   "BB0000"
+  ],
+  "LE": [
+   "The Ecologists",
+   "4BB166"
+  ],
+  "LFI": [
+   "La France Insoumise",
+   "56277E"
+  ],
+  "LR": [
+   "The Republicans",
+   "0043B0"
+  ],
+  "PCF": [
+   "French Communist Party",
+   "E4002A"
+  ],
+  "PS": [
+   "Socialist Party",
+   "E3265B"
+  ],
+  "REC": [
+   "Reconquête",
+   "170066"
+  ],
+  "RN": [
+   "National Rally",
+   "254671"
+  ],
+  "UDR": [
+   "Union of the Right for the Republic",
+   "213045"
+  ]
+ },
+ "GR": {
+  "DPK": [
+   "Movement for Democracy",
+   "FF6600"
+  ],
+  "EL": [
+   "Greek Solution",
+   "6BB6E6"
+  ],
+  "ELAS": [
+   "Greek Left Alliance",
+   "A40044"
+  ],
+  "ELPIDA": [
+   "Hope for Democracy",
+   "E0B959"
+  ],
+  "FL": [
+   "Voice of Reason",
+   "020C6A"
+  ],
+  "KKE": [
+   "Communist Party of Greece",
+   "E30301"
+  ],
+  "M25": [
+   "MeRA25",
+   "EF3F24"
+  ],
+  "NA": [
+   "New Left",
+   "E11B22"
+  ],
+  "ND": [
+   "New Democracy",
+   "1B5CC7"
+  ],
+  "NIKI": [
+   "Victory",
+   "910048"
+  ],
+  "PASOK": [
+   "PASOK – Movement for Change",
+   "007934"
+  ],
+  "PE": [
+   "Course of Freedom",
+   "9F1897"
+  ],
+  "SE": [
+   "Alliance of Greeks",
+   "1C2971"
+  ],
+  "SP": [
+   "Spartans",
+   "E9B460"
+  ],
+  "SYRIZA": [
+   "SYRIZA",
+   "EE808F"
+  ],
+  "Samaras": [
+   "Antonis Samaras",
+   "DCDCDC"
+  ]
+ },
+ "HR": {
+  "Centar": [
+   "Centre",
+   "2D7AB0"
+  ],
+  "DOMiNO": [
+   "Home and National Rally",
+   null
+  ],
+  "DP": [
+   "Homeland Movement",
+   "A5A5A5"
+  ],
+  "Drito": [
+   "Drito",
+   "F9AE42"
+  ],
+  "Fokus": [
+   "Focus",
+   "05AACB"
+  ],
+  "HDZ": [
+   "Croatian Democratic Union",
+   "005BAA"
+  ],
+  "HNS": [
+   "Croatian People's Party – Liberal Democrats",
+   "FF931E"
+  ],
+  "HS": [
+   "Croatian Sovereignists",
+   "033E7C"
+  ],
+  "HSS": [
+   "Croatian Peasant Party",
+   "02B14B"
+  ],
+  "HSU": [
+   "Croatian Party of Pensioners",
+   "004B88"
+  ],
+  "IDS": [
+   "Istrian Democratic Assembly",
+   "0CB14B"
+  ],
+  "Most": [
+   "The Bridge",
+   "E85726"
+  ],
+  "Možemo": [
+   "We Can!",
+   "C3D746"
+  ],
+  "NPS": [
+   "Independent Platform of the North",
+   "2C9180"
+  ],
+  "PiP": [
+   "Law and Justice",
+   "203D71"
+  ],
+  "RF": [
+   "Workers' Front",
+   "CC0000"
+  ],
+  "Responses": [
+   "Responses",
+   null
+  ],
+  "SDP": [
+   "Social Democratic Party of Croatia",
+   "ED1C24"
+  ]
+ },
+ "HU": {
+  "?": [
+   "Péter Magyar",
+   "88E8FF"
+  ],
+  "N": [
+   "Péter Magyar",
+   "FF0000"
+  ],
+  "Y": [
+   "Péter Magyar",
+   "008000"
+  ]
+ },
+ "IE": {
+  "Aon": [
+   "Aontú",
+   "44532A"
+  ],
+  "FF": [
+   "Fianna Fáil",
+   "66BB66"
+  ],
+  "FG": [
+   "Fine Gael",
+   "6699FF"
+  ],
+  "GP": [
+   "Green Party",
+   "22AC6F"
+  ],
+  "II": [
+   "Independent Ireland",
+   "3BEE56"
+  ],
+  "Lab": [
+   "Labour Party",
+   "CC0000"
+  ],
+  "Margin of error": [
+   "Margin of error",
+   null
+  ],
+  "O/I": [
+   "O/I",
+   null
+  ],
+  "PBP–S": [
+   "People Before Profit–Solidarity",
+   "FF0090"
+  ],
+  "SD": [
+   "Social Democrats",
+   "752F8B"
+  ],
+  "SF": [
+   "Sinn Féin",
+   "326760"
+  ]
+ },
+ "IT": {
+  "+E": [
+   "More Europe",
+   null
+  ],
+  "A": [
+   "Action",
+   "0039AA"
+  ],
+  "AVS": [
+   "Greens and Left Alliance",
+   "BE3457"
+  ],
+  "CDX": [
+   "CDX",
+   "0A6BE1"
+  ],
+  "CSX": [
+   "CSX",
+   "EF3E3E"
+  ],
+  "CX": [
+   "CX",
+   "0039AA"
+  ],
+  "Centre": [
+   "Centre",
+   "0039AA"
+  ],
+  "DSP": [
+   "Sovereign Popular Democracy",
+   "690A26"
+  ],
+  "FI": [
+   "Forza Italia",
+   "0087DC"
+  ],
+  "FN": [
+   "National Future",
+   "20293D"
+  ],
+  "FdI": [
+   "Brothers of Italy",
+   "03386A"
+  ],
+  "IV": [
+   "Italia Viva",
+   "D6418C"
+  ],
+  "Lega": [
+   "Lega",
+   "008000"
+  ],
+  "M5S": [
+   "Five Star Movement",
+   "FFEB3B"
+  ],
+  "NM": [
+   "Us Moderates",
+   "43528F"
+  ],
+  "Ora!": [
+   "Ora!",
+   "FFDA58"
+  ],
+  "Other CDX": [
+   "Other CDX",
+   "0A6BE1"
+  ],
+  "Other CSX": [
+   "Other CSX",
+   "EF3E3E"
+  ],
+  "PCI": [
+   "Civic Project Italy",
+   "638FC4"
+  ],
+  "PD": [
+   "Democratic Party",
+   "EF1C27"
+  ],
+  "PLD": [
+   "Liberal Democratic Party",
+   "43B8E0"
+  ],
+  "PaP": [
+   "Power to the People",
+   "A0142E"
+  ],
+  "ScN": [
+   "South calls North",
+   "F2AB14"
+  ]
+ },
+ "PT": {
+  "Approve": [
+   "XXV Constitutional Government of Portugal",
+   "008142"
+  ],
+  "Disapprove": [
+   "XXV Constitutional Government of Portugal",
+   "DC241F"
+  ],
+  "Neither": [
+   "XXV Constitutional Government of Portugal",
+   "3777BC"
+  ],
+  "No opinion": [
+   "XXV Constitutional Government of Portugal",
+   "3777BC"
+  ]
+ },
+ "RO": {
+  "?": [
+   "Florin Cîțu",
+   "FAE800"
+  ],
+  "Approved": [
+   "Romania",
+   "008000"
+  ],
+  "Disapproval": [
+   "Romania",
+   "FF0000"
+  ],
+  "N": [
+   "Florin Cîțu",
+   "FF0000"
+  ],
+  "Y": [
+   "Florin Cîțu",
+   "008000"
+  ]
+ },
+ "SK": {
+  "Alliance": [
+   "Hungarian Alliance",
+   "F48B24"
+  ],
+  "Democrats": [
+   "Democrats",
+   "50168E"
+  ],
+  "Hlas": [
+   "Voice – Social Democracy",
+   "830F38"
+  ],
+  "KDH": [
+   "Christian Democratic Movement",
+   "173A70"
+  ],
+  "KÚ": [
+   "Christian Union",
+   "04B2E8"
+  ],
+  "PS": [
+   "Progressive Slovakia",
+   "00BDFF"
+  ],
+  "Republika": [
+   "Republic",
+   "E30512"
+  ],
+  "SNS": [
+   "Slovak National Party",
+   "253A79"
+  ],
+  "SR": [
+   "We Are Family",
+   "034B9F"
+  ],
+  "SaS": [
+   "Freedom and Solidarity",
+   "74FD00"
+  ],
+  "Slovakia": [
+   "Slovakia",
+   "42B5C2"
+  ],
+  "Smer": [
+   "Direction – Social Democracy",
+   "D82222"
+  ],
+  "ZĽ": [
+   "For the People",
+   "FDBB12"
+  ],
+  "ĽSNS": [
+   "People's Party Our Slovakia",
+   "005222"
+  ]
+ }
+}

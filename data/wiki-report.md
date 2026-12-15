@@ -1,0 +1,22 @@
+- AT: 30 Umfragen bis 2026-12-10, Parteien FPÖ, ÖVP, SPÖ, NEOS, Grüne, KPÖ – https://en.wikipedia.org/wiki/Next_Austrian_legislative_election
+- IT: 9 Umfragen bis 2026-12-15, Parteien FdI, PD, M5S, Lega, FI, A, IV, AVS, +E, NM, ScN, PLD, FN, DSP, CSX, CDX, CX, Ora!, PaP, Other CSX, Other CDX, PCI, Centre – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Italian_general_election
+- CZ: FEHLER Opinion polling for the 2025 Czech parliamentary election: keine Umfragetabelle erkannt
+- FI: 30 Umfragen bis 2026-12-01, Parteien KOK, PS, SDP, KESK, VAS, VIHR, SFP, KD, LIIK – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Finnish_parliamentary_election
+- RO: 7 Umfragen bis 2021-10-30, Parteien Y, N, ?, Approved, Disapproval – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2024_Romanian_parliamentary_election
+- GR: 30 Umfragen bis 2026-12-09, Parteien ND, SYRIZA, PASOK, KKE, SP, EL, NIKI, PE, M25, FL, NA, SE, DPK, ELPIDA, ELAS, Samaras – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Greek_parliamentary_election
+- SK: 30 Umfragen bis 2026-12-07, Parteien Smer, PS, Democrats, Hlas, Slovakia, ZĽ, KÚ, KDH, SaS, SNS, Republika, Alliance, SR, ĽSNS – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Slovak_parliamentary_election
+- IE: 3 Umfragen bis 2025-10-03, Parteien Margin of error, FF, FG, SF, SD, Lab, Aon, II, GP, PBP–S, O/I – https://en.wikipedia.org/wiki/Next_Irish_general_election
+- HU: 6 Umfragen bis 2026-10-16, Parteien Y, N, ? – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2030_Hungarian_parliamentary_election
+- PT: 30 Umfragen bis 2026-12-14, Parteien Approve, Disapprove, Neither, No opinion – https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Portuguese_legislative_election
+- DK: FEHLER Next Danish general election: keine Umfragetabelle erkannt
+- FR: 10 Umfragen bis 2025-10-08, Parteien EXG, LFI, LE, PCF, PS, DVG, ENS, DVC, LR, DVD, DLF, UDR, RN, REC – https://en.wikipedia.org/wiki/Next_French_legislative_election
+- BE: 11 Umfragen bis 2026-09-15, Parteien N-VA, VB, Vooruit, CD&V, Anders, PVDA, Groen, MR, PS, LE, PTB, Eco, DéFI, TFA – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2029_Belgian_elections
+- BG: FEHLER keine Umfrageseite für Bulgarian gefunden
+- HR: 30 Umfragen bis 2026-12-06, Parteien Responses, HDZ, SDP, DP, DOMiNO, PiP, Možemo, Most, HS, Fokus, IDS, NPS, RF, Centar, HSS, HSU, HNS, Drito – https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Croatian_parliamentary_election
+- SI: FEHLER Opinion polling for the next Slovenian parliamentary election: keine Umfragetabelle erkannt
+- LT: FEHLER keine Umfrageseite für Lithuanian gefunden
+- LV: FEHLER keine Umfrageseite für Latvian gefunden
+- EE: FEHLER Opinion polling for the 2027 Estonian parliamentary election: keine Umfragetabelle erkannt
+- LU: FEHLER keine Umfrageseite für Luxembourg gefunden
+- MT: FEHLER Elections in Malta: keine Umfragetabelle erkannt
+- CY: FEHLER keine Umfrageseite für Cypriot gefunden

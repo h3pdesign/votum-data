@@ -1,1 +1,15 @@
-- AT: letzte Umfrage 2026-10-01 (75 Tage) – Quelle prüfen oder data/curated.json ergänzen
+- Quelle fehlgeschlagen: CZ/Wikipedia: Opinion polling for the 2025 Czech parliamentary election: keine Umfragetabelle erkannt
+- Quelle fehlgeschlagen: DK/Wikipedia: Next Danish general election: keine Umfragetabelle erkannt
+- Quelle fehlgeschlagen: BG/Wikipedia: keine Umfrageseite für Bulgarian gefunden
+- Quelle fehlgeschlagen: SI/Wikipedia: Opinion polling for the next Slovenian parliamentary election: keine Umfragetabelle erkannt
+- Quelle fehlgeschlagen: LT/Wikipedia: keine Umfrageseite für Lithuanian gefunden
+- Quelle fehlgeschlagen: LV/Wikipedia: keine Umfrageseite für Latvian gefunden
+- Quelle fehlgeschlagen: EE/Wikipedia: Opinion polling for the 2027 Estonian parliamentary election: keine Umfragetabelle erkannt
+- Quelle fehlgeschlagen: LU/Wikipedia: keine Umfrageseite für Luxembourg gefunden
+- Quelle fehlgeschlagen: MT/Wikipedia: Elections in Malta: keine Umfragetabelle erkannt
+- Quelle fehlgeschlagen: CY/Wikipedia: keine Umfrageseite für Cypriot gefunden
+- RO: letzte Umfrage 2021-10-30 (1872 Tage) – Quelle prüfen oder data/curated.json ergänzen
+- IE: letzte Umfrage 2025-10-03 (438 Tage) – Quelle prüfen oder data/curated.json ergänzen
+- FR: letzte Umfrage 2025-10-08 (433 Tage) – Quelle prüfen oder data/curated.json ergänzen
+- BE: letzte Umfrage 2026-09-15 (91 Tage) – Quelle prüfen oder data/curated.json ergänzen
+- Wahlergebnis Land 4: Land 4: nur 54.5 % erkannt

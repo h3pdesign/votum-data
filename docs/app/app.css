@@ -81,10 +81,12 @@ select.pick {
 }
 
 /* Trend bars */
+.gov-dot { position: absolute; left: 50%; bottom: 7px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+.gov-key { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--text-3); vertical-align: 1px; margin-right: 2px; }
 .bars { display: flex; align-items: flex-end; gap: 6px; height: 190px; }
 .bar { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; text-decoration: none !important; color: inherit; }
 a.bar:hover i, a.bar:focus-visible i { filter: brightness(1.12) saturate(1.1); transform: scaleY(1.02); transform-origin: bottom; }
-.bar i { display: block; width: 100%; max-width: 46px; border-radius: 10px 10px 6px 6px; min-height: 3px; transition: height .5s cubic-bezier(.2, .8, .2, 1); }
+.bar i { position: relative; display: block; width: 100%; max-width: 46px; border-radius: 10px 10px 6px 6px; min-height: 3px; transition: height .5s cubic-bezier(.2, .8, .2, 1); }
 .bar-labels { display: flex; gap: 6px; margin-top: 8px; }
 .bar-labels > a, .bar-labels > div { flex: 1 1 0; min-width: 0; text-align: center; color: inherit; text-decoration: none !important; }
 .bar-labels b { display: block; font-size: .72rem; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

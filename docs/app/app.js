@@ -200,19 +200,22 @@ function normalized(shares) {
   return shares.filter(x => x.pct > 0).map(x => ({ id: x.id, pct: x.pct / total * 100 }))
     .sort((a, b) => ((a.id === P.others) - (b.id === P.others)) || b.pct - a.pct);
 }
+/** Poll of polls: latest poll per institute in the window, weighted by age and sample size (and optional institute weights).
+    Each party is averaged only over the polls that list it, so institutes that fold a party (e.g. BSW at Forsa)
+    into "Sonstige" don't pull it down; Sonstige is the remainder to 100. */
 function trend(surveys, asOf, windowDays = 45, halfLife = 14, weights = null) {
   const end = upperBound(surveys, asOf);
   if (!end) return [];
   const latest = new Map();
   for (let i = end - 1; i >= 0 && surveys[i].t >= asOf - windowDays; i--) if (!latest.has(surveys[i].inst)) latest.set(surveys[i].inst, surveys[i]);
   if (!latest.size) return normalized(surveys[end - 1].results);
-  const sums = new Map(); let total = 0;
+  const sums = new Map(), totals = new Map();
   for (const s of latest.values()) {
     const w = Math.pow(0.5, Math.max(0, asOf - s.t) / halfLife) * Math.sqrt(Math.max(s.n || 1000, 300) / 1000) * (weights?.get(s.inst) ?? 1);
-    total += w;
-    for (const r of s.results) sums.set(r.id, (sums.get(r.id) || 0) + r.pct * w);
+    for (const r of s.results) if (r.id !== P.others) { sums.set(r.id, (sums.get(r.id) || 0) + r.pct * w); totals.set(r.id, (totals.get(r.id) || 0) + w); }
   }
-  return total ? normalized([...sums].map(([id, v]) => ({ id, pct: v / total }))) : [];
+  const parties = [...sums].filter(([id]) => totals.get(id) > 0).map(([id, v]) => ({ id, pct: v / totals.get(id) }));
+  return normalized([...parties, { id: P.others, pct: Math.max(0, 100 - parties.reduce((t, p) => t + p.pct, 0)) }]);
 }
 function allocate(shares, seats, threshold) {
   const eligible = shares.filter(s => s.id !== P.others && s.pct > 0 && (s.pct >= threshold || s.id === P.ssw));
@@ -992,23 +995,8 @@ function momentumCard(a) {
 }
 
 /** Arithmetic net shifts: every loss is split among the gainers in proportion to their gains. Not a voter survey. */
-/** Trend in which each party is averaged only over the polls that list it. Institutes that fold a party
-    (e.g. BSW at Forsa) into "Sonstige" then no longer shift it there; Sonstige is the remainder to 100. */
-function listedTrend(surveys, asOf, windowDays = 45, halfLife = 14) {
-  const end = upperBound(surveys, asOf), latest = new Map();
-  for (let i = end - 1; i >= 0 && surveys[i].t >= asOf - windowDays; i--) if (!latest.has(surveys[i].inst)) latest.set(surveys[i].inst, surveys[i]);
-  if (!latest.size) return [];
-  const sums = new Map(), weights = new Map();
-  for (const s of latest.values()) {
-    const w = Math.pow(0.5, Math.max(0, asOf - s.t) / halfLife) * Math.sqrt(Math.max(s.n || 1000, 300) / 1000);
-    for (const r of s.results) if (r.id !== P.others) { sums.set(r.id, (sums.get(r.id) || 0) + r.pct * w); weights.set(r.id, (weights.get(r.id) || 0) + w); }
-  }
-  const parties = [...sums].map(([id, v]) => ({ id, pct: v / weights.get(id) }));
-  const rest = 100 - parties.reduce((t, p) => t + p.pct, 0);
-  return normalized([...parties, { id: P.others, pct: Math.max(0, rest) }]);
-}
 function netFlows(a, days = 90) {
-  const now = listedTrend(a.surveys, today), before = listedTrend(a.surveys, today - days);
+  const now = a.trend, before = trend(a.surveys, today - days);
   // Only parties listed at both dates are compared; one listed at just one date counts as Sonstige on both sides.
   const shared = now.filter(s => s.id !== P.others && before.some(b => b.id === s.id)).map(s => s.id);
   const share = (list, id) => list.find(s => s.id === id)?.pct || 0, rest = list => 100 - shared.reduce((t, id) => t + share(list, id), 0);
@@ -1666,7 +1654,7 @@ PAGES.info = () => pageHead(t("Mehr"), t("Über Votum und die Daten")) + `<div c
     <p>${t("Die Web-Version rechnet mit denselben Regeln wie die App für iPhone und iPad. Die App bietet zusätzlich Widgets, Mitteilungen bei neuen Umfragen, Wahlkalender mit Erinnerungen und Farbthemen.")}</p>
     <p><a class="btn primary" href="../#app">${t("Zur App")}</a> <a class="btn" href="https://testflight.apple.com/join/w4UdHdXF" rel="noopener">${t("Beta testen mit TestFlight")}</a></p></section>
   <section class="card glass prose">${cardTitle("chart", t("So rechnet Votum"))}
-    <ul><li><b>${t("Wahltrend")}:</b> ${t("je Institut die neueste Umfrage der letzten 45 Tage, gewichtet mit einer Halbwertszeit von 14 Tagen und der Wurzel der Befragtenzahl.")}</li>
+    <ul><li><b>${t("Wahltrend")}:</b> ${t("je Institut die neueste Umfrage der letzten 45 Tage, gewichtet mit einer Halbwertszeit von 14 Tagen und der Wurzel der Befragtenzahl. Jede Partei zählt nur in den Umfragen, die sie einzeln ausweisen; Sonstige ist der Rest bis 100.")}</li>
     <li><b>${t("Sitze")}:</b> ${t("Sainte-Laguë/Schepers mit Sperrklausel (SSW ausgenommen), reguläre Sitzzahl ohne Überhang.")}</li>
     <li><b>${t("Koalitionen")}:</b> ${t("alle Bündnisse aus bis zu vier Parteien mit absoluter Mehrheit der Sitze.")}</li>
     <li><b>${t("Historisch")}:</b> ${t("Liegt die letzte Umfrage mehr als 120 Tage zurück, zeigt Votum die Werte nicht als aktuellen Trend.")}</li></ul></section>

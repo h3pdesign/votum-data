@@ -24,6 +24,7 @@ UA = "VotumData/1.0 (+https://github.com/h3pdesign/votum-data)"
 DIP_KEY = os.environ.get("DIP_API_KEY") or "R2BZaee.DjdCyihKZMf8AOjtScubP2EVydegzjmBIQ"
 DIP = "https://search.dip.bundestag.de/api/v1"
 BT_PERIOD = 21
+CACHE_VERSION = 2  # raise when the stored step fields change
 PADOKA = "https://padoka.landtag.sachsen-anhalt.de"
 ST_PERIOD = 9
 
@@ -85,7 +86,7 @@ def bundestag(cache):
     for v in docs:
         key = f'BT:{v["id"]}'
         cached = cache.get(key)
-        if cached and cached.get("updated") == v.get("aktualisiert"):
+        if cached and cached.get("updated") == v.get("aktualisiert") and cached.get("v") == CACHE_VERSION:
             steps = cached["steps"]
         else:
             positions = dip("vorgangsposition", **{"f.vorgang": v["id"]}).get("documents", [])
@@ -93,13 +94,27 @@ def bundestag(cache):
             steps = []
             for p in sorted(positions, key=lambda p: (p.get("datum", ""), p.get("id", ""))):
                 results = [b.get("beschlusstenor") for b in p.get("beschlussfassung", []) if b.get("beschlusstenor")]
+                tally = None
+                for b in p.get("beschlussfassung", []):
+                    m = re.fullmatch(r"\s*(\d+)\s*:\s*(\d+)\s*:\s*(\d+)\s*", b.get("abstimm_ergebnis_bemerkung") or "")
+                    if m:
+                        tally = [int(m[1]), int(m[2]), int(m[3])]
                 fund = p.get("fundstelle") or {}
                 steps.append({"date": p.get("datum"), "title": p.get("vorgangsposition", ""),
                               "body": {"BT": "Bundestag", "BR": "Bundesrat", "BV": "Bundesversammlung",
                                        "EK": "Europäische Kommission"}.get(p.get("zuordnung"), p.get("zuordnung", "")),
-                              "result": "; ".join(results) or None, "url": fund.get("pdf_url")})
-            cache[key] = {"updated": v.get("aktualisiert"), "steps": steps}
+                              "result": "; ".join(results) or None, "url": fund.get("pdf_url"), "tally": tally})
+            cache[key] = {"updated": v.get("aktualisiert"), "steps": steps, "v": CACHE_VERSION}
         status = v.get("beratungsstand") or "Noch nicht beraten"
+        # Final Bundestag vote: roll-call numbers (yes, no, abstain) if there was one, else the decision text.
+        final = [s for s in steps if s.get("body") == "Bundestag" and re.match(r"[23]\. Beratung", s.get("title", ""))
+                 and s.get("result")]
+        vote = None
+        if final:
+            last = final[-1]
+            tallies = [s["tally"] for s in final if s.get("tally")]
+            vote = {"result": last["result"].split("; ")[-1], "date": last.get("date"),
+                    "tally": tallies[-1] if tallies else None}
         promulgation = None
         for entry in v.get("verkuendung") or []:
             promulgation = entry.get("fundstelle") or entry.get("einleitungstext") or promulgation
@@ -107,7 +122,7 @@ def bundestag(cache):
             "id": key, "title": v.get("titel", ""), "abstract": clean(v.get("abstract")) or None,
             "status": status, "group": group(status), "initiative": v.get("initiative") or [],
             "areas": v.get("sachgebiet") or [], "date": v.get("datum"), "updated": (v.get("aktualisiert") or "")[:10],
-            "consent": (v.get("zustimmungsbeduerftigkeit") or [None])[0], "promulgation": promulgation,
+            "consent": (v.get("zustimmungsbeduerftigkeit") or [None])[0], "promulgation": promulgation, "vote": vote,
             "url": f'https://dip.bundestag.de/vorgang/{slug(v.get("titel", ""))}/{v["id"]}',
             "steps": [{k: val for k, val in s.items() if val} for s in steps],
         })

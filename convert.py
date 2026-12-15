@@ -455,6 +455,23 @@ def build_results(config, ids, feed, scrape=True):
                 if party != "0" and value >= 3 and key not in profiles:
                     missing.add(key)
     failures += [f"Parteibeschreibung fehlt: {k} (data/profiles.json ergänzen)" for k in sorted(missing)]
+    # Governing parties (data/governments.json) → "Government": [party IDs] per country.
+    governments = load("governments.json", {})
+    for pid, country in feed["Votum"]["Countries"].items():
+        gov = governments.get(country["Code"])
+        if not gov:
+            continue
+        members = []
+        for short in gov["parties"]:
+            party = ids["parties"].get(f'{country["Code"]}:{short}')
+            if party is None or str(party) not in feed["Parties"]:
+                failures.append(f"Regierungspartei unbekannt: {country['Code']}:{short} (data/governments.json prüfen)")
+            else:
+                members.append(party)
+        if members:
+            country["Government"] = members
+            if gov.get("note"):
+                country["GovernmentNote"] = gov["note"] + f" (Stand {governments.get('_stand', '')})".replace(" (Stand )", "")
     return failures
 
 

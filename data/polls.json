@@ -4437,6 +4437,27 @@
   "tasker": "The Times / Sky News"
  },
  {
+  "country": "GB",
+  "date": "2026-12-14",
+  "end": "2026-12-14",
+  "institute": "YouGov",
+  "results": {
+   "0": 2.0,
+   "Conservatives": 21.0,
+   "Greens": 10.0,
+   "Labour": 27.0,
+   "Lib Dems": 12.0,
+   "Plaid Cymru": 1.0,
+   "Reform UK": 21.0,
+   "Restore Britain": 3.0,
+   "SNP": 3.0
+  },
+  "sample": 2262,
+  "source": "https://yougov.com/en-gb/articles/56161-voting-intention-13-14-december-2026-lab-27-ref-21-con-21-ld-12-grn-10",
+  "start": "2026-12-13",
+  "tasker": "The Times / Sky News"
+ },
+ {
   "country": "GR",
   "date": "2026-09-19",
   "end": "2026-09-19",

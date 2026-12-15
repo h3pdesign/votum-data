@@ -259,3 +259,48 @@ td.inst { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
 .chip-link:hover { background: var(--hair); }
 .clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .vote-pill { flex: none; padding: 3px 10px; border-radius: 99px; font: 700 .74rem var(--font); color: #fff; background: var(--c); }
+
+/* Legislation */
+.law-badge { display: inline-block; padding: 3px 9px; border-radius: 99px; font: 700 .72rem var(--font); color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); white-space: nowrap; }
+.counters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.counter { display: flex; flex-direction: column; align-items: center; padding: 10px 6px; border-radius: var(--radius-s); background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--c); text-decoration: none !important; }
+.counter b { font-size: 1.5rem; line-height: 1.1; }
+.counter small { font-weight: 600; }
+.counter:hover { background: color-mix(in srgb, var(--c) 20%, transparent); }
+.explain { margin: 0 0 8px; font-size: .86rem; }
+.explain summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 4px 0; }
+.legend-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.legend-list > div { display: grid; grid-template-columns: 14px 1fr; gap: 8px; align-items: start; }
+.legend-list .dot { margin-top: 5px; }
+.legend-list hr { border: 0; border-top: 1px solid var(--hair); margin: 4px 0; width: 100%; }
+.law-row { display: flex; flex-direction: column; gap: 6px; padding: 11px 0; border-top: 1px solid var(--hair); color: inherit; text-decoration: none !important; break-inside: avoid; }
+.law-row:hover b { color: var(--accent); }
+.law-row > b { font-weight: 600; font-size: .92rem; line-height: 1.35; }
+.law-meta { display: flex; align-items: center; gap: 8px; font-size: .78rem; min-width: 0; }
+.clamp3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.btn.wide { display: flex; justify-content: center; margin-top: 12px; }
+.law-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 4px 16px; }
+.law-tools .seg a { padding: 6px 14px; border-radius: 99px; color: var(--text); text-decoration: none !important; font: 600 .84rem var(--font); }
+.law-tools .seg a[aria-pressed="true"] { background: var(--seg-on); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.search { flex: 1 1 220px; min-width: 0; font: 500 .9rem var(--font); color: var(--text); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--hair); background: var(--glass-strong); }
+.search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.vote { display: flex; flex-direction: column; gap: 4px; font-size: .84rem; }
+.vote.compact { font-size: .76rem; }
+.vote-head { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.vote-head .ok { color: var(--up); } .vote-head .no { color: var(--down); }
+.vote-row { display: grid; grid-template-columns: 84px 1fr 44px; gap: 8px; align-items: center; }
+.vote.compact .vote-row { grid-template-columns: 70px 1fr 36px; }
+.vote-row b { text-align: right; }
+.vote-track { height: 6px; border-radius: 99px; background: var(--hair); overflow: hidden; }
+.vote-track i { display: block; height: 100%; border-radius: 99px; }
+.frak { display: grid; grid-template-columns: 70px 1fr auto; gap: 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--hair); color: inherit; text-decoration: none !important; }
+.frak .pill { text-align: center; }
+.frak-bar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: var(--hair); }
+.steps { display: flex; flex-direction: column; }
+.step { display: grid; grid-template-columns: 14px 1fr; gap: 10px; position: relative; padding-bottom: 14px; font-size: .88rem; }
+.step > i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-top: 5px; position: relative; z-index: 1; }
+.step::before { content: ""; position: absolute; left: 4px; top: 12px; bottom: 0; width: 2px; background: var(--hair); }
+.step.last::before { display: none; }
+.card > .law-badge { align-self: flex-start; }
+.law-tools .pick { max-width: 100%; }
+.law-row:first-child { border-top: 0; }

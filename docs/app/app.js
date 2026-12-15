@@ -748,7 +748,7 @@ PAGES.inland = () => {
     (next.length ? `<div class="label" style="margin:0 4px 4px">${t("Nächste Wahlen")}</div>${electionChips(next)}` : "") +
     `<div class="grid">
       ${bund ? trendCard(bund, { title: t("Wahltrend Bundestag"), open: false }) : ""}
-      ${bund ? forecastCard(bund) + seatsCard(bund) + historyCard(bund, historyRange[BUNDESTAG] || "1J") + coalitionsCard(bund) + moversCard(bund) + bundExtras.resultCard : ""}
+      ${bund ? forecastCard(bund) + legislationCard(BUNDESTAG, t("Gesetzgebung im Bundestag")) + seatsCard(bund) + historyCard(bund, historyRange[BUNDESTAG] || "1J") + coalitionsCard(bund) + moversCard(bund) + bundExtras.resultCard : ""}
       <section class="card glass" data-grow="map">${cardTitle("map", t("Deutschlandkarte"), t("führende Partei"))}${map}</section>
       <section class="card glass" data-grow="list">${cardTitle("list", t("Alle Bundesländer"))}<div class="rows split">${rows}</div></section>
       ${eu && !eu.stale ? trendCard(eu, { title: t("Europawahl-Trend Deutschland") }) : ""}
@@ -809,6 +809,7 @@ function parliamentPage(id) {
   return back + pageHead(esc(parliamentName(id)), sub) + `<div class="grid">
     ${trendCard(a, { title: t("Wahltrend"), open: false })}
     ${forecastCard(a)}
+    ${legislationCard(id)}
     ${seatsCard(a)}
     ${historyCard(a, historyRange[id] || "1J")}
     ${coalitionsCard(a)}
@@ -952,6 +953,131 @@ function partyDetailCards(id) {
   return html;
 }
 
+// MARK: - Legislation (laws.json: DIP for the Bundestag, PADOKA for Sachsen-Anhalt)
+
+const LAW_GROUPS = {
+  eingebracht: { label: "Eingebracht", color: "#2f7cf6", text: "Der Gesetzentwurf liegt vor, wurde im Plenum aber noch nicht beraten." },
+  beratung: { label: "In Beratung", color: "#f08a00", text: "Das Parlament berät: nach der ersten Lesung in den Ausschüssen, bis zur Schlussabstimmung." },
+  beschlossen: { label: "Beschlossen", color: "#0fa3a3", text: "Das Parlament hat das Gesetz verabschiedet; beim Bund folgt noch der Bundesrat." },
+  verkuendet: { label: "Verkündet", color: "#1f9d55", text: "Das Gesetz ist im Bundesgesetzblatt bzw. Gesetz- und Verordnungsblatt veröffentlicht und damit gültig." },
+  gescheitert: { label: "Gescheitert", color: "#8e8e93", text: "Abgelehnt, zurückgezogen oder für erledigt erklärt." },
+};
+const LAW_TERMS = [
+  ["Laufend", "Eingebracht oder in Beratung – das Verfahren ist noch offen."],
+  ["1. Beratung (Lesung)", "Erste Aussprache im Plenum; danach wird der Entwurf meist an die Ausschüsse überwiesen."],
+  ["Überwiesen", "Das Plenum hat den Entwurf an einen oder mehrere Fachausschüsse zur Beratung übergeben."],
+  ["Im Ausschuss", "Der Fachausschuss berät den Entwurf, oft mit Anhörung von Sachverständigen."],
+  ["Beschlussempfehlung liegt vor", "Der Ausschuss hat beraten und empfiehlt dem Plenum Annahme, Änderung oder Ablehnung."],
+  ["2./3. Beratung", "Abschließende Beratung und Abstimmung im Plenum."],
+  ["Geplant", "Die Beratung steht bereits auf der Tagesordnung einer kommenden Sitzung."],
+  ["Vermittlungsverfahren", "Bundestag und Bundesrat suchen im Vermittlungsausschuss einen Kompromiss."],
+  ["Zustimmung Bundesrat", "Zustimmungsgesetze brauchen die Mehrheit im Bundesrat, bei Einspruchsgesetzen kann er nur Einspruch einlegen."],
+];
+const LAW_FILTERS = {
+  laufend: { label: "Laufend", test: l => l.group === "eingebracht" || l.group === "beratung" },
+  beschlossen: { label: "Beschlossen", test: l => l.group === "beschlossen" || l.group === "verkuendet" },
+  gescheitert: { label: "Gescheitert", test: l => l.group === "gescheitert" },
+  alle: { label: "Alle", test: () => true },
+};
+const isRunning = l => LAW_FILTERS.laufend.test(l);
+const lawActivity = l => (l.updated || l.date) ? dayNum(l.updated || l.date) : null;
+function lawTitle(l) {
+  const m = l.title.match(/^Entwurf (?:eines|des) (?:([A-ZÄÖÜ][a-zäöüß]+)en )?Gesetzes/);
+  if (!m) return l.title;
+  return (m[1] ? m[1] + "es " : "") + "Gesetz" + l.title.slice(m[0].length);
+}
+const lawHref = (parl, id) => `#/gesetz/${parl}/${encodeURIComponent(id)}`;
+function findLaw(parl, id) { return D.laws?.[parl]?.items.find(l => l.id === id) || null; }
+function badge(l) {
+  const g = LAW_GROUPS[l.group] || LAW_GROUPS.eingebracht;
+  return `<span class="law-badge" style="--c:${g.color}">${esc(l.status)}</span>`;
+}
+function voteBars(vote, compact) {
+  if (!vote) return "";
+  const adopted = /annahme/i.test(vote.result);
+  let html = `<div class="vote ${compact ? "compact" : ""}"><div class="vote-head"><span class="${adopted ? "ok" : "no"}">${adopted ? "✓" : "✕"}</span> ${esc(vote.result)}${!compact && vote.date ? `<span class="faint" style="margin-left:auto">${fmtDate(dayNum(vote.date))}</span>` : ""}</div>`;
+  if (vote.tally?.length === 3) {
+    const total = Math.max(1, vote.tally.reduce((t, x) => t + x, 0));
+    html += [["Ja", "var(--up)"], ["Nein", "var(--down)"], ["Enthaltung", "var(--text-3)"]].map(([label, c], i) =>
+      `<div class="vote-row"><span>${t(label)}</span><span class="vote-track"><i style="width:${vote.tally[i] / total * 100}%;background:${c}"></i></span><b class="num">${vote.tally[i]}</b></div>`).join("");
+    if (!compact) html += `<p class="tiny faint" style="margin:6px 0 0">${t("Namentliche Abstimmung, Stimmen der Abgeordneten.")}</p>`;
+  } else if (!compact) html += `<p class="tiny faint" style="margin:6px 0 0">${t("Abstimmung per Handzeichen; ein namentliches Ergebnis liegt nicht vor.")}</p>`;
+  return html + "</div>";
+}
+function lawRow(parl, l, compact = false) {
+  const act = lawActivity(l), done = ["beschlossen", "verkuendet", "gescheitert"].includes(l.group);
+  return `<a class="law-row" href="${lawHref(parl, l.id)}"><b class="${compact ? "clamp2" : "clamp3"}">${esc(lawTitle(l))}</b>
+    ${l.vote && done ? voteBars(l.vote, true) : ""}
+    <span class="law-meta">${badge(l)}${l.initiative?.length ? `<span class="muted ellip">${esc(l.initiative.join(", "))}</span>` : ""}<span class="faint" style="margin-left:auto;white-space:nowrap">${act ? fmtDate(act) : ""}</span></span></a>`;
+}
+function lawLegend() {
+  return `<div class="legend-list">${Object.values(LAW_GROUPS).map(g => `<div><span class="dot" style="background:${g.color}"></span><span><b>${t(g.label)}</b><br><small class="muted">${t(g.text)}</small></span></div>`).join("")}
+    <hr>${LAW_TERMS.map(([k, d]) => `<div><span></span><span><b class="small">${esc(k)}</b><br><small class="muted">${t(d)}</small></span></div>`).join("")}</div>`;
+}
+function legislationCard(parl, title = t("Gesetzgebung")) {
+  const p = D.laws?.[parl];
+  if (!p) return D.lawsState === "loading" ? `<section class="card glass">${cardTitle("ballot", title)}<p class="muted small">${t("Gesetzgebung wird geladen …")}</p></section>` : "";
+  const running = p.items.filter(isRunning);
+  const counter = (n, label, c, f) => `<a class="counter" href="#/gesetze/${parl}/${f}" style="--c:${c}"><b class="num">${n}</b><small>${label}</small></a>`;
+  return `<section class="card glass" data-grow="list">${cardTitle("ballot", title)}
+    <div class="counters">${counter(running.length, t("laufend"), "#f08a00", "laufend")}${counter(p.items.filter(LAW_FILTERS.beschlossen.test).length, t("beschlossen"), "#1f9d55", "beschlossen")}${counter(p.items.filter(LAW_FILTERS.gescheitert.test).length, t("gescheitert"), "#8e8e93", "gescheitert")}</div>
+    <details class="explain"><summary>${t("Was bedeuten die Stände?")}</summary>${lawLegend()}</details>
+    <div class="rows">${running.slice(0, 3).map(l => lawRow(parl, l, true)).join("")}</div>
+    <a class="btn wide" href="#/gesetze/${parl}/alle">${t("Alle {0} Gesetzesvorhaben", p.items.length)}</a>
+    <p class="tiny faint" style="margin:10px 0 0">${t("Quelle")}: ${esc(p.source)}, ${t("{0}. Wahlperiode", p.period)}</p></section>`;
+}
+let lawQuery = "", lawArea = "";
+function lawListPage(parl, filter = "laufend") {
+  const p = D.laws?.[parl];
+  if (!p) return pageHead(t("Gesetzgebung")) + `<p class="empty">${D.lawsState === "failed" ? t("Die Gesetzgebung konnte nicht geladen werden.") : t("Gesetzgebung wird geladen …")}</p>`;
+  if (!LAW_FILTERS[filter]) filter = "laufend";
+  const areas = [...new Set(p.items.flatMap(l => l.areas || []))].sort((a, b) => a.localeCompare(b, "de"));
+  const backTo = parl === BUNDESTAG && homeParl() === BUNDESTAG ? ["#/inland", t("Inland")] : [`#/p/${parl}`, parliamentName(parl)];
+  return `<a class="back" href="${backTo[0]}">‹ ${esc(backTo[1])}</a>` +
+    pageHead(esc(p.name), t("{0}. Wahlperiode · {1} Gesetzesvorhaben", p.period, p.items.length)) +
+    `<div class="law-tools">
+      <div class="seg" role="group" aria-label="${t("Status")}">${Object.entries(LAW_FILTERS).map(([k, f]) => `<a role="button" href="#/gesetze/${parl}/${k}" aria-pressed="${k === filter}">${t(f.label)}</a>`).join("")}</div>
+      <input class="search" id="lawSearch" type="search" placeholder="${t("Titel, Initiator, Sachgebiet")}" value="${esc(lawQuery)}" aria-label="${t("Suche")}">
+      <select class="pick" id="lawArea" aria-label="${t("Sachgebiet")}"><option value="">${t("Alle Sachgebiete")}</option>${areas.map(a => `<option ${a === lawArea ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>
+    </div>
+    <div class="grid"><section class="card glass span-all" id="lawList" data-parl="${parl}" data-filter="${filter}">${lawListBody(parl, filter)}</section>
+    <section class="card glass span-all">${cardTitle("info", t("Stände erklärt"))}${lawLegend()}</section></div>` + footNote();
+}
+function lawListBody(parl, filter) {
+  const p = D.laws[parl], needle = lawQuery.trim().toLowerCase();
+  const items = p.items.filter(l => LAW_FILTERS[filter].test(l) && (!lawArea || (l.areas || []).includes(lawArea)) &&
+    (!needle || [l.title, l.abstract || "", ...(l.initiative || []), ...(l.areas || [])].some(x => x.toLowerCase().includes(needle))));
+  return `<div class="rows split">${items.map(l => lawRow(parl, l)).join("") || `<p class="empty">${t("Für diesen Filter gibt es keine Einträge.")}</p>`}</div>
+    <p class="tiny faint" style="margin:10px 0 0">${t("{0} von {1} Vorhaben", items.length, p.items.length)} · ${t("Quelle")}: ${esc(p.source)}</p>`;
+}
+function lawPage(parl, id) {
+  const p = D.laws?.[parl], l = findLaw(parl, id);
+  if (!l) return pageHead(t("Gesetzesvorhaben")) + `<p class="empty">${D.lawsState === "loading" ? t("Gesetzgebung wird geladen …") : t("Vorhaben nicht gefunden.")}</p>`;
+  const info = (k, v) => (v ? `<div class="kv"><span class="muted">${k}</span><span>${esc(v)}</span></div>` : "");
+  const steps = (l.steps || []).map((x, i, all) => `<div class="step ${i === all.length - 1 ? "last" : ""}"><i></i><div>
+      <div class="small"><b class="num">${x.date ? fmtDate(dayNum(x.date)) : ""}</b> ${x.body ? `<span class="muted">${esc(x.body)}</span>` : ""}</div>
+      <div>${esc(x.title)}</div>${x.result ? `<div class="small muted">${esc(x.result)}</div>` : ""}
+      ${x.url ? `<a class="small" href="${esc(x.url)}" rel="noopener">${t("Dokument")} ↗</a>` : ""}</div></div>`).join("");
+  const poll = D.partyData?.Bundestag?.Polls?.find(x => x.law === l.id);
+  const groups = poll ? Object.entries(poll.positions).map(([pid, v]) => ({ id: +pid, ...v })).sort((a, b) => (b.yes + b.no + b.abstain + b.absent) - (a.yes + a.no + a.abstain + a.absent)) : [];
+  const long = { day: "numeric", month: "long", year: "numeric" };
+  return `<a class="back" data-back href="#/gesetze/${parl}/${isRunning(l) ? "laufend" : "alle"}">‹ ${esc(p.name)}</a>
+    <div class="grid">
+    <section class="card glass span-all">${badge(l)}<h1 style="font-size:clamp(1.3rem,2.4vw,1.8rem);margin:12px 0 8px">${esc(lawTitle(l))}</h1>${l.abstract ? `<p class="muted" style="margin:0;white-space:pre-line">${esc(l.abstract)}</p>` : ""}
+      <div class="card-foot"><span class="tiny faint">${esc(p.name)}</span><span style="display:flex;gap:8px;flex-wrap:wrap">${l.url ? `<a class="btn primary" href="${esc(l.url)}" rel="noopener">${parl === BUNDESTAG ? t("Im DIP öffnen") : t("Dokument öffnen")} ↗</a>` : ""}<button class="btn" type="button" data-share="${esc(lawTitle(l))}">${t("Teilen")}</button></span></div></section>
+    ${l.vote ? `<section class="card glass">${cardTitle("people", parl === BUNDESTAG ? t("Abstimmung im Bundestag") : t("Abstimmung im Landtag"))}${voteBars(l.vote, false)}</section>` : ""}
+    ${groups.length ? `<section class="card glass">${cardTitle("people", t("Stimmen der Fraktionen"), poll.accepted ? t("angenommen") : t("abgelehnt"))}
+      ${groups.map(g => { const cast = g.yes + g.no + g.abstain + g.absent || 1; return `<a class="frak" href="#/partei/${g.id}"><span class="pill" style="background:${color(g.id)};color:${textOn(g.id)}">${esc(shortName(g.id))}</span>
+        <span class="frak-bar"><i style="width:${g.yes / cast * 100}%;background:var(--up)"></i><i style="width:${g.no / cast * 100}%;background:var(--down)"></i><i style="width:${g.abstain / cast * 100}%;background:var(--text-3)"></i></span>
+        <span class="num small">${g.yes} : ${g.no} : ${g.abstain}</span></a>`; }).join("")}
+      <p class="tiny faint" style="margin:10px 0 0">${t("Ja : Nein : Enthaltung")}, ${poll.date ? fmtDate(dayNum(poll.date)) : ""}. ${t("Quelle")}: <a href="${esc(poll.url || "https://www.abgeordnetenwatch.de")}" rel="noopener">abgeordnetenwatch.de</a> (CC0).</p></section>` : ""}
+    <section class="card glass">${cardTitle("info", t("Eckdaten"))}${info(t("Initiative"), (l.initiative || []).join(", "))}${info(t("Sachgebiete"), (l.areas || []).join(", "))}
+      ${info(t("Eingebracht"), l.date ? fmtDate(dayNum(l.date), long) : "")}${info(t("Zuletzt"), lawActivity(l) ? fmtDate(lawActivity(l), long) : "")}
+      ${info(t("Zustimmung Bundesrat"), l.consent)}${info(t("Verkündung"), l.promulgation)}</section>
+    ${steps ? `<section class="card glass" data-grow="list">${cardTitle("line", t("Verlauf"))}<div class="steps">${steps}</div></section>` : ""}
+    </div>` + footNote();
+}
+
 function partyPage(id) {
   const party = D.parties[id];
   if (!party) return pageHead(t("Partei")) + `<p class="empty">${t("Unbekannte Partei.")}</p>`;
@@ -1023,18 +1149,20 @@ function setTheme(t) {
 
 function route() {
   const parts = location.hash.replace(/^#\/?/, "").split("/");
-  return { page: parts[0] || "inland", arg: parts[1] != null ? Number(parts[1]) : null };
+  return { page: parts[0] || "inland", arg: parts[1] != null ? Number(parts[1]) : null, rest: parts.slice(2).map(decodeURIComponent) };
 }
 function render(scroll = true) {
-  const { page, arg } = route();
+  const { page, arg, rest } = route();
   const view = document.getElementById("view");
   const home = homeParl();
-  const tab = page === "p" ? (arg === home || home === BUNDESTAG && arg != null && arg < 1000 ? "inland" : "ausland") : page === "partei" ? "" : page;
+  const tab = page === "gesetze" || page === "gesetz" ? (arg === home || home === BUNDESTAG && arg < 1000 ? "inland" : "ausland") : page === "p" ? (arg === home || home === BUNDESTAG && arg != null && arg < 1000 ? "inland" : "ausland") : page === "partei" ? "" : page;
   applyLanguage();
   document.querySelectorAll("#tabs a").forEach(a => { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   let html;
   if (page === "p" && arg != null) html = parliamentPage(arg);
   else if (page === "partei" && arg != null) html = partyPage(arg);
+  else if (page === "gesetze" && arg != null) html = lawListPage(arg, rest[0]);
+  else if (page === "gesetz" && arg != null) html = lawPage(arg, rest.join("/"));
   else html = (PAGES[page] || PAGES.inland)();
   view.innerHTML = html;
   document.getElementById("themeBtn").innerHTML = themeButton().replace(/^<button[^>]*>|<\/button>$/g, "");
@@ -1051,6 +1179,12 @@ document.addEventListener("click", e => {
   if (e.target.closest("a[data-back]") && appNavs > 0) { e.preventDefault(); history.back(); return; }
   const b = e.target.closest("button");
   if (!b) return;
+  if (b.dataset.share != null) {
+    const data = { title: b.dataset.share, url: location.href };
+    if (navigator.share) navigator.share(data).catch(() => {});
+    else navigator.clipboard?.writeText(location.href).then(() => { b.textContent = t("Link kopiert"); });
+    return;
+  }
   if (b.dataset.filter) { feedFilter = b.dataset.filter; feedLimit = 30; render(false); }
   else if (b.id === "moreBtn") { feedLimit += 30; render(false); }
   else if (b.dataset.range) {
@@ -1062,7 +1196,11 @@ document.addEventListener("click", e => {
     setTheme(order[(order.indexOf(cur) + 1) % 3]);
   } else if (b.hasAttribute("data-theme-set")) setTheme(b.dataset.themeSet);
 });
+document.addEventListener("input", e => {
+  if (e.target.id === "lawSearch") { lawQuery = e.target.value; const box = document.getElementById("lawList"); box.innerHTML = lawListBody(Number(box.dataset.parl), box.dataset.filter); }
+});
 document.addEventListener("change", e => {
+  if (e.target.id === "lawArea") { lawArea = e.target.value; const box = document.getElementById("lawList"); box.innerHTML = lawListBody(Number(box.dataset.parl), box.dataset.filter); return; }
   if (e.target.id === "langPick" || e.target.classList.contains("lang-select")) { const v = e.target.value; if (v) localStorage.setItem(LANG_KEY, v); else localStorage.removeItem(LANG_KEY); render(false); return; }
   if (e.target.id === "homePick") { const v = Number(e.target.value); if (v) localStorage.setItem(HOME_KEY, v); else localStorage.removeItem(HOME_KEY); render(false); return; }
   if (e.target.id === "parlPick") { insightParl = Number(e.target.value); insightInst = null; render(false); }
@@ -1093,6 +1231,12 @@ async function boot() {
   if (profiles.status === "fulfilled") D.profiles = profiles.value;
   if (eu.status === "fulfilled") D.eu = eu.value;
   render();
+  D.lawsState = "loading";
+  getJSON("../laws.json").then(v => {
+    D.laws = {};
+    for (const x of v.Parliaments || []) D.laws[Number(x.ID)] = { id: Number(x.ID), name: x.Name, period: x.Period, source: x.Source, items: x.Items || [] };
+    D.lawsState = "loaded";
+  }).catch(() => { D.lawsState = "failed"; }).finally(() => { const y = window.scrollY; render(false); window.scrollTo(0, y); });
   getJSON("../parties.json").then(v => { D.partyData = v; if (route().page === "partei") { const y = window.scrollY; render(false); window.scrollTo(0, y); } }).catch(() => {});
   // Fresher German polls straight from DAWUM when the browser may read them.
   try {

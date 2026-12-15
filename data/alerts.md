@@ -1,1 +1,1 @@
-- Parteien/abgeordnetenwatch: The read operation timed out
+- Parteien/abgeordnetenwatch: HTTP Error 504: Gateway Time-out

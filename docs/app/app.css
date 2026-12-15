@@ -347,3 +347,4 @@ td.inst { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
 .inst-pick .pick { flex: 1; min-width: 0; max-width: 100%; }
 .flow-deltas { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 2px 0 10px; font-size: .85rem; }
 .flow-delta { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.bvl-head { border: 0; padding-bottom: 0; gap: 10px; } .bvl-head b { font-weight: 600; }

@@ -302,8 +302,9 @@ function trendBars(a, max = window.innerWidth < 520 ? 7 : 9) {
   const cols = shares.map(s => {
     const h = Math.max(2, s.pct / top * 100);
     const others = s.id === P.others;
-    const link = partyLink(s.id), bar = `<i style="height:${h}%;background:${color(s.id)};${others ? "opacity:.45" : ""}"></i>`;
-    const title = esc(D.parties[s.id]?.name || shortName(s.id));
+    const gov = !others && a.rules.gov?.some(g => g === s.id || canonical(g) === canonical(s.id));
+    const link = partyLink(s.id), bar = `<i style="height:${h}%;background:${color(s.id)};${others ? "opacity:.45" : ""}">${gov ? '<b class="gov-dot"></b>' : ""}</i>`;
+    const title = esc(D.parties[s.id]?.name || shortName(s.id)) + (gov ? " (Regierung)" : "");
     return link ? `<a class="bar" href="${link}" title="${title}: ${pct(s.pct)} %">${bar}</a>` : `<div class="bar" title="${title}">${bar}</div>`;
   }).join("");
   const labels = shares.map(s => {
@@ -335,7 +336,7 @@ function trendCard(a, { title, open = true, cls = "" } = {}) {
     ${cardTitle("chart", title || "Wahltrend " + esc(parliamentName(a.parl)), a.stale ? "historisch" : "")}
     ${trendBars(a)}
     ${govStatus(a)}
-    <div class="card-foot"><span class="tiny faint">${stand} · ${a.surveys.filter(s => s.t >= today - 45).length || a.surveys.length} Umfragen im Trend</span>
+    <div class="card-foot"><span class="tiny faint">${stand} · ${a.surveys.filter(s => s.t >= today - 45).length || a.surveys.length} Umfragen im Trend${a.rules.gov?.length ? ' · <i class="gov-key"></i> Regierungspartei' : ""}</span>
     ${open ? `<a class="btn" href="#/p/${a.parl}">Öffnen</a>` : ""}</div>
   </section>`;
 }

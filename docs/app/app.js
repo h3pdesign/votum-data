@@ -389,7 +389,7 @@ function coalitionsCard(a, limit = 8) {
       <span class="num muted small">${c.seats} von ${c.total} · ${pct(c.seats / c.total * 100)} %</span></div>
       <div class="stack"><span class="track"></span>${ids.map(id => `<i style="width:${(a.seats.find(s => s.id === id)?.seats || 0) / c.total * 100}%;background:${color(id)}"></i>`).join("")}</div></div>`;
   }).join("");
-  return `<section class="card glass">${cardTitle("people", "Mögliche Koalitionen", `${a.coalitions.length} mit Mehrheit`)}${list}
+  return `<section class="card glass" data-grow="list">${cardTitle("people", "Mögliche Koalitionen", `${a.coalitions.length} mit Mehrheit`)}<div class="rows split">${list}</div>
     <p class="tiny faint" style="margin:10px 0 0">Bis zu vier Parteien, die eine Mehrheit der Sitze erreichen; zuerst Bündnisse ohne überzählige Partner.</p></section>`;
 }
 
@@ -426,6 +426,69 @@ function lineChart(points, ids, { height = 240, id = "lc" } = {}) {
   return `<svg class="chart" id="${id}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Verlauf des Wahltrends">${grid}${lines}<line class="cursor" id="${id}-cur" y1="${T}" y2="${H - B}" x1="0" x2="0" opacity="0"/></svg>`;
 }
 const CHARTS = {};
+
+/** Packs the cards without gaps: each card goes where the columns are lowest (masonry), in reading order.
+    Cards that can use more room (maps, long lists) may span two columns; of all such choices the one
+    with the shortest page and the fewest holes wins. */
+const ROW = 4, GAP = 16;
+function place(items, cols) {
+  // Dense packing: every card takes the highest free spot it fits into, so later small cards fill holes.
+  const rects = [], pos = [];
+  const free = (col, row, w, h) => rects.every(r => col + w <= r.col || r.col + r.w <= col || row + h <= r.row || r.row + r.h <= row);
+  for (const it of items) {
+    const w = Math.min(it.w, cols), tops = [0, ...rects.map(r => r.row + r.h)].sort((x, y) => x - y);
+    let spot = null;
+    for (const row of tops) {
+      for (let col = 0; col + w <= cols; col++) if (free(col, row, w, it.h)) { spot = { col, row }; break; }
+      if (spot) break;
+    }
+    const r = { ...spot, w, h: it.h };
+    rects.push(r); pos.push(r);
+  }
+  return { pos, height: Math.max(0, ...rects.map(r => r.row + r.h)) };
+}
+
+function layoutGrids() {
+  document.querySelectorAll("#view .grid").forEach(grid => {
+    const cards = [...grid.children];
+    grid.classList.remove("packed");
+    cards.forEach(c => { c.classList.remove("wide"); c.style.gridColumn = c.style.gridRow = ""; });
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").filter(Boolean).length;
+    if (cols < 2) return;
+    const span = c => (c.classList.contains("span-all") ? cols : c.classList.contains("span-2") ? 2 : 1);
+    const units = c => Math.ceil((c.getBoundingClientRect().height + GAP) / ROW);
+    const narrow = cards.map(units);
+    const grow = cards.map((c, i) => (c.dataset.grow && span(c) === 1 && (cols >= 3 || c.dataset.grow === "list") ? i : -1)).filter(i => i >= 0).slice(0, 6);
+    grow.forEach(i => cards[i].classList.add("wide"));
+    const wide = cards.map(units);
+    grow.forEach(i => cards[i].classList.remove("wide"));
+    let best = null;
+    for (let mask = 0; mask < (1 << grow.length); mask++) {
+      const isWide = new Set(grow.filter((_, k) => mask & (1 << k)));
+      const items = cards.map((c, i) => (isWide.has(i) ? { w: 2, h: wide[i] } : { w: span(c), h: narrow[i] }));
+      // Holes between cards count as well as the ragged bottom edge.
+      const r = place(items, cols);
+      const used = items.reduce((t, it, i) => t + r.pos[i].w * it.h, 0);
+      const score = r.height * cols - used + isWide.size * 4;
+      if (!best || score < best.score) best = { score, r, isWide };
+    }
+    const pos = best.r.pos;
+    // A card with empty columns beside it (e.g. the last one in a row) grows sideways into them.
+    const overlaps = (a, b) => a.col < b.col + b.w && b.col < a.col + a.w && a.row < b.row + b.h && b.row < a.row + a.h;
+    pos.forEach(p => {
+      while (p.col + p.w < cols && pos.every(q => q === p || !overlaps({ col: p.col + p.w, row: p.row, w: 1, h: p.h }, q))) p.w++;
+    });
+    // Stretch each card down to the next card (or the bottom edge) so the columns end evenly.
+    pos.forEach((p, i) => {
+      let below = best.r.height;
+      pos.forEach((q, j) => { if (j !== i && q.row >= p.row + p.h && q.col < p.col + p.w && p.col < q.col + q.w) below = Math.min(below, q.row); });
+      p.h = below - p.row;
+    });
+    best.isWide.forEach(i => cards[i].classList.add("wide"));
+    grid.classList.add("packed");
+    cards.forEach((c, i) => { const p = best.r.pos[i]; c.style.gridColumn = `${p.col + 1} / span ${p.w}`; c.style.gridRow = `${p.row + 1} / span ${p.h}`; });
+  });
+}
 /** The viewBox follows the rendered width so axis labels keep their size on phones and wide screens. */
 function chartWidth() { const w = window.innerWidth; return Math.round(Math.max(300, Math.min(1100, w > 860 ? w - 340 : w - 72))); }
 function bindCharts() {
@@ -533,9 +596,9 @@ PAGES.inland = () => {
     (next.length ? `<div class="label" style="margin:0 4px 4px">Nächste Wahlen</div>${electionChips(next)}` : "") +
     `<div class="grid">
       ${bund ? trendCard(bund, { title: "Wahltrend Bundestag" }) : ""}
-      <div class="col">${bund ? moversCard(bund) + seatsCard(bund) : ""}</div>
-      <section class="card glass">${cardTitle("map", "Deutschlandkarte", "führende Partei")}${map}</section>
-      <section class="card glass">${cardTitle("list", "Alle Bundesländer")}<div class="rows">${rows}</div></section>
+      ${bund ? moversCard(bund) + seatsCard(bund) : ""}
+      <section class="card glass" data-grow="map">${cardTitle("map", "Deutschlandkarte", "führende Partei")}${map}</section>
+      <section class="card glass" data-grow="list">${cardTitle("list", "Alle Bundesländer")}<div class="rows split">${rows}</div></section>
       ${eu && !eu.stale ? trendCard(eu, { title: "Europawahl-Trend Deutschland" }) : ""}
     </div>` + footNote();
 };
@@ -574,7 +637,7 @@ function parliamentPage(id) {
     ${seatsCard(a)}
     ${historyCard(a, historyRange[id] || "1J")}
     ${coalitionsCard(a)}
-    <div class="col">${moversCard(a)}${resultCard}</div>
+    ${moversCard(a)}${resultCard}
     ${table}
   </div>` + footNote();
 }
@@ -612,8 +675,8 @@ function euCard() {
   // The hemicycle sorts by left–right position; groups are already in that order, so colour the seats in sequence.
   let k = 0, i = 0;
   const html = hemicycle(fake, total, "Abgeordnete").replace(/fill="[^"]*"/g, () => { while (k >= fake[i].seats) { k = 0; i++; } k++; return `fill="${hex[i]}"`; });
-  return `<section class="card glass">${cardTitle("ballot", "Europaparlament", "Europawahl 2024")}${html}
-    <div class="rows">${groups.map(x => `<div class="row"><i class="dot" style="background:#${x.meta[2].toString(16).padStart(6, "0")}"></i><span class="grow">${esc(x.meta[1])}</span><b class="num">${x.n}</b></div>`).join("")}</div>
+  return `<section class="card glass" data-grow="list">${cardTitle("ballot", "Europaparlament", "Europawahl 2024")}${html}
+    <div class="rows split">${groups.map(x => `<div class="row"><i class="dot" style="background:#${x.meta[2].toString(16).padStart(6, "0")}"></i><span class="grow">${esc(x.meta[1])}</span><b class="num">${x.n}</b></div>`).join("")}</div>
     <p class="tiny faint" style="margin:10px 0 0">Konstituierende Sitzung 2024. Quelle: Europäisches Parlament.</p></section>`;
 }
 
@@ -637,8 +700,8 @@ PAGES.analysen = () => {
     <div class="seg" role="group" aria-label="Institut" style="margin-bottom:14px">${stats.slice(0, 8).map(s => `<button type="button" data-inst="${s.inst}" aria-pressed="${s.inst === insightInst}">${esc(D.institutes[s.inst])}</button>`).join("")}</div>
     ${effects.map(e => `<div class="div-row"><span class="ellip">${esc(shortName(e.id))}</span><span class="div-track"><i style="background:${color(e.id)};${e.pct >= 0 ? `left:50%;width:${e.pct / emax * 50}%` : `right:50%;width:${-e.pct / emax * 50}%`}"></i></span><span class="v">${e.pct > 0 ? "+" : e.pct < 0 ? "−" : "±"}${pct(Math.abs(e.pct))}</span></div>`).join("") || '<p class="muted small">Keine Umfragen in den letzten zwölf Monaten.</p>'}
     <p class="tiny faint" style="margin:10px 0 0">Mittlere Abweichung der Umfragen von ${esc(D.institutes[insightInst] || "diesem Institut")} vom Wahltrend am jeweiligen Tag.</p></section>`;
-  const consensus = `<section class="card glass">${cardTitle("people", "Nähe zum Konsens")}
-    <div class="rows">${[...stats].sort((x, y) => x.mad - y.mad).map(s => `<div class="row"><span class="grow ellip">${esc(D.institutes[s.inst])}<br><small class="faint">${s.n} Umfragen · zuletzt ${fmtDate(s.last)}</small></span>
+  const consensus = `<section class="card glass" data-grow="list">${cardTitle("people", "Nähe zum Konsens")}
+    <div class="rows split">${[...stats].sort((x, y) => x.mad - y.mad).map(s => `<div class="row"><span class="grow ellip">${esc(D.institutes[s.inst])}<br><small class="faint">${s.n} Umfragen · zuletzt ${fmtDate(s.last)}</small></span>
       <span class="num"><b>${pct(Math.max(0, 100 - 25 * s.mad), 0)}</b><small class="faint"> / 100</small></span></div>`).join("")}</div>
     <p class="tiny faint" style="margin:10px 0 0">100 minus 25 × mittlere absolute Abweichung vom Trend. Wer nah am Konsens liegt, muss nicht richtiger liegen.</p></section>`;
   // Biggest 30-day moves across all German parliaments.
@@ -649,7 +712,7 @@ PAGES.analysen = () => {
     <div class="rows">${moves.slice(0, 8).map(m => `<a class="row" href="#/p/${m.parl}"><span class="pill" style="background:${color(m.id)};color:${textOn(m.id)}">${esc(shortName(m.id))}</span>
       <span class="grow ellip">${esc(parliamentName(m.parl))}</span>${delta(m.d30)}</a>`).join("") || '<p class="muted small">Keine Veränderungen über 0,5 Punkte.</p>'}</div></section>`;
   return pageHead("Analysen", "Momentum, Hauseffekte der Institute und die größten Bewegungen", select) +
-    `<div class="grid"><div class="col">${momentum}${winners}</div><div class="col">${house}${consensus}</div>${historyCard(a, historyRange[insightParl] || "1J")}</div>` + footNote();
+    `<div class="grid">${momentum}${house}${winners}${consensus}${historyCard(a, historyRange[insightParl] || "1J")}</div>` + footNote();
 };
 
 function partyPage(id) {
@@ -680,7 +743,7 @@ function partyPage(id) {
         ${step != null ? `<div class="spectrum" aria-label="Einordnung: ${SPECTRUM[step + 3]}">${SPECTRUM.map((_, i) => `<i class="${i === step + 3 ? "on" : ""}"></i>`).join("")}</div>
         <div class="spectrum-labels"><span>links</span><b style="color:var(--text)">${SPECTRUM[step + 3]}</b><span>rechts</span></div>
         <p class="tiny faint" style="margin:10px 0 0">Links-rechts-Wert ${pr.c != null ? pct(pr.c) + " " : ""}auf einer Skala von 0 bis 10 laut Chapel Hill Expert Survey 2024, in sieben Stufen; Regeln des Herausgebers wie in der App.</p>` : ""}</section>` : ""}
-      <section class="card glass">${cardTitle("ballot", "In den Parlamenten")}<div class="rows">${rows.map(r => `<a class="row" href="#/p/${r.parl}"><span class="grow ellip">${esc(parliamentName(r.parl))}${r.gov ? '<span class="tag">Regierung</span>' : ""}</span>
+      <section class="card glass" data-grow="list">${cardTitle("ballot", "In den Parlamenten")}<div class="rows split">${rows.map(r => `<a class="row" href="#/p/${r.parl}"><span class="grow ellip">${esc(parliamentName(r.parl))}${r.gov ? '<span class="tag">Regierung</span>' : ""}</span>
         <span class="num"><b>${pct(r.pct)} %</b></span>${delta(r.d)}<span class="num faint small" style="width:52px;text-align:right">${r.seats != null ? r.seats + " S." : ""}</span></a>`).join("") || '<p class="muted small">Derzeit in keinem Wahltrend.</p>'}</div></section>
       ${ma ? `<section class="card glass span-all">${cardTitle("line", "Verlauf: " + esc(parliamentName(main.parl)))}${lineChart(pts, [main.pid], { id: "party-" + id, height: 200 })}</section>` : ""}
     </div>` + footNote();
@@ -737,6 +800,7 @@ function render(scroll = true) {
   const title = view.querySelector("h1")?.textContent;
   document.title = title ? `${title} – Votum` : "Votum – Web-Version";
   bindCharts();
+  layoutGrids();
   if (scroll) { window.scrollTo(0, 0); view.focus({ preventScroll: true }); }
   document.getElementById("stand").textContent = D.stand.de ? `Daten vom ${new Date(D.stand.de).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })}${D.stand.live ? " · live" : ""}` : "";
 }
@@ -762,7 +826,7 @@ window.addEventListener("hashchange", () => render());
 let lastWidth = window.innerWidth, resizeTimer;
 window.addEventListener("resize", () => {
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => { if (Math.abs(window.innerWidth - lastWidth) > 60) { lastWidth = window.innerWidth; const y = window.scrollY; render(false); window.scrollTo(0, y); } }, 250);
+  resizeTimer = setTimeout(() => { layoutGrids(); if (Math.abs(window.innerWidth - lastWidth) > 60) { lastWidth = window.innerWidth; const y = window.scrollY; render(false); window.scrollTo(0, y); } }, 250);
 });
 
 async function getJSON(url, timeout = 30000) {
@@ -795,4 +859,5 @@ async function boot() {
     }
   } catch (e) { /* mirror stays */ }
 }
+document.fonts?.ready.then(() => layoutGrids());
 boot();

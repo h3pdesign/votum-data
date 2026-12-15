@@ -28,7 +28,7 @@
 
 main:focus, main:focus-visible { outline: none; }
 .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-main { margin-left: 260px; padding: 28px 32px 64px; max-width: 1500px; outline: none; }
+main { margin-left: 260px; padding: 28px 32px 64px; max-width: 1900px; outline: none; }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 8px 4px 18px; flex-wrap: wrap; }
 .page-head > div:first-child { flex: 1 1 260px; min-width: 0; }
 .page-head h1 { margin: 0; font-size: clamp(1.9rem, 3.2vw, 2.4rem); line-height: 1.1; }
@@ -39,6 +39,15 @@ main { margin-left: 260px; padding: 28px 32px 64px; max-width: 1500px; outline: 
 .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); align-items: start; }
 .grid.dense { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 .span-all { grid-column: 1 / -1; }
+.grid.packed { grid-auto-rows: 4px; row-gap: 0; }
+.grid.packed > * { margin-bottom: 16px; align-self: stretch; }
+.grid.packed > .card { display: flex; flex-direction: column; }
+.grid.packed > .card > .card-foot { margin-top: auto; padding-top: 16px; }
+.wide .rows.split { display: block; column-count: 2; column-gap: 32px; }
+.wide .rows.split > * { break-inside: avoid; }
+.wide .rows.split .row:first-child, .wide .rows.split .coal:first-child { border-top: 0; }
+.wide .map { max-height: 680px; }
+.grid.packed .map { flex: 1 1 0; min-height: 260px; max-height: none; }
 .span-2 { grid-column: span 2; }
 @media (max-width: 1100px) { .span-2 { grid-column: 1 / -1; } }
 

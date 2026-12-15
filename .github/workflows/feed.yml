@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [convert.py, wiki.py, laws.py, elections.py, config.json, data/governments.json, data/profiles.json, data/results.json]
+    paths: [convert.py, wiki.py, laws.py, elections.py, parties.py, config.json, data/governments.json, data/profiles.json, data/results.json]
 permissions:
   contents: write
   issues: write

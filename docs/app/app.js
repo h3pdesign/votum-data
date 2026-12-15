@@ -211,7 +211,7 @@ function government(gov, alloc) {
   const seats = alloc.filter(a => members.has(canonical(a.id))).reduce((s, a) => s + a.seats, 0);
   return { ids: gov, seats, total };
 }
-function history(surveys, from, to, step = 7) {
+function trendHistory(surveys, from, to, step = 7) {
   const pts = [];
   for (let t = from; t < to; t += step) { const s = trend(surveys, t); if (s.length) pts.push({ t, shares: s }); }
   const last = trend(surveys, to); if (last.length) pts.push({ t: to, shares: last });
@@ -239,7 +239,7 @@ function analytics(parl) {
   };
   a.leader = tr.find(s => s.id !== P.others) || null;
   a.change = id => { if (a.stale) return null; const o = b30.find(s => s.id === id), n = tr.find(s => s.id === id); return o && n ? n.pct - o.pct : null; };
-  Object.defineProperty(a, "history", { get() { return this._h ??= history(surveys, Math.max(surveys[0].t, now - 3 * 365), now); } });
+  Object.defineProperty(a, "history", { get() { return this._h ??= trendHistory(surveys, Math.max(surveys[0].t, now - 3 * 365), now); } });
   cache.set(parl, a);
   return a;
 }
@@ -745,7 +745,7 @@ function partyPage(id) {
   const ma = main && analytics(main.parl);
   const pts = ma ? ma.history : [];
   const avg = rows.length ? rows.reduce((s, r) => s + r.pct, 0) / rows.length : null;
-  return `<a class="back" href="javascript:history.back()">‹ Zurück</a>
+  return `<a class="back" data-back href="${main ? `#/p/${main.parl}` : "#/inland"}">‹ Zurück</a>
     <div class="party-hero"><span class="party-badge" style="background:${color(id)};color:${textOn(id)}">${esc(party.short)}</span>
       <h1 style="margin:4px 0 0;font-size:1.35rem">${esc(party.name)}</h1>
       <div class="facts">${main ? `<div class="fact"><b>${pct(main.pct)} %</b><small>${esc(parliamentName(main.parl))}</small></div>` : ""}
@@ -819,7 +819,9 @@ function render(scroll = true) {
   document.getElementById("stand").textContent = D.stand.de ? `Daten vom ${new Date(D.stand.de).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })}${D.stand.live ? " · live" : ""}` : "";
 }
 
+let appNavs = 0;
 document.addEventListener("click", e => {
+  if (e.target.closest("a[data-back]") && appNavs > 0) { e.preventDefault(); history.back(); return; }
   const b = e.target.closest("button");
   if (!b) return;
   if (b.dataset.filter) { feedFilter = b.dataset.filter; feedLimit = 30; render(false); }
@@ -836,7 +838,7 @@ document.addEventListener("click", e => {
 document.addEventListener("change", e => {
   if (e.target.id === "parlPick") { insightParl = Number(e.target.value); insightInst = null; render(false); }
 });
-window.addEventListener("hashchange", () => render());
+window.addEventListener("hashchange", () => { appNavs++; render(); });
 let lastWidth = window.innerWidth, resizeTimer;
 window.addEventListener("resize", () => {
   clearTimeout(resizeTimer);

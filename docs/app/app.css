@@ -331,3 +331,14 @@ td.inst { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
 .st-hero h1 { margin: 2px 0 0; font: 800 clamp(1.6rem, 4vw, 2.3rem) var(--font-round); }
 @media (max-width: 760px) { .st-hero { grid-template-columns: 1fr; } }
 .st-teaser { display: flex; flex-direction: column; gap: 8px; color: inherit; text-decoration: none; }
+/* Nutzer-Umfragen */
+.vote-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 4px; }
+.vote-buttons .btn { flex: 1 1 90px; justify-content: center; border-color: color-mix(in srgb, var(--c) 45%, transparent); }
+.vote-buttons .btn[aria-pressed="true"] { background: var(--c); color: #fff; opacity: 1; }
+.vote-buttons .btn:disabled:not([aria-pressed="true"]) { opacity: .55; cursor: default; }
+.signin { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.signin #apple-sign-in-button, .signout { min-height: 32px; }
+.signout { margin-top: 10px; }
+.poll-result { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.poll-dot { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1.5px solid var(--hair); display: grid; place-items: center; font-size: .7rem; font-weight: 700; }
+.poll-dot.done { background: var(--up); border-color: var(--up); color: #fff; }

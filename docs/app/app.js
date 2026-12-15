@@ -794,7 +794,7 @@ PAGES.inland = () => {
     (next.length ? `<div class="label" style="margin:0 4px 4px">${t("Nächste Wahlen")} · <a href="#/kalender">${t("Wahlkalender")}</a></div>${electionChips(next)}` : "") +
     `<div class="grid">
       ${bund ? trendCard(bund, { title: t("Wahltrend Bundestag"), open: false }) : ""}
-      ${bund ? forecastCard(bund) + legislationCard(BUNDESTAG, t("Gesetzgebung im Bundestag")) + seatsCard(bund) + historyCard(bund, historyRange[BUNDESTAG] || "1J") + coalitionsCard(bund) + moversCard(bund) + bundExtras.resultCard : ""}
+      ${bund ? forecastCard(bund) + legislationCard(BUNDESTAG, t("Gesetzgebung im Bundestag")) + pollTeaserCard([BUNDESTAG, SACHSEN_ANHALT]) + seatsCard(bund) + historyCard(bund, historyRange[BUNDESTAG] || "1J") + coalitionsCard(bund) + moversCard(bund) + bundExtras.resultCard : ""}
       <section class="card glass" data-grow="map">${cardTitle("map", t("Deutschlandkarte"), t("führende Partei"))}${map}</section>
       <section class="card glass" data-grow="list">${cardTitle("list", t("Alle Bundesländer"))}<div class="rows split">${rows}</div></section>
       ${sachsenAnhaltTeaser()}
@@ -932,7 +932,7 @@ PAGES.analysen = () => {
     <div class="rows">${moves.slice(0, 8).map(m => `<a class="row" href="#/p/${m.parl}"><span class="pill" style="background:${color(m.id)};color:${textOn(m.id)}">${esc(shortName(m.id))}</span>
       <span class="grow ellip">${esc(parliamentName(m.parl))}</span>${delta(m.d30)}</a>`).join("") || `<p class="muted small">${t("Keine Veränderungen über 0,5 Punkte.")}</p>`}</div></section>`;
   return pageHead(t("Analysen"), t("Prognosen, Momentum, Institute, Wählerwanderung und Vergleiche"), select) +
-    `<div class="grid">${forecastsSection()}${momentum}${flowCard(a)}${house}${accuracyCard()}${spreadCard(a)}${consensus}${volumeCard(a)}${winners}${governmentBonusCard()}${bundLaenderCard()}${europeCompareCard()}${historyCard(a, historyRange[insightParl] || "1J")}</div>` + footNote();
+    `<div class="grid">${forecastsSection()}${momentum}${flowCard(a)}${house}${accuracyCard()}${spreadCard(a)}${consensus}${volumeCard(a)}${winners}${governmentBonusCard()}${agreementCard()}${bundLaenderCard()}${europeCompareCard()}${historyCard(a, historyRange[insightParl] || "1J")}</div>` + footNote();
 };
 
 // MARK: - Analysen (rules agreed with the app; Votum/docs/analysen-methode.md)
@@ -1225,6 +1225,7 @@ PAGES["sachsen-anhalt"] = () => {
     <div class="grid">
       ${a ? trendCard(a, { title: t("Wahltrend Sachsen-Anhalt"), open: false }) + forecastCard(a) : ""}
       ${legislationCard(id, t("Gesetzgebung im Landtag"))}
+      ${pollTeaserCard([id])}
       ${a ? seatsCard(a) + historyCard(a, historyRange[id] || "1J") + coalitionsCard(a, 6) + moversCard(a) + momentumCard(a) + extras.resultCard : ""}
       <section class="card glass">${cardTitle("info", t("Landtag und Regierung"))}
         ${DE[id].note ? `<p class="small" style="margin:0 0 8px">${esc(t(DE[id].note))}</p>` : ""}
@@ -1236,6 +1237,186 @@ function sachsenAnhaltTeaser() {
   const a = analytics(SACHSEN_ANHALT);
   return `<a class="card glass st-teaser" href="#/sachsen-anhalt"><div class="tiny faint" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700">${t("Sonderteil")}</div>
     <b class="round" style="font-size:1.15rem">Sachsen-Anhalt</b><span class="small muted">${t("Wahltrend, Landtag, Gesetzesvorhaben und Regierung")}</span>${a ? stack(a.trend) : ""}<span class="chev" style="align-self:flex-end">›</span></a>`;
+}
+
+// MARK: - User polls (CloudKit public database, same LawVote records as the app)
+
+/* Web API token "Votum Web" (CloudKit Console, iCloud.com.h3p.VotumApp, Production). It only works on
+   https://h3pdesign.github.io and is meant to be public, like every CloudKit JS token. */
+const CK = { container: "iCloud.com.h3p.VotumApp", token: "67463cc98dbf7de0252be6ec4e6ea62e9d8b857690a46fe6f0b0b9fc5e2f86d0", environment: "production" };
+const POLL = { results: {}, states: {}, mine: {}, user: null, auth: "unknown", popular: null, popularState: "idle", message: null, sending: false };
+try { POLL.mine = JSON.parse(localStorage.getItem("votum.polls.myVotes.v1") || "{}"); } catch (e) {}
+const VOTES = [["Dafür", "var(--up)"], ["Dagegen", "var(--down)"], ["Enthaltung", "var(--text-3)"]];
+let ckPromise = null;
+function cloudKit() {
+  return ckPromise ??= new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.apple-cloudkit.com/ck/2/cloudkit.js";
+    s.onload = () => {
+      try {
+        window.CloudKit.configure({ locale: LOCALE.toLowerCase().replace("-", "_"), containers: [{ containerIdentifier: CK.container, environment: CK.environment,
+          apiTokenAuth: { apiToken: CK.token, persist: true, signInButton: { id: "apple-sign-in-button", theme: "black" }, signOutButton: { id: "apple-sign-out-button", theme: "black" } } }] });
+        resolve(window.CloudKit.getDefaultContainer());
+      } catch (e) { reject(e); }
+    };
+    s.onerror = () => reject(new Error("CloudKit JS"));
+    document.head.append(s);
+  });
+}
+async function recordName(user, lawID) {
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${user}|${lawID}`)));
+  return "vote-" + [...digest.slice(0, 20)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+async function queryAll(db, query, keys, maxPages) {
+  const out = [];
+  let res = await db.performQuery(query, { desiredKeys: keys, resultsLimit: 200 });
+  for (let page = 1; ; page++) {
+    if (res.hasErrors) throw res.errors[0];
+    out.push(...res.records);
+    if (!res.moreComing || page >= maxPages) break;
+    res = await db.performQuery(res);
+  }
+  return out;
+}
+const tally = choices => { const c = [0, 0, 0]; for (const x of choices) if (c[x] != null) c[x]++; return c; };
+const votesTotal = c => c.reduce((s, x) => s + x, 0);
+/** Sets up Apple ID sign-in; CloudKit JS draws its button into #apple-sign-in-button, so this runs again after each render. */
+async function setUpAuth() {
+  try {
+    const container = await cloudKit();
+    const identity = await container.setUpAuth();
+    const before = POLL.auth;
+    POLL.user = identity?.userRecordName || null; POLL.auth = POLL.user ? "in" : "out";
+    if (POLL.user) container.whenUserSignsOut().then(() => { POLL.user = null; POLL.auth = "out"; render(false); }).catch(() => {});
+    else container.whenUserSignsIn().then(id => { POLL.user = id.userRecordName; POLL.auth = "in"; POLL.message = null; render(false); }).catch(() => {});
+    if (before !== POLL.auth && before !== "unknown") render(false);
+  } catch (e) { POLL.auth = "out"; }
+}
+function pollAfterRender() {
+  if (document.getElementById("apple-sign-in-button") || document.getElementById("apple-sign-out-button")) setUpAuth();
+}
+async function loadPoll(lawID) {
+  if (POLL.states[lawID] === "loading") return;
+  POLL.states[lawID] = "loading";
+  try {
+    const container = await cloudKit(), db = container.publicCloudDatabase;
+    await setUpAuth();
+    if (POLL.user) {
+      const r = await db.fetchRecords([await recordName(POLL.user, lawID)]);
+      const rec = r.records?.[0];
+      if (rec?.fields?.choice) remember(lawID, rec.fields.choice.value);
+    }
+    const recs = await queryAll(db, { recordType: "LawVote", filterBy: [{ fieldName: "law", comparator: "EQUALS", fieldValue: { value: lawID } }] }, ["choice"], 20);
+    POLL.results[lawID] = tally(recs.map(r => r.fields.choice?.value));
+    POLL.states[lawID] = "loaded";
+  } catch (e) { POLL.states[lawID] = "failed"; }
+  if (route().page === "gesetz") render(false);
+}
+function remember(lawID, choice) {
+  POLL.mine[lawID] = choice;
+  try { localStorage.setItem("votum.polls.myVotes.v1", JSON.stringify(POLL.mine)); } catch (e) {}
+}
+async function sendVote(lawID, parl, choice) {
+  if (!POLL.user) { POLL.message = t("Zum Abstimmen mit deiner Apple-ID anmelden."); return render(false); }
+  const previous = POLL.mine[lawID];
+  if (previous === choice) return;
+  POLL.sending = true; render(false);
+  try {
+    const db = (await cloudKit()).publicCloudDatabase;
+    const name = await recordName(POLL.user, lawID);
+    const existing = (await db.fetchRecords([name])).records?.[0];
+    const earlier = existing?.fields?.choice?.value;
+    const record = { recordType: "LawVote", recordName: name, fields: { law: { value: lawID }, choice: { value: choice }, parliament: { value: parl } } };
+    if (existing) record.recordChangeTag = existing.recordChangeTag;
+    const res = await db.saveRecords([record]);
+    if (res.hasErrors) throw res.errors[0];
+    remember(lawID, choice);
+    const c = POLL.results[lawID] || [0, 0, 0], old = earlier ?? previous;
+    if (old != null && c[old] > 0) c[old]--;
+    c[choice]++; POLL.results[lawID] = c; POLL.message = null;
+  } catch (e) { POLL.message = t("Die Stimme konnte nicht gespeichert werden. Bitte später erneut versuchen."); }
+  POLL.sending = false; render(false);
+}
+function resultBars(c) {
+  const total = votesTotal(c);
+  return `<div class="poll-result">${VOTES.map(([label, col], i) => `<div class="vote-row"><span>${t(label)}</span><span class="vote-track"><i style="width:${total ? c[i] / total * 100 : 0}%;background:${col}"></i></span><b class="num">${pct(total ? c[i] / total * 100 : 0, 0)} %</b></div>`).join("")}
+    <small class="muted">${total === 1 ? t("1 Stimme") : t("{0} Stimmen", total.toLocaleString(LOCALE))}</small></div>`;
+}
+function pollCard(l, parl) {
+  const q = isRunning(l) ? t("Sollte dieses Gesetz so beschlossen werden?") : t("Findest du dieses Gesetz richtig?");
+  if (POLL.states[l.id] == null) setTimeout(() => loadPoll(l.id));
+  const mine = POLL.mine[l.id], c = POLL.results[l.id], state = POLL.states[l.id];
+  const buttons = `<div class="vote-buttons">${VOTES.map(([label, col], i) => `<button type="button" class="btn" data-vote="${i}" data-law="${esc(l.id)}" data-parl="${parl}" style="--c:${col}" aria-pressed="${mine === i}" ${POLL.sending || mine === i || POLL.auth !== "in" ? "disabled" : ""}>${t(label)}</button>`).join("")}</div>`;
+  const signIn = POLL.auth !== "in" ? `<div class="signin"><span class="small muted">${t("Zum Abstimmen mit der Apple-ID anmelden – dieselbe Stimme wie in der App.")}</span><div id="apple-sign-in-button"></div></div>` : "";
+  const status = mine != null ? `<p class="small" style="color:var(--up);margin:10px 0 0">${t("Du hast mit „{0}“ abgestimmt. Wähle eine andere Antwort, um deine Stimme zu ändern.", t(VOTES[mine][0]))}</p>` : "";
+  return `<section class="card glass">${cardTitle("people", t("Deine Meinung"))}<b>${q}</b>${buttons}${signIn}${status}
+    ${c && votesTotal(c) ? resultBars(c) : state === "loaded" ? `<p class="small muted">${t("Noch keine Stimmen.")}</p>` : state === "failed" ? `<p class="small" style="color:orange">${t("Das Ergebnis konnte nicht geladen werden.")}</p>` : `<p class="small muted">${t("Ergebnis wird geladen …")}</p>`}
+    ${POLL.message ? `<p class="small" style="color:orange">${esc(POLL.message)}</p>` : ""}
+    ${POLL.auth === "in" ? '<div id="apple-sign-out-button" class="signout"></div>' : ""}
+    <p class="tiny faint" style="margin:12px 0 0">${t("Nicht repräsentativ: Stimmen der Votum-Nutzerinnen und -Nutzer, eine Stimme pro Apple-ID, anonym gespeichert.")}</p></section>`;
+}
+function pollTeaserCard(parls) {
+  if (!D.laws) return "";
+  const items = parls.flatMap(parl => (D.laws[parl]?.items || []).filter(isRunning).slice(0, parls.length === 1 ? 4 : 3).map(l => ({ parl, l })));
+  if (!items.length) return "";
+  return `<section class="card glass">${cardTitle("people", t("Deine Meinung zählt"))}
+    <p class="small muted" style="margin:-6px 0 8px">${t("Stimme über aktuelle Gesetzesvorhaben ab und sieh, wie die anderen abgestimmt haben.")}</p>
+    <div class="rows">${items.map(({ parl, l }) => `<a class="row" href="${lawHref(parl, l.id)}"><span class="poll-dot ${POLL.mine[l.id] != null ? "done" : ""}">${POLL.mine[l.id] != null ? "✓" : ""}</span>
+      <span class="grow"><b class="clamp2 small">${esc(lawTitle(l))}</b><small class="muted">${esc(parliamentName(parl))}</small></span>
+      <span class="small" style="color:var(--accent);font-weight:600">${POLL.mine[l.id] != null ? t("Ergebnis") : t("Abstimmen")}</span></a>`).join("")}</div>
+    <a class="small" href="#/meinungen" style="display:block;margin-top:10px;font-weight:600">${t("Vorhaben mit mehr als 10 Stimmen")} →</a></section>`;
+}
+/** All LawVote records; laws with more than 10 votes, most votes first (LawPollStore.loadPopular). */
+async function loadPopular() {
+  if (POLL.popularState === "loading") return;
+  POLL.popularState = "loading";
+  try {
+    const db = (await cloudKit()).publicCloudDatabase;
+    const recs = await queryAll(db, { recordType: "LawVote" }, ["law", "choice", "parliament"], 50);
+    const by = {};
+    for (const r of recs) { const law = r.fields.law?.value, choice = r.fields.choice?.value; if (!law || choice == null) continue; const x = (by[law] ??= { parl: null, choices: [] }); x.choices.push(choice); if (r.fields.parliament?.value != null) x.parl = r.fields.parliament.value; }
+    POLL.popular = Object.entries(by).map(([law, v]) => ({ law, parl: v.parl, c: tally(v.choices) })).filter(x => votesTotal(x.c) > 10 && x.parl != null)
+      .sort((a, b) => votesTotal(b.c) - votesTotal(a.c) || (a.law < b.law ? -1 : 1));
+    POLL.popularState = "loaded";
+  } catch (e) { POLL.popularState = "failed"; }
+  if (route().page === "meinungen" || route().page === "analysen") { const y = window.scrollY; render(false); window.scrollTo(0, y); }
+}
+PAGES.meinungen = () => {
+  if (POLL.popularState === "idle") setTimeout(loadPopular);
+  const list = (POLL.popular || []).map(x => {
+    const l = findLaw(x.parl, x.law), total = votesTotal(x.c);
+    return `<a class="row" href="${lawHref(x.parl, x.law)}"><span class="grow"><b class="clamp2">${esc(l ? lawTitle(l) : x.law)}</b><small class="muted">${esc(parliamentName(x.parl))} · ${t("{0} Stimmen", total)}</small>
+      <span class="stack" style="margin-top:6px">${x.c.map((n, i) => `<i style="width:${n / total * 100}%;background:${VOTES[i][1]}"></i>`).join("")}</span></span></a>`;
+  }).join("");
+  return pageHead(t("Meiste Stimmen"), t("Gesetzesvorhaben mit mehr als 10 Stimmen")) + `<div class="grid"><section class="card glass span-all"><div class="rows split">
+    ${list || `<p class="empty">${POLL.popularState === "loaded" ? t("Bisher hat kein Vorhaben mehr als 10 Stimmen.") : POLL.popularState === "failed" ? t("Die Übersicht konnte nicht geladen werden.") : t("Wird geladen …")}</p>`}</div>
+    <p class="tiny faint" style="margin:10px 0 0">${t("Nicht repräsentativ: Stimmen der Votum-Nutzerinnen und -Nutzer, eine Stimme pro Apple-ID.")}</p></section></div>` + footNote();
+};
+/** Votum majority (yes/no, ties skipped) vs. each group's line in Bundestag roll-call votes (AgreementAnalyzer). */
+function agreementCard() {
+  if (POLL.popularState === "idle") setTimeout(loadPopular);
+  const polls = D.partyData?.Bundestag?.Polls;
+  if (!polls || !POLL.popular) return "";
+  const users = Object.fromEntries(POLL.popular.map(x => [x.law, x.c])), matches = {}, compared = {};
+  for (const p of polls) {
+    const c = p.law && users[p.law];
+    if (!c || c[0] === c[1]) continue;
+    const u = c[0] > c[1] ? 0 : 1;
+    for (const [key, pos] of Object.entries(p.positions || {})) {
+      const cast = pos.yes + pos.no + pos.abstain;
+      if (!cast) continue;
+      const best = Math.max(pos.yes, pos.no, pos.abstain), line = pos.yes === best ? 0 : pos.no === best ? 1 : 2;
+      if (line === 2) continue;
+      compared[key] = (compared[key] || 0) + 1;
+      if (line === u) matches[key] = (matches[key] || 0) + 1;
+    }
+  }
+  const rows = Object.entries(compared).filter(([, n]) => n >= 3).map(([k, n]) => ({ id: +k, m: matches[k] || 0, n, share: (matches[k] || 0) / n * 100 }))
+    .sort((a, b) => b.share - a.share || a.id - b.id);
+  return `<section class="card glass">${cardTitle("people", t("Votum-Nutzer und Parteien"), t("Bundestag"))}
+    ${rows.length ? rows.map(r => `<div class="spread-row"><span class="ellip">${esc(shortName(r.id))}</span><span class="spread-track"><i style="left:0;width:${r.share}%;background:${color(r.id)}"></i></span><span class="num small">${pct(r.share, 0)} %<small class="faint"> ${r.m}/${r.n}</small></span></div>`).join("")
+      : `<p class="muted small">${t("Noch zu wenige Gesetze mit mehr als 10 Stimmen und namentlicher Abstimmung.")}</p>`}
+    <p class="tiny faint" style="margin:10px 0 0">${t("Mehrheit der Votum-Stimmen (dafür oder dagegen) verglichen mit der Linie jeder Fraktion bei namentlichen Abstimmungen, ab drei Vergleichen. Nicht repräsentativ.")}</p></section>`;
 }
 
 // MARK: - Party details (parties.json: Wikidata, Wikipedia, abgeordnetenwatch)
@@ -1412,6 +1593,7 @@ function lawPage(parl, id) {
     <div class="grid">
     <section class="card glass span-all">${badge(l)}<h1 style="font-size:clamp(1.3rem,2.4vw,1.8rem);margin:12px 0 8px">${esc(lawTitle(l))}</h1>${l.abstract ? `<p class="muted" style="margin:0;white-space:pre-line">${esc(l.abstract)}</p>` : ""}
       <div class="card-foot"><span class="tiny faint">${esc(p.name)}</span><span style="display:flex;gap:8px;flex-wrap:wrap">${l.url ? `<a class="btn primary" href="${esc(l.url)}" rel="noopener">${parl === BUNDESTAG ? t("Im DIP öffnen") : t("Dokument öffnen")} ↗</a>` : ""}<button class="btn" type="button" data-share="${esc(lawTitle(l))}">${t("Teilen")}</button></span></div></section>
+    ${pollCard(l, parl)}
     ${l.vote ? `<section class="card glass">${cardTitle("people", parl === BUNDESTAG ? t("Abstimmung im Bundestag") : t("Abstimmung im Landtag"))}${voteBars(l.vote, false)}</section>` : ""}
     ${groups.length ? `<section class="card glass">${cardTitle("people", t("Stimmen der Fraktionen"), poll.accepted ? t("angenommen") : t("abgelehnt"))}
       ${groups.map(g => { const cast = g.yes + g.no + g.abstain + g.absent || 1; return `<a class="frak" href="#/partei/${g.id}"><span class="pill" style="background:${color(g.id)};color:${textOn(g.id)}">${esc(shortName(g.id))}</span>
@@ -1522,6 +1704,7 @@ function render(scroll = true) {
   document.title = title ? `${title} – Votum` : `Votum – ${t("Web-Version")}`;
   bindCharts();
   layoutGrids();
+  pollAfterRender();
   if (scroll) { window.scrollTo(0, 0); view.focus({ preventScroll: true }); }
   document.getElementById("stand").textContent = D.stand.de ? `${t("Daten vom")} ${new Date(D.stand.de).toLocaleString(LOCALE, { dateStyle: "short", timeStyle: "short" })}${D.stand.live ? " · live" : ""}` : "";
 }
@@ -1537,6 +1720,7 @@ document.addEventListener("click", e => {
     else navigator.clipboard?.writeText(location.href).then(() => { b.textContent = t("Link kopiert"); });
     return;
   }
+  if (b.dataset.vote != null) { sendVote(b.dataset.law, Number(b.dataset.parl), Number(b.dataset.vote)); return; }
   if (b.dataset.filter) { feedFilter = b.dataset.filter; feedLimit = 30; render(false); }
   else if (b.id === "moreBtn") { feedLimit += 30; render(false); }
   else if (b.dataset.range) {

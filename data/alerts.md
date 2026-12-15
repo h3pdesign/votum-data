@@ -1,0 +1,1 @@
+- Parteibeschreibung fehlt: LT:KSLV (data/profiles.json ergänzen)

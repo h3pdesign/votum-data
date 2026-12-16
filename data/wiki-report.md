@@ -1,7 +1,7 @@
 - AT: 30 Umfragen bis 2026-12-10, Parteien FPÖ, ÖVP, SPÖ, NEOS, Grüne, KPÖ – https://en.wikipedia.org/wiki/Next_Austrian_legislative_election
-- IT: 30 Umfragen bis 2026-12-14, Parteien FdI, PD, M5S, Lega, FI, A, IV, AVS, +E, NM, ScN, PLD, FN – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Italian_general_election
+- IT: 30 Umfragen bis 2026-12-16, Parteien FdI, PD, M5S, Lega, FI, A, IV, AVS, +E, NM, ScN, PLD, FN – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Italian_general_election
 - CZ: 30 Umfragen bis 2026-12-06, Parteien ANO, ODS, KDU–ČSL, TOP 09, STAN, Piráti, Z, SPD, Svobodní, PRO, Tricolour, Motorists for Themselves, Stačilo!, KSČM, SOCDEM, Přísaha, Our Czechia – https://en.wikipedia.org/wiki/Next_Czech_parliamentary_election
-- FI: 30 Umfragen bis 2026-12-01, Parteien KOK, PS, SDP, KESK, VAS, VIHR, SFP, KD, LIIK – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Finnish_parliamentary_election
+- FI: 30 Umfragen bis 2026-12-12, Parteien KOK, PS, SDP, KESK, VAS, VIHR, SFP, KD, LIIK – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Finnish_parliamentary_election
 - RO: 30 Umfragen bis 2026-12-06, Parteien PSD, AUR, PNL, USR, SOS, POT, UDMR, SENS, PMP, FD, REPER, DREPT – https://en.wikipedia.org/wiki/Next_Romanian_parliamentary_election
 - GR: 30 Umfragen bis 2026-12-09, Parteien ND, SYRIZA, PASOK, KKE, SP, EL, NIKI, PE, M25, FL, NA, SE, DPK, ELPIDA, ELAS – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Greek_parliamentary_election
 - SK: 30 Umfragen bis 2026-12-07, Parteien Smer, PS, Democrats, Hlas, Slovakia, ZĽ, KÚ, KDH, SaS, SNS, Republika, Alliance, SR, ĽSNS, PS+Democrats – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Slovak_parliamentary_election

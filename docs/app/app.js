@@ -1698,7 +1698,7 @@ PAGES.info = () => pageHead(t("Mehr"), t("Über Votum und die Daten")) + `<div c
   <section class="card glass prose">${cardTitle("info", t("Über Votum"))}
     <p>${t("Votum fasst die Sonntagsfragen aller großen Institute zu einem gewichteten Wahltrend zusammen – für den Bundestag, alle 16 Landtage, das Europaparlament und viele Länder Europas.")}</p>
     <p>${t("Die Web-Version rechnet mit denselben Regeln wie die App für iPhone und iPad. Die App bietet zusätzlich Widgets, Mitteilungen bei neuen Umfragen, Wahlkalender mit Erinnerungen und Farbthemen.")}</p>
-    <p><a class="btn primary" href="../#app">${t("Zur App")}</a> <a class="btn" href="https://testflight.apple.com/join/w4UdHdXF" rel="noopener">${t("Beta testen mit TestFlight")}</a></p></section>
+    <p><a class="btn primary" href="../#app">${t("Zur App")}</a> <a class="btn" href="https://apps.apple.com/app/votum-politik-umfragen/id6847513547" rel="noopener">${t("Laden im App Store")}</a></p></section>
   <section class="card glass prose">${cardTitle("chart", t("So rechnet Votum"))}
     <ul><li><b>${t("Wahltrend")}:</b> ${t("je Institut die neueste Umfrage der letzten 45 Tage, gewichtet mit einer Halbwertszeit von 14 Tagen und der Wurzel der Befragtenzahl. Jede Partei zählt nur in den Umfragen, die sie einzeln ausweisen; Sonstige ist der Rest bis 100.")}</li>
     <li><b>${t("Sitze")}:</b> ${t("Sainte-Laguë/Schepers mit Sperrklausel (SSW ausgenommen), reguläre Sitzzahl ohne Überhang.")}</li>

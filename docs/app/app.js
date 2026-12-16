@@ -69,8 +69,12 @@ function t(de, ...args) {
   args.forEach((v, i) => { out = out.split(`{${i}}`).join(v); });
   return out;
 }
+const COUNTRY_LANG = { DE: "de", AT: "de", CH: "de", LI: "de", FR: "fr", MC: "fr", ES: "es", DK: "da", GB: "en", UK: "en", IE: "en", MT: "en" };
+/** Home country's language; for a country without a translation the browser's region decides (like the app), else English. */
 function langForCountry(code) {
-  return { DE: "de", AT: "de", CH: "de", LI: "de", FR: "fr", ES: "es", DK: "da" }[code] || "en";
+  if (COUNTRY_LANG[code]) return COUNTRY_LANG[code];
+  const region = (navigator.languages || [navigator.language]).map(l => (l || "").split("-")[1]?.toUpperCase()).find(r => COUNTRY_LANG[r]);
+  return COUNTRY_LANG[region] || "en";
 }
 function applyLanguage() {
   const pick = localStorage.getItem(LANG_KEY);

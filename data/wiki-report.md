@@ -15,5 +15,5 @@
 - SI: 30 Umfragen bis 2026-12-10, Parteien GS, SDS, SA, SD, DEM, L, RES, PVP, PIR, SNS, MI! – https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Slovenian_parliamentary_election
 - LT: 20 Umfragen bis 2026-11-30, Parteien LSDP, TS– LKD, NA, DSVL, LS, LVŽS, LP, LLRA −KŠS, NS, DP, LRP, TTS, CDS, KSLV – https://en.wikipedia.org/wiki/2028_Lithuanian_parliamentary_election
 - LV: 1 Umfragen bis 2026-11-23, Parteien AS, LPV, SV, NA, PRO, JV, ZZS, MMN, LA, ST!, ASL – https://en.wikipedia.org/wiki/Next_Latvian_parliamentary_election
-- EE: 30 Umfragen bis 2026-11-29, Parteien Ref, EKRE, Kesk, E200, SDE, Isamaa, VL, Koos, Parem, EER, EERK – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Estonian_parliamentary_election
+- EE: 30 Umfragen bis 2026-12-08, Parteien Ref, EKRE, Kesk, E200, SDE, Isamaa, VL, Koos, Parem, EER, EERK – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Estonian_parliamentary_election
 - LU: 5 Umfragen bis 2026-10-02, Parteien CSV, LSAP, DP, DG, ADR, PPLU, DL, KPL – https://en.wikipedia.org/wiki/Next_Luxembourg_general_election

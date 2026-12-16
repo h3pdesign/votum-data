@@ -6504,6 +6504,26 @@
  },
  {
   "country": "HU",
+  "date": "2026-12-12",
+  "end": "2026-12-12",
+  "institute": "Publicus",
+  "results": {
+   "0": 1.0,
+   "DK": 1.0,
+   "Fidesz": 20.0,
+   "MKKP": 1.0,
+   "Mi Hazánk": 8.0,
+   "Tisza": 69.0
+  },
+  "sample": 1000,
+  "source": "https://publicus.hu/blog/partok-tamogatottsaga-2026-december/",
+  "start": "2026-12-03",
+  "tasker": null,
+  "via": "wikipedia",
+  "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2030_Hungarian_parliamentary_election"
+ },
+ {
+  "country": "HU",
   "date": "2026-07-01",
   "end": "2026-07-01",
   "institute": "Republikon",
@@ -6610,25 +6630,6 @@
   "sample": 1000,
   "source": "https://republikon.hu/media/189443/Ri_Havi-elemzes_202611.pdf",
   "start": "2026-11-19",
-  "tasker": null,
-  "via": "wikipedia",
-  "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2030_Hungarian_parliamentary_election"
- },
- {
-  "country": "HU",
-  "date": "2026-06-03",
-  "end": "2026-06-03",
-  "institute": "Závecz Research",
-  "results": {
-   "DK": 1.0,
-   "Fidesz": 20.0,
-   "MKKP": 1.0,
-   "Mi Hazánk": 5.0,
-   "Tisza": 73.0
-  },
-  "sample": 1000,
-  "source": "https://24.hu/belfold/2026/06/04/zavecz-research-tisza-rekord-fidesz/",
-  "start": "2026-05-27",
   "tasker": null,
   "via": "wikipedia",
   "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2030_Hungarian_parliamentary_election"
@@ -7585,8 +7586,8 @@
  },
  {
   "country": "IT",
-  "date": "2026-12-16",
-  "end": "2026-12-16",
+  "date": "2026-12-14",
+  "end": "2026-12-14",
   "institute": "Ixè",
   "results": {
    "0": 7.4,
@@ -7600,9 +7601,9 @@
    "M5S": 12.9,
    "PD": 20.8
   },
-  "sample": 1000,
-  "source": "https://www.spes.academy/2026/12/16/sondaggio-elezioni-fratelli-ditalia-cresce-e-campo-largo-avanti-boom-di-vanacci/",
-  "start": "2026-12-16",
+  "sample": 800,
+  "source": "https://www.istitutoixe.it/2026/12/16/intenzioni-di-voto-dicembre-2026/",
+  "start": "2026-12-09",
   "tasker": null,
   "via": "wikipedia",
   "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Italian_general_election"

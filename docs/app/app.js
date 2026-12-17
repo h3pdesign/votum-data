@@ -81,7 +81,7 @@ function applyLanguage() {
   LANG = LANGS[pick] ? pick : langForCountry(parliamentCode(homeParl()));
   LOCALE = LOCALES[LANG];
   document.documentElement.lang = LANG;
-  const tabs = { feed: "Feed", inland: null, ausland: "Ausland", analysen: "Analysen", info: "Mehr" };
+  const tabs = { feed: "Feed", inland: null, ausland: "Ausland", analysen: "Analysen", unterstuetzen: "Unterstützen", info: "Mehr" };
   document.querySelectorAll("#tabs a").forEach(a => { const k = a.dataset.tab; a.querySelector("span").textContent = k === "inland" ? homeLabel() : t(tabs[k]); });
   document.querySelector(".brand small").textContent = t("Web-Version");
   document.querySelector(".skip").textContent = t("Zum Inhalt");
@@ -325,6 +325,8 @@ const ICON = {
   calendar: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
   info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg>',
   trend: '<svg viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-7M15 8h5v5"/></svg>',
+  heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>',
+  cup: '<svg viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2.5M11 3.5v2.5M14 3.5v2.5"/></svg>',
 };
 const cardTitle = (icon, title, trail = "") => `<h2 class="card-title">${ICON[icon] || ""}<span>${title}</span>${trail ? `<span class="trail">${trail}</span>` : ""}</h2>`;
 
@@ -1714,9 +1716,31 @@ PAGES.info = () => pageHead(t("Mehr"), t("Über Votum und die Daten")) + `<div c
   <section class="card glass">${cardTitle("list", t("Mehr entdecken"))}<div class="rows">
     <a class="row" href="#/kalender"><span class="grow">${t("Wahlkalender")}</span><span class="chev">›</span></a>
     <a class="row" href="#/sachsen-anhalt"><span class="grow">${t("Sonderteil Sachsen-Anhalt")}</span><span class="chev">›</span></a>
-    <a class="row" href="#/gesetze/0/laufend"><span class="grow">${t("Gesetzgebung im Bundestag")}</span><span class="chev">›</span></a></div></section>
+    <a class="row" href="#/gesetze/0/laufend"><span class="grow">${t("Gesetzgebung im Bundestag")}</span><span class="chev">›</span></a>
+    <a class="row" href="#/unterstuetzen"><span class="grow">${t("Votum unterstützen")}</span><span class="chev">›</span></a></div></section>
   <section class="card glass">${cardTitle("globe", t("Darstellung"))}
     <div class="seg" role="group" aria-label="${t("Darstellung")}">${[["", "System"], ["light", "Hell"], ["dark", "Dunkel"]].map(([v, l]) => [v, t(l)]).map(([v, l]) => `<button type="button" data-theme-set="${v}" aria-pressed="${(document.documentElement.dataset.theme || "") === v}">${l}</button>`).join("")}</div></section>
+</div>` + footNote();
+
+// Support options: the same links as on h3pdesign.github.io.
+const SUPPORT = [
+  { icon: "cup", kind: "Einmalig", name: "Buy Me a Coffee", text: "Ein Kaffee als kleines Dankeschön, ganz ohne Konto.", cta: "Kaffee spendieren", url: "https://buymeacoffee.com/h3pdesign", primary: true },
+  { icon: "heart", kind: "Einmalig", name: "PayPal", text: "Ein frei wählbarer Betrag, direkt per PayPal.", cta: "Per PayPal unterstützen", url: "https://paypal.me/h3pdesign" },
+  { icon: "people", kind: "Monatlich", name: "Patreon", text: "Regelmäßige Unterstützung für künftige Apps und Updates.", cta: "Auf Patreon unterstützen", url: "https://www.patreon.com/h3p" },
+  { icon: "globe", kind: "Monatlich", name: "GitHub Sponsors", text: "Unterstützt die offene Arbeit dort, wo die Projekte entstehen – auch die Daten hinter Votum.", cta: "Sponsor werden", url: "https://github.com/sponsors/h3pdesign" },
+];
+PAGES.unterstuetzen = () => pageHead(t("Unterstützen"), t("Votum ist kostenlos, werbefrei und ohne Tracking")) + `<div class="grid">
+  <section class="card glass prose span-all">${cardTitle("heart", t("Votum unterstützen"))}
+    <p>${t("Votum entsteht unabhängig, ohne Partei, Institut oder Werbung im Hintergrund. Wenn dir die App oder die Web-Version hilft, kannst du die Entwicklung freiwillig unterstützen. Unterstützung schaltet keine zusätzlichen Funktionen frei – alles bleibt für alle frei verfügbar.")}</p></section>
+  ${SUPPORT.map(o => `<section class="card glass prose">${cardTitle(o.icon, o.name, `<span class="tag">${t(o.kind)}</span>`)}
+    <p>${t(o.text)}</p>
+    <p><a class="btn${o.primary ? " primary" : ""}" href="${o.url}" target="_blank" rel="noopener">${t(o.cta)} →</a></p></section>`).join("")}
+  <section class="card glass prose">${cardTitle("bolt", t("In der App"))}
+    <p>${t("In Votum für iPhone und iPad findest du unter Mehr ein Trinkgeld per In-App-Kauf. Auch das schaltet keine Funktionen frei.")}</p>
+    <p><a class="btn" href="https://apps.apple.com/app/votum-politik-umfragen/id6847513547" rel="noopener">${t("Laden im App Store")}</a></p></section>
+  <section class="card glass prose">${cardTitle("info", t("Danke!"))}
+    <p>${t("Auch ohne Geld hilfst du: Erzähl anderen von Votum, bewerte die App im App Store oder melde Fehler und Wünsche auf GitHub.")}</p>
+    <p><a class="btn" href="https://github.com/h3pdesign/votum-data/issues" target="_blank" rel="noopener">${t("Feedback auf GitHub")}</a></p></section>
 </div>` + footNote();
 
 // MARK: - Router, theme, boot

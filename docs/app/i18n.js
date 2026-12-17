@@ -381,7 +381,8 @@ window.I18N = {
   "In Votum für iPhone und iPad findest du unter Mehr ein Trinkgeld per In-App-Kauf. Auch das schaltet keine Funktionen frei.": "I Votum til iPhone og iPad kan du give drikkepenge som køb i appen under Mere. Det låser heller ikke funktioner op.",
   "Danke!": "Tak!",
   "Auch ohne Geld hilfst du: Erzähl anderen von Votum, bewerte die App im App Store oder melde Fehler und Wünsche auf GitHub.": "Du kan også hjælpe uden penge: Fortæl andre om Votum, bedøm appen i App Store eller meld fejl og ønsker på GitHub.",
-  "Feedback auf GitHub": "Feedback på GitHub"
+  "Feedback auf GitHub": "Feedback på GitHub",
+  "Spendier mir einen Kaffee": "Giv mig en kop kaffe"
  },
  "en": {
   "1 Jahr": "1 year",
@@ -769,7 +770,8 @@ window.I18N = {
   "In Votum für iPhone und iPad findest du unter Mehr ein Trinkgeld per In-App-Kauf. Auch das schaltet keine Funktionen frei.": "In Votum for iPhone and iPad you can leave a tip as an in-app purchase under More. It doesn’t unlock any features either.",
   "Danke!": "Thank you!",
   "Auch ohne Geld hilfst du: Erzähl anderen von Votum, bewerte die App im App Store oder melde Fehler und Wünsche auf GitHub.": "You can help without money too: tell others about Votum, rate the app on the App Store or report bugs and wishes on GitHub.",
-  "Feedback auf GitHub": "Feedback on GitHub"
+  "Feedback auf GitHub": "Feedback on GitHub",
+  "Spendier mir einen Kaffee": "Buy me a coffee"
  },
  "es": {
   "1 Jahr": "1 año",
@@ -1160,7 +1162,8 @@ window.I18N = {
   "In Votum für iPhone und iPad findest du unter Mehr ein Trinkgeld per In-App-Kauf. Auch das schaltet keine Funktionen frei.": "En Votum para iPhone y iPad puedes dejar una propina como compra dentro de la app en Más. Tampoco desbloquea funciones.",
   "Danke!": "¡Gracias!",
   "Auch ohne Geld hilfst du: Erzähl anderen von Votum, bewerte die App im App Store oder melde Fehler und Wünsche auf GitHub.": "También puedes ayudar sin dinero: habla de Votum a otras personas, valora la app en el App Store o informa de errores y deseos en GitHub.",
-  "Feedback auf GitHub": "Comentarios en GitHub"
+  "Feedback auf GitHub": "Comentarios en GitHub",
+  "Spendier mir einen Kaffee": "Invítame a un café"
  },
  "fr": {
   "1 Jahr": "1 an",
@@ -1549,6 +1552,7 @@ window.I18N = {
   "In Votum für iPhone und iPad findest du unter Mehr ein Trinkgeld per In-App-Kauf. Auch das schaltet keine Funktionen frei.": "Dans Votum pour iPhone et iPad, vous pouvez laisser un pourboire par achat intégré sous Plus. Lui non plus ne débloque aucune fonction.",
   "Danke!": "Merci !",
   "Auch ohne Geld hilfst du: Erzähl anderen von Votum, bewerte die App im App Store oder melde Fehler und Wünsche auf GitHub.": "Vous pouvez aussi aider sans argent : parlez de Votum autour de vous, notez l’app sur l’App Store ou signalez bugs et souhaits sur GitHub.",
-  "Feedback auf GitHub": "Retour sur GitHub"
+  "Feedback auf GitHub": "Retour sur GitHub",
+  "Spendier mir einen Kaffee": "Offrez-moi un café"
  }
 };

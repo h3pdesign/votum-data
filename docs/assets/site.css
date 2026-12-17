@@ -77,6 +77,9 @@ h1, h2, h3, .round { font-family: var(--font-round); letter-spacing: -.01em; }
   -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); transition: transform .15s ease;
 }
 .btn:hover { transform: translateY(-1px); }
+/* Buy Me a Coffee: brand yellow, no third-party script or image */
+.btn.bmc { background: #ffdd00; color: #0d0c22; border-color: transparent; }
+.btn.bmc svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
 .label {
   font-size: .72rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2);

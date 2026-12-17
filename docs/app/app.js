@@ -1731,7 +1731,8 @@ const SUPPORT = [
 ];
 PAGES.unterstuetzen = () => pageHead(t("Unterstützen"), t("Votum ist kostenlos, werbefrei und ohne Tracking")) + `<div class="grid">
   <section class="card glass prose span-all">${cardTitle("heart", t("Votum unterstützen"))}
-    <p>${t("Votum entsteht unabhängig, ohne Partei, Institut oder Werbung im Hintergrund. Wenn dir die App oder die Web-Version hilft, kannst du die Entwicklung freiwillig unterstützen. Unterstützung schaltet keine zusätzlichen Funktionen frei – alles bleibt für alle frei verfügbar.")}</p></section>
+    <p>${t("Votum entsteht unabhängig, ohne Partei, Institut oder Werbung im Hintergrund. Wenn dir die App oder die Web-Version hilft, kannst du die Entwicklung freiwillig unterstützen. Unterstützung schaltet keine zusätzlichen Funktionen frei – alles bleibt für alle frei verfügbar.")}</p>
+    <p><a class="btn bmc" href="https://buymeacoffee.com/h3pdesign" target="_blank" rel="noopener">${ICON.cup}${t("Spendier mir einen Kaffee")}</a></p></section>
   ${SUPPORT.map(o => `<section class="card glass prose">${cardTitle(o.icon, o.name, `<span class="tag">${t(o.kind)}</span>`)}
     <p>${t(o.text)}</p>
     <p><a class="btn${o.primary ? " primary" : ""}" href="${o.url}" target="_blank" rel="noopener">${t(o.cta)} →</a></p></section>`).join("")}

@@ -22,7 +22,9 @@
   .top nav a:not(.btn) { color: var(--text); padding: 6px 12px; border-radius: 999px; font-weight: 550; font-size: .92rem; text-decoration: none; }
   .top nav a:not(.btn):hover { background: var(--hair); }
   .top .btn { padding: .5em 1.05em; font-size: .88rem; }
-  @media (max-width: 720px) { .top nav a:not(.btn) { display: none; } }
+  .top .nav-support { display: inline-flex; align-items: center; gap: 6px; }
+  .top .nav-support svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+  @media (max-width: 720px) { .top nav a:not(.btn):not(.nav-support) { display: none; } .top .nav-support span { display: none; } }
 
   .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding: 64px 0 40px; }
   .hero-icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 18px 40px -16px rgba(20, 30, 80, .55); }
@@ -93,6 +95,7 @@
     <a href="#web">Web-Version</a>
     <a href="#app">App</a>
     <a href="#daten">Daten</a>
+    <a class="nav-support" href="app/#/unterstuetzen" aria-label="Unterstützen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><span>Unterstützen</span></a>
     <a class="btn primary" href="app/">Web-Version öffnen</a>
   </nav>
 </header>

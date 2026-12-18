@@ -803,7 +803,7 @@ PAGES.inland = () => {
     (next.length ? `<div class="label" style="margin:0 4px 4px">${t("Nächste Wahlen")} · <a href="#/kalender">${t("Wahlkalender")}</a></div>${electionChips(next)}` : "") +
     `<div class="grid">
       ${bund ? trendCard(bund, { title: t("Wahltrend Bundestag"), open: false }) : ""}
-      ${bund ? forecastCard(bund) + legislationCard(BUNDESTAG, t("Gesetzgebung im Bundestag")) + pollTeaserCard([BUNDESTAG, SACHSEN_ANHALT]) + seatsCard(bund) + historyCard(bund, historyRange[BUNDESTAG] || "1J") + coalitionsCard(bund) + moversCard(bund) + bundExtras.resultCard : ""}
+      ${bund ? forecastCard(bund) + legislationCard(BUNDESTAG, t("Gesetzgebung im Bundestag")) + legislationCard(SACHSEN_ANHALT, t("Gesetzgebung Sachsen-Anhalt")) + pollTeaserCard([BUNDESTAG, SACHSEN_ANHALT]) + seatsCard(bund) + historyCard(bund, historyRange[BUNDESTAG] || "1J") + coalitionsCard(bund) + moversCard(bund) + bundExtras.resultCard : ""}
       <section class="card glass" data-grow="map">${cardTitle("map", t("Deutschlandkarte"), t("führende Partei"))}${map}</section>
       <section class="card glass" data-grow="list">${cardTitle("list", t("Alle Bundesländer"))}<div class="rows split">${rows}</div></section>
       ${sachsenAnhaltTeaser()}
@@ -1248,9 +1248,18 @@ PAGES["sachsen-anhalt"] = () => {
     </div>` + footNote();
 };
 function sachsenAnhaltTeaser() {
-  const a = analytics(SACHSEN_ANHALT);
+  const id = SACHSEN_ANHALT, a = analytics(id), laws = D.laws?.[id];
+  const running = laws ? laws.items.filter(isRunning).length : null;
+  const gov = (DE[id].gov || []).map(g => esc(shortName(g))).join(" · ");
   return `<a class="card glass st-teaser" href="#/sachsen-anhalt"><div class="tiny faint" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700">${t("Sonderteil")}</div>
-    <b class="round" style="font-size:1.15rem">Sachsen-Anhalt</b><span class="small muted">${t("Wahltrend, Landtag, Gesetzesvorhaben und Regierung")}</span>${a ? stack(a.trend) : ""}<span class="chev" style="align-self:flex-end">›</span></a>`;
+    <b class="round" style="font-size:1.15rem">Sachsen-Anhalt</b><span class="small muted">${t("Wahltrend, Landtag, Gesetzesvorhaben und Regierung")}</span>
+    <div class="facts" style="justify-content:flex-start">
+      ${a?.leader && !a.stale ? `<div class="fact"><b>${esc(shortName(a.leader.id))} ${pct(a.leader.pct)} %</b><small>${t("vorn im Trend")}</small></div>` : ""}
+      ${gov ? `<div class="fact"><b>${gov}</b><small>${t("Regierung")}</small></div>` : ""}
+      <div class="fact"><b>${DE[id].seats}</b><small>${t("Sitze im Landtag")}</small></div>
+      ${running != null ? `<div class="fact"><b>${running}</b><small>${t("laufende Gesetze")}</small></div>` : ""}</div>
+    ${DE[id].note ? `<span class="small">${esc(t(DE[id].note))}</span>` : ""}
+    ${a ? stack(a.trend) + legend(a.trend) : ""}<span class="chev" style="align-self:flex-end">›</span></a>`;
 }
 
 // MARK: - User polls (CloudKit public database, same records as the app)

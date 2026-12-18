@@ -1,6 +1,7 @@
 /* Web-Version: Übersetzungen der Oberfläche (Quelle: Deutsch). Begriffe wie in der App (Localizable.xcstrings). */
 window.I18N = {
  "da": {
+  "Gesetzgebung Sachsen-Anhalt": "Lovgivning i Sachsen-Anhalt",
   "1 Jahr": "1 år",
   "1 Stimme": "1 stemme",
   "1 Wahl": "1 valg",
@@ -385,6 +386,7 @@ window.I18N = {
   "Spendier mir einen Kaffee": "Giv mig en kop kaffe"
  },
  "en": {
+  "Gesetzgebung Sachsen-Anhalt": "Saxony-Anhalt Legislation",
   "1 Jahr": "1 year",
   "1 Stimme": "1 vote",
   "1 Wahl": "1 election",
@@ -774,6 +776,7 @@ window.I18N = {
   "Spendier mir einen Kaffee": "Buy me a coffee"
  },
  "es": {
+  "Gesetzgebung Sachsen-Anhalt": "Legislación de Sajonia-Anhalt",
   "1 Jahr": "1 año",
   "1 Stimme": "1 voto",
   "1 Wahl": "1 elección",
@@ -1166,6 +1169,7 @@ window.I18N = {
   "Spendier mir einen Kaffee": "Invítame a un café"
  },
  "fr": {
+  "Gesetzgebung Sachsen-Anhalt": "Législation de Saxe-Anhalt",
   "1 Jahr": "1 an",
   "1 Stimme": "1 vote",
   "1 Wahl": "1 élection",

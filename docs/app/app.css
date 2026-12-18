@@ -330,7 +330,9 @@ td.inst { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
 .st-hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: center; padding: 24px; border-radius: 24px; margin-bottom: 16px; }
 .st-hero h1 { margin: 2px 0 0; font: 800 clamp(1.6rem, 4vw, 2.3rem) var(--font-round); }
 @media (max-width: 760px) { .st-hero { grid-template-columns: 1fr; } }
-.st-teaser { display: flex; flex-direction: column; gap: 8px; color: inherit; text-decoration: none; }
+.card.st-teaser { display: flex; flex-direction: column; gap: 8px; color: inherit; text-decoration: none; }
+.st-teaser > * { flex-shrink: 0; }
+.st-teaser .legend { margin-top: 0; }
 /* Nutzer-Umfragen */
 .vote-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 4px; }
 .vote-buttons .btn { flex: 1 1 90px; justify-content: center; border-color: color-mix(in srgb, var(--c) 45%, transparent); }

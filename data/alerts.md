@@ -1,2 +1,1 @@
-- Parteien/abgeordnetenwatch: HTTP Error 403: Forbidden
-- Wahltermine (Wikidata): The read operation timed out
+- Parteien/abgeordnetenwatch: HTTP Error 429: Too Many Requests

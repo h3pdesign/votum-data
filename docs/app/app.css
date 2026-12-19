@@ -97,7 +97,12 @@ a.bar:hover i, a.bar:focus-visible i { filter: brightness(1.12) saturate(1.1); t
 .bar s { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 46px; border-radius: 10px 10px 6px 6px; opacity: .35; }
 .bar u { position: absolute; left: 0; right: 0; bottom: 0; }
 .overlay-note { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
-.overlay-note p { flex: 1; margin: 0; }
+.overlay-note > div { flex: 1; }
+.overlay-note p { margin: 0; }
+.overlay-note .key { display: flex; gap: 7px; margin-top: 6px; }
+.overlay-note .key i { flex: none; width: 10px; height: 14px; margin-top: 1px; border-radius: 2px; }
+.overlay-note .gain { background: linear-gradient(#8e8e93 6px, #55555a 6px); }
+.overlay-note .loss { background: linear-gradient(rgb(142 142 147 / .35) 6px, #8e8e93 6px); }
 .overlay-note button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; }
 .overlay-note svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .bars.result { height: 130px; }

@@ -1,9 +1,10 @@
 /* Web-Version: Übersetzungen der Oberfläche (Quelle: Deutsch). Begriffe wie in der App (Localizable.xcstrings). */
 window.I18N = {
  "da": {
+  "Dunkler Teil im Balken: Ergebnis der letzten Wahl, darüber der Zugewinn. Sehr dunkle Farben sind dort heller.": "Mørk del af søjlen: resultatet af seneste valg med fremgangen ovenover. Meget mørke farver er lysere dér.",
+  "Blasser Teil über dem Balken: Verlust seit der letzten Wahl.": "Bleg del over søjlen: tilbagegang siden seneste valg.",
   "Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Værdier under stregen: resultatet af seneste valg ({0}) og trendens ændring siden da.",
   "Letzte Wahl in den Balken": "Seneste valg i søjlerne",
-  "Schattierung und Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Skygge og værdier under stregen: resultatet af seneste valg ({0}) og trendens ændring siden da.",
   "Weitere: {0}": "Øvrige: {0}",
   "Pfeile: heutiger Wahltrend im Vergleich zum Wahlergebnis.": "Pile: dagens trend sammenlignet med valgresultatet.",
   "Gesetzgebung Sachsen-Anhalt": "Lovgivning i Sachsen-Anhalt",
@@ -391,9 +392,10 @@ window.I18N = {
   "Spendier mir einen Kaffee": "Giv mig en kop kaffe"
  },
  "en": {
+  "Dunkler Teil im Balken: Ergebnis der letzten Wahl, darüber der Zugewinn. Sehr dunkle Farben sind dort heller.": "Darker part of the bar: result of the last election, with the gain above it. Very dark colours are lighter there.",
+  "Blasser Teil über dem Balken: Verlust seit der letzten Wahl.": "Pale part above the bar: loss since the last election.",
   "Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Values below the line: result of the last election ({0}) and the trend's change since then.",
   "Letzte Wahl in den Balken": "Last election in the bars",
-  "Schattierung und Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Shading and values below the line: result of the last election ({0}) and the trend's change since then.",
   "Weitere: {0}": "Others: {0}",
   "Pfeile: heutiger Wahltrend im Vergleich zum Wahlergebnis.": "Arrows: today's trend compared with the election result.",
   "Gesetzgebung Sachsen-Anhalt": "Saxony-Anhalt Legislation",
@@ -786,9 +788,10 @@ window.I18N = {
   "Spendier mir einen Kaffee": "Buy me a coffee"
  },
  "es": {
+  "Dunkler Teil im Balken: Ergebnis der letzten Wahl, darüber der Zugewinn. Sehr dunkle Farben sind dort heller.": "Parte oscura de la barra: resultado de las últimas elecciones, con la subida encima. Los colores muy oscuros son ahí más claros.",
+  "Blasser Teil über dem Balken: Verlust seit der letzten Wahl.": "Parte pálida sobre la barra: pérdida desde las últimas elecciones.",
   "Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Valores debajo de la línea: resultado de las últimas elecciones ({0}) y cambio de la tendencia desde entonces.",
   "Letzte Wahl in den Balken": "Últimas elecciones en las barras",
-  "Schattierung und Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Sombreado y valores debajo de la línea: resultado de las últimas elecciones ({0}) y cambio de la tendencia desde entonces.",
   "Weitere: {0}": "Otros: {0}",
   "Pfeile: heutiger Wahltrend im Vergleich zum Wahlergebnis.": "Flechas: tendencia actual comparada con el resultado electoral.",
   "Gesetzgebung Sachsen-Anhalt": "Legislación de Sajonia-Anhalt",
@@ -1184,9 +1187,10 @@ window.I18N = {
   "Spendier mir einen Kaffee": "Invítame a un café"
  },
  "fr": {
+  "Dunkler Teil im Balken: Ergebnis der letzten Wahl, darüber der Zugewinn. Sehr dunkle Farben sind dort heller.": "Partie foncée de la barre : résultat de la dernière élection, avec le gain au-dessus. Les couleurs très sombres y sont plus claires.",
+  "Blasser Teil über dem Balken: Verlust seit der letzten Wahl.": "Partie pâle au-dessus de la barre : perte depuis la dernière élection.",
   "Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Valeurs sous la ligne : résultat de la dernière élection ({0}) et évolution de la tendance depuis.",
   "Letzte Wahl in den Balken": "Dernière élection dans les barres",
-  "Schattierung und Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Ombrage et valeurs sous la ligne : résultat de la dernière élection ({0}) et évolution de la tendance depuis.",
   "Weitere: {0}": "Autres : {0}",
   "Pfeile: heutiger Wahltrend im Vergleich zum Wahlergebnis.": "Flèches : tendance actuelle comparée au résultat de l'élection.",
   "Gesetzgebung Sachsen-Anhalt": "Législation de Saxe-Anhalt",

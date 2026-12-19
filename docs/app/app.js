@@ -353,9 +353,9 @@ function resultShare(result, id) {
   const m = result.shares.filter(s => canonical(s.id) === canonical(id));
   return m.length ? m.reduce((t, s) => t + s.pct, 0) : null;
 }
-/** Whether the last election result is drawn as a shade in the trend bars (on unless switched off). */
-let showOverlay = true;
-try { showOverlay = localStorage.getItem("votum.electionOverlay") !== "0"; } catch (e) {}
+/** Whether the last election result is drawn as a shade in the trend bars (off unless switched on). */
+let showOverlay = false;
+try { showOverlay = localStorage.getItem("votum.electionOverlay") === "1"; } catch (e) {}
 /** Shade for the election result inside a bar: darker, or lighter on very dark party colours. */
 function barShade(id) {
   const h = colorHex(id);

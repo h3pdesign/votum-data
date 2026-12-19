@@ -384,7 +384,7 @@ def state_result(land):
     # Seats follow the list vote; Bremen reports its combined five votes as "Zusammen".
     column = next((i for pattern in (r"zweit", r"landes", r"zusammen", r"^listen")
                    for i, h in enumerate(votes) if re.search(pattern, h, re.I)), len(votes) - 1)
-    results, started = {}, False
+    results, counts, total, started = {}, {}, 0, False
     for r in rows[2:]:
         if r and r[0].startswith("Gültige"):
             started = True
@@ -395,9 +395,16 @@ def state_result(land):
         if not re.fullmatch(r"[\d.,]+", cell):
             continue
         party = german_party(r[0])
+        count = int(re.sub(r"\D", "", r[1 + 2 * column]) or 0)
+        total += count
+        if party:
+            counts[str(party)] = counts.get(str(party), 0) + count
         if party and number(cell.replace(".", "")) > 0:
             results[str(party)] = round(results.get(str(party), 0) + number(cell.replace(".", "")), 1)
-    if sum(results.values()) < 80:
+    if sum(results.values()) > 101 and total:
+        # Rheinland-Pfalz 2026: the page divides by a wrong number of valid votes (109 %), the vote counts are right.
+        results = {party: round(count * 100 / total, 1) for party, count in counts.items() if count}
+    if not 80 <= sum(results.values()) <= 101:
         raise ValueError(f"Land {land}: nur {sum(results.values()):.1f} % erkannt")
     results["0"] = round(max(0, 100 - sum(results.values())), 1)
     return {"parliament": LANDS[land], "date": date.isoformat(), "results": results, "source": url}
@@ -431,6 +438,8 @@ def build_results(config, ids, feed, scrape=True):
             if party not in feed["Parties"]:
                 name = r.get("names", {}).get(short) or country["parties"].get(short, [short])[0]
                 feed["Parties"][party] = {"Shortcut": short, "Name": name}
+                if short in r.get("colors", {}):
+                    feed["Votum"]["PartyColors"][party] = int(r["colors"][short], 16)
             results[party] = value
         results["0"] = round(max(0, 100 - sum(results.values())), 2)
         entry = {"Parliament_ID": str(country["parliament"]), "Date": r["date"], "Results": results, "Source": r["source"]}

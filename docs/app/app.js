@@ -131,6 +131,10 @@ function ingestVotum(v) {
   D.sources = v.SurveySources || {};
   D.results = (v.Results || []).map(r => ({ parl: +r.Parliament_ID, t: dayNum(r.Date), source: r.Source, note: r.Note || r.note,
     shares: Object.entries(r.Results).map(([id, p]) => ({ id: +id, pct: +p })).sort((a, b) => b.pct - a.pct) }));
+  // The feed only carries state and foreign results; the Bundestag result is built in, as in the app.
+  if (!D.results.some(r => r.parl === BUNDESTAG)) D.results.push({ parl: BUNDESTAG, t: dayNum("2025-02-23"),
+    source: "https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/bund-99.html",
+    shares: [[P.union, 28.6], [P.afd, 20.8], [P.spd, 16.4], [P.greens, 11.6], [P.left, 8.8], [P.bsw, 5.0], [P.fdp, 4.3]].map(([id, pct]) => ({ id, pct })) });
   D.elections = (v.Elections || []).map(e => ({ parl: +e.Parliament_ID, t: dayNum(e.Date), precision: e.Precision, name: e.Name }));
   D.feedProfiles = v.PartyProfiles || {};
 }
@@ -339,23 +343,46 @@ function delta(v) {
 }
 const partyLink = id => (id === P.others ? null : `#/partei/${id}`);
 
+/** Last official result of a parliament. */
+const lastResult = parl => D.results.filter(r => r.parl === parl).sort((x, y) => y.t - x.t)[0];
+/** The last result, if today's trend can be compared with it: current trend with polls since the election. */
+const comparableResult = a => { const r = lastResult(a.parl); return r && !a.stale && a.latest >= r.t ? r : null; };
+/** Share of a party in a result, CDU and CSU counted as one; null when the result does not list it. */
+function resultShare(result, id) {
+  if (!result || id === P.others) return null;
+  const m = result.shares.filter(s => canonical(s.id) === canonical(id));
+  return m.length ? m.reduce((t, s) => t + s.pct, 0) : null;
+}
+/** Shade for the election result inside a bar: darker, or lighter on very dark party colours. */
+function barShade(id) {
+  const h = colorHex(id);
+  if (h == null) return "var(--union-shade)";
+  return 0.299 * ((h >> 16) & 255) + 0.587 * ((h >> 8) & 255) + 0.114 * (h & 255) < 70 ? "rgba(255,255,255,.35)" : "rgba(0,0,0,.28)";
+}
+
 function trendBars(a, max = window.innerWidth < 520 ? 7 : 9) {
-  const shares = a.trend.slice(0, max), top = Math.max(...shares.map(s => s.pct), 1);
+  const election = comparableResult(a), shares = a.trend.slice(0, max);
+  const top = Math.max(...shares.map(s => Math.max(s.pct, resultShare(election, s.id) ?? 0)), 1);
   const cols = shares.map(s => {
     const h = Math.max(2, s.pct / top * 100);
     const others = s.id === P.others;
+    const was = resultShare(election, s.id);
     const gov = !others && a.rules.gov?.some(g => g === s.id || canonical(g) === canonical(s.id));
-    const link = partyLink(s.id), bar = `<i style="height:${h}%;background:${color(s.id)};${others ? "opacity:.45" : ""}">${gov ? '<b class="gov-dot"></b>' : ""}</i>`;
+    const link = partyLink(s.id), bar = `<i style="height:${h}%;background:${color(s.id)};${others ? "opacity:.45" : ""}">${was != null && was <= s.pct ? `<u style="height:${was / s.pct * 100}%;background:${barShade(s.id)}"></u>` : ""}${gov ? '<b class="gov-dot"></b>' : ""}</i>`
+      + (was > s.pct ? `<s style="height:${was / top * 100}%;background:${color(s.id)}"></s>` : "");
     const title = esc(D.parties[s.id]?.name || shortName(s.id)) + (gov ? ` (${t("Regierung")})` : "");
     return link ? `<a class="bar" href="${link}" title="${title}: ${pct(s.pct)} %">${bar}</a>` : `<div class="bar" title="${title}">${bar}</div>`;
   }).join("");
   const labels = shares.map(s => {
     const link = partyLink(s.id);
-    const inner = `<b>${esc(shortName(s.id))}</b><span>${pct(s.pct)}</span>${s.id === P.others ? '<span class="delta flat">&nbsp;</span>' : delta(a.change(s.id))}`;
+    const inner = `<b>${esc(shortName(s.id))}</b><span>${pct(s.pct)}</span>${s.id === P.others ? '<span class="delta flat">&nbsp;</span>' : delta(a.change(s.id))}${election && s.id !== P.others ? electionValue(resultShare(election, s.id), s.pct) : ""}`;
     return link ? `<a href="${link}">${inner}</a>` : `<div class="faint">${inner}</div>`;
   }).join("");
-  return `<div class="bars" role="img" aria-label="${t("Wahltrend")} ${esc(parliamentName(a.parl))}: ${shares.map(s => `${shortName(s.id)} ${pct(s.pct)} %`).join(", ")}">${cols}</div><div class="bar-labels">${labels}</div>`;
+  return `<div class="bars" role="img" aria-label="${t("Wahltrend")} ${esc(parliamentName(a.parl))}: ${shares.map(s => `${shortName(s.id)} ${pct(s.pct)} %`).join(", ")}">${cols}</div><div class="bar-labels">${labels}</div>${election ? `<p class="tiny faint" style="margin:8px 0 0">${t("Schattierung und Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.", fmtDate(election.t))}</p>` : ""}`;
 }
+
+/** Share at the last election and the trend's distance to it, below the line in the bar labels. */
+const electionValue = (was, now) => `<em title="${t("Letzte Wahl")}">${was == null ? "–" : pct(was)}</em>${was == null ? "" : delta(now - was)}`;
 
 function stack(shares) {
   return `<div class="stack">${shares.map(s => `<i style="width:${s.pct}%;background:${color(s.id)}${s.id === P.others ? ";opacity:.4" : ""}"></i>`).join("")}</div>`;
@@ -455,6 +482,7 @@ function instituteAccuracy(windowDays = 21, minimumShare = 3) {
   if (cache.has("accuracy")) return cache.get("accuracy");
   const errors = new Map();
   for (const r of D.results) {
+    if (!isGerman(r.parl)) continue; // foreign institutes would mix into the score of the German ones
     const surveys = D.byParl.get(r.parl);
     if (!surveys) continue;
     const latest = new Map();
@@ -803,7 +831,7 @@ PAGES.inland = () => {
     (next.length ? `<div class="label" style="margin:0 4px 4px">${t("Nächste Wahlen")} · <a href="#/kalender">${t("Wahlkalender")}</a></div>${electionChips(next)}` : "") +
     `<div class="grid">
       ${bund ? trendCard(bund, { title: t("Wahltrend Bundestag"), open: false }) : ""}
-      ${bund ? forecastCard(bund) + legislationCard(BUNDESTAG, t("Gesetzgebung im Bundestag")) + legislationCard(SACHSEN_ANHALT, t("Gesetzgebung Sachsen-Anhalt")) + pollTeaserCard([BUNDESTAG, SACHSEN_ANHALT]) + seatsCard(bund) + historyCard(bund, historyRange[BUNDESTAG] || "1J") + coalitionsCard(bund) + moversCard(bund) + bundExtras.resultCard : ""}
+      ${bund ? forecastCard(bund) + bundExtras.resultCard + legislationCard(BUNDESTAG, t("Gesetzgebung im Bundestag")) + legislationCard(SACHSEN_ANHALT, t("Gesetzgebung Sachsen-Anhalt")) + pollTeaserCard([BUNDESTAG, SACHSEN_ANHALT]) + seatsCard(bund) + historyCard(bund, historyRange[BUNDESTAG] || "1J") + coalitionsCard(bund) + moversCard(bund) : ""}
       <section class="card glass" data-grow="map">${cardTitle("map", t("Deutschlandkarte"), t("führende Partei"))}${map}</section>
       <section class="card glass" data-grow="list">${cardTitle("list", t("Alle Bundesländer"))}<div class="rows split">${rows}</div></section>
       ${sachsenAnhaltTeaser()}
@@ -814,16 +842,21 @@ PAGES.inland = () => {
 
 /** "Letzte Wahl" and the survey table, shared by parliament pages and the Bundestag part of Inland. */
 function parliamentExtras(id, a, suffix = "") {
-  const result = D.results.filter(r => r.parl === id).sort((x, y) => y.t - x.t)[0];
+  const result = lastResult(id);
   let resultCard = "";
   if (result) {
+    const compare = !!comparableResult(a), listed = result.shares.filter(s => s.id !== P.others), top = Math.max(...listed.map(s => s.pct), 1);
     const canon = s => (DE[id] && id !== 2 && (s.id === P.cdu) ? P.union : s.id);
-    const rows = result.shares.filter(s => s.id !== P.others).slice(0, 10).map(s => {
-      const now = a.trend.find(x => canonical(x.id) === canonical(canon(s)) || x.id === s.id);
-      return `<tr><td><i class="dot" style="background:${color(s.id)}"></i> ${esc(shortName(s.id))}</td><td>${pct(s.pct)} %</td><td>${now ? pct(now.pct) + " %" : "–"}</td><td>${now ? delta(now.pct - s.pct) : ""}</td></tr>`;
+    const shown = listed.slice(0, 8), rest = listed.slice(8);
+    const bars = shown.map(s => `<a class="bar" href="${partyLink(s.id)}" title="${esc(shortName(s.id))}: ${pct(s.pct)} %"><i style="height:${Math.max(2, s.pct / top * 100)}%;background:${color(s.id)}"></i></a>`).join("");
+    const labels = shown.map(s => {
+      const now = compare && a.trend.find(x => canonical(x.id) === canonical(canon(s)) || x.id === s.id);
+      return `<a href="${partyLink(s.id)}"><b>${esc(shortName(s.id))}</b><span>${pct(s.pct)}</span>${now ? delta(now.pct - s.pct) : ""}</a>`;
     }).join("");
     resultCard = `<section class="card glass">${cardTitle("ballot", t("Letzte Wahl") + suffix, fmtDate(result.t))}
-      <div class="table-wrap"><table><thead><tr><th>${t("Partei")}</th><th>${t("Ergebnis")}</th><th>${t("Trend")}</th><th>${t("Diff.")}</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="bars result" role="img" aria-label="${t("Letzte Wahl")}: ${shown.map(s => `${esc(shortName(s.id))} ${pct(s.pct)} %`).join(", ")}">${bars}</div><div class="bar-labels">${labels}</div>
+      ${rest.length ? `<p class="small muted" style="margin:10px 0 0">${t("Weitere: {0}", rest.map(s => `${esc(shortName(s.id))} ${pct(s.pct)} %`).join(" · "))}</p>` : ""}
+      ${compare ? `<p class="tiny faint" style="margin:10px 0 0">${t("Pfeile: heutiger Wahltrend im Vergleich zum Wahlergebnis.")}</p>` : ""}
       ${result.source ? `<p class="tiny faint" style="margin:10px 0 0">${t("Amtliches Ergebnis")}: <a href="${esc(result.source)}" rel="noopener">${t("Quelle")}</a>${result.note ? " · " + esc(result.note) : ""}</p>` : ""}</section>`;
   }
   const recent = [...a.surveys].reverse().slice(0, 25);
@@ -864,13 +897,15 @@ function parliamentPage(id) {
   const { resultCard, table } = parliamentExtras(id, a);
   return back + pageHead(esc(parliamentName(id)), sub) + `<div class="grid">
     ${id === SACHSEN_ANHALT ? sachsenAnhaltTeaser() : ""}
+    ${comparableResult(a) ? "" : resultCard}
     ${trendCard(a, { title: t("Wahltrend"), open: false })}
+    ${comparableResult(a) ? resultCard : ""}
     ${forecastCard(a)}
     ${legislationCard(id)}
     ${seatsCard(a)}
     ${historyCard(a, historyRange[id] || "1J")}
     ${coalitionsCard(a)}
-    ${moversCard(a)}${resultCard}
+    ${moversCard(a)}
     ${table}
   </div>` + footNote();
 }

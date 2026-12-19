@@ -17,7 +17,7 @@
   --shadow: 0 1px 1px rgba(16, 24, 64, .04), 0 12px 32px -12px rgba(16, 24, 64, .18);
   --up: #1f9d55;
   --down: #e0353b;
-  --union: #171717;
+  --union: #171717; --union-shade: rgba(255,255,255,.35);
   --radius: 28px;
   --radius-s: 16px;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -30,7 +30,7 @@
     --text: #eef2ff; --text-2: rgba(238, 242, 255, .66); --text-3: rgba(238, 242, 255, .4);
     --glass: rgba(28, 36, 64, .52); --glass-strong: rgba(30, 40, 72, .8); --stroke: rgba(255, 255, 255, .1);
     --hair: rgba(255, 255, 255, .09); --shadow: 0 1px 1px rgba(0, 0, 0, .2), 0 16px 40px -16px rgba(0, 0, 0, .6);
-    --up: #3ccf7a; --down: #ff5b60; --union: #dcdcdc; --accent-soft: rgba(79, 140, 255, .22); --seg-on: rgba(255, 255, 255, .2);
+    --up: #3ccf7a; --down: #ff5b60; --union: #dcdcdc; --union-shade: rgba(0,0,0,.28); --accent-soft: rgba(79, 140, 255, .22); --seg-on: rgba(255, 255, 255, .2);
     color-scheme: dark;
   }
 }
@@ -39,7 +39,7 @@
   --text: #eef2ff; --text-2: rgba(238, 242, 255, .66); --text-3: rgba(238, 242, 255, .4);
   --glass: rgba(28, 36, 64, .52); --glass-strong: rgba(30, 40, 72, .8); --stroke: rgba(255, 255, 255, .1);
   --hair: rgba(255, 255, 255, .09); --shadow: 0 1px 1px rgba(0, 0, 0, .2), 0 16px 40px -16px rgba(0, 0, 0, .6);
-  --up: #3ccf7a; --down: #ff5b60; --union: #dcdcdc; --accent-soft: rgba(79, 140, 255, .22); --seg-on: rgba(255, 255, 255, .2);
+  --up: #3ccf7a; --down: #ff5b60; --union: #dcdcdc; --union-shade: rgba(0,0,0,.28); --accent-soft: rgba(79, 140, 255, .22); --seg-on: rgba(255, 255, 255, .2);
   color-scheme: dark;
 }
 

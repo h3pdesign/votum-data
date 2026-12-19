@@ -93,7 +93,12 @@ select.pick {
 .bars { display: flex; align-items: flex-end; gap: 6px; height: 190px; }
 .bar { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; text-decoration: none !important; color: inherit; }
 a.bar:hover i, a.bar:focus-visible i { filter: brightness(1.12) saturate(1.1); transform: scaleY(1.02); transform-origin: bottom; }
-.bar i { position: relative; display: block; width: 100%; max-width: 46px; border-radius: 10px 10px 6px 6px; min-height: 3px; transition: height .5s cubic-bezier(.2, .8, .2, 1); }
+.bar { position: relative; }
+.bar s { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 46px; border-radius: 10px 10px 6px 6px; opacity: .35; }
+.bar u { position: absolute; left: 0; right: 0; bottom: 0; }
+.bars.result { height: 130px; }
+.bar-labels em { display: block; margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--hair); font: 500 .78rem var(--font-round); font-variant-numeric: tabular-nums; color: var(--text-2); }
+.bar i { overflow: hidden; z-index: 1; position: relative; display: block; width: 100%; max-width: 46px; border-radius: 10px 10px 6px 6px; min-height: 3px; transition: height .5s cubic-bezier(.2, .8, .2, 1); }
 .bar-labels { display: flex; gap: 6px; margin-top: 8px; }
 .bar-labels > a, .bar-labels > div { flex: 1 1 0; min-width: 0; text-align: center; color: inherit; text-decoration: none !important; }
 .bar-labels b { display: block; font-size: .72rem; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

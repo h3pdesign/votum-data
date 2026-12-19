@@ -353,6 +353,9 @@ function resultShare(result, id) {
   const m = result.shares.filter(s => canonical(s.id) === canonical(id));
   return m.length ? m.reduce((t, s) => t + s.pct, 0) : null;
 }
+/** Whether the last election result is drawn as a shade in the trend bars (on unless switched off). */
+let showOverlay = true;
+try { showOverlay = localStorage.getItem("votum.electionOverlay") !== "0"; } catch (e) {}
 /** Shade for the election result inside a bar: darker, or lighter on very dark party colours. */
 function barShade(id) {
   const h = colorHex(id);
@@ -362,11 +365,11 @@ function barShade(id) {
 
 function trendBars(a, max = window.innerWidth < 520 ? 7 : 9) {
   const election = comparableResult(a), shares = a.trend.slice(0, max);
-  const top = Math.max(...shares.map(s => Math.max(s.pct, resultShare(election, s.id) ?? 0)), 1);
+  const top = Math.max(...shares.map(s => Math.max(s.pct, (showOverlay ? resultShare(election, s.id) : null) ?? 0)), 1);
   const cols = shares.map(s => {
     const h = Math.max(2, s.pct / top * 100);
     const others = s.id === P.others;
-    const was = resultShare(election, s.id);
+    const was = showOverlay ? resultShare(election, s.id) : null;
     const gov = !others && a.rules.gov?.some(g => g === s.id || canonical(g) === canonical(s.id));
     const link = partyLink(s.id), bar = `<i style="height:${h}%;background:${color(s.id)};${others ? "opacity:.45" : ""}">${was != null && was <= s.pct ? `<u style="height:${was / s.pct * 100}%;background:${barShade(s.id)}"></u>` : ""}${gov ? '<b class="gov-dot"></b>' : ""}</i>`
       + (was > s.pct ? `<s style="height:${was / top * 100}%;background:${color(s.id)}"></s>` : "");
@@ -378,7 +381,7 @@ function trendBars(a, max = window.innerWidth < 520 ? 7 : 9) {
     const inner = `<b>${esc(shortName(s.id))}</b><span>${pct(s.pct)}</span>${s.id === P.others ? '<span class="delta flat">&nbsp;</span>' : delta(a.change(s.id))}${election && s.id !== P.others ? electionValue(resultShare(election, s.id), s.pct) : ""}`;
     return link ? `<a href="${link}">${inner}</a>` : `<div class="faint">${inner}</div>`;
   }).join("");
-  return `<div class="bars" role="img" aria-label="${t("Wahltrend")} ${esc(parliamentName(a.parl))}: ${shares.map(s => `${shortName(s.id)} ${pct(s.pct)} %`).join(", ")}">${cols}</div><div class="bar-labels">${labels}</div>${election ? `<p class="tiny faint" style="margin:8px 0 0">${t("Schattierung und Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.", fmtDate(election.t))}</p>` : ""}`;
+  return `<div class="bars" role="img" aria-label="${t("Wahltrend")} ${esc(parliamentName(a.parl))}: ${shares.map(s => `${shortName(s.id)} ${pct(s.pct)} %`).join(", ")}">${cols}</div><div class="bar-labels">${labels}</div>${election ? `<div class="overlay-note"><p class="tiny faint">${t(showOverlay ? "Schattierung und Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem." : "Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.", fmtDate(election.t))}</p><button type="button" data-overlay aria-pressed="${showOverlay}" aria-label="${t("Letzte Wahl in den Balken")}" title="${t("Letzte Wahl in den Balken")}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>${showOverlay ? "" : '<path d="M4 4l16 16"/>'}</svg></button></div>` : ""}`;
 }
 
 /** Share at the last election and the trend's distance to it, below the line in the bar labels. */
@@ -1843,6 +1846,14 @@ document.addEventListener("click", e => {
   }
   if (b.dataset.vote != null) { sendVote(b.dataset.law, Number(b.dataset.parl), Number(b.dataset.vote)); return; }
   if (b.dataset.withdraw != null) { withdrawVote(b.dataset.withdraw); return; }
+  if (b.dataset.overlay != null) {
+    showOverlay = !showOverlay;
+    try { localStorage.setItem("votum.electionOverlay", showOverlay ? "1" : "0"); } catch (e) {}
+    const at = [...document.querySelectorAll("[data-overlay]")].indexOf(b);
+    render(false);
+    document.querySelectorAll("[data-overlay]")[at]?.focus({ preventScroll: true });
+    return;
+  }
   if (b.dataset.filter) { feedFilter = b.dataset.filter; feedLimit = 30; render(false); }
   else if (b.id === "moreBtn") { feedLimit += 30; render(false); }
   else if (b.dataset.range) {

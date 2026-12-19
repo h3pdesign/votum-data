@@ -96,6 +96,10 @@ a.bar:hover i, a.bar:focus-visible i { filter: brightness(1.12) saturate(1.1); t
 .bar { position: relative; }
 .bar s { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 46px; border-radius: 10px 10px 6px 6px; opacity: .35; }
 .bar u { position: absolute; left: 0; right: 0; bottom: 0; }
+.overlay-note { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.overlay-note p { flex: 1; margin: 0; }
+.overlay-note button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; }
+.overlay-note svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .bars.result { height: 130px; }
 .bar-labels em { display: block; margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--hair); font: 500 .78rem var(--font-round); font-variant-numeric: tabular-nums; color: var(--text-2); }
 .bar i { overflow: hidden; z-index: 1; position: relative; display: block; width: 100%; max-width: 46px; border-radius: 10px 10px 6px 6px; min-height: 3px; transition: height .5s cubic-bezier(.2, .8, .2, 1); }

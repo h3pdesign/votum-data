@@ -113,5 +113,272 @@
    "50PLUS": 1.43
   },
   "source": "https://zoek.officielebekendmakingen.nl/stcrt-2025-39501.pdf"
+ },
+ {
+  "country": "CZ",
+  "date": "2025-10-04",
+  "results": {
+   "ANO": 34.51,
+   "SPOLU": 23.36,
+   "STAN": 11.23,
+   "Piráti": 8.97,
+   "SPD": 7.78,
+   "Motoristé": 6.77,
+   "Stačilo!": 4.3,
+   "Přísaha": 1.07
+  },
+  "source": "https://www.volby.cz/appdata/ps2025/odata/vysledky.xml",
+  "names": {
+   "SPOLU": "SPOLU (ODS, KDU-ČSL, TOP 09)"
+  },
+  "colors": {
+   "SPOLU": "1E4E9C"
+  }
+ },
+ {
+  "country": "FI",
+  "date": "2023-04-02",
+  "results": {
+   "KOK": 20.8,
+   "PS": 20.1,
+   "SDP": 19.9,
+   "KESK": 11.3,
+   "VAS": 7.1,
+   "VIHR": 7.0,
+   "SFP": 4.3,
+   "KD": 4.2,
+   "LIIK": 2.4
+  },
+  "source": "https://tulospalvelu.vaalit.fi/EKV-2023/en/tulos_kokomaa.html"
+ },
+ {
+  "country": "RO",
+  "date": "2024-12-01",
+  "results": {
+   "PSD": 21.96,
+   "AUR": 18.01,
+   "PNL": 13.2,
+   "USR": 12.4,
+   "SOS": 7.36,
+   "POT": 6.46,
+   "UDMR": 6.33
+  },
+  "source": "https://www.robert-schuman.eu/en/monitor/6404"
+ },
+ {
+  "country": "GR",
+  "date": "2023-06-25",
+  "results": {
+   "ND": 40.55,
+   "SYRIZA": 17.84,
+   "PASOK": 11.85,
+   "KKE": 7.69,
+   "SP": 4.7,
+   "EL": 4.44,
+   "NIKI": 3.69,
+   "PE": 3.17,
+   "M25": 2.5
+  },
+  "source": "https://www.robert-schuman.eu/fr/oee/2054-nouvelle-democratie-de-kyriakos-mitsotakis-remporte-les-elections-legislatives-grecques"
+ },
+ {
+  "country": "SK",
+  "date": "2023-09-30",
+  "results": {
+   "Smer": 22.94,
+   "PS": 17.96,
+   "Hlas": 14.7,
+   "Slovakia": 8.89,
+   "KDH": 6.82,
+   "SaS": 6.32,
+   "SNS": 5.62,
+   "Republika": 4.75,
+   "Alliance": 4.4
+  },
+  "source": "https://www.robert-schuman.eu/en/monitor/5883"
+ },
+ {
+  "country": "IE",
+  "date": "2024-11-29",
+  "results": {
+   "FF": 21.9,
+   "FG": 20.8,
+   "SF": 19.0,
+   "Ind": 13.2,
+   "SD": 4.8,
+   "Lab": 4.7,
+   "Aontú": 3.9,
+   "II": 3.6,
+   "Greens": 3.0,
+   "PBP": 2.8
+  },
+  "source": "https://www.robert-schuman.eu/en/monitor/6403"
+ },
+ {
+  "country": "HU",
+  "date": "2026-04-12",
+  "results": {
+   "Tisza": 53.18,
+   "Fidesz": 38.61,
+   "Mi Hazánk": 5.63
+  },
+  "source": "https://www.robert-schuman.eu/en/monitor/6785-peter-magyar-wins-a-landslide-victory-in-the-hungarian-general-election-and-ushers-in-a-new-era"
+ },
+ {
+  "country": "PT",
+  "date": "2025-05-18",
+  "results": {
+   "AD": 31.78,
+   "PS": 22.83,
+   "Chega": 22.76,
+   "IL": 5.36,
+   "Livre": 4.07,
+   "CDU": 2.91,
+   "BE": 1.99,
+   "PAN": 1.38,
+   "JPP": 0.33
+  },
+  "source": "https://24noticias.sapo.pt/atualidade/artigos/contagem-final-resultados-oficiais-confirmam-vitoria-da-ad-tudo-sobre-todos-os-votos"
+ },
+ {
+  "country": "DK",
+  "date": "2026-03-24",
+  "results": {
+   "S": 21.9,
+   "SF": 11.6,
+   "V": 10.1,
+   "LA": 9.4,
+   "DF": 9.1,
+   "M": 7.7,
+   "K": 7.6,
+   "EL": 6.3,
+   "DD": 5.8,
+   "RV": 5.8,
+   "ALT": 2.6,
+   "BP": 2.1
+  },
+  "source": "https://www.robert-schuman.eu/en/observatoire/6772"
+ },
+ {
+  "country": "FR",
+  "date": "2024-06-30",
+  "results": {
+   "RN": 29.25,
+   "NFP": 27.99,
+   "ENS": 20.04,
+   "LR": 6.57,
+   "UDR": 3.9,
+   "DVD": 3.66
+  },
+  "source": "https://www.info.gouv.fr/actualite/legislatives-2024-les-resultats-du-premier-tour",
+  "note": "1. Wahlgang",
+  "names": {
+   "NFP": "Nouveau Front populaire"
+  },
+  "colors": {
+   "NFP": "C8102E"
+  }
+ },
+ {
+  "country": "BG",
+  "date": "2026-04-19",
+  "results": {
+   "PB": 44.59,
+   "GERB–SDS": 13.38,
+   "PP+DB": 12.61,
+   "DPS": 7.12,
+   "Vaz.": 4.25,
+   "MECh": 3.25,
+   "Veli.": 3.1,
+   "BSP": 3.01,
+   "Siy": 2.88
+  },
+  "source": "https://www.robert-schuman.eu/en/monitor/6789-rumen-radev-wins-the-bulgarian-parliamentary-elections-does-this-herald-a-stabilisation-of-the-political-situation"
+ },
+ {
+  "country": "HR",
+  "date": "2024-04-17",
+  "results": {
+   "HDZ": 34.32,
+   "SDP": 25.41,
+   "DP": 9.56,
+   "Možemo": 9.1,
+   "Most": 8.02
+  },
+  "source": "https://www.robert-schuman.eu/en/observatoire/6109"
+ },
+ {
+  "country": "SI",
+  "date": "2026-03-22",
+  "results": {
+   "GS": 28.66,
+   "SDS": 27.88,
+   "SA": 9.26,
+   "SD": 6.71,
+   "DEM": 6.69,
+   "L": 5.69,
+   "RES": 5.49,
+   "PVP": 3.05,
+   "PIR": 2.36,
+   "SNS": 2.24,
+   "MI!": 0.48
+  },
+  "source": "https://odihr.osce.org/sites/default/files/documents/official_documents/2026/07/SLO%20Parliamentary%202026_final%20report_03.07.2026.pdf"
+ },
+ {
+  "country": "LT",
+  "date": "2024-10-13",
+  "results": {
+   "LSDP": 19.74,
+   "TS– LKD": 18.32,
+   "NA": 15.29,
+   "DSVL": 9.42,
+   "LS": 7.85,
+   "LVŽS": 7.16,
+   "LP": 4.59
+  },
+  "source": "https://www.robert-schuman.eu/observatoire/6350-les-sociaux-democrates-en-tete-du-premier-tour-des-elections-legislatives-en-lituanie-marque-par-une-poussee-des-populistes"
+ },
+ {
+  "country": "LV",
+  "date": "2026-10-03",
+  "results": {
+   "AS": 35.28,
+   "LPV": 13.07,
+   "SV": 11.71,
+   "NA": 8.89,
+   "PRO": 7.87,
+   "JV": 6.36,
+   "ZZS": 4.4
+  },
+  "source": "https://www.robert-schuman.eu/en/monitor/6886-incumbent-latvian-prime-minister-kulbergs-surges-ahead-in-general-election-in-roads-made-by-pro-russian-parties-however"
+ },
+ {
+  "country": "EE",
+  "date": "2023-03-05",
+  "results": {
+   "Ref": 31.2,
+   "EKRE": 16.1,
+   "Kesk": 15.3,
+   "E200": 13.3,
+   "SDE": 9.3,
+   "Isamaa": 8.2
+  },
+  "source": "https://geopolitique.eu/en/articles/parliamentary-election-in-estonia-5-march-2023/"
+ },
+ {
+  "country": "LU",
+  "date": "2023-10-08",
+  "results": {
+   "CSV": 29.21,
+   "LSAP": 18.91,
+   "DP": 18.7,
+   "ADR": 9.27,
+   "DG": 8.55,
+   "PPLU": 6.74,
+   "DL": 3.93,
+   "KPL": 0.64
+  },
+  "source": "https://elections.public.lu/fr/elections-legislatives/2023/resultats.html"
  }
 ]

@@ -1,6 +1,9 @@
 /* Web-Version: Übersetzungen der Oberfläche (Quelle: Deutsch). Begriffe wie in der App (Localizable.xcstrings). */
 window.I18N = {
  "da": {
+  "Schattierung und Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Skygge og værdier under stregen: resultatet af seneste valg ({0}) og trendens ændring siden da.",
+  "Weitere: {0}": "Øvrige: {0}",
+  "Pfeile: heutiger Wahltrend im Vergleich zum Wahlergebnis.": "Pile: dagens trend sammenlignet med valgresultatet.",
   "Gesetzgebung Sachsen-Anhalt": "Lovgivning i Sachsen-Anhalt",
   "1 Jahr": "1 år",
   "1 Stimme": "1 stemme",
@@ -386,6 +389,9 @@ window.I18N = {
   "Spendier mir einen Kaffee": "Giv mig en kop kaffe"
  },
  "en": {
+  "Schattierung und Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Shading and values below the line: result of the last election ({0}) and the trend's change since then.",
+  "Weitere: {0}": "Others: {0}",
+  "Pfeile: heutiger Wahltrend im Vergleich zum Wahlergebnis.": "Arrows: today's trend compared with the election result.",
   "Gesetzgebung Sachsen-Anhalt": "Saxony-Anhalt Legislation",
   "1 Jahr": "1 year",
   "1 Stimme": "1 vote",
@@ -776,6 +782,9 @@ window.I18N = {
   "Spendier mir einen Kaffee": "Buy me a coffee"
  },
  "es": {
+  "Schattierung und Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Sombreado y valores debajo de la línea: resultado de las últimas elecciones ({0}) y cambio de la tendencia desde entonces.",
+  "Weitere: {0}": "Otros: {0}",
+  "Pfeile: heutiger Wahltrend im Vergleich zum Wahlergebnis.": "Flechas: tendencia actual comparada con el resultado electoral.",
   "Gesetzgebung Sachsen-Anhalt": "Legislación de Sajonia-Anhalt",
   "1 Jahr": "1 año",
   "1 Stimme": "1 voto",
@@ -1169,6 +1178,9 @@ window.I18N = {
   "Spendier mir einen Kaffee": "Invítame a un café"
  },
  "fr": {
+  "Schattierung und Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Ombrage et valeurs sous la ligne : résultat de la dernière élection ({0}) et évolution de la tendance depuis.",
+  "Weitere: {0}": "Autres : {0}",
+  "Pfeile: heutiger Wahltrend im Vergleich zum Wahlergebnis.": "Flèches : tendance actuelle comparée au résultat de l'élection.",
   "Gesetzgebung Sachsen-Anhalt": "Législation de Saxe-Anhalt",
   "1 Jahr": "1 an",
   "1 Stimme": "1 vote",

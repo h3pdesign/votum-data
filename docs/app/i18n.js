@@ -1,6 +1,8 @@
 /* Web-Version: Übersetzungen der Oberfläche (Quelle: Deutsch). Begriffe wie in der App (Localizable.xcstrings). */
 window.I18N = {
  "da": {
+  "Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Værdier under stregen: resultatet af seneste valg ({0}) og trendens ændring siden da.",
+  "Letzte Wahl in den Balken": "Seneste valg i søjlerne",
   "Schattierung und Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Skygge og værdier under stregen: resultatet af seneste valg ({0}) og trendens ændring siden da.",
   "Weitere: {0}": "Øvrige: {0}",
   "Pfeile: heutiger Wahltrend im Vergleich zum Wahlergebnis.": "Pile: dagens trend sammenlignet med valgresultatet.",
@@ -389,6 +391,8 @@ window.I18N = {
   "Spendier mir einen Kaffee": "Giv mig en kop kaffe"
  },
  "en": {
+  "Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Values below the line: result of the last election ({0}) and the trend's change since then.",
+  "Letzte Wahl in den Balken": "Last election in the bars",
   "Schattierung und Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Shading and values below the line: result of the last election ({0}) and the trend's change since then.",
   "Weitere: {0}": "Others: {0}",
   "Pfeile: heutiger Wahltrend im Vergleich zum Wahlergebnis.": "Arrows: today's trend compared with the election result.",
@@ -782,6 +786,8 @@ window.I18N = {
   "Spendier mir einen Kaffee": "Buy me a coffee"
  },
  "es": {
+  "Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Valores debajo de la línea: resultado de las últimas elecciones ({0}) y cambio de la tendencia desde entonces.",
+  "Letzte Wahl in den Balken": "Últimas elecciones en las barras",
   "Schattierung und Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Sombreado y valores debajo de la línea: resultado de las últimas elecciones ({0}) y cambio de la tendencia desde entonces.",
   "Weitere: {0}": "Otros: {0}",
   "Pfeile: heutiger Wahltrend im Vergleich zum Wahlergebnis.": "Flechas: tendencia actual comparada con el resultado electoral.",
@@ -1178,6 +1184,8 @@ window.I18N = {
   "Spendier mir einen Kaffee": "Invítame a un café"
  },
  "fr": {
+  "Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Valeurs sous la ligne : résultat de la dernière élection ({0}) et évolution de la tendance depuis.",
+  "Letzte Wahl in den Balken": "Dernière élection dans les barres",
   "Schattierung und Werte unter der Linie: Ergebnis der letzten Wahl ({0}) und Veränderung des Trends seitdem.": "Ombrage et valeurs sous la ligne : résultat de la dernière élection ({0}) et évolution de la tendance depuis.",
   "Weitere: {0}": "Autres : {0}",
   "Pfeile: heutiger Wahltrend im Vergleich zum Wahlergebnis.": "Flèches : tendance actuelle comparée au résultat de l'élection.",

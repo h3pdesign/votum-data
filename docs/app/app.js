@@ -1643,6 +1643,7 @@ PAGES.freiheit = () => {
   // The chosen country first, then the EU and the USA, each with all its cards.
   const others = ["EU", "US"].filter(c => c !== freedomCountry && F.Countries[c]);
   return head + `${draft ? `<p class="f-draft">${t("Entwurf: Die Einträge sind in Prüfung und noch nicht veröffentlicht.")}</p>` : ""}
+    ${freedomPreamble(F)}
     <div class="grid">
       <section class="card glass span-all">${cardTitle("shield", t("Bilanz heute im Ländervergleich"), t("gemeinsame Skala"))}${freedomCompare(F)}
         <p class="tiny faint" style="margin:10px 0 0">${t("Nach links wächst das Gewicht der geltenden Einschränkungen, nach rechts das der geltenden Stärkungen. Der Punkt zeigt die Bilanz heute. Ring und gestrichelte Flächen zeigen, wohin sie sich bewegt, wenn Beschlossenes und Geplantes in Kraft tritt. Ein Land antippen, um es unten zu zeigen.")}</p></section>
@@ -1655,6 +1656,26 @@ PAGES.freiheit = () => {
         <p class="tiny faint" style="margin:8px 0 0">${t("Stand {0}", fmtDate(dayNum(F.Updated)))} · <a href="../freedom.json">freedom.json</a></p></section>
     </div>` + footNote();
 };
+/** Preamble above the barometer: a speech, not counted; X posts load only after a click (privacy). */
+function freedomPreamble(F) {
+  const vs = F.Voices || [];
+  if (!vs.length) return "";
+  return `<section class="card glass f-preamble">${cardTitle("list", t("Präambel"), t("zählt nicht zur Bilanz"))}${vs.map(v => `<article class="f-voice">
+      <h3>${esc(v.speaker)} <span class="faint">(${esc(v.party)})</span></h3>
+      <p class="f-dates">${esc(freedomText(v.occasion))} · ${fmtDate(dayNum(v.date))}</p>
+      ${(v.quotes || []).map(q => `<blockquote class="f-quote">„${esc(q.text)}“${q.ref ? `<footer class="tiny faint">${q.refUrl ? `<a href="${esc(q.refUrl)}" rel="noopener" target="_blank">${esc(freedomText(q.ref))}</a>` : esc(freedomText(q.ref))}</footer>` : ""}</blockquote>`).join("")}
+      <p class="tiny muted">${esc(freedomText(v.note))}${v.quoteNote ? " " + esc(freedomText(v.quoteNote)) : ""}</p>
+      <div class="f-embed" id="voice-${esc(v.id)}"><button type="button" class="f-poster" data-voice-load="${esc(v.id)}" data-voice-url="${esc(v.post)}" aria-label="${t("Video von X laden")}: ${esc(v.speaker)}">
+          <span class="f-play" aria-hidden="true">▶</span><span class="f-postertext"><b>${esc(v.speaker)}</b><span>${esc(freedomText(v.occasion))}</span><span>${t("Video von X laden")}${v.duration ? " · " + esc(v.duration) : ""}</span></span></button>
+        <p class="tiny faint">${t("Erst beim Klick werden Inhalte von X (Twitter) geladen; dabei werden Daten wie deine IP-Adresse an X übertragen.")} <a href="${esc(v.post)}" rel="noopener" target="_blank">${t("Auf X öffnen")}</a></p></div></article>`).join("")}</section>`;
+}
+function loadVoice(id, url) {
+  const box = document.getElementById("voice-" + id); if (!box) return;
+  const th = document.documentElement.dataset.theme, dark = th === "dark" || (th !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+  box.innerHTML = `<blockquote class="twitter-tweet" data-dnt="true" data-theme="${dark ? "dark" : "light"}" data-media-max-width="560"><a href="${esc(url.replace("x.com", "twitter.com"))}"></a></blockquote>`;
+  if (window.twttr?.widgets) { window.twttr.widgets.load(box); return; }
+  const sc = document.createElement("script"); sc.src = "https://platform.twitter.com/widgets.js"; sc.async = true; document.head.appendChild(sc);
+}
 /** All cards of one country: trend, fundamental-rights areas, pending measures, entries and its reference list. */
 function freedomCountryCards(F, code, main) {
   const draft = F.Status === "draft", cname = esc(freedomText(F.Countries[code]));
@@ -2316,6 +2337,7 @@ document.addEventListener("click", e => {
   }
   if (b.dataset.usRange) { const [k, r] = b.dataset.usRange.split(":"); usRange[k] = r; const y = window.scrollY; render(false); window.scrollTo(0, y); return; }
   if (b.dataset.freedom) { freedomCountry = b.dataset.freedom; freedomCat = ""; const y = window.scrollY; render(false); window.scrollTo(0, y); return; }
+  if (b.dataset.voiceLoad) { loadVoice(b.dataset.voiceLoad, b.dataset.voiceUrl); return; }
   if (b.dataset.freedomRange) { freedomLong = b.dataset.freedomRange === String(FREEDOM_LONG_FROM); const y = window.scrollY; render(false); window.scrollTo(0, y); return; }
   if (b.dataset.freedomFilter) { freedomFilter = b.dataset.freedomFilter; const y = window.scrollY; render(false); window.scrollTo(0, y); return; }
   if (b.dataset.freedomCat != null) { freedomCat = b.dataset.freedomCat; freedomFilter = "all"; render(false); document.getElementById("f-list")?.scrollIntoView({ block: "start" }); return; }

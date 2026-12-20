@@ -316,6 +316,7 @@ function instituteStats(parl) {
 // MARK: - Components
 
 const ICON = {
+  shield: '<svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg>',
   chart: '<svg viewBox="0 0 24 24"><path d="M5 20V11M10 20V5M15 20v-8M20 20V8"/></svg>',
   seats: '<svg viewBox="0 0 24 24"><path d="M3 18a9 9 0 0 1 18 0"/><path d="M7 18a5 5 0 0 1 10 0"/></svg>',
   people: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5a3 3 0 0 1 0 6M18 20a6 6 0 0 0-3-5.2"/></svg>',
@@ -834,7 +835,7 @@ PAGES.inland = () => {
     (next.length ? `<div class="label" style="margin:0 4px 4px">${t("Nächste Wahlen")} · <a href="#/kalender">${t("Wahlkalender")}</a></div>${electionChips(next)}` : "") +
     `<div class="grid">
       ${bund ? trendCard(bund, { title: t("Wahltrend Bundestag"), open: false }) : ""}
-      ${bund ? forecastCard(bund) + bundExtras.resultCard + legislationCard(BUNDESTAG, t("Gesetzgebung im Bundestag")) + legislationCard(SACHSEN_ANHALT, t("Gesetzgebung Sachsen-Anhalt")) + pollTeaserCard([BUNDESTAG, SACHSEN_ANHALT]) + seatsCard(bund) + historyCard(bund, historyRange[BUNDESTAG] || "1J") + coalitionsCard(bund) + moversCard(bund) : ""}
+      ${bund ? forecastCard(bund) + bundExtras.resultCard + legislationCard(BUNDESTAG, t("Gesetzgebung im Bundestag")) + legislationCard(SACHSEN_ANHALT, t("Gesetzgebung Sachsen-Anhalt")) + pollTeaserCard([BUNDESTAG, SACHSEN_ANHALT]) + freedomTeaser() + seatsCard(bund) + historyCard(bund, historyRange[BUNDESTAG] || "1J") + coalitionsCard(bund) + moversCard(bund) : ""}
       <section class="card glass" data-grow="map">${cardTitle("map", t("Deutschlandkarte"), t("führende Partei"))}${map}</section>
       <section class="card glass" data-grow="list">${cardTitle("list", t("Alle Bundesländer"))}<div class="rows split">${rows}</div></section>
       ${sachsenAnhaltTeaser()}
@@ -1257,90 +1258,160 @@ PAGES.kalender = () => {
     <p class="tiny faint" style="margin:10px 0 0">${t("Termine: Wikidata und Wahlleitungen, über den votum-data-Feed. Ungefähre Termine stehen mit Jahr oder Monat.")}</p></section></div>` + footNote();
 };
 
-// MARK: - Freiheitsmesser (docs/freedom.json, Regeln dort unter "Method")
+// MARK: - Freiheitsbarometer (docs/freedom.json, Regeln dort unter "Method")
 
-let freedomCountry = "DE";
+let freedomCountry = "DE", freedomFilter = "all", freedomCat = "";
 const FREEDOM_SIGN = { restrict: -1, expand: 1, mixed: 0 };
+const FREEDOM_FROM = 2015;
 const freedomText = o => (o && (LANG === "de" ? o.de : o.en || o.de)) || "";
-/** Active on 31 Dec of the year: in force by then and not ended before. */
+const isoToday = () => new Date().toISOString().slice(0, 10);
+/** Active on 31 Dec of the year (today for the current year): in force by then and not ended before. */
 function freedomActive(e, year) {
-  const end = `${year}-12-31`;
-  return !!e.inForce && e.inForce <= end && (!e.until || e.until > end);
+  const cut = year >= new Date().getUTCFullYear() ? isoToday() : `${year}-12-31`;
+  return !!e.inForce && e.inForce <= cut && (!e.until || e.until > cut);
 }
-function freedomIndex(list, year) {
-  let net = 0, restrict = 0, expand = 0;
-  for (const e of list) if (freedomActive(e, year)) {
-    net += FREEDOM_SIGN[e.direction] * e.weight;
+function freedomIndex(list, year, withPending = false) {
+  let net = 0, restrict = 0, expand = 0, n = 0;
+  for (const e of list) if (freedomActive(e, year) || (withPending && freedomPending(e))) {
+    n++; net += FREEDOM_SIGN[e.direction] * e.weight;
     if (e.direction === "restrict") restrict += e.weight; else if (e.direction === "expand") expand += e.weight;
   }
-  return { net, restrict, expand };
+  return { net, restrict, expand, n };
 }
+const freedomPending = e => e.status === "proposed" || (e.status === "adopted" && (!e.inForce || e.inForce > isoToday()));
+const fSigned = v => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v);
+const FREEDOM_DIR = { restrict: ["Einschränkung", "▼"], expand: ["Stärkung", "▲"], mixed: ["Gemischt", "◆"] };
+function freedomBadge(e) {
+  const [label, sym] = FREEDOM_DIR[e.direction];
+  return `<span class="f-badge f-${e.direction}"><span aria-hidden="true">${sym}</span> ${t(label)}</span>`;
+}
+/** Diverging balance bar: restrictions to the left, expansions to the right, net value as a marker. Common scale for comparison. */
+function freedomGauge(v, scale, compact = false, pot = null) {
+  const pctOf = x => (x / scale * 50).toFixed(2);
+  const ghost = pot && (pot.restrict !== v.restrict || pot.expand !== v.expand);
+  return `<div class="f-gauge${compact ? " compact" : ""}" role="img" aria-label="${esc(`${t("Bilanz")} ${fSigned(v.net)}: ${t("Einschränkungen")} −${v.restrict}, ${t("Stärkungen")} +${v.expand}`)}">
+    <div class="f-track"><span class="f-arm f-restrict-bg" style="right:50%;width:${pctOf(v.restrict)}%"></span><span class="f-arm f-expand-bg" style="left:50%;width:${pctOf(v.expand)}%"></span>
+      ${ghost && pot.restrict > v.restrict ? `<span class="f-ghost f-ghost-r" style="right:${(50 + v.restrict / scale * 50).toFixed(2)}%;width:${pctOf(pot.restrict - v.restrict)}%"></span>` : ""}${ghost && pot.expand > v.expand ? `<span class="f-ghost f-ghost-x" style="left:${(50 + v.expand / scale * 50).toFixed(2)}%;width:${pctOf(pot.expand - v.expand)}%"></span>` : ""}
+      <span class="f-mid"></span>${ghost ? `<span class="f-pot" style="left:${(50 + pot.net / scale * 50).toFixed(2)}%"></span>` : ""}<span class="f-net" style="left:${(50 + v.net / scale * 50).toFixed(2)}%"></span></div>
+    <div class="f-scale"><span>−${v.restrict}<span class="f-word"> ${t("Einschränkungen")}</span></span><b>${t("Bilanz")} ${fSigned(v.net)}${ghost ? ` <span class="f-potlabel" title="${t("möglich")}">→ <span class="f-word">${t("möglich")} </span>${fSigned(pot.net)}</span>` : ""}</b><span><span class="f-word">${t("Stärkungen")} </span>+${v.expand}</span></div></div>`;
+}
+function freedomCompare(F, compact = false) {
+  const year = new Date().getUTCFullYear();
+  const rows = Object.keys(F.Countries).map(c => { const l = F.Entries.filter(e => e.country === c); return { c, v: freedomIndex(l, year), p: freedomIndex(l, year, true) }; });
+  const scale = Math.max(4, ...rows.map(r => Math.max(r.p.restrict, r.p.expand)));
+  return `<div class="f-compare">${rows.map(r => `<${compact ? "a href=\"#/freiheit\" data-freedom-go" : "button type=\"button\" data-freedom"}="${r.c}" class="f-row${!compact && r.c === freedomCountry ? " on" : ""}"${compact ? "" : ` aria-pressed="${r.c === freedomCountry}"`}>
+      <span class="f-country">${esc(freedomText(F.Countries[r.c]))}</span>${freedomGauge(r.v, scale, compact, r.p)}</${compact ? "a" : "button"}>`).join("")}</div>`;
+}
+let FREEDOM_YEARS = [];
 function freedomChart(list) {
   const last = new Date().getUTCFullYear(), years = [];
-  for (let y = 2015; y <= last; y++) years.push({ y, ...freedomIndex(list, y) });
-  const max = Math.max(4, ...years.map(v => Math.max(v.restrict, v.expand)));
-  const W = 640, H = 220, mid = H / 2, bw = W / years.length, sc = (mid - 22) / max;
-  const bars = years.map((v, i) => {
-    const x = i * bw + bw * .18, w = bw * .64, up = v.expand * sc, dn = v.restrict * sc;
-    const tip = esc(`${v.y}: ${t("Erweiterungen")} +${v.expand}, ${t("Einschränkungen")} −${v.restrict}, ${t("Saldo")} ${v.net > 0 ? "+" : ""}${v.net}`);
-    return `<g><title>${tip}</title>
-      ${up ? `<rect x="${x}" y="${mid - up}" width="${w}" height="${up}" rx="3" fill="var(--up)" opacity=".85"/>` : ""}
-      ${dn ? `<rect x="${x}" y="${mid}" width="${w}" height="${dn}" rx="3" fill="var(--down)" opacity=".85"/>` : ""}
-      <circle cx="${x + w / 2}" cy="${mid - v.net * sc}" r="3.6" fill="var(--text)"/>
-      <text x="${x + w / 2}" y="${H - 2}" text-anchor="middle" font-size="11" fill="var(--text-2)">${String(v.y).slice(2)}</text></g>`;
+  for (let y = FREEDOM_FROM; y <= last; y++) years.push({ y, ...freedomIndex(list, y) });
+  const pot = freedomIndex(list, last, true), cur = years[years.length - 1];
+  cur.pot = pot;
+  FREEDOM_YEARS = years;
+  const step = v => Math.max(2, Math.ceil(v / 4 / 2) * 2);
+  const upMax = Math.max(2, pot.expand, ...years.map(v => v.expand)), dnMax = Math.max(2, pot.restrict, ...years.map(v => v.restrict));
+  const st = step(Math.max(upMax, dnMax)), top = Math.ceil(upMax / st) * st, bot = Math.ceil(dnMax / st) * st;
+  const W = chartWidth(), L = 34, R = 8, T = 10, B = 26, H = Math.max(180, Math.min(260, (top + bot) * 12 + T + B));
+  const y = v => T + (top - v) / (top + bot) * (H - T - B), bw = (W - L - R) / years.length, bar = Math.min(28, bw * .56);
+  let grid = "";
+  for (let v = -bot; v <= top; v += st) grid += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--hair)" stroke-width="${v === 0 ? 1.5 : 1}"${v === 0 ? ' stroke-opacity="1" class="f-zero"' : ""}/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="f-axis">${v > 0 ? "+" + v : v < 0 ? "−" + -v : 0}</text>`;
+  const cols = years.map((v, i) => {
+    const cx = L + i * bw + bw / 2, x = cx - bar / 2;
+    const up = v.expand ? `<path d="M${x},${y(0) - 1} V${y(v.expand) + 4} q0,-4 4,-4 h${bar - 8} q4,0 4,4 V${y(0) - 1} Z" class="f-expand-fill"/>` : "";
+    const dn = v.restrict ? `<path d="M${x},${y(0) + 1} V${y(-v.restrict) - 4} q0,4 4,4 h${bar - 8} q4,0 4,-4 V${y(0) + 1} Z" class="f-restrict-fill"/>` : "";
+    const gh = v.pot ? `${v.pot.expand > v.expand ? `<rect x="${x + 1}" y="${y(v.pot.expand)}" width="${bar - 2}" height="${y(v.expand) - y(v.pot.expand) - 2}" rx="4" class="f-ghostbar f-ghost-x"/>` : ""}${v.pot.restrict > v.restrict ? `<rect x="${x + 1}" y="${y(-v.restrict) + 2}" width="${bar - 2}" height="${y(-v.pot.restrict) - y(-v.restrict) - 2}" rx="4" class="f-ghostbar f-ghost-r"/>` : ""}` : "";
+    const lbl = bw < 40 && i % 2 && i !== years.length - 1 ? "" : `<text x="${cx}" y="${H - 8}" text-anchor="middle" class="f-axis">${v.y}</text>`;
+    return `<g class="f-col" data-i="${i}" tabindex="0"><rect x="${L + i * bw}" y="${T}" width="${bw}" height="${H - T - B}" fill="transparent"/>${up}${dn}${gh}${lbl}</g>`;
   }).join("");
-  const line = years.map((v, i) => `${i ? "L" : "M"}${(i * bw + bw / 2).toFixed(1)},${(mid - v.net * sc).toFixed(1)}`).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" class="freedom-chart" role="img" aria-label="${t("Freiheitsindex nach Jahr")}">
-    <line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="var(--hair)" stroke-width="2"/>${bars}
-    <path d="${line}" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-dasharray="4 3"/></svg>
-    <p class="tiny faint" style="margin:6px 0 0"><i class="dot" style="background:var(--up)"></i> ${t("Erweiterungen")} · <i class="dot" style="background:var(--down)"></i> ${t("Einschränkungen")} · ● ${t("Saldo (gewichtet, in Kraft am Jahresende)")}</p>`;
+  const line = years.map((v, i) => `${i ? "L" : "M"}${(L + i * bw + bw / 2).toFixed(1)},${y(v.net).toFixed(1)}`).join("");
+  const dots = years.map((v, i) => `<circle cx="${(L + i * bw + bw / 2).toFixed(1)}" cy="${y(v.net).toFixed(1)}" r="4" class="f-dot"/>`).join("");
+  const lastV = years[years.length - 1], lx = (L + (years.length - 1) * bw + bw / 2).toFixed(1);
+  const potDot = pot.net !== lastV.net || pot.n !== lastV.n ? `<circle cx="${lx}" cy="${y(pot.net).toFixed(1)}" r="5" class="f-potdot"/>` : "";
+  return `<svg viewBox="0 0 ${W} ${H}" class="f-chart" id="freedomChart" role="img" aria-label="${t("Freiheitsindex nach Jahr")}">${grid}${cols}<path d="${line}" class="f-line"/>${dots}${potDot}</svg>
+    <div class="f-legend"><span><i class="f-key f-expand-bg"></i>${t("Stärkungen (gewichtet)")}</span><span><i class="f-key f-restrict-bg"></i>${t("Einschränkungen (gewichtet)")}</span><span><i class="f-key-line"></i>${t("Bilanz")}</span>${potDot ? `<span><i class="f-key f-key-ghost"></i>${t("Möglich, wenn Beschlossenes und Geplantes in Kraft tritt (Bilanz {0})", fSigned(pot.net))}</span>` : ""}</div>
+    <details class="f-table"><summary>${t("Als Tabelle")}</summary><table class="heat-table"><thead><tr><th>${t("Jahr")}</th><th>${t("Einschränkungen")}</th><th>${t("Stärkungen")}</th><th>${t("Bilanz")}</th><th>${t("Maßnahmen in Kraft")}</th></tr></thead><tbody>
+      ${years.map(v => `<tr><td>${v.y}</td><td>−${v.restrict}</td><td>+${v.expand}</td><td><b>${fSigned(v.net)}</b></td><td>${v.n}</td></tr>`).join("")}</tbody></table></details>`;
 }
-function freedomBadge(e) {
-  const label = { restrict: t("Einschränkung"), expand: t("Erweiterung"), mixed: t("Gemischt") }[e.direction];
-  const bg = { restrict: "var(--down)", expand: "var(--up)", mixed: "var(--text-3)" }[e.direction];
-  return `<span class="pill" style="background:${bg};color:#fff">${label}</span>`;
+function bindFreedom() {
+  const svg = document.getElementById("freedomChart"), tip = document.getElementById("tip");
+  if (!svg) return;
+  const show = (g, x, y) => {
+    const v = FREEDOM_YEARS[Number(g.dataset.i)]; if (!v) return;
+    svg.querySelectorAll(".f-col.hot").forEach(n => n.classList.remove("hot")); g.classList.add("hot");
+    tip.innerHTML = `<b>${v.y}${v.y === new Date().getUTCFullYear() ? " · " + t("heute") : ""}</b>
+      <div><span><i class="f-tipkey f-restrict-bg"></i>${t("Einschränkungen")}</span><span class="num">−${v.restrict}</span></div>
+      <div><span><i class="f-tipkey f-expand-bg"></i>${t("Stärkungen")}</span><span class="num">+${v.expand}</span></div>
+      <div><span><i class="f-tipkey f-line-bg"></i>${t("Bilanz")}</span><span class="num">${fSigned(v.net)}</span></div>
+      <div class="tiny faint">${t("{0} Maßnahmen in Kraft", v.n)}</div>
+      ${v.pot && v.pot.n !== v.n ? `<div class="f-tipsep"><span>${t("Möglich, wenn alles in Kraft tritt")}</span><span class="num">${fSigned(v.pot.net)}</span></div><div class="tiny faint">−${v.pot.restrict} / +${v.pot.expand}</div>` : ""}`;
+    tip.hidden = false;
+    tip.style.left = Math.min(window.innerWidth - tip.offsetWidth - 10, x + 14) + "px"; tip.style.top = Math.max(10, y - tip.offsetHeight - 12) + "px";
+  };
+  svg.querySelectorAll(".f-col").forEach(g => {
+    g.addEventListener("pointermove", e => show(g, e.clientX, e.clientY));
+    g.addEventListener("focus", () => { const b = g.getBoundingClientRect(); show(g, b.left + b.width / 2, b.top + 40); });
+  });
+  const hide = () => { tip.hidden = true; svg.querySelectorAll(".f-col.hot").forEach(n => n.classList.remove("hot")); };
+  svg.addEventListener("pointerleave", hide); svg.addEventListener("focusout", hide);
 }
 const FREEDOM_STATUS = { in_force: "In Kraft", adopted: "Beschlossen, noch nicht in Kraft", proposed: "Im Verfahren", struck_down: "Vom Gericht gekippt", suspended: "Ausgesetzt", expired: "Ausgelaufen", replaced: "Abgelöst", ruling: "Gerichtsurteil" };
-function freedomEntry(e, cats, draft) {
+function freedomEntry(e, cats, draft, refs) {
   const date = d => fmtDate(dayNum(d));
-  const dates = [t(e.status === "proposed" ? "Vorgelegt {0}" : e.status === "ruling" ? "Urteil vom {0}" : "Beschluss {0}", date(e.date)), e.inForce ? t("in Kraft ab {0}", date(e.inForce)) : "", e.until ? t("bis {0}", date(e.until)) : ""].filter(Boolean).join(" · ");
-  return `<article class="freedom-entry" id="f-${esc(e.id)}">
-    <div class="freedom-meta">${freedomBadge(e)} <span class="tiny faint">${esc(freedomText(cats[e.category]))}${e.region ? " · " + esc(e.region) : ""} · ${t("Gewicht")} ${"●".repeat(e.weight)}${"○".repeat(3 - e.weight)}</span></div>
+  const dates = [t(e.status === "proposed" ? "Vorgelegt {0}" : e.status === "ruling" ? "Urteil vom {0}" : "Beschluss {0}", date(e.date)),
+    e.inForceText ? t("in Kraft: {0}", e.inForceText) : e.inForce ? t("in Kraft ab {0}", date(e.inForce)) : "", e.until ? t("bis {0}", date(e.until)) : ""].filter(Boolean).join(" · ");
+  return `<article class="f-entry f-edge-${e.direction}" id="f-${esc(e.id)}">
+    <div class="f-meta">${freedomBadge(e)}<span class="f-chip">${t(FREEDOM_STATUS[e.status] || e.status)}</span><span class="tiny faint">${esc(freedomText(cats[e.category]))}${e.region ? " · " + esc(e.region) : ""}</span>
+      <span class="f-weight" title="${t("Gewicht {0} von 3", e.weight)}">${e.weight ? `<span aria-hidden="true">${"●".repeat(e.weight)}${"○".repeat(3 - e.weight)}</span> ${t("Gewicht {0} von 3", e.weight)}` : t("zählt nicht")}</span></div>
     <h3>${esc(freedomText(e.title))}</h3>
-    <p class="tiny faint" style="margin:0 0 6px">${t(FREEDOM_STATUS[e.status] || e.status)} · ${dates}</p>
-    <p style="margin:0 0 8px">${esc(freedomText(e.summary))}</p>
-    <p class="tiny" style="margin:0">${e.sources.map(s => `<a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.label)}</a> <span class="faint">(${t(s.kind === "official" ? "amtlich" : "unabhängig")})</span>`).join(" · ")}</p>
-    ${draft && e.review ? `<p class="tiny freedom-review">${t("Zu prüfen")}: ${esc(e.review)}</p>` : ""}</article>`;
+    <p class="f-dates">${dates}</p>
+    <p class="f-sum">${esc(freedomText(e.summary))}</p>
+    <ol class="f-src">${e.sources.map(s => `<li value="${refs.get(s.url)}"><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.label)}</a> <span class="faint">· ${t(s.kind === "official" ? "amtlich" : "unabhängig")}</span></li>`).join("")}</ol>
+    ${draft && e.review ? `<p class="tiny f-review">${t("Zu prüfen")}: ${esc(e.review)}</p>` : ""}</article>`;
 }
+/** Short meter for the start page. */
+function freedomTeaser() {
+  const F = D.freedom; if (!F) return "";
+  return `<section class="card glass">${cardTitle("shield", t("Freiheitsbarometer"), `<a href="#/freiheit">${t("Alle Einträge")} ›</a>`)}
+    <p class="tiny muted" style="margin:0 0 10px">${t("Bilanz der geltenden Gesetze, die Grundrechte einschränken oder stärken. Gewichtet nach Reichweite, mit Quellen.")}</p>${freedomCompare(F, true)}
+    <p class="tiny faint" style="margin:8px 0 0">● ${t("Bilanz heute")} · ○ ${t("möglich, wenn Beschlossenes und Geplantes in Kraft tritt")}</p></section>`;
+}
+const FREEDOM_FILTERS = { all: "Alle", restrict: "Einschränkungen", expand: "Stärkungen", mixed: "Gemischt", pending: "Im Verfahren" };
 PAGES.freiheit = () => {
   const F = D.freedom;
-  const head = pageHead(t("Freiheitsmesser"), t("Gesetze und Maßnahmen, die Freiheitsrechte einschränken oder erweitern"));
+  const head = pageHead(t("Freiheitsbarometer"), t("Wie Gesetze in Dänemark, Deutschland und der EU Grundrechte einschränken oder stärken, mit Quellen belegt"));
   if (!F) return head + `<div class="empty"><p class="muted">${D.freedomState === "failed" ? t("Daten nicht verfügbar") : t("Wird geladen …")}</p></div>`;
-  const draft = F.Status === "draft";
-  const list = F.Entries.filter(e => e.country === freedomCountry);
-  const now = freedomIndex(list, new Date().getUTCFullYear());
-  const pending = list.filter(e => e.status === "proposed" || (e.inForce && e.inForce > new Date().toISOString().slice(0, 10)));
+  const draft = F.Status === "draft", cname = esc(freedomText(F.Countries[freedomCountry]));
+  const all = F.Entries.filter(e => e.country === freedomCountry);
+  const list = all.filter(e => (freedomFilter === "all" || (freedomFilter === "pending" ? freedomPending(e) : e.direction === freedomFilter)) && (!freedomCat || e.category === freedomCat))
+    .sort((a, b) => b.date.localeCompare(a.date));
   const byCat = Object.keys(F.Categories).map(c => {
-    const xs = list.filter(e => e.category === c);
-    return { c, r: xs.filter(e => e.direction === "restrict").length, x: xs.filter(e => e.direction === "expand").length, n: xs.length };
-  }).filter(v => v.n);
-  const sorted = [...list].sort((a, b) => b.date.localeCompare(a.date));
-  return head + `${draft ? `<p class="freedom-draft">${t("Entwurf: Die Einträge werden noch geprüft und sind nicht veröffentlicht.")}</p>` : ""}
-    <div class="seg" role="group" aria-label="${t("Land")}" style="margin:0 4px 16px">${Object.keys(F.Countries).map(c => `<button type="button" data-freedom="${c}" aria-pressed="${c === freedomCountry}">${esc(freedomText(F.Countries[c]))}</button>`).join("")}</div>
+    const xs = all.filter(e => e.category === c && freedomActive(e, new Date().getUTCFullYear()));
+    return { c, r: xs.filter(e => e.direction === "restrict").reduce((s, e) => s + e.weight, 0), x: xs.filter(e => e.direction === "expand").reduce((s, e) => s + e.weight, 0) };
+  }).filter(v => v.r || v.x);
+  const catMax = Math.max(1, ...byCat.map(v => Math.max(v.r, v.x)));
+  const pending = all.filter(freedomPending).sort((a, b) => b.date.localeCompare(a.date));
+  // One numbering for the whole country: entries newest first, each source numbered once.
+  const refs = new Map(), sources = [];
+  for (const e of [...all].sort((a, b) => b.date.localeCompare(a.date))) for (const s of e.sources) if (!refs.has(s.url)) { refs.set(s.url, refs.size + 1); sources.push({ s, e }); }
+  const entries = list.map(e => freedomEntry(e, F.Categories, draft, refs)).join("");
+  return head + `${draft ? `<p class="f-draft">${t("Entwurf: Die Einträge sind in Prüfung und noch nicht veröffentlicht.")}</p>` : ""}
     <div class="grid">
-      <section class="card glass span-all">${cardTitle("chart", t("Freiheitsindex seit 2015"), esc(freedomText(F.Countries[freedomCountry])))}
-        <div class="facts" style="margin-bottom:12px">
-          <div class="fact"><b>${now.net > 0 ? "+" : ""}${now.net}</b><small>${t("Saldo heute")}</small></div>
-          <div class="fact"><b style="color:var(--down)">−${now.restrict}</b><small>${t("Einschränkungen in Kraft")}</small></div>
-          <div class="fact"><b style="color:var(--up)">+${now.expand}</b><small>${t("Erweiterungen in Kraft")}</small></div>
-          <div class="fact"><b>${pending.length}</b><small>${t("im Verfahren oder bald in Kraft")}</small></div>
-        </div>${freedomChart(list)}</section>
-      <section class="card glass">${cardTitle("list", t("Nach Bereich"))}<div class="rows">${byCat.map(v => `<div class="row"><span class="grow">${esc(freedomText(F.Categories[v.c]))}</span><span class="delta down">−${v.r}</span><span class="delta up">+${v.x}</span></div>`).join("")}</div></section>
-      <section class="card glass">${cardTitle("list", t("Im Verfahren"))}<div class="rows">${pending.map(e => `<a class="row" href="#/freiheit" data-freedom-jump="${esc(e.id)}"><span class="grow">${esc(freedomText(e.title))}<br><small class="muted">${t(FREEDOM_STATUS[e.status] || e.status)}</small></span>${freedomBadge(e)}</a>`).join("") || `<p class="muted">${t("Keine")}</p>`}</div></section>
-      <section class="card glass span-all">${cardTitle("list", t("Alle Einträge"), t("{0} Einträge", list.length))}${sorted.map(e => freedomEntry(e, F.Categories, draft)).join("")}</section>
+      <section class="card glass span-all">${cardTitle("shield", t("Bilanz heute im Ländervergleich"), t("gemeinsame Skala"))}${freedomCompare(F)}
+        <p class="tiny faint" style="margin:10px 0 0">${t("Nach links wächst das Gewicht der geltenden Einschränkungen, nach rechts das der geltenden Stärkungen. Der Punkt zeigt die Bilanz heute. Ring und gestrichelte Flächen zeigen, wohin sie sich bewegt, wenn Beschlossenes und Geplantes in Kraft tritt. Ein Land antippen, um es unten zu zeigen.")}</p></section>
+      <section class="card glass span-all">${cardTitle("chart", t("Verlauf seit {0}", FREEDOM_FROM), cname)}${freedomChart(all)}</section>
+      <section class="card glass">${cardTitle("list", t("Nach Grundrechtsbereich"), t("geltende Maßnahmen, gewichtet"))}<div class="f-cats">${byCat.map(v => `<button type="button" class="f-cat${freedomCat === v.c ? " on" : ""}" data-freedom-cat="${v.c}"><span class="f-catname">${esc(freedomText(F.Categories[v.c]))}</span>
+          <span class="f-catbar"><span class="f-restrict-bg" style="width:${v.r / catMax * 50}%;right:50%"></span><span class="f-expand-bg" style="width:${v.x / catMax * 50}%;left:50%"></span></span><span class="f-catnum">−${v.r} / +${v.x}</span></button>`).join("") || `<p class="muted">${t("Keine")}</p>`}</div></section>
+      <section class="card glass">${cardTitle("list", t("Im Verfahren"), t("zählt ab Inkrafttreten"))}<div class="rows">${pending.map(e => `<a class="row" href="#/freiheit" data-freedom-jump="${esc(e.id)}"><span class="grow">${esc(freedomText(e.title))}<br><small class="muted">${t(FREEDOM_STATUS[e.status] || e.status)}${e.inForceText ? " · " + esc(e.inForceText) : ""}</small></span>${freedomBadge(e)}</a>`).join("") || `<p class="muted">${t("Keine")}</p>`}</div></section>
+      <section class="card glass span-all" id="f-list">${cardTitle("list", t("Einträge"), t("{0} von {1}", list.length, all.length))}
+        <div class="f-tools"><div class="seg" role="group" aria-label="${t("Filter")}">${Object.entries(FREEDOM_FILTERS).map(([k, v]) => `<button type="button" data-freedom-filter="${k}" aria-pressed="${k === freedomFilter}">${t(v)}</button>`).join("")}</div>
+          ${freedomCat ? `<button type="button" class="btn" data-freedom-cat="">${esc(freedomText(F.Categories[freedomCat]))} ✕</button>` : ""}</div>
+        ${entries || `<p class="muted">${t("Keine")}</p>`}</section>
       <section class="card glass span-all">${cardTitle("list", t("Methode"))}<p style="margin:0 0 10px">${esc(freedomText(F.Method))}</p>
         <p class="tiny muted" style="margin:0">${t("Zum Abgleich: etablierte Indizes")}: ${F.Indices.map(i => `<a href="${esc(i.url)}" rel="noopener" target="_blank">${esc(i.name)}</a>`).join(" · ")}</p>
         <p class="tiny faint" style="margin:8px 0 0">${t("Stand {0}", fmtDate(dayNum(F.Updated)))} · <a href="../freedom.json">freedom.json</a></p></section>
+      <section class="card glass span-all">${cardTitle("list", t("Quellenverzeichnis"), `${cname} · ${t("{0} Quellen", sources.length)}`)}
+        <ol class="f-refs">${sources.map(({ s, e }) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.label)}</a> <span class="faint">· ${t(s.kind === "official" ? "amtlich" : "unabhängig")} · </span><a class="faint" href="#/freiheit" data-freedom-jump="${esc(e.id)}">${esc(freedomText(e.title))}</a></li>`).join("")}</ol></section>
     </div>` + footNote();
 };
 
@@ -1914,6 +1985,7 @@ function render(scroll = true) {
   const title = view.querySelector("h1")?.textContent;
   document.title = title ? `${title} – Votum` : `Votum – ${t("Web-Version")}`;
   bindCharts();
+  bindFreedom();
   layoutGrids();
   pollAfterRender();
   if (scroll) { window.scrollTo(0, 0); view.focus({ preventScroll: true }); }
@@ -1923,7 +1995,9 @@ function render(scroll = true) {
 let appNavs = 0;
 document.addEventListener("click", e => {
   const fj = e.target.closest("a[data-freedom-jump]");
-  if (fj) { e.preventDefault(); document.getElementById("f-" + fj.dataset.freedomJump)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  const fg = e.target.closest("a[data-freedom-go]");
+  if (fg) freedomCountry = fg.dataset.freedomGo;
+  if (fj) { e.preventDefault(); if (!document.getElementById("f-" + fj.dataset.freedomJump)) { freedomFilter = "all"; freedomCat = ""; render(false); } document.getElementById("f-" + fj.dataset.freedomJump)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   if (e.target.closest("a[data-back]") && appNavs > 0) { e.preventDefault(); history.back(); return; }
   const b = e.target.closest("button");
   if (!b) return;
@@ -1943,7 +2017,9 @@ document.addEventListener("click", e => {
     document.querySelectorAll("[data-overlay]")[at]?.focus({ preventScroll: true });
     return;
   }
-  if (b.dataset.freedom) { freedomCountry = b.dataset.freedom; const y = window.scrollY; render(false); window.scrollTo(0, y); return; }
+  if (b.dataset.freedom) { freedomCountry = b.dataset.freedom; freedomCat = ""; const y = window.scrollY; render(false); window.scrollTo(0, y); return; }
+  if (b.dataset.freedomFilter) { freedomFilter = b.dataset.freedomFilter; const y = window.scrollY; render(false); window.scrollTo(0, y); return; }
+  if (b.dataset.freedomCat != null) { freedomCat = b.dataset.freedomCat; freedomFilter = "all"; render(false); document.getElementById("f-list")?.scrollIntoView({ block: "start" }); return; }
   if (b.dataset.filter) { feedFilter = b.dataset.filter; feedLimit = 30; render(false); }
   else if (b.id === "moreBtn") { feedLimit += 30; render(false); }
   else if (b.dataset.range) {
@@ -1998,7 +2074,7 @@ async function boot() {
     for (const x of v.Parliaments || []) D.laws[Number(x.ID)] = { id: Number(x.ID), name: x.Name, period: x.Period, source: x.Source, items: x.Items || [] };
     D.lawsState = "loaded";
   }).catch(() => { D.lawsState = "failed"; }).finally(() => { const y = window.scrollY; render(false); window.scrollTo(0, y); });
-  getJSON("../freedom.json").then(v => { D.freedom = v; }).catch(() => { D.freedomState = "failed"; }).finally(() => { if (route().page === "freiheit") { const y = window.scrollY; render(false); window.scrollTo(0, y); } });
+  getJSON("../freedom.json").then(v => { D.freedom = v; }).catch(() => { D.freedomState = "failed"; }).finally(() => { if (route().page === "freiheit" || route().page === "inland") { const y = window.scrollY; render(false); window.scrollTo(0, y); } });
   getJSON("../parties.json").then(v => { D.partyData = v; cache.delete("eugroups"); if (route().page === "partei" || route().page === "analysen") { const y = window.scrollY; render(false); window.scrollTo(0, y); } }).catch(() => {});
   // Fresher German polls straight from DAWUM when the browser may read them.
   try {

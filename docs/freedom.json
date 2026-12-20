@@ -40,11 +40,15 @@
   "civil": {
    "de": "Zivilgesellschaft & Transparenz",
    "en": "Civil society & transparency"
+  },
+  "parties": {
+   "de": "Parteien & politischer Wettbewerb",
+   "en": "Parties & political competition"
   }
  },
  "Method": {
-  "de": "Jede Maßnahme hat ein Gewicht: 1 = betrifft eine Gruppe, eine Region oder einen engen Bereich, 2 = betrifft viele Menschen, 3 = betrifft praktisch alle (z. B. alle Kommunikationsdaten) oder die Grundstruktur des Staates. Einschränkungen zählen negativ, Erweiterungen positiv, gemischte Maßnahmen mit 0. Gezählt wird nur, was am Jahresende in Kraft ist; aufgehobene, ausgesetzte oder vom Gericht gekippte Maßnahmen fallen ab dem Datum heraus. Entwürfe und beschlossene, noch nicht geltende Gesetze stehen in der Liste, zählen aber erst ab Inkrafttreten. Gerichtsurteile zählen nicht selbst, sie beenden oder begrenzen Maßnahmen. Jeder Eintrag braucht eine amtliche und eine unabhängige Quelle.",
-  "en": "Each measure has a weight: 1 = affects one group, region or narrow area, 2 = affects many people, 3 = affects practically everyone (e.g. all communications data) or the basic structure of the state. Restrictions count negative, expansions positive, mixed measures as 0. Only measures in force at year end count; repealed, suspended or struck-down measures drop out from that date. Proposals and passed laws not yet in force are listed but count only from entry into force. Court rulings do not count themselves; they end or limit measures. Every entry needs an official and an independent source."
+  "de": "Jede Maßnahme hat ein Gewicht: 1 = betrifft eine Gruppe, eine Region oder einen engen Bereich, 2 = betrifft viele Menschen, 3 = betrifft praktisch alle (z. B. alle Kommunikationsdaten) oder die Grundstruktur des Staates. Einschränkungen zählen negativ, Stärkungen positiv, gemischte Maßnahmen mit 0. Gezählt wird nur, was am Jahresende in Kraft ist; aufgehobene, ausgesetzte oder vom Gericht gekippte Maßnahmen fallen ab dem Datum heraus. Entwürfe und beschlossene, noch nicht geltende Gesetze stehen in der Liste, zählen aber erst ab Inkrafttreten. Gerichtsurteile zählen nicht selbst, sie beenden oder begrenzen Maßnahmen. Jeder Eintrag braucht eine amtliche und eine unabhängige Quelle.",
+  "en": "Each measure has a weight: 1 = affects one group, region or narrow area, 2 = affects many people, 3 = affects practically everyone (e.g. all communications data) or the basic structure of the state. Restrictions count negative, strengthening measures positive, mixed measures as 0. Only measures in force at year end count; repealed, suspended or struck-down measures drop out from that date. Proposals and passed laws not yet in force are listed but count only from entry into force. Court rulings do not count themselves; they end or limit measures. Every entry needs an official and an independent source."
  },
  "Indices": [
   {
@@ -121,12 +125,11 @@
      "kind": "official"
     },
     {
-     "label": "EDRi",
-     "url": "https://edri.org/",
+     "label": "noyb",
+     "url": "https://noyb.eu/node/1611",
      "kind": "independent"
     }
-   ],
-   "review": "Unabhängige Quelle: konkreten Artikel einsetzen."
+   ]
   },
   {
    "id": "de-bnd-2016",
@@ -154,11 +157,15 @@
     },
     {
      "label": "Gesellschaft für Freiheitsrechte (Klägerin)",
-     "url": "https://freiheitsrechte.org/themen/freiheit-im-digitalen/bnd-gesetz",
+     "url": "https://freiheitsrechte.org/en/bnd-gesetz-2",
+     "kind": "independent"
+    },
+    {
+     "label": "Reporter ohne Grenzen",
+     "url": "https://rsf.org/en/news/worldwide-mass-surveillance-germanys-intelligence-service-declared-unconstitutional-landmark-ruling",
      "kind": "independent"
     }
-   ],
-   "review": "Link der GFF prüfen."
+   ]
   },
   {
    "id": "dk-blasphemy-2017",
@@ -168,7 +175,7 @@
    "weight": 1,
    "status": "in_force",
    "date": "2017-06-02",
-   "inForce": "2017-06-02",
+   "inForce": "2017-06-03",
    "until": null,
    "title": {
     "de": "Blasphemie-Paragraf abgeschafft",
@@ -180,6 +187,11 @@
    },
    "sources": [
     {
+     "label": "Folketinget L 170 (som vedtaget)",
+     "url": "https://www.eu.dk/ripdf/samling/20161/lovforslag/l170/20161_l170_som_vedtaget.pdf",
+     "kind": "official"
+    },
+    {
      "label": "End Blasphemy Laws",
      "url": "https://end-blasphemy-laws.org/2017/06/blasphemy-law-abolished-denmark/",
      "kind": "independent"
@@ -190,7 +202,7 @@
      "kind": "independent"
     }
    ],
-   "review": "Amtliche Quelle (Folketinget/Retsinformation) fehlt noch."
+   "inForceText": "Juni 2017"
   },
   {
    "id": "de-trojaner-2017",
@@ -306,6 +318,11 @@
    },
    "sources": [
     {
+     "label": "Folketinget L 219 (som vedtaget)",
+     "url": "https://www.eu.dk/ripdf/samling/20171/lovforslag/l219/20171_l219_som_vedtaget.pdf",
+     "kind": "official"
+    },
+    {
      "label": "Amnesty International",
      "url": "https://amnesty.org/en/latest/news/2018/05/denmark-face-veil-ban-a-discriminatory-violation-of-womens-rights",
      "kind": "independent"
@@ -315,8 +332,7 @@
      "url": "https://www.hrw.org/news/2018/06/01/denmarks-face-veil-ban-latest-harmful-trend",
      "kind": "independent"
     }
-   ],
-   "review": "Amtliche Quelle (Folketinget/Retsinformation) fehlt noch."
+   ]
   },
   {
    "id": "eu-whistle-2019",
@@ -343,12 +359,47 @@
      "kind": "official"
     },
     {
-     "label": "Whistleblowing International Network",
-     "url": "https://whistleblowingnetwork.org/",
+     "label": "Lovguiden (Umsetzung DK)",
+     "url": "https://www.lovguiden.dk/loven/lov-om-beskyttelse-af-whistleblowere/1",
+     "kind": "independent"
+    },
+    {
+     "label": "Whistleblower-Netzwerk (Umsetzung DE)",
+     "url": "https://www.whistleblower-net.de/",
      "kind": "independent"
     }
-   ],
-   "review": "Unabhängige Quelle: konkreten Artikel einsetzen."
+   ]
+  },
+  {
+   "id": "de-hass-2021",
+   "country": "DE",
+   "category": "speech",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2020-06-18",
+   "inForce": "2021-04-03",
+   "until": null,
+   "title": {
+    "de": "Gesetz gegen Rechtsextremismus und Hasskriminalität",
+    "en": "Act against right-wing extremism and hate crime"
+   },
+   "summary": {
+    "de": "Höhere Strafen für Beleidigung im Netz, Schutz nach § 188 StGB auch für Kommunalpolitiker, neue Straftatbestände bei Drohungen. Plattformen müssen bestimmte Posts samt IP-Adresse an das BKA melden (ab Februar 2022). Ziel ist Schutz vor Hass, Kritiker sahen Risiken für Meinungsfreiheit und Datenschutz.",
+    "en": "Higher penalties for online insults, protection under section 188 of the Criminal Code extended to local politicians, new threat offences. Platforms must report certain posts with IP address to the Federal Criminal Police (from February 2022). Aimed at curbing hate; critics saw risks to speech and privacy."
+   },
+   "sources": [
+    {
+     "label": "Deutscher Bundestag: Beschluss",
+     "url": "https://www.bundestag.de/dokumente/textarchiv/2020/kw25-de-rechtsextremismus-701104",
+     "kind": "official"
+    },
+    {
+     "label": "beck-aktuell",
+     "url": "https://www.beck-aktuell.de/heute-im-recht/rechtspolitik-gesetzgebung/gesetzespaket-gegen-hass-und-hetze-tritt-am-03-april-in-kraft-2021-04-01",
+     "kind": "independent"
+    }
+   ]
   },
   {
    "id": "eu-cjeu-lqdn-2020",
@@ -413,6 +464,74 @@
    ]
   },
   {
+   "id": "de-afd-verdacht-2021",
+   "country": "DE",
+   "category": "parties",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2021-02-25",
+   "inForce": "2022-03-08",
+   "until": null,
+   "title": {
+    "de": "Verfassungsschutz beobachtet die AfD als Verdachtsfall",
+    "en": "Domestic intelligence monitors the AfD as a suspected case"
+   },
+   "summary": {
+    "de": "Das Bundesamt für Verfassungsschutz stuft die AfD als rechtsextremistischen Verdachtsfall ein und darf sie mit nachrichtendienstlichen Mitteln beobachten. Die Verwaltungsgerichte Köln (2022) und Münster (2024) bestätigten das. Befürworter sehen wehrhafte Demokratie, Kritiker einen Eingriff in den Wettbewerb der Parteien.",
+    "en": "The Federal Office for the Protection of the Constitution classifies the AfD as a suspected right-wing extremist case and may monitor it with intelligence methods. The administrative courts of Cologne (2022) and Münster (2024) upheld this. Supporters see a defensive democracy, critics an intervention in party competition."
+   },
+   "sources": [
+    {
+     "label": "OVG NRW 5 A 1218/22",
+     "url": "https://justiz.nrw/JM/Presse/presse_weitere/PresseOVG/33_240702/5-A-1218_22-_AfD_.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Bundesamt für Verfassungsschutz",
+     "url": "https://verfassungsschutz.de/SharedDocs/pressemitteilungen/EN/2024/press-release-2024-1-afd.html",
+     "kind": "official"
+    },
+    {
+     "label": "Legal Tribune Online",
+     "url": "https://www.lto.de/recht/nachrichten/n/ovg-muenster-5-a1216-22-5-a1217-22-5-a1218-22-afd-verdachtsfall-rechtsextremismus-verfassungsschutz-einstufung-reaktionen",
+     "kind": "independent"
+    }
+   ],
+   "inForceText": "seit März 2022 (nach VG Köln)"
+  },
+  {
+   "id": "dk-donation-2021",
+   "country": "DK",
+   "category": "civil",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2021-03-13",
+   "inForce": "2021-03-15",
+   "until": null,
+   "title": {
+    "de": "Verbot von Spenden aus antidemokratischen Quellen",
+    "en": "Ban on donations from anti-democratic sources"
+   },
+   "summary": {
+    "de": "Empfänger in Dänemark dürfen von Personen und Organisationen auf einer staatlichen Verbotsliste nicht mehr als 10.000 Kronen pro Jahr annehmen, auch von ausländischen Staatsstellen. Über die Liste entscheidet der Integrationsminister; Verstöße kosten Bußgeld. Ziel ist der Schutz der Demokratie.",
+    "en": "Recipients in Denmark may not accept more than DKK 10,000 a year from people or organisations on a state prohibition list, including foreign state bodies. The integration minister decides the list; breaches are fined. Aimed at protecting democracy."
+   },
+   "sources": [
+    {
+     "label": "Retsinformation, LOV 414/2021",
+     "url": "https://www.retsinformation.dk/eli/lta/2021/414/pdf",
+     "kind": "official"
+    },
+    {
+     "label": "The Copenhagen Post",
+     "url": "https://cphpost.dk/?p=122893",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
    "id": "de-lobbyreg-2022",
    "country": "DE",
    "category": "civil",
@@ -437,12 +556,16 @@
      "kind": "official"
     },
     {
-     "label": "Lobbyregister des Bundestags",
-     "url": "https://www.lobbyregister.bundestag.de/",
+     "label": "Deutscher Bundestag",
+     "url": "https://www.bundestag.de/dokumente/textarchiv/2021/kw12-de-lobbyregister-798182",
      "kind": "official"
+    },
+    {
+     "label": "Verfassungsblog",
+     "url": "https://verfassungsblog.de/lobbyrg/",
+     "kind": "independent"
     }
-   ],
-   "review": "Zweite, unabhängige Quelle fehlt (z. B. LobbyControl)."
+   ]
   },
   {
    "id": "de-notbremse-2021",
@@ -507,6 +630,38 @@
    ]
   },
   {
+   "id": "de-vsr-2021",
+   "country": "DE",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2021-06-10",
+   "inForce": "2021-07-09",
+   "until": null,
+   "title": {
+    "de": "Staatstrojaner für alle Geheimdienste",
+    "en": "State spyware for all intelligence services"
+   },
+   "summary": {
+    "de": "Das Gesetz zur Anpassung des Verfassungsschutzrechts erlaubt den Verfassungsschutzämtern, dem MAD und dem BND das Hacken von Geräten (Quellen-TKÜ). Anbieter müssen bei der Installation helfen. Verfassungsbeschwerden sind anhängig.",
+    "en": "The act amending intelligence law allows the domestic intelligence offices, military counterintelligence and the BND to hack devices (source interception). Providers must help install the software. Constitutional complaints are pending."
+   },
+   "sources": [
+    {
+     "label": "Deutscher Bundestag: Abstimmung",
+     "url": "https://www.bundestag.de/parlament/plenum/abstimmung/abstimmung/?id=742",
+     "kind": "official"
+    },
+    {
+     "label": "netzpolitik.org",
+     "url": "https://netzpolitik.org/2021/verfassungsschutz-und-bundespolizei-bundestag-beschliesst-staatstrojaner-fuer-geheimdienste-und-vor-straftaten/",
+     "kind": "independent"
+    }
+   ],
+   "inForceText": "Juli 2021"
+  },
+  {
    "id": "dk-whistle-2021",
    "country": "DK",
    "category": "civil",
@@ -526,17 +681,16 @@
    },
    "sources": [
     {
-     "label": "Retsinformation",
-     "url": "https://www.retsinformation.dk/eli/lta/2021/1436",
+     "label": "Retsinformation, LOV 1436/2021",
+     "url": "https://www.retsinformation.dk/eli/lta/2021/1436/pdf",
      "kind": "official"
     },
     {
-     "label": "Datatilsynet",
-     "url": "https://www.datatilsynet.dk/",
-     "kind": "official"
+     "label": "Lovguiden",
+     "url": "https://www.lovguiden.dk/loven/lov-om-beskyttelse-af-whistleblowere/1",
+     "kind": "independent"
     }
-   ],
-   "review": "Gesetzesnummer prüfen; unabhängige Quelle fehlt."
+   ]
   },
   {
    "id": "eu-chat1-2021",
@@ -547,14 +701,14 @@
    "status": "in_force",
    "date": "2021-07-14",
    "inForce": "2021-08-02",
-   "until": null,
+   "until": "2028-04-03",
    "title": {
     "de": "Chatkontrolle 1.0 (Übergangsverordnung)",
     "en": "Chat Control 1.0 (interim regulation)"
    },
    "summary": {
-    "de": "Erlaubt Anbietern, private Nachrichten freiwillig nach Missbrauchsdarstellungen zu durchsuchen, als Ausnahme von der ePrivacy-Richtlinie. Mehrfach verlängert.",
-    "en": "Lets providers voluntarily scan private messages for child sexual abuse material, as an exception to the ePrivacy Directive. Extended several times."
+    "de": "Erlaubt Anbietern, private Nachrichten freiwillig nach Missbrauchsdarstellungen zu durchsuchen, als Ausnahme von der ePrivacy-Richtlinie. Im Juli 2026 bis 3. April 2028 verlängert; Ende-zu-Ende-verschlüsselte Dienste sind ausgenommen.",
+    "en": "Lets providers voluntarily scan private messages for child sexual abuse material, as an exception to the ePrivacy Directive. Extended in July 2026 until 3 April 2028; end-to-end encrypted services are excluded."
    },
    "sources": [
     {
@@ -563,8 +717,13 @@
      "kind": "official"
     },
     {
-     "label": "Patrick Breyer",
-     "url": "https://www.patrick-breyer.de/en/chat-control-2-0-trilogue-update-no-mass-scanning-deal-for-now-european-parliament-stands-firm-against-search-plans/",
+     "label": "Euronews: Verlängerung 2026",
+     "url": "https://de.euronews.com/2026/07/28/eu-verlaengert-chatkontrolle-streit",
+     "kind": "independent"
+    },
+    {
+     "label": "netzpolitik.org",
+     "url": "https://netzpolitik.org/2026/verlaengerung-der-ausnahmeregelung-rat-liess-chatkontrolle-verhandlungen-sehenden-auges-scheitern/",
      "kind": "independent"
     }
    ]
@@ -664,6 +823,42 @@
    ]
   },
   {
+   "id": "eu-europol-2022",
+   "country": "EU",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2022-06-08",
+   "inForce": "2022-06-28",
+   "until": null,
+   "title": {
+    "de": "Europol-Verordnung: große Datensätze",
+    "en": "Europol Regulation: large datasets"
+   },
+   "summary": {
+    "de": "Europol darf große Datensätze auch über Personen ohne festgestellten Bezug zu Straftaten verarbeiten und Daten direkt mit Privatunternehmen austauschen; bereits gesammelte Datensätze wurden rückwirkend legalisiert. Der EU-Datenschutzbeauftragte klagte dagegen.",
+    "en": "Europol may process large datasets including people with no established link to crime and exchange data directly with private companies; existing datasets were legalised retroactively. The EU data protection supervisor went to court against it."
+   },
+   "sources": [
+    {
+     "label": "EUR-Lex 2022/991",
+     "url": "https://eur-lex.europa.eu/eli/reg/2022/991/oj",
+     "kind": "official"
+    },
+    {
+     "label": "EDPS",
+     "url": "https://edps.europa.eu/press-publications/press-news/press-releases/2022/amended-europol-regulation-weakens-data",
+     "kind": "official"
+    },
+    {
+     "label": "eucrim",
+     "url": "https://eucrim.eu/news/amended-europol-regulation-in-force-criticism-remains/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
    "id": "eu-cjeu-spacenet-2022",
    "country": "EU",
    "category": "privacy",
@@ -726,6 +921,43 @@
    ]
   },
   {
+   "id": "de-130-2022",
+   "country": "DE",
+   "category": "speech",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2022-10-20",
+   "inForce": "2022-10-22",
+   "until": null,
+   "title": {
+    "de": "Volksverhetzung: Leugnen von Völkermord und Kriegsverbrechen",
+    "en": "Incitement: denial of genocide and war crimes"
+   },
+   "summary": {
+    "de": "Neuer § 130 Abs. 5 StGB: öffentliches Billigen, Leugnen oder gröbliches Verharmlosen von Völkermord, Verbrechen gegen die Menschlichkeit und Kriegsverbrechen wird strafbar, wenn es den öffentlichen Frieden stören kann. Ohne öffentliche Debatte in ein anderes Gesetz eingefügt, was Kritik auslöste.",
+    "en": "New section 130(5) of the Criminal Code: publicly condoning, denying or grossly trivialising genocide, crimes against humanity and war crimes becomes a crime if it can disturb public peace. Added to an unrelated bill without public debate, which drew criticism."
+   },
+   "sources": [
+    {
+     "label": "Deutscher Bundestag (hib 572/2022)",
+     "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-916934",
+     "kind": "official"
+    },
+    {
+     "label": "netzpolitik.org",
+     "url": "https://netzpolitik.org/2022/meinungsfreiheit-im-netz-paragraf-zur-volksverhetzung-verschaerft/",
+     "kind": "independent"
+    },
+    {
+     "label": "Legal Tribune Online",
+     "url": "https://www.lto.de/recht/hintergruende/h/volksverhetzung-voelkermord-kriegsverbechen-groeblich-verharmlosen-billigen-leugnen-130-stgb-holocaust",
+     "kind": "independent"
+    }
+   ],
+   "inForceText": "Oktober 2022"
+  },
+  {
    "id": "de-hinschg-2023",
    "country": "DE",
    "category": "civil",
@@ -764,7 +996,7 @@
    "weight": 1,
    "status": "in_force",
    "date": "2023-12-07",
-   "inForce": "2023-12-21",
+   "inForce": "2023-12-14",
    "until": null,
    "title": {
     "de": "Verbot unangemessener Behandlung religiöser Schriften",
@@ -776,8 +1008,8 @@
    },
    "sources": [
     {
-     "label": "Folketinget L 65",
-     "url": "https://www.ft.dk/samling/20231/lovforslag/l65/index.htm",
+     "label": "Lovtidende, LOV 1554/2023",
+     "url": "https://lovtidende.dk/api/pdf/240851",
      "kind": "official"
     },
     {
@@ -785,8 +1017,7 @@
      "url": "https://www.loc.gov/item/global-legal-monitor/2023-12-14/denmark-parliament-approves-government-amendment-of-penal-code-criminalizing-inappropriate-treatment-of-holy-texts/",
      "kind": "independent"
     }
-   ],
-   "review": "Datum des Inkrafttretens prüfen."
+   ]
   },
   {
    "id": "eu-slapp-2024",
@@ -972,40 +1203,113 @@
      "url": "https://www.lto.de/recht/nachrichten/n/bverfg-grundgesetz-verfassungsaenderung-bundesrat-resilienz",
      "kind": "independent"
     }
-   ],
-   "review": "Datum des Inkrafttretens prüfen."
+   ]
   },
   {
-   "id": "dk-u15-2025",
-   "country": "DK",
-   "category": "speech",
+   "id": "de-afd-verbot",
+   "country": "DE",
+   "category": "parties",
    "direction": "restrict",
-   "weight": 2,
+   "weight": 3,
    "status": "proposed",
-   "date": "2025-11-07",
+   "date": "2025-01-30",
    "inForce": null,
    "until": null,
    "title": {
-    "de": "Altersgrenze 15 für soziale Medien",
-    "en": "Age limit of 15 for social media"
+    "de": "Debatte über ein AfD-Verbotsverfahren",
+    "en": "Debate on banning the AfD"
    },
    "summary": {
-    "de": "Politische Einigung, Kindern unter 15 den Zugang zu bestimmten sozialen Medien zu verwehren; Eltern können ab 13 zustimmen. Durchsetzung über eine staatliche Altersprüfung geplant. Gesetzesstand offen.",
-    "en": "Political agreement to bar children under 15 from certain social media; parents can consent from age 13. Enforcement via a state age check is planned. Legislative status open."
+    "de": "Ein Parteiverbot kann nur das Bundesverfassungsgericht auf Antrag von Bundestag, Bundesrat oder Bundesregierung aussprechen. Ein Gruppenantrag kam im Januar 2025 im Bundestag zur Beratung, wurde aber nicht beschlossen. Bis November 2026 ist kein Antrag gestellt; SPD und Linke fordern ihn, die Koalition ist uneins.",
+    "en": "Only the Federal Constitutional Court can ban a party, on application by the Bundestag, Bundesrat or federal government. A cross-party motion was debated in the Bundestag in January 2025 but not adopted. As of November 2026 no application has been filed; SPD and Left call for one, the coalition is divided."
    },
    "sources": [
     {
-     "label": "JURIST",
-     "url": "https://www.jurist.org/news/2025/11/denmark-announces-national-minimum-age-requirement-for-certain-social-media/",
+     "label": "ZDFheute",
+     "url": "https://www.zdfheute.de/politik/deutschland/afd-gericht-einstufung-rechtsextrem-100.html",
      "kind": "independent"
     },
     {
-     "label": "AP / PBS",
-     "url": "https://www.pbs.org/newshour/world/denmarks-government-aims-to-ban-access-to-social-media-for-children-aged-under-15",
+     "label": "politfacts: Stand November 2026",
+     "url": "https://politfacts.de/demokratie-politik/afd-verbot-pruefung",
      "kind": "independent"
     }
    ],
-   "review": "Amtliche Quelle und aktueller Gesetzesstand fehlen. Ob als Einschränkung oder als Schutzmaßnahme zu werten ist, bitte entscheiden."
+   "review": "Amtliche Quelle (Bundestags-Drucksache des Gruppenantrags 2025) und Datum prüfen."
+  },
+  {
+   "id": "de-afd-gesichert-2025",
+   "country": "DE",
+   "category": "parties",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "suspended",
+   "date": "2025-05-02",
+   "inForce": null,
+   "until": null,
+   "title": {
+    "de": "Einstufung der AfD als „gesichert rechtsextremistisch“",
+    "en": "Classification of the AfD as \"confirmed right-wing extremist\""
+   },
+   "summary": {
+    "de": "Das Bundesamt für Verfassungsschutz stufte die AfD im Mai 2025 hoch und sagte wenige Tage später zu, das bis zu einer Gerichtsentscheidung nicht umzusetzen. Das VG Köln untersagte die Einstufung im Eilverfahren am 26. Februar 2026 vorläufig; das Hauptverfahren läuft. Zählt nicht, weil nie wirksam.",
+    "en": "The domestic intelligence office upgraded the AfD's classification in May 2025 and days later agreed not to apply it until a court ruled. The Cologne administrative court provisionally barred the classification on 26 February 2026; the main case is pending. Does not count because it never took effect."
+   },
+   "sources": [
+    {
+     "label": "Legal Tribune Online: Stillhaltezusage",
+     "url": "https://www.lto.de/recht/nachrichten/n/13l110925-vg-koeln-verfassungsschutz-gibt-stillhaltezusage-ab-afd",
+     "kind": "independent"
+    },
+    {
+     "label": "beck-aktuell: VG Köln 13 L 1109/25",
+     "url": "https://www.beck-aktuell.de/heute-im-recht/rechtsprechung/vg-koeln-13l1109-25-einstufung-afd-gesichert-rechtsextremistisch-2026-02-26",
+     "kind": "independent"
+    },
+    {
+     "label": "ZDFheute",
+     "url": "https://www.zdfheute.de/politik/deutschland/afd-gericht-einstufung-rechtsextrem-100.html",
+     "kind": "independent"
+    }
+   ],
+   "review": "Amtliche Quelle (Pressemitteilung BfV 2025 oder VG Köln) noch ergänzen."
+  },
+  {
+   "id": "eu-omnibus-2025",
+   "country": "EU",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 3,
+   "status": "proposed",
+   "date": "2025-11-19",
+   "inForce": null,
+   "until": null,
+   "title": {
+    "de": "Digital-Omnibus: Änderungen an DSGVO und ePrivacy",
+    "en": "Digital Omnibus: changes to GDPR and ePrivacy"
+   },
+   "summary": {
+    "de": "Kommissionsvorschlag zur „Vereinfachung“: u. a. pseudonymisierte Daten für manche Empfänger nicht mehr als personenbezogen, berechtigtes Interesse für KI-Training, Ausnahmen bei Auskunft, Transparenz und Cookie-Einwilligung. Rat hat am 21. Oktober 2026 seine Position beschlossen; Parlament berät.",
+    "en": "Commission \"simplification\" proposal: pseudonymised data no longer personal for some recipients, legitimate interest for AI training, exceptions for access requests, transparency and cookie consent. Council agreed its position on 21 October 2026; Parliament is deliberating."
+   },
+   "sources": [
+    {
+     "label": "EDPB/EDPS-Stellungnahme",
+     "url": "https://www.edpb.europa.eu/node/9297_en",
+     "kind": "official"
+    },
+    {
+     "label": "EDRi",
+     "url": "https://edri.org/our-work/eu-governments-call-it-simplification-but-their-data-omnibus-deal-considerably-weakens-our-rights/",
+     "kind": "independent"
+    },
+    {
+     "label": "noyb",
+     "url": "https://noyb.eu/node/1611",
+     "kind": "independent"
+    }
+   ],
+   "review": "Datum des Kommissionsvorschlags (November 2025) im Amtsblatt prüfen."
   },
   {
    "id": "de-sicherheitspaket-2026",
@@ -1037,6 +1341,117 @@
      "kind": "independent"
     }
    ]
+  },
+  {
+   "id": "dk-u15-2026",
+   "country": "DK",
+   "category": "speech",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "proposed",
+   "date": "2026-09-07",
+   "inForce": null,
+   "until": null,
+   "title": {
+    "de": "Altersgrenze 15 für soziale Medien",
+    "en": "Age limit of 15 for social media"
+   },
+   "summary": {
+    "de": "Gesetzentwurf: Kinder unter 15 dürfen bestimmte soziale Medien und Videoplattformen nicht mehr nutzen, auch bestehende Konten. Plattformen sollen das Alter prüfen. Anhörung im September 2026, Einbringung ins Folketing Anfang 2027, geplantes Inkrafttreten 1. Juli 2027.",
+    "en": "Draft bill: children under 15 may no longer use certain social media and video platforms, including existing accounts. Platforms are to verify age. Consultation in September 2026, introduction early 2027, planned entry into force 1 July 2027."
+   },
+   "sources": [
+    {
+     "label": "Digitaliseringsministeriet",
+     "url": "https://fudm.dk/aktuelt/pressemeddelelser/2026/september/nu-kommer-aldersgraense-regering-og-aftalepartier-saetter-haardt-ind-mod-sociale-medier",
+     "kind": "official"
+    },
+    {
+     "label": "Plesner",
+     "url": "https://plesner.com/en/news/new-draft-bill-social-media-age-limits-denmark",
+     "kind": "independent"
+    },
+    {
+     "label": "AP / PBS",
+     "url": "https://www.pbs.org/newshour/world/denmarks-government-aims-to-ban-access-to-social-media-for-children-aged-under-15",
+     "kind": "independent"
+    }
+   ],
+   "inForceText": "geplant 1. Juli 2027"
+  },
+  {
+   "id": "de-bpolg-2026",
+   "country": "DE",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "adopted",
+   "date": "2026-09-25",
+   "inForce": null,
+   "until": null,
+   "title": {
+    "de": "Neues Bundespolizeigesetz",
+    "en": "New Federal Police Act"
+   },
+   "summary": {
+    "de": "Die Bundespolizei erhält Befugnisse zur Telekommunikationsüberwachung bei Extremismus und Schleusung sowie anlasslose Stichprobenkontrollen in Waffen- und Messerverbotszonen an Bahnhöfen und in Zügen. Im zweiten Anlauf mit Kanzlermehrheit beschlossen.",
+    "en": "The Federal Police gain telecom interception powers for extremism and smuggling, plus suspicion-less random checks in weapon and knife ban zones at stations and on trains. Passed with an absolute majority at the second attempt."
+   },
+   "sources": [
+    {
+     "label": "Deutscher Bundestag",
+     "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw39-de-bundespolizeigesetz-1211314",
+     "kind": "official"
+    },
+    {
+     "label": "beck-aktuell",
+     "url": "https://www.beck-aktuell.de/heute-im-recht/rechtspolitik-gesetzgebung/bundestag-billigt-bundespolizeigesetz-reform-befugnisse-tk-ueberwachung-abschiebungshaft-kontrollen-2026-09-25",
+     "kind": "independent"
+    },
+    {
+     "label": "Legal Tribune Online",
+     "url": "https://www.lto.de/recht/hintergruende/h/neues-bundespolizei-gesetz-zweimal-beschlossen-kanzlermehrheit",
+     "kind": "independent"
+    }
+   ],
+   "review": "Inkrafttreten nach Verkündung eintragen."
+  },
+  {
+   "id": "dk-deepfake-2026",
+   "country": "DK",
+   "category": "speech",
+   "direction": "mixed",
+   "weight": 1,
+   "status": "proposed",
+   "date": "2026-10-08",
+   "inForce": null,
+   "until": null,
+   "title": {
+    "de": "Schutz von Gesicht und Stimme vor Deepfakes",
+    "en": "Protecting face and voice from deepfakes"
+   },
+   "summary": {
+    "de": "Gesetzentwurf: Realistische Deepfakes von Gesicht und Stimme einer Person dürfen ohne deren Zustimmung nicht geteilt werden. Satire, Parodie und Kritik bleiben erlaubt. Schützt Persönlichkeitsrechte, schränkt aber auch Veröffentlichungen ein, daher „gemischt“.",
+    "en": "Bill: realistic deepfakes of a person's face and voice may not be shared without consent. Satire, parody and criticism stay allowed. Protects personal rights but also limits publication, hence \"mixed\"."
+   },
+   "sources": [
+    {
+     "label": "EU-Kommission, IP Helpdesk",
+     "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/denmarks-proposed-copyright-rules-deepfakes-2026-06-01_en",
+     "kind": "official"
+    },
+    {
+     "label": "Euronews",
+     "url": "https://www.euronews.com/2026/10/08/denmark-introduces-a-bill-protecting-peoples-faces-and-voices-from-deepfakes",
+     "kind": "independent"
+    },
+    {
+     "label": "Verfassungsblog",
+     "url": "https://verfassungsblog.de/copyrighting-voice-and-image/",
+     "kind": "independent"
+    }
+   ],
+   "inForceText": "geplant Anfang 2027"
   },
   {
    "id": "dk-ombud-2026",
@@ -1073,7 +1488,7 @@
      "kind": "independent"
     }
    ],
-   "review": "Teile treten erst zu einem vom Minister bestimmten Datum in Kraft."
+   "inForceText": "1. Jan. 2027 (Teile später, Datum bestimmt der Minister)"
   },
   {
    "id": "de-ip-2026",
@@ -1105,7 +1520,7 @@
      "kind": "independent"
     }
    ],
-   "review": "Genaues Datum des Inkrafttretens nach Verkündung eintragen (Quelle nennt „Mitte 2027“)."
+   "inForceText": "Mitte 2027"
   }
  ]
 }

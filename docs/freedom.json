@@ -74,6 +74,45 @@
   "de": "Jede Maßnahme hat ein Gewicht: 1 = betrifft eine Gruppe, eine Region oder einen engen Bereich, 2 = betrifft viele Menschen, 3 = betrifft praktisch alle (z. B. alle Kommunikationsdaten) oder die Grundstruktur des Staates. Einschränkungen zählen negativ, Stärkungen positiv, gemischte Maßnahmen mit 0. Gezählt wird nur, was am Jahresende in Kraft ist; aufgehobene, ausgesetzte oder vom Gericht gekippte Maßnahmen fallen ab dem Datum heraus. Entwürfe und beschlossene, noch nicht geltende Gesetze stehen in der Liste, zählen aber erst ab Inkrafttreten. Gerichtsurteile zählen nicht selbst, sie beenden oder begrenzen Maßnahmen. Jeder Eintrag braucht eine amtliche und eine unabhängige Quelle.",
   "en": "Each measure has a weight: 1 = affects one group, region or narrow area, 2 = affects many people, 3 = affects practically everyone (e.g. all communications data) or the basic structure of the state. Restrictions count negative, strengthening measures positive, mixed measures as 0. Only measures in force at year end count; repealed, suspended or struck-down measures drop out from that date. Proposals and passed laws not yet in force are listed but count only from entry into force. Court rulings do not count themselves; they end or limit measures. Every entry needs an official and an independent source."
  },
+ "Voices": [
+  {
+   "id": "westerwelle-2011",
+   "country": "DE",
+   "speaker": "Guido Westerwelle",
+   "party": "FDP",
+   "date": "2011-05-13",
+   "occasion": {
+    "de": "Letzte Rede als FDP-Vorsitzender, Bundesparteitag in Rostock",
+    "en": "Last speech as FDP leader, federal party conference in Rostock"
+   },
+   "note": {
+    "de": "Ausschnitt, gesendet von phoenix, geteilt auf X.",
+    "en": "Excerpt aired by phoenix, shared on X."
+   },
+   "quotes": [
+    {
+     "text": "Die Freiheitsbedrohung in Deutschland, sie kommt nicht mit Gewalt und laut daher, sondern sie kommt leise daher."
+    },
+    {
+     "text": "Freiheit stirbt immer zentimeterweise.",
+     "ref": {
+      "de": "Westerwelle zitiert hier den liberalen Publizisten Karl-Hermann Flach",
+      "en": "Westerwelle quotes the liberal writer Karl-Hermann Flach here"
+     },
+     "refUrl": "https://de.wikipedia.org/wiki/Karl-Hermann_Flach"
+    },
+    {
+     "text": "Wir wollen ein Volk selbstbewussten Staatsbürgern und nicht von Staatskunden, nicht von Untertanen!"
+    }
+   ],
+   "quoteNote": {
+    "de": "Auszüge nach dem Video; ein vollständiger amtlicher Redetext ist nicht veröffentlicht.",
+    "en": "Excerpts transcribed from the video; no complete official text of the speech has been published."
+   },
+   "duration": "2:20",
+   "post": "https://x.com/ki_agent/status/2134383576368238945"
+  }
+ ],
  "Indices": [
   {
    "name": "V-Dem Liberal Democracy Index",

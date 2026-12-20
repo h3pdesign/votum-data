@@ -966,6 +966,15 @@ add("us-speech-eo-2025", "US", "speech", "expand", 1, "in_force", "2025-01-20",
   S("FIRE: Analyse der ersten Dekrete", "https://www.thefire.org/news/analysis-early-flurry-executive-orders-mixed-bag-free-speech", "independent")],
  in_force="2025-01-20")
 
+add("us-702-ext-2026", "US", "privacy", "restrict", 3, "proposed", "2026-12-16",
+ "Verlängerung von Section 702 bis Juni 2027", "Extension of Section 702 to June 2027",
+ "Das Repräsentantenhaus stimmte am 16. Dezember 2026 mit 333 zu 88 Stimmen dafür, die im Juni 2026 ausgelaufene Section 702 ohne Richtervorbehalt bis Juni 2027 zu verlängern (angehängt an S. 1353). Der Senat muss noch zustimmen. Bis dahin läuft die Überwachung auf Grundlage der geltenden Zertifizierung des FISA-Gerichts bis etwa März 2027 weiter.",
+ "On 16 December 2026 the House voted 333 to 88 to extend Section 702, which lapsed in June 2026, to June 2027 without a warrant requirement (attached to S. 1353). The Senate still has to agree. Until then surveillance continues under the FISA court's current certification, which runs to about March 2027.",
+ [S("Clerk of the House: Abstimmung Nr. 365 (2026)", "https://clerk.house.gov/evs/2026/roll365.xml", "official"),
+  S("Congress.gov: S.1353 (119th)", "https://www.congress.gov/bill/119th-congress/senate-bill/1353", "official"),
+  S("Washington Times", "https://www.washingtontimes.com/news/2026/dec/16/house-renews-fisa-section-702-spy-tool-june-fate-senate/", "independent")],
+ review="Senatsabstimmung beobachten; bei Inkrafttreten Status und Datum setzen.")
+
 data = {
   "Version": 2,
   "Updated": "2026-12-20",

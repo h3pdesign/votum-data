@@ -1475,13 +1475,13 @@ function freedomCompare(F, compact = false) {
       <span class="f-country">${esc(freedomText(F.Countries[r.c]))}</span>${freedomGauge(r.v, scale, compact, r.p)}</${compact ? "a" : "button"}>`;
   return `<div class="f-compare"><p class="f-group">${t("Ihr Land")}</p>${row(rows[0])}<p class="f-group">${t("Weitere Länder")}</p>${rows.slice(1).map(row).join("")}</div>`;
 }
-let FREEDOM_YEARS = [];
-function freedomChart(list) {
+const FREEDOM_YEARS = {};
+function freedomChart(list, id = "freedomChart") {
   const last = new Date().getUTCFullYear(), years = [];
   for (let y = freedomFrom(); y <= last; y++) years.push({ y, ...freedomIndex(list, y) });
   const pot = freedomIndex(list, last, true), cur = years[years.length - 1];
   cur.pot = pot;
-  FREEDOM_YEARS = years;
+  FREEDOM_YEARS[id] = years;
   const step = v => Math.max(2, Math.ceil(v / 4 / 2) * 2);
   const upMax = Math.max(2, pot.expand, ...years.map(v => v.expand)), dnMax = Math.max(2, pot.restrict, ...years.map(v => v.restrict));
   const st = step(Math.max(upMax, dnMax)), top = Math.ceil(upMax / st) * st, bot = Math.ceil(dnMax / st) * st;
@@ -1501,16 +1501,18 @@ function freedomChart(list) {
   const dots = years.map((v, i) => `<circle cx="${(L + i * bw + bw / 2).toFixed(1)}" cy="${y(v.net).toFixed(1)}" r="4" class="f-dot"/>`).join("");
   const lastV = years[years.length - 1], lx = (L + (years.length - 1) * bw + bw / 2).toFixed(1);
   const potDot = pot.net !== lastV.net || pot.n !== lastV.n ? `<circle cx="${lx}" cy="${y(pot.net).toFixed(1)}" r="5" class="f-potdot"/>` : "";
-  return `<svg viewBox="0 0 ${W} ${H}" class="f-chart" id="freedomChart" role="img" aria-label="${t("Freiheitsindex nach Jahr")}">${grid}${cols}<path d="${line}" class="f-line"/>${dots}${potDot}</svg>
+  return `<svg viewBox="0 0 ${W} ${H}" class="f-chart" id="${id}" role="img" aria-label="${t("Freiheitsindex nach Jahr")}">${grid}${cols}<path d="${line}" class="f-line"/>${dots}${potDot}</svg>
     <div class="f-legend"><span><i class="f-key f-expand-bg"></i>${t("Stärkungen (gewichtet)")}</span><span><i class="f-key f-restrict-bg"></i>${t("Einschränkungen (gewichtet)")}</span><span><i class="f-key-line"></i>${t("Bilanz")}</span>${potDot ? `<span><i class="f-key f-key-ghost"></i>${t("Möglich, wenn Beschlossenes und Geplantes in Kraft tritt (Bilanz {0})", fSigned(pot.net))}</span>` : ""}</div>
     <details class="f-table"><summary>${t("Als Tabelle")}</summary><table class="heat-table"><thead><tr><th>${t("Jahr")}</th><th>${t("Einschränkungen")}</th><th>${t("Stärkungen")}</th><th>${t("Bilanz")}</th><th>${t("Maßnahmen in Kraft")}</th></tr></thead><tbody>
       ${years.map(v => `<tr><td>${v.y}</td><td>−${v.restrict}</td><td>+${v.expand}</td><td><b>${fSigned(v.net)}</b></td><td>${v.n}</td></tr>`).join("")}</tbody></table></details>`;
 }
 function bindFreedom() {
-  const svg = document.getElementById("freedomChart"), tip = document.getElementById("tip");
-  if (!svg) return;
+  const tip = document.getElementById("tip");
+  document.querySelectorAll("svg.f-chart").forEach(svg => bindFreedomChart(svg, tip));
+}
+function bindFreedomChart(svg, tip) {
   const show = (g, x, y) => {
-    const v = FREEDOM_YEARS[Number(g.dataset.i)]; if (!v) return;
+    const v = (FREEDOM_YEARS[svg.id] || [])[Number(g.dataset.i)]; if (!v) return;
     svg.querySelectorAll(".f-col.hot").forEach(n => n.classList.remove("hot")); g.classList.add("hot");
     tip.innerHTML = `<b>${v.y}${v.y === new Date().getUTCFullYear() ? " · " + t("heute") : ""}</b>
       <div><span><i class="f-tipkey f-restrict-bg"></i>${t("Einschränkungen")}</span><span class="num">−${v.restrict}</span></div>
@@ -1574,6 +1576,7 @@ PAGES.freiheit = () => {
       <section class="card glass span-all">${cardTitle("shield", t("Bilanz heute im Ländervergleich"), t("gemeinsame Skala"))}${freedomCompare(F)}
         <p class="tiny faint" style="margin:10px 0 0">${t("Nach links wächst das Gewicht der geltenden Einschränkungen, nach rechts das der geltenden Stärkungen. Der Punkt zeigt die Bilanz heute. Ring und gestrichelte Flächen zeigen, wohin sie sich bewegt, wenn Beschlossenes und Geplantes in Kraft tritt. Ein Land antippen, um es unten zu zeigen.")}</p></section>
       <section class="card glass span-all">${cardTitle("chart", t("Verlauf seit {0}", freedomFrom()), cname)}<div class="seg f-range" role="group" aria-label="${t("Zeitraum")}">${[FREEDOM_FROM, FREEDOM_LONG_FROM].map(y => `<button type="button" data-freedom-range="${y}" aria-pressed="${y === freedomFrom()}">${t("Seit {0}", y)}</button>`).join("")}</div>${freedomChart(all)}${freedomLong ? `<p class="tiny faint" style="margin:8px 0 0">${t("Vor 2015 sind nur die wichtigsten Maßnahmen erfasst, vor allem zu Überwachung und Terrorabwehr.")}</p>` : ""}</section>
+      ${["EU", "US"].filter(c => c !== freedomCountry && F.Countries[c]).map(c => `<section class="card glass span-all">${cardTitle("chart", t("Verlauf seit {0}", freedomFrom()), esc(freedomText(F.Countries[c])))}${freedomChart(F.Entries.filter(e => e.country === c), "freedomChart-" + c)}</section>`).join("")}
       <section class="card glass">${cardTitle("list", t("Nach Grundrechtsbereich"), t("geltende Maßnahmen, gewichtet"))}<div class="f-cats">${byCat.map(v => `<button type="button" class="f-cat${freedomCat === v.c ? " on" : ""}" data-freedom-cat="${v.c}"><span class="f-catname">${esc(freedomText(F.Categories[v.c]))}</span>
           <span class="f-catbar"><span class="f-restrict-bg" style="width:${v.r / catMax * 50}%;right:50%"></span><span class="f-expand-bg" style="width:${v.x / catMax * 50}%;left:50%"></span></span><span class="f-catnum">−${v.r} / +${v.x}</span></button>`).join("") || `<p class="muted">${t("Keine")}</p>`}</div></section>
       <section class="card glass">${cardTitle("list", t("Im Verfahren"), t("zählt ab Inkrafttreten"))}<div class="rows">${pending.map(e => `<a class="row" href="#/freiheit" data-freedom-jump="${esc(e.id)}"><span class="grow">${esc(freedomText(e.title))}<br><small class="muted">${t(FREEDOM_STATUS[e.status] || e.status)}${e.inForceText ? " · " + esc(e.inForceText) : ""}</small></span>${freedomBadge(e)}</a>`).join("") || `<p class="muted">${t("Keine")}</p>`}</div></section>

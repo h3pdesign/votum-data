@@ -338,6 +338,57 @@ add("de-afd-verbot", "DE", "parties", "restrict", 3, "proposed", "2025-01-30",
   S("politfacts: Stand November 2026", "https://politfacts.de/demokratie-politik/afd-verbot-pruefung", "independent")],
  review="Amtliche Quelle (Bundestags-Drucksache des Gruppenantrags 2025) und Datum prüfen.")
 
+# ---------- EU: weitere Einschränkungen (Runde 4) ----------
+add("eu-idfinger-2019", "EU", "privacy", "restrict", 3, "in_force", "2019-06-20",
+ "Pflicht-Fingerabdrücke im Personalausweis", "Mandatory fingerprints in identity cards",
+ "Neue Personalausweise in allen Mitgliedstaaten müssen zwei Fingerabdrücke auf dem Chip speichern; gilt seit August 2021 und betrifft praktisch alle Bürger. Der EuGH hielt das 2024 mit dem Datenschutz für vereinbar, erklärte die Verordnung aber wegen falscher Rechtsgrundlage für ungültig; sie gilt bis zur Neufassung, spätestens Ende 2026, weiter.",
+ "New identity cards in all member states must store two fingerprints on the chip; applies since August 2021 and affects practically all citizens. In 2024 the CJEU found this compatible with data protection but annulled the regulation for its wrong legal basis; it stays in force until replaced, at the latest end of 2026.",
+ [S("EUR-Lex 2019/1157", "https://eur-lex.europa.eu/eli/reg/2019/1157/oj", "official"),
+  S("EuGH C-61/22 (FRA-Rechtsprechungsdatenbank)", "https://fra.europa.eu/en/caselaw-reference/cjeu-case-c-6122-judgment", "official"),
+  S("EDRi", "https://edri.org/our-work/mandatory-fingerprints-on-ids-will-be-up-for-re-negotiation/", "independent"),
+  S("eucrim", "https://eucrim.eu/news/cjeu-ruling-on-fingerprints-in-identity-cards/", "independent")],
+ in_force="2021-08-02")
+add("eu-rt-2022", "EU", "press", "restrict", 2, "in_force", "2022-03-01",
+ "Sendeverbot für RT und Sputnik", "Broadcast ban on RT and Sputnik",
+ "Als Sanktion nach dem russischen Angriff auf die Ukraine verbietet der Rat die Verbreitung von RT und Sputnik in der EU, auch online; später auf weitere russische Staatsmedien ausgeweitet. Das EU-Gericht bestätigte das Verbot 2022. Medienrechtler kritisierten, dass ein politisches Gremium ohne Medienaufsicht ein Sendeverbot verhängt.",
+ "As a sanction after Russia's attack on Ukraine, the Council bans the distribution of RT and Sputnik in the EU, online too; later extended to further Russian state media. The General Court upheld the ban in 2022. Media lawyers criticised a political body imposing a broadcast ban without a media regulator.",
+ [S("EuG T-125/22, Pressemitteilung", "https://curia.europa.eu/jcms/upload/docs/application/pdf/2022-07/cp220132en.pdf", "official"),
+  S("Inforrm (Voorhoof)", "https://inforrm.org/2022/05/08/eu-silences-russian-state-media-a-step-in-the-wrong-direction-dirk-voorhoof/", "independent"),
+  S("Columbia Global Freedom of Expression", "https://globalfreedomofexpression.columbia.edu/publications/eu-silences-russian-state-media-a-step-in-the-wrong-direction/", "independent")],
+ in_force="2022-03-02")
+add("eu-pruem-2024", "EU", "privacy", "restrict", 1, "in_force", "2024-03-13",
+ "Prüm II: automatischer Abgleich von Gesichtsbildern", "Prüm II: automated exchange of facial images",
+ "Polizeibehörden der Mitgliedstaaten können künftig automatisiert Gesichtsbilder und Polizeiakten abgleichen, zusätzlich zu DNA, Fingerabdrücken und Kfz-Daten. Zivilgesellschaftliche Organisationen bezweifeln Notwendigkeit und Verhältnismäßigkeit.",
+ "Police in member states can automatically search facial images and police records, in addition to DNA, fingerprints and vehicle data. Civil society organisations question necessity and proportionality.",
+ [S("EUR-Lex 2024/982", "https://eur-lex.europa.eu/eli/reg/2024/982/oj", "official"),
+  S("EDRi", "https://edri.org/?p=51001", "independent"),
+  S("eucrim", "https://eucrim.eu/news/prum-ii-regulation-enters-into-force/", "independent")],
+ in_force="2024-04-25", in_force_text="April 2024, Anwendung schrittweise")
+add("eu-ees-2025", "EU", "privacy", "restrict", 1, "in_force", "2017-11-30",
+ "Einreise-/Ausreisesystem (EES)", "Entry/Exit System (EES)",
+ "Bei der Einreise in den Schengenraum werden von Nicht-EU-Bürgern Gesichtsbild und Fingerabdrücke erfasst und zentral gespeichert. Seit 12. Oktober 2025 in Betrieb. Betrifft Drittstaatsangehörige, nicht EU-Bürger.",
+ "Non-EU travellers entering the Schengen area have their facial image and fingerprints recorded and stored centrally. Operating since 12 October 2025. Affects third-country nationals, not EU citizens.",
+ [S("EU-Kommission", "https://home-affairs.ec.europa.eu/news/new-entryexit-system-went-live-12-october-2025-10-13_en", "official"),
+  S("EDPS", "https://www.edps.europa.eu/press-publications/press-news/press-releases/2025/supervising-entry-operations-entryexit-system_de", "official"),
+  S("eucrim", "https://eucrim.eu/news/gradual-roll-out-of-entryexit-system-started/", "independent")],
+ in_force="2025-10-12")
+add("eu-hybrid-2025", "EU", "speech", "restrict", 1, "in_force", "2025-12-15",
+ "Sanktionen gegen Publizisten wegen „Informationsmanipulation“", "Sanctions on commentators for \"information manipulation\"",
+ "Unter dem 2024 geschaffenen Sanktionsregime gegen russische hybride Bedrohungen listet der Rat auch westliche Publizisten und Analysten, etwa den Schweizer Ex-Oberst Jacques Baud: Vermögen eingefroren, Einreise verboten. Kritiker sehen eine Sanktion von Meinungsäußerungen ohne Gerichtsverfahren.",
+ "Under the 2024 sanctions regime against Russian hybrid threats, the Council also lists Western commentators and analysts, such as Swiss ex-colonel Jacques Baud: assets frozen, entry banned. Critics see opinions being sanctioned without a court procedure.",
+ [S("EU, Listung Dezember 2025", "https://euneighbourseast.eu/news/latest-news/russian-hybrid-threats-eu-sanctions-twelve-individuals-and-two-entities-over-information-manipulation-and-cyber-attacks/", "official"),
+  S("Verfassungsblog", "https://verfassungsblog.de/the-eu-sanctions-against-jacques-baud-and-the-crisis-of-freedom-of-expression/", "independent"),
+  S("Euronews", "https://www.euronews.com/my-europe/2025/12/18/who-are-the-westerners-sanctioned-by-the-eu-for-spreading-russian-propaganda", "independent")],
+ in_force="2025-12-15")
+add("eu-cash-2024", "EU", "privacy", "restrict", 2, "adopted", "2024-05-31",
+ "Bargeldobergrenze 10.000 Euro", "Cash payment limit of EUR 10,000",
+ "Die Geldwäscheverordnung verbietet Händlern ab Juli 2027, Barzahlungen über 10.000 Euro anzunehmen; Staaten dürfen niedrigere Grenzen setzen. Ab 3.000 Euro müssen Kunden identifiziert werden. Ziel ist Geldwäschebekämpfung, Kritiker sehen einen Eingriff in die finanzielle Privatsphäre.",
+ "The Anti-Money Laundering Regulation bars traders from accepting cash payments above EUR 10,000 from July 2027; states may set lower limits. Customers must be identified from EUR 3,000. Aimed at money laundering; critics see an intrusion into financial privacy.",
+ [S("EUR-Lex 2024/1624", "https://eur-lex.europa.eu/eli/reg/2024/1624/oj", "official"),
+  S("Europäisches Parlament", "https://www.europarl.europa.eu/news/en/press-room/20240419IPR20586/", "official"),
+  S("eucrim", "https://eucrim.eu/news/the-eu-new-aml-single-rulebook-regulation/", "independent")],
+ in_force="2027-07-10", in_force_text="10. Juli 2027")
+
 data = {
   "Version": 1,
   "Updated": "2026-12-20",

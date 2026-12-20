@@ -1872,10 +1872,10 @@ function partyDetailCards(id) {
       <p class="tiny faint" style="margin:10px 0 0">${t("Quelle: Wikipedia (Infobox der Partei). Spitzenkandidaturen und Fraktionsvorsitz gibt es aus keiner verlässlichen automatischen Quelle.")}</p></section>`;
   }
   if (f) {
-    const row = (k, v) => (v ? `<div class="kv"><span class="muted">${k}</span><span>${esc(v)}</span></div>` : "");
+    const row = (k, v, html = false) => (v ? `<div class="kv"><span class="muted">${k}</span><span>${html ? v : esc(v)}</span></div>` : "");
     const links = SOCIAL.filter(([k]) => f.social?.[k]).map(([k, name, base]) => `<a class="chip-link" href="${esc(base + f.social[k])}" rel="noopener">${name}</a>`).join("");
     html += `<section class="card glass">${cardTitle("list", t("Eckdaten"))}${row(t("Gegründet"), f.founded)}${row(t("Mitglieder"), f.members ? `${f.members.count.toLocaleString(LOCALE)} (${f.members.year})` : "")}${row(t("Europapartei"), f.europarty?.name)}
-      ${f.europarty?.group && EU_GROUPS[f.europarty.group] ? row(t("Fraktion im Europaparlament"), `<a href="#/eu/${f.europarty.group}">${esc(t(EU_GROUPS[f.europarty.group][1]))}</a>`) : ""}
+      ${f.europarty?.group && EU_GROUPS[f.europarty.group] ? row(t("Fraktion im Europaparlament"), `<a href="#/eu/${f.europarty.group}">${esc(t(EU_GROUPS[f.europarty.group][1]))}</a>`, true) : ""}
       ${f.ideologies?.length ? `<div class="flow">${f.ideologies.map(i => `<span>${esc(i)}</span>`).join("")}</div>` : ""}
       ${f.website || links ? `<div class="flow links">${f.website ? `<a class="chip-link" href="${esc(f.website)}" rel="noopener">${t("Website")}</a>` : ""}${links}</div>` : ""}
       <p class="tiny faint" style="margin:10px 0 0">${t("Quelle")}: Wikidata (CC0)${f.wiki ? ` · <a href="${esc(f.wiki)}" rel="noopener">Wikipedia</a>` : ""}</p></section>`;

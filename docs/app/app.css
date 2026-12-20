@@ -233,6 +233,7 @@ td.inst { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
 .prose p { margin: 0 0 10px; }
 .prose ul { padding-left: 1.2em; margin: 0 0 10px; }
 
+.mobile-only { display: none; }
 /* Mobile: bottom tab bar like the app */
 @media (max-width: 860px) {
   .sidebar {
@@ -241,6 +242,10 @@ td.inst { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
   .brand, .side-foot { display: none; }
   .tabs { flex-direction: row; justify-content: space-around; gap: 0; }
   .tabs a { flex: 1; flex-direction: column; gap: 2px; padding: 7px 2px; font-size: .66rem; border-radius: 22px; }
+  /* Five tabs like an iPhone tab bar; Analysen, Freiheit and Unterstützen move under Mehr. */
+  .tabs a.more-tab { display: none; }
+  .tabs a.holds-current { background: var(--accent-soft); color: var(--accent); }
+  .mobile-only { display: block !important; }
   main { margin-left: 0; padding: 16px 14px calc(110px + env(safe-area-inset-bottom)); }
   .page-head .theme-btn { display: inline-flex; }
   .card { padding: 16px; }

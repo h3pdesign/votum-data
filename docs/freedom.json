@@ -1,7 +1,7 @@
 {
- "Version": 1,
+ "Version": 2,
  "Updated": "2026-12-20",
- "Status": "draft",
+ "Status": "final",
  "Countries": {
   "DE": {
    "de": "Deutschland",
@@ -94,6 +94,558 @@
  ],
  "Entries": [
   {
+   "id": "us-psp-2001",
+   "country": "US",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 3,
+   "status": "replaced",
+   "date": "2001-10-04",
+   "inForce": "2001-10-04",
+   "until": "2007-01-17",
+   "title": {
+    "de": "Geheimes Überwachungsprogramm des Präsidenten (Stellarwind)",
+    "en": "President's Surveillance Program (Stellarwind)"
+   },
+   "summary": {
+    "de": "Per geheimer Anordnung des Präsidenten sammelte die NSA ohne Gerichtsbeschluss Inhalte und Verbindungsdaten von Telefon- und Internetkommunikation, auch von US-Bürgern. 2005 durch Presseberichte bekannt; ab Januar 2007 unter die Aufsicht des FISA-Gerichts gestellt.",
+    "en": "Under a secret presidential authorisation the NSA collected content and metadata of phone and internet communications, including Americans', without a court order. Revealed by the press in 2005; placed under the FISA court from January 2007."
+   },
+   "sources": [
+    {
+     "label": "Generalinspekteure: Bericht zum President's Surveillance Program (2009)",
+     "url": "https://oig.justice.gov/reports/report-presidents-surveillance-program-unclassified-prepared-offices-inspectors-general",
+     "kind": "official"
+    },
+    {
+     "label": "EFF",
+     "url": "https://www.eff.org/deeplinks/2009/07/inspectors-general-r",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "us-patriot-2001",
+   "country": "US",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2001-10-26",
+   "inForce": "2001-10-26",
+   "until": null,
+   "title": {
+    "de": "USA PATRIOT Act",
+    "en": "USA PATRIOT Act"
+   },
+   "summary": {
+    "de": "Nach den Anschlägen vom 11. September erlassen: erweiterte National Security Letters ohne Richtervorbehalt, verzögert mitgeteilte Durchsuchungen („sneak and peek“) und den Zugriff auf Geschäftsunterlagen nach Section 215. Section 215 lief am 15. März 2020 aus; andere Befugnisse gelten dauerhaft.",
+    "en": "Passed after the 11 September attacks: wider National Security Letters without a judge, delayed-notice searches (\"sneak and peek\") and access to business records under Section 215. Section 215 lapsed on 15 March 2020; other powers are permanent."
+   },
+   "sources": [
+    {
+     "label": "Congress.gov: H.R.3162 (107th)",
+     "url": "https://www.congress.gov/bill/107th-congress/house-bill/3162",
+     "kind": "official"
+    },
+    {
+     "label": "ACLU: Surveillance under the Patriot Act",
+     "url": "https://www.aclu.org/surveillance-under-the-patriot-act",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "uk-atcsa-2001",
+   "country": "UK",
+   "category": "judiciary",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "replaced",
+   "date": "2001-12-14",
+   "inForce": "2001-12-14",
+   "until": "2005-03-14",
+   "title": {
+    "de": "Anti-terrorism, Crime and Security Act: Haft ohne Anklage",
+    "en": "Anti-terrorism, Crime and Security Act: detention without charge"
+   },
+   "summary": {
+    "de": "Teil 4 erlaubte, ausländische Terrorverdächtige, die nicht abgeschoben werden konnten, unbefristet ohne Anklage festzuhalten. Das House of Lords erklärte dies am 16. Dezember 2004 für unvereinbar mit der Menschenrechtskonvention; im März 2005 durch Kontrollanordnungen ersetzt.",
+    "en": "Part 4 allowed foreign terror suspects who could not be deported to be held indefinitely without charge. The House of Lords found this incompatible with the Human Rights Convention on 16 December 2004; replaced by control orders in March 2005."
+   },
+   "sources": [
+    {
+     "label": "House of Lords: A and others (2004)",
+     "url": "https://publications.parliament.uk/pa/ld200405/ldjudgmt/jd041216/a&others.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Human Rights Watch",
+     "url": "https://www.hrw.org/news/2004/12/15/uk-law-lords-rule-indefinite-detention-breaches-human-rights",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "dk-terror-2002",
+   "country": "DK",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2002-05-31",
+   "inForce": "2002-06-08",
+   "until": "2022-03-29",
+   "title": {
+    "de": "Erstes Antiterrorpaket",
+    "en": "First anti-terror package"
+   },
+   "summary": {
+    "de": "Führte nach dem 11. September u. a. die Pflicht zur Speicherung von Telekommunikationsdaten (ab 2007 umgesetzt), erleichterte Datenzugriffe der Polizei und neue Terrorstraftatbestände ein. Die Speicherpflicht wurde 2014 nach dem EuGH-Urteil eingeschränkt und 2022 neu geregelt.",
+    "en": "Introduced after 9/11 among other things the duty to retain telecom data (implemented from 2007), easier police access to data and new terror offences. The retention duty was narrowed in 2014 after the CJEU ruling and reworked in 2022."
+   },
+   "sources": [
+    {
+     "label": "Retsinformation: Lov nr. 378 af 6. juni 2002",
+     "url": "https://www.retsinformation.dk/eli/lta/2002/378",
+     "kind": "official"
+    },
+    {
+     "label": "Lovguiden: Lov nr. 378/2002",
+     "url": "https://www.lovguiden.dk/loven/lov-nr-378-af-06-06-2002",
+     "kind": "independent"
+    },
+    {
+     "label": "Universität Kopenhagen",
+     "url": "https://news.ku.dk/all_news/2021/09/denmarks-counter-terrorism-act-is-not-danish-at-all--and-that-is-a-bit-of-a-problem",
+     "kind": "independent"
+    }
+   ],
+   "review": "Genaues Inkrafttreten bestätigen (angesetzt: 8. Juni 2002)."
+  },
+  {
+   "id": "eu-terror-2002",
+   "country": "EU",
+   "category": "speech",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2002-06-13",
+   "inForce": "2002-12-31",
+   "until": null,
+   "title": {
+    "de": "Gemeinsame Terrorismusdefinition (Rahmenbeschluss 2002, seit 2017 Richtlinie)",
+    "en": "Common definition of terrorism (2002 framework decision, directive since 2017)"
+   },
+   "summary": {
+    "de": "Verpflichtet alle Mitgliedstaaten auf eine gemeinsame, weit gefasste Definition terroristischer Straftaten; 2008 um öffentliche Aufforderung zu Terrorismus erweitert und 2017 durch die Richtlinie (EU) 2017/541 ersetzt. Bürgerrechtsgruppen kritisierten früh, die Definition könne auch Proteste erfassen.",
+    "en": "Commits all member states to a common, broad definition of terrorist offences; extended to public provocation in 2008 and replaced by Directive (EU) 2017/541 in 2017. Civil liberties groups warned early on that the definition could cover protests."
+   },
+   "sources": [
+    {
+     "label": "EUR-Lex: Rahmenbeschluss 2002/475/JI",
+     "url": "https://eur-lex.europa.eu/eli/dec_framw/2002/475/oj/eng",
+     "kind": "official"
+    },
+    {
+     "label": "Europäisches Parlament: Verfahrensübersicht",
+     "url": "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=639",
+     "kind": "official"
+    },
+    {
+     "label": "Statewatch",
+     "url": "https://www.statewatch.org/news/2001/dec/07terrdef.htm",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "eu-dataret-2006",
+   "country": "EU",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 3,
+   "status": "struck_down",
+   "date": "2006-03-15",
+   "inForce": "2007-09-15",
+   "until": "2014-04-08",
+   "title": {
+    "de": "Richtlinie zur Vorratsdatenspeicherung",
+    "en": "Data Retention Directive"
+   },
+   "summary": {
+    "de": "Verpflichtete alle Mitgliedstaaten, Telefon- und Internet-Verbindungsdaten aller Bürger 6 bis 24 Monate zu speichern. Der Europäische Gerichtshof erklärte die Richtlinie am 8. April 2014 für ungültig (Digital Rights Ireland).",
+    "en": "Required all member states to retain phone and internet traffic data of all citizens for 6 to 24 months. The Court of Justice declared the directive invalid on 8 April 2014 (Digital Rights Ireland)."
+   },
+   "sources": [
+    {
+     "label": "EUR-Lex: Richtlinie 2006/24/EG",
+     "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32006L0024",
+     "kind": "official"
+    },
+    {
+     "label": "EDSB: Erklärung zum Urteil",
+     "url": "https://edps.europa.eu/press-publications/press-news/press-releases/2014/press-statement-cjeu-rules-data-retention_en",
+     "kind": "official"
+    },
+    {
+     "label": "Columbia Global Freedom of Expression",
+     "url": "https://globalfreedomofexpression.columbia.edu/cases/ecj-digital-rights-ireland-ltd-v-minister-for-communications-marine-and-natural-resources-c%e2%80%9129312-and-c%e2%80%9159412-2014/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "us-215-bulk-2006",
+   "country": "US",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 3,
+   "status": "replaced",
+   "date": "2006-05-24",
+   "inForce": "2006-05-24",
+   "until": "2015-11-29",
+   "title": {
+    "de": "Massenerfassung von Telefon-Verbindungsdaten (Section 215)",
+    "en": "Bulk collection of phone records (Section 215)"
+   },
+   "summary": {
+    "de": "Das FISA-Gericht verpflichtete Telefonanbieter, der NSA täglich die Verbindungsdaten praktisch aller Anrufe in den USA zu liefern. 2013 durch Edward Snowden bekannt; ein Bundesberufungsgericht hielt das Programm 2015 für nicht vom Gesetz gedeckt. Am 29. November 2015 durch den USA FREEDOM Act beendet.",
+    "en": "The FISA court ordered phone companies to hand the NSA the records of practically all calls in the US every day. Revealed by Edward Snowden in 2013; a federal appeals court found in 2015 that the law did not authorise it. Ended on 29 November 2015 by the USA FREEDOM Act."
+   },
+   "sources": [
+    {
+     "label": "PCLOB: Bericht zum Section-215-Programm (2014)",
+     "url": "https://www.judiciary.senate.gov/download/privacy-and-civil-liberties-oversight-board-report?download=1",
+     "kind": "official"
+    },
+    {
+     "label": "ACLU: Urteil ACLU v. Clapper",
+     "url": "https://www.aclu.org/press-releases/appeals-court-strikes-down-nsa-phone-spying-program-aclu-lawsuit",
+     "kind": "independent"
+    },
+    {
+     "label": "EFF",
+     "url": "https://www.eff.org/deeplinks/2014/01/privacy-oversight-board-agrees-eff-mass-surveillance-illegal-and-must-end",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "us-mca-2006",
+   "country": "US",
+   "category": "judiciary",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "struck_down",
+   "date": "2006-10-17",
+   "inForce": "2006-10-17",
+   "until": "2008-06-12",
+   "title": {
+    "de": "Military Commissions Act",
+    "en": "Military Commissions Act"
+   },
+   "summary": {
+    "de": "Schuf Militärkommissionen für Terrorverdächtige und entzog als „feindliche Kämpfer“ eingestuften Ausländern das Recht, ihre Haft vor Zivilgerichten anzufechten (Habeas Corpus). Der Supreme Court erklärte diesen Ausschluss am 12. Juni 2008 für verfassungswidrig.",
+    "en": "Created military commissions for terror suspects and stripped foreigners classed as \"enemy combatants\" of the right to challenge their detention in civilian courts (habeas corpus). The Supreme Court held this unconstitutional on 12 June 2008."
+   },
+   "sources": [
+    {
+     "label": "Supreme Court: Boumediene v. Bush (06-1195)",
+     "url": "https://www.supremecourt.gov/docketfiles/06-1195.htm",
+     "kind": "official"
+    },
+    {
+     "label": "ACLU: Military Commissions Act",
+     "url": "https://www.aclu.org/documents/military-commissions-act-2006",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "us-paa-2007",
+   "country": "US",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "expired",
+   "date": "2007-08-05",
+   "inForce": "2007-08-05",
+   "until": "2008-02-17",
+   "title": {
+    "de": "Protect America Act",
+    "en": "Protect America Act"
+   },
+   "summary": {
+    "de": "Übergangsgesetz, das die Überwachung von Kommunikation mit Personen im Ausland ohne Einzelanordnung des FISA-Gerichts erlaubte. Lief am 17. Februar 2008 aus und wurde durch den FISA Amendments Act ersetzt.",
+    "en": "Stop-gap law allowing surveillance of communications with people abroad without an individual FISA court order. Lapsed on 17 February 2008 and was replaced by the FISA Amendments Act."
+   },
+   "sources": [
+    {
+     "label": "Senate Intelligence Committee: Protect America Act",
+     "url": "https://www.intelligence.senate.gov/2007/08/05/laws-protect-america-act-2007/",
+     "kind": "official"
+    },
+    {
+     "label": "Congressional Research Service RL34143",
+     "url": "https://www.everycrsreport.com/reports/RL34143.html",
+     "kind": "official"
+    },
+    {
+     "label": "Harvard Journal on Legislation",
+     "url": "https://journals.law.harvard.edu/jol/wp-content/uploads/sites/86/2013/10/581-600_Valdivieso-20081.pdf",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "de-vds-2008",
+   "country": "DE",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 3,
+   "status": "struck_down",
+   "date": "2007-11-09",
+   "inForce": "2008-01-01",
+   "until": "2010-03-02",
+   "title": {
+    "de": "Vorratsdatenspeicherung 2008",
+    "en": "Data retention 2008"
+   },
+   "summary": {
+    "de": "Setzte die EU-Richtlinie um: Telefon-, Internet- und E-Mail-Verbindungsdaten aller Bürger mussten sechs Monate gespeichert werden. Das Bundesverfassungsgericht erklärte die Regelung am 2. März 2010 für nichtig.",
+    "en": "Implemented the EU directive: phone, internet and e-mail traffic data of all citizens had to be stored for six months. The Federal Constitutional Court declared the rules void on 2 March 2010."
+   },
+   "sources": [
+    {
+     "label": "BVerfG 1 BvR 256/08",
+     "url": "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2010/bvg10-011",
+     "kind": "official"
+    },
+    {
+     "label": "EDRi",
+     "url": "https://edri.org/our-work/edrigramnumber8-5german-decision-data-retention-unconstitutional",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "eu-charter-2009",
+   "country": "EU",
+   "category": "judiciary",
+   "direction": "expand",
+   "weight": 3,
+   "status": "in_force",
+   "date": "2007-12-13",
+   "inForce": "2009-12-01",
+   "until": null,
+   "title": {
+    "de": "Charta der Grundrechte wird verbindlich (Vertrag von Lissabon)",
+    "en": "Charter of Fundamental Rights becomes binding (Lisbon Treaty)"
+   },
+   "summary": {
+    "de": "Mit dem Vertrag von Lissabon wurde die Grundrechtecharta rechtsverbindlich. EU-Organe und Mitgliedstaaten bei der Anwendung von EU-Recht sind an sie gebunden; der Europäische Gerichtshof stützte darauf u. a. die Urteile gegen die Vorratsdatenspeicherung.",
+    "en": "With the Lisbon Treaty the Charter of Fundamental Rights became legally binding. EU institutions and member states applying EU law are bound by it; the Court of Justice based rulings such as those against data retention on it."
+   },
+   "sources": [
+    {
+     "label": "EUR-Lex: Charta der Grundrechte",
+     "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12012P/TXT",
+     "kind": "official"
+    },
+    {
+     "label": "EU-Grundrechteagentur (FRA)",
+     "url": "https://fra.europa.eu/en/node/49794",
+     "kind": "official"
+    },
+    {
+     "label": "Library of Congress: 10 Jahre Grundrechtecharta",
+     "url": "https://blogs.loc.gov/law/2019/12/10th-anniversary-of-the-eu-charter-of-fundamental-rights/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "se-fra-2008",
+   "country": "SE",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 3,
+   "status": "in_force",
+   "date": "2008-06-18",
+   "inForce": "2009-01-01",
+   "until": null,
+   "title": {
+    "de": "FRA-Gesetz: Kabelaufklärung",
+    "en": "FRA Act: signals intelligence on cables"
+   },
+   "summary": {
+    "de": "Erlaubt dem Nachrichtendienst FRA, den grenzüberschreitenden Kabelverkehr massenhaft zu erfassen. Der Europäische Gerichtshof für Menschenrechte stellte am 25. Mai 2021 fest, dass die Schutzvorkehrungen nicht ausreichten (Centrum för rättvisa); das Gesetz gilt mit Nachbesserungen weiter.",
+    "en": "Lets the FRA intelligence agency intercept cross-border cable traffic in bulk. On 25 May 2021 the European Court of Human Rights found the safeguards insufficient (Centrum för rättvisa); the law remains in force with amendments."
+   },
+   "sources": [
+    {
+     "label": "Regierung: EGMR-Urteil Centrum för rättvisa",
+     "url": "https://www.regeringen.se/internationella-mr-granskningar-av-sverige/2021/07/europadomstolens-dom-2021-05-25-i-malet-centrum-for-rattvisa-mot-sverige/",
+     "kind": "official"
+    },
+    {
+     "label": "Verfassungsblog",
+     "url": "https://verfassungsblog.de/raettvisa/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "us-702-2008",
+   "country": "US",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 3,
+   "status": "expired",
+   "date": "2008-07-10",
+   "inForce": "2008-07-10",
+   "until": "2026-06-12",
+   "title": {
+    "de": "Section 702 (FISA Amendments Act), verlängert 2012, 2018 und 2024",
+    "en": "Section 702 (FISA Amendments Act), renewed 2012, 2018 and 2024"
+   },
+   "summary": {
+    "de": "Erlaubt die anlasslose Überwachung von Ausländern im Ausland über US-Anbieter (z. B. PRISM), wobei auch Kommunikation von US-Bürgern erfasst und ohne Richterbeschluss durchsucht wird. Gab Telekommunikationsfirmen rückwirkend Immunität für ihre Mitwirkung an Stellarwind. Die Verlängerung 2024 weitete den Kreis verpflichteter Anbieter aus. Section 702 lief am 12. Juni 2026 aus; bestehende Anordnungen gelten bis zu ihrem Ablauf weiter.",
+    "en": "Allows warrantless surveillance of foreigners abroad through US providers (e.g. PRISM), which also captures Americans' communications and lets them be searched without a warrant. Gave telecoms retroactive immunity for helping with Stellarwind. The 2024 renewal widened the range of providers that must assist. Section 702 lapsed on 12 June 2026; existing orders run until they expire."
+   },
+   "sources": [
+    {
+     "label": "GovInfo: Public Law 110-261",
+     "url": "https://www.govinfo.gov/app/details/PLAW-110publ261",
+     "kind": "official"
+    },
+    {
+     "label": "GovInfo: Public Law 118-49 (Verlängerung 2024)",
+     "url": "https://www.govinfo.gov/app/details/PLAW-118publ49",
+     "kind": "official"
+    },
+    {
+     "label": "Congressional Research Service: Folgen des Auslaufens",
+     "url": "https://www.everycrsreport.com/reports/LSB11444.html",
+     "kind": "official"
+    },
+    {
+     "label": "EFF",
+     "url": "https://www.eff.org/deeplinks/2026/06/victory-702-has-expired",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "de-bkag-2009",
+   "country": "DE",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "replaced",
+   "date": "2008-11-12",
+   "inForce": "2009-01-01",
+   "until": "2018-05-25",
+   "title": {
+    "de": "BKA-Gesetz: Terrorabwehr mit Online-Durchsuchung",
+    "en": "BKA Act: counter-terrorism powers incl. remote device searches"
+   },
+   "summary": {
+    "de": "Gab dem Bundeskriminalamt erstmals präventive Befugnisse zur Terrorabwehr, u. a. Online-Durchsuchung, Wohnraumüberwachung und Rasterfahndung. Das Bundesverfassungsgericht erklärte die Regelungen am 20. April 2016 in Teilen für verfassungswidrig; 2018 durch ein neues BKA-Gesetz ersetzt.",
+    "en": "Gave the Federal Criminal Police Office preventive counter-terrorism powers for the first time, including remote device searches, home surveillance and data screening. The Federal Constitutional Court found parts unconstitutional on 20 April 2016; replaced by a new BKA Act in 2018."
+   },
+   "sources": [
+    {
+     "label": "BVerfG 1 BvR 966/09",
+     "url": "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2016/bvg16-019.html",
+     "kind": "official"
+    },
+    {
+     "label": "Bundeszentrale für politische Bildung",
+     "url": "https://www.bpb.de/kurz-knapp/hintergrund-aktuell/224831/urteilsverkuendung-bka-gesetz/",
+     "kind": "official"
+    },
+    {
+     "label": "netzpolitik.org",
+     "url": "https://netzpolitik.org/2016/ueberwachungskritisches-urteil-zum-bka-gesetz-und-zum-staatstrojaner/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "us-ndaa-2012",
+   "country": "US",
+   "category": "judiciary",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2011-12-31",
+   "inForce": "2011-12-31",
+   "until": null,
+   "title": {
+    "de": "NDAA 2012: unbefristete Militärhaft (Section 1021)",
+    "en": "NDAA 2012: indefinite military detention (Section 1021)"
+   },
+   "summary": {
+    "de": "Bestätigt gesetzlich die Befugnis, Terrorverdächtige ohne Anklage unbefristet in Militärhaft zu halten. Der Präsident erklärte bei der Unterzeichnung, US-Bürger nicht so festzuhalten; das Gesetz schließt das aber nicht eindeutig aus.",
+    "en": "Writes into law the power to hold terror suspects in military detention indefinitely without charge. The president said on signing that he would not hold US citizens this way, but the law does not clearly exclude it."
+   },
+   "sources": [
+    {
+     "label": "GovInfo: Erklärung des Präsidenten zur Unterzeichnung",
+     "url": "https://www.govinfo.gov/content/pkg/DCPD-201100978/html/DCPD-201100978.htm",
+     "kind": "official"
+    },
+    {
+     "label": "Human Rights Watch",
+     "url": "https://www.hrw.org/news/2011/12/14/us-refusal-veto-detainee-bill-historic-tragedy-rights",
+     "kind": "independent"
+    },
+    {
+     "label": "ACLU",
+     "url": "https://www.aclu.org/ndaa",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "uk-dripa-2014",
+   "country": "UK",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 3,
+   "status": "expired",
+   "date": "2014-07-17",
+   "inForce": "2014-07-17",
+   "until": "2016-12-31",
+   "title": {
+    "de": "Data Retention and Investigatory Powers Act (DRIPA)",
+    "en": "Data Retention and Investigatory Powers Act (DRIPA)"
+   },
+   "summary": {
+    "de": "Im Eilverfahren beschlossen, nachdem der EuGH die EU-Richtlinie gekippt hatte: Anbieter mussten Verbindungsdaten aller Nutzer bis zu zwölf Monate speichern. Der High Court hielt das 2015 für rechtswidrig; das Gesetz lief Ende 2016 aus und wurde durch den Investigatory Powers Act abgelöst.",
+    "en": "Rushed through after the CJEU struck down the EU directive: providers had to keep all users' traffic data for up to twelve months. The High Court found it unlawful in 2015; the act expired at the end of 2016 and was superseded by the Investigatory Powers Act."
+   },
+   "sources": [
+    {
+     "label": "High Court: Davis & Watson (2015)",
+     "url": "https://www.judiciary.uk/wp-content/uploads/2015/07/davis_judgment.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Erläuterungen zum Investigatory Powers Act",
+     "url": "https://www.legislation.gov.uk/ukpga/2016/25/notes/division/3/index.htm",
+     "kind": "official"
+    },
+    {
+     "label": "Open Rights Group",
+     "url": "https://wiki.openrightsgroup.org/wiki/DRIP",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
    "id": "us-freedom-2015",
    "country": "US",
    "category": "privacy",
@@ -182,6 +734,42 @@
     {
      "label": "netzpolitik.org",
      "url": "https://netzpolitik.org/2026/vorratsdatenspeicherung-bundestag-beschliesst-drei-monate-speicherfrist/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "fr-urgence-2015",
+   "country": "FR",
+   "category": "assembly",
+   "direction": "restrict",
+   "weight": 3,
+   "status": "expired",
+   "date": "2015-11-14",
+   "inForce": "2015-11-14",
+   "until": "2017-11-01",
+   "title": {
+    "de": "Ausnahmezustand nach den Anschlägen von Paris",
+    "en": "State of emergency after the Paris attacks"
+   },
+   "summary": {
+    "de": "Erlaubte Hausarreste, Durchsuchungen ohne Richterbeschluss und Versammlungsverbote per Verwaltungsentscheidung; sechsmal verlängert. Endete am 1. November 2017; zentrale Befugnisse gingen in abgeschwächter Form in das Gesetz SILT über.",
+    "en": "Allowed house arrests, searches without a judge and bans on assemblies by administrative decision; extended six times. Ended on 1 November 2017; key powers passed in weaker form into the SILT law."
+   },
+   "sources": [
+    {
+     "label": "vie-publique.fr",
+     "url": "https://vie-publique.fr/en-bref/38526-de-letat-durgence-la-loi-renforcant-la-securite-interieure",
+     "kind": "official"
+    },
+    {
+     "label": "Assemblée nationale: Bilan statistique",
+     "url": "https://www2.assemblee-nationale.fr/static/15/lois/bilan_statistique_2017_06_30.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Amnesty International",
+     "url": "https://www.amnesty.org/fr/latest/news/2016/02/france-disproportionate-emergency-measures-leave-hundreds-traumatized/",
      "kind": "independent"
     }
    ]
@@ -2441,42 +3029,6 @@
    ]
   },
   {
-   "id": "us-risaa-2024",
-   "country": "US",
-   "category": "privacy",
-   "direction": "restrict",
-   "weight": 2,
-   "status": "expired",
-   "date": "2024-04-20",
-   "inForce": "2024-04-20",
-   "until": "2026-06-12",
-   "title": {
-    "de": "Verlängerung der Auslandsüberwachung nach Section 702",
-    "en": "Reauthorisation of Section 702 foreign surveillance"
-   },
-   "summary": {
-    "de": "Verlängerte die anlasslose Überwachung von Ausländern, bei der auch Kommunikation von US-Bürgern erfasst wird, und weitete den Kreis verpflichteter Anbieter aus. Section 702 lief am 12. Juni 2026 aus, weil der Kongress sich nicht auf eine Verlängerung einigte; bestehende Anordnungen gelten bis zu ihrem Ablauf weiter.",
-    "en": "Extended warrantless surveillance of foreigners, which also captures Americans' communications, and widened the range of providers that must assist. Section 702 lapsed on 12 June 2026 when Congress failed to agree on renewal; existing orders run until they expire."
-   },
-   "sources": [
-    {
-     "label": "GovInfo: Public Law 118-49",
-     "url": "https://www.govinfo.gov/app/details/PLAW-118publ49",
-     "kind": "official"
-    },
-    {
-     "label": "Congressional Research Service: Folgen des Auslaufens",
-     "url": "https://www.everycrsreport.com/reports/LSB11444.html",
-     "kind": "official"
-    },
-    {
-     "label": "EFF",
-     "url": "https://www.eff.org/deeplinks/2026/06/victory-702-has-expired",
-     "kind": "independent"
-    }
-   ]
-  },
-  {
    "id": "us-tiktok-2024",
    "country": "US",
    "category": "speech",
@@ -2891,6 +3443,43 @@
    "review": "Amtliche Quelle fehlt (Urteil D.C. Circuit oder Mitteilung des Weißen Hauses); aktuellen Stand des Verfahrens prüfen."
   },
   {
+   "id": "us-lawfirms-2025",
+   "country": "US",
+   "category": "judiciary",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "struck_down",
+   "date": "2025-03-06",
+   "inForce": "2025-03-06",
+   "until": "2025-06-27",
+   "title": {
+    "de": "Dekrete gegen Anwaltskanzleien",
+    "en": "Executive orders against law firms"
+   },
+   "summary": {
+    "de": "Per Dekret entzog die Regierung mehreren Kanzleien, die Gegner des Präsidenten vertreten hatten, Sicherheitsfreigaben und den Zugang zu Bundesbehörden. Bundesgerichte erklärten die Dekrete gegen Perkins Coie, Jenner & Block, WilmerHale und Susman Godfrey von Mai bis Juni 2025 für verfassungswidrig.",
+    "en": "By executive order the administration stripped several firms that had represented the president's opponents of security clearances and access to federal agencies. Federal courts struck down the orders against Perkins Coie, Jenner & Block, WilmerHale and Susman Godfrey between May and June 2025."
+   },
+   "sources": [
+    {
+     "label": "Bundesgericht D.C.: Urteil Perkins Coie (2. Mai 2025)",
+     "url": "https://research.jhu.edu/wp-content/uploads/2025/05/2025.05.02-ECF-No.-184-Order-Granting-Permanent-Injunction.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "NPR",
+     "url": "https://www.npr.org/2025/05/02/nx-s1-5385355/perkins-coie-trump-executive-order-law-firms",
+     "kind": "independent"
+    },
+    {
+     "label": "First Amendment Encyclopedia (MTSU)",
+     "url": "https://firstamendment.mtsu.edu/article/perkins-coie-v-u-s-department-of-justice-2025",
+     "kind": "independent"
+    }
+   ],
+   "review": "Urteil liegt als Kopie einer Universität vor; Link auf courtlistener oder uscourts.gov ersetzen. Stand der Berufung prüfen."
+  },
+  {
    "id": "us-deport-2025",
    "country": "US",
    "category": "speech",
@@ -3047,6 +3636,38 @@
    ]
   },
   {
+   "id": "us-guard-2025",
+   "country": "US",
+   "category": "assembly",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2025-06-07",
+   "inForce": "2025-06-07",
+   "until": null,
+   "title": {
+    "de": "Einsatz der Nationalgarde gegen Proteste",
+    "en": "National Guard deployments against protests"
+   },
+   "summary": {
+    "de": "Ein Memorandum des Präsidenten erlaubt, Nationalgarde und Militär zum Schutz von Bundesbehörden bei Protesten einzusetzen, auch gegen den Willen der Bundesstaaten (zuerst Los Angeles). Gerichte stoppten Einsätze in Illinois und Oregon; der Supreme Court ließ die Blockade für Chicago am 23. Dezember 2025 bestehen.",
+    "en": "A presidential memorandum allows the National Guard and military to protect federal functions during protests, even against the states' will (first in Los Angeles). Courts halted deployments in Illinois and Oregon; the Supreme Court left the block for Chicago in place on 23 December 2025."
+   },
+   "sources": [
+    {
+     "label": "Weißes Haus: Memorandum vom 7. Juni 2025",
+     "url": "https://www.whitehouse.gov/presidential-actions/2025/06/department-of-defense-security-for-the-protection-of-department-of-homeland-security-functions/",
+     "kind": "official"
+    },
+    {
+     "label": "NPR: Supreme Court zu Chicago",
+     "url": "https://npr.org/2025/12/23/nx-s1-5641959/supreme-court-chicago-national-guard",
+     "kind": "independent"
+    }
+   ],
+   "review": "Stand der Einsätze und Verfahren 2026 prüfen."
+  },
+  {
    "id": "uk-pa-2025",
    "country": "UK",
    "category": "assembly",
@@ -3156,6 +3777,37 @@
     {
      "label": "JURIST",
      "url": "https://www.jurist.org/news/2025/01/sweden-pm-accelerates-law-allowing-wiretapping-children-to-combat-organized-crime/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "us-nspm7-2025",
+   "country": "US",
+   "category": "civil",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2025-09-25",
+   "inForce": "2025-09-25",
+   "until": null,
+   "title": {
+    "de": "NSPM-7: Vorgehen gegen „inländischen Terrorismus“ und Unterstützer",
+    "en": "NSPM-7: countering \"domestic terrorism\" and its backers"
+   },
+   "summary": {
+    "de": "Präsidiale Anordnung, die Ermittlungsbehörden anweist, Netzwerke, Organisationen und Geldgeber hinter „politischer Gewalt“ zu verfolgen, und dafür weit gefasste Merkmale wie Antiamerikanismus oder Antikapitalismus nennt. Bürgerrechtsgruppen sehen darin eine Grundlage, gemeinnützige Organisationen und Aktivisten wegen ihrer Ansichten zu überprüfen.",
+    "en": "Presidential memorandum directing law enforcement to pursue the networks, organisations and funders behind \"political violence\", listing broad markers such as anti-Americanism or anti-capitalism. Civil liberties groups see it as a basis for investigating nonprofits and activists over their views."
+   },
+   "sources": [
+    {
+     "label": "Weißes Haus: NSPM-7",
+     "url": "https://www.whitehouse.gov/presidential-actions/2025/09/countering-domestic-terrorism-and-organized-political-violence/",
+     "kind": "official"
+    },
+    {
+     "label": "ACLU",
+     "url": "https://www.aclu.org/news/national-security/how-nspm-7-seeks-to-use-domestic-terrorism-to-target-nonprofits-and-activists",
      "kind": "independent"
     }
    ]

@@ -2210,3 +2210,15 @@ Object.assign(window.I18N.en, {"Gouverneure": "Governors", "Partei des Gouverneu
 Object.assign(window.I18N.fr, {"Gouverneure": "Gouverneurs", "Partei des Gouverneurs": "Parti du gouverneur", "Washington, D.C. hat keinen Gouverneur.": "Washington, D.C. n’a pas de gouverneur.", "Karte der Bundesstaaten": "Carte des États", "Wikipedia (CC BY-SA 4.0), nach der National Governors Association": "Wikipédia (CC BY-SA 4.0), d’après la National Governors Association"});
 Object.assign(window.I18N.es, {"Gouverneure": "Gobernadores", "Partei des Gouverneurs": "Partido del gobernador", "Washington, D.C. hat keinen Gouverneur.": "Washington, D.C. no tiene gobernador.", "Karte der Bundesstaaten": "Mapa de los estados", "Wikipedia (CC BY-SA 4.0), nach der National Governors Association": "Wikipedia (CC BY-SA 4.0), según la National Governors Association"});
 Object.assign(window.I18N.da, {"Gouverneure": "Guvernører", "Partei des Gouverneurs": "Guvernørens parti", "Washington, D.C. hat keinen Gouverneur.": "Washington, D.C. har ingen guvernør.", "Karte der Bundesstaaten": "Kort over delstaterne", "Wikipedia (CC BY-SA 4.0), nach der National Governors Association": "Wikipedia (CC BY-SA 4.0), efter National Governors Association"});
+Object.assign(window.I18N.en, { "Per Handzeichen, ohne namentliches Ergebnis.": "By show of hands, no recorded vote." });
+Object.assign(window.I18N.fr, { "Per Handzeichen, ohne namentliches Ergebnis.": "À main levée, sans vote nominal." });
+Object.assign(window.I18N.es, { "Per Handzeichen, ohne namentliches Ergebnis.": "A mano alzada, sin votación nominal." });
+Object.assign(window.I18N.da, { "Per Handzeichen, ohne namentliches Ergebnis.": "Ved håndsoprækning, uden navneafstemning." });
+Object.assign(window.I18N.en, { "Wahlen": "Elections", "Wahlergebnis": "Election result", "Parlamentswahlen aller Länder, Bundesländer und der USA": "Parliamentary elections in all countries, German states and the USA" });
+Object.assign(window.I18N.fr, { "Wahlen": "Élections", "Wahlergebnis": "Résultat électoral", "Parlamentswahlen aller Länder, Bundesländer und der USA": "Élections législatives de tous les pays, Länder allemands et des États-Unis" });
+Object.assign(window.I18N.es, { "Wahlen": "Elecciones", "Wahlergebnis": "Resultado electoral", "Parlamentswahlen aller Länder, Bundesländer und der USA": "Elecciones parlamentarias de todos los países, estados federados alemanes y EE. UU." });
+Object.assign(window.I18N.da, { "Wahlen": "Valg", "Wahlergebnis": "Valgresultat", "Parlamentswahlen aller Länder, Bundesländer und der USA": "Parlamentsvalg i alle lande, tyske delstater og USA" });
+Object.assign(window.I18N.en, { "Abstimmungsergebnis liegt noch nicht vor.": "Vote result not yet available." });
+Object.assign(window.I18N.fr, { "Abstimmungsergebnis liegt noch nicht vor.": "Résultat du vote pas encore disponible." });
+Object.assign(window.I18N.es, { "Abstimmungsergebnis liegt noch nicht vor.": "Resultado de la votación aún no disponible." });
+Object.assign(window.I18N.da, { "Abstimmungsergebnis liegt noch nicht vor.": "Afstemningsresultatet foreligger endnu ikke." });

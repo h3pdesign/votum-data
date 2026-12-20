@@ -988,6 +988,12 @@ data = {
     {"id": "westerwelle-2011", "country": "DE", "speaker": "Guido Westerwelle", "party": "FDP", "date": "2011-05-13",
      "occasion": {"de": "Letzte Rede als FDP-Vorsitzender, Bundesparteitag in Rostock", "en": "Last speech as FDP leader, federal party conference in Rostock"},
      "note": {"de": "Ausschnitt, gesendet von phoenix, geteilt auf X.", "en": "Excerpt aired by phoenix, shared on X."},
+     "quotes": [
+       {"text": "Die Freiheitsbedrohung in Deutschland, sie kommt nicht mit Gewalt und laut daher, sondern sie kommt leise daher."},
+       {"text": "Freiheit stirbt immer zentimeterweise.", "ref": {"de": "Westerwelle zitiert hier den liberalen Publizisten Karl-Hermann Flach", "en": "Westerwelle quotes the liberal writer Karl-Hermann Flach here"}, "refUrl": "https://de.wikipedia.org/wiki/Karl-Hermann_Flach"},
+       {"text": "Wir wollen ein Volk selbstbewussten Staatsbürgern und nicht von Staatskunden, nicht von Untertanen!"}
+     ],
+     "quoteNote": {"de": "Auszüge nach dem Video; ein vollständiger amtlicher Redetext ist nicht veröffentlicht.", "en": "Excerpts transcribed from the video; no complete official text of the speech has been published."},
      "post": "https://x.com/ki_agent/status/2134383576368238945"}
   ],
   "Indices": [

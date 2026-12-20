@@ -792,12 +792,48 @@ const PAGES = {};
 let feedFilter = "Alle", feedLimit = 30, insightParl = BUNDESTAG, insightInst = null;
 const historyRange = {};
 
+/** US poll as a feed card (approval, generic ballot or a primary), linking to the USA tab. */
+function usSurveyCard(key, p) {
+  usRegister();
+  const label = { approval: t("Zustimmung zu Präsident {0}", esc(D.usa.President?.Name || "")), generic: t("Kongresswahl-Umfrage {0}", D.usa.Polls.generic.Cycle),
+    primaryD: t("Vorwahlen {0}: {1}", D.usa.Polls.primaryD.Year, esc(D.parties[US.DEM]?.name || "")), primaryR: t("Vorwahlen {0}: {1}", D.usa.Polls.primaryR.Year, esc(D.parties[US.REP]?.name || "")) }[key];
+  const shares = Object.entries(p.Results).map(([id, v]) => ({ id: +id, pct: +v })).sort((a, b) => b.pct - a.pct);
+  const rest = Math.max(0, 100 - shares.reduce((x, s) => x + s.pct, 0));
+  return `<a class="survey glass" href="#/usa">
+    <header><h3>${t("USA")} · ${label}</h3><span class="tiny faint">${fmtDate(dayNum(p.Date))}</span></header>
+    <div class="meta">${esc(p.Pollster)}${p.Sponsors?.length ? " · " + esc(p.Sponsors.join(", ")) : ""}</div>
+    ${stack([...shares, ...(rest >= 0.5 ? [{ id: P.others, pct: rest }] : [])])}${legend(shares, 6)}
+    <div class="tiny faint" style="margin-top:8px">${p.N ? t("{0} Befragte", p.N.toLocaleString(LOCALE)) : t("Befragtenzahl k. A.")}${p.Population ? " · " + esc(p.Population.toUpperCase()) : ""}</div></a>`;
+}
+/** Outcome of a bill (passed, promulgated or failed) as a feed card. */
+function lawFeedCard(parl, l, day) {
+  const name = parl === BUNDESTAG ? t("Bundestag") : D.laws[parl]?.name || parliamentName(parl);
+  return `<a class="survey glass" href="${lawHref(parl, l.id)}">
+    <header><h3>${esc(name)}</h3><span class="tiny faint">${fmtDate(day)}</span></header>
+    <div class="meta">${t("Gesetzgebung")}${l.initiative?.length ? " · " + esc(l.initiative.join(", ")) : ""}</div>
+    <b class="clamp3" style="display:block;margin-bottom:8px">${esc(lawTitle(l))}</b>
+    ${l.vote ? voteBars(l.vote, true) : ""}<span class="law-meta">${badge(l)}${l.vote?.result ? `<span class="muted ellip">${esc(l.vote.result)}</span>` : ""}</span></a>`;
+}
+/** Everything the feed shows, newest first: polls (Germany, abroad, USA) and finished bills. */
+function feedItems() {
+  const items = D.latest.map(s => ({ t: s.t, kind: "poll", parl: s.parl, html: () => surveyCard(s) }));
+  for (const [key, src] of Object.entries(D.usa?.Polls || {})) for (const p of src.Polls.slice(-60)) items.push({ t: dayNum(p.Date), kind: "usa", html: () => usSurveyCard(key, p) });
+  for (const L of Object.values(D.laws || {})) for (const l of L.items) {
+    if (!["beschlossen", "verkuendet", "gescheitert"].includes(l.group)) continue;
+    const day = dayNum(l.vote?.date || l.updated || l.date);
+    if (day >= today - 365) items.push({ t: day, kind: "law", parl: L.id, html: () => lawFeedCard(L.id, l, day) });
+  }
+  return items.sort((a, b) => b.t - a.t);
+}
+
 PAGES.feed = () => {
-  const filters = { Alle: () => true, Bund: p => p === BUNDESTAG, Länder: p => DE[p]?.code, EU: p => p === EUROPE, Ausland: p => p >= 1000 };
-  const list = D.latest.filter(s => filters[feedFilter](s.parl));
-  return pageHead(t("Neueste Umfragen"), t("{0} neue Umfragen in den letzten sieben Tagen", D.latest.filter(s => s.t >= today - 7).length)) +
-    `<div class="seg" role="group" aria-label="${t("Filter")}" style="margin:0 4px 16px">${Object.keys(filters).map(f => `<button type="button" data-filter="${f}" aria-pressed="${f === feedFilter}">${t(f)}</button>`).join("")}</div>
-    <div class="grid dense">${list.slice(0, feedLimit).map(surveyCard).join("") || `<p class="empty">${t("Keine Umfragen.")}</p>`}</div>
+  const poll = f => i => i.kind === "poll" && f(i.parl);
+  const filters = { Alle: () => true, Bund: poll(p => p === BUNDESTAG), Länder: poll(p => DE[p]?.code), EU: poll(p => p === EUROPE), Ausland: poll(p => p >= 1000), USA: i => i.kind === "usa", Gesetze: i => i.kind === "law" };
+  if (!filters[feedFilter]) feedFilter = "Alle";
+  const list = feedItems().filter(filters[feedFilter]);
+  return pageHead(feedFilter === "Gesetze" ? t("Abgeschlossene Gesetze") : feedFilter === "Alle" ? t("Neu im Feed") : t("Neueste Umfragen"), feedFilter === "Gesetze" ? t("Beschlossen, verkündet oder gescheitert in den letzten zwölf Monaten") : t("{0} neue Umfragen in den letzten sieben Tagen", D.latest.filter(s => s.t >= today - 7).length)) +
+    `<div class="seg" role="group" aria-label="${t("Filter")}" style="margin:0 4px 16px;overflow-x:auto;max-width:100%;flex-wrap:nowrap;scrollbar-width:none">${Object.keys(filters).map(f => `<button type="button" data-filter="${f}" aria-pressed="${f === feedFilter}">${t(f)}</button>`).join("")}</div>
+    <div class="grid dense">${list.slice(0, feedLimit).map(i => i.html()).join("") || `<p class="empty">${t("Keine Umfragen.")}</p>`}</div>
     ${list.length > feedLimit ? `<div class="more"><button class="btn" type="button" id="moreBtn">${t("Weitere Umfragen")}</button></div>` : ""}` + footNote();
 };
 
@@ -2043,7 +2079,7 @@ function lawPage(parl, id) {
     <section class="card glass span-all">${badge(l)}<h1 style="font-size:clamp(1.3rem,2.4vw,1.8rem);margin:12px 0 8px">${esc(lawTitle(l))}</h1>${l.abstract ? `<p class="muted" style="margin:0;white-space:pre-line">${esc(l.abstract)}</p>` : ""}
       <div class="card-foot"><span class="tiny faint">${esc(p.name)}</span><span style="display:flex;gap:8px;flex-wrap:wrap">${l.url ? `<a class="btn primary" href="${esc(l.url)}" rel="noopener">${parl === BUNDESTAG ? t("Im DIP öffnen") : t("Dokument öffnen")} ↗</a>` : ""}<button class="btn" type="button" data-share="${esc(lawTitle(l))}">${t("Teilen")}</button></span></div></section>
     ${pollCard(l, parl)}
-    ${l.vote ? `<section class="card glass">${cardTitle("people", parl === BUNDESTAG ? t("Abstimmung im Bundestag") : t("Abstimmung im Landtag"))}${voteBars(l.vote, false)}</section>` : ""}
+    ${l.vote ? `<section class="card glass">${cardTitle("people", parl === BUNDESTAG ? t("Abstimmung im Bundestag") : DE[parl]?.code ? t("Abstimmung im Landtag") : t("Abstimmung") + " · " + esc(D.laws?.[parl]?.name || parliamentName(parl)))}${voteBars(l.vote, false)}</section>` : ""}
     ${groups.length ? `<section class="card glass">${cardTitle("people", t("Stimmen der Fraktionen"), poll.accepted ? t("angenommen") : t("abgelehnt"))}
       ${groups.map(g => { const cast = g.yes + g.no + g.abstain + g.absent || 1; return `<a class="frak" href="#/partei/${g.id}"><span class="pill" style="background:${color(g.id)};color:${textOn(g.id)}">${esc(shortName(g.id))}</span>
         <span class="frak-bar"><i style="width:${g.yes / cast * 100}%;background:var(--up)"></i><i style="width:${g.no / cast * 100}%;background:var(--down)"></i><i style="width:${g.abstain / cast * 100}%;background:var(--text-3)"></i></span>
@@ -2275,7 +2311,7 @@ async function boot() {
     D.lawsState = "loaded";
   }).catch(() => { D.lawsState = "failed"; }).finally(() => { const y = window.scrollY; render(false); window.scrollTo(0, y); });
   D.usaState = "loading";
-  getJSON("../usa.json").then(v => { D.usa = v; D.usaState = "loaded"; }).catch(() => { D.usaState = "failed"; }).finally(() => { if (route().page === "usa") { const y = window.scrollY; render(false); window.scrollTo(0, y); } });
+  getJSON("../usa.json").then(v => { D.usa = v; D.usaState = "loaded"; }).catch(() => { D.usaState = "failed"; }).finally(() => { if (route().page === "usa" || route().page === "feed") { const y = window.scrollY; render(false); window.scrollTo(0, y); } });
   getJSON("../freedom.json").then(v => { D.freedom = v; }).catch(() => { D.freedomState = "failed"; }).finally(() => { if (route().page === "freiheit" || route().page === "inland") { const y = window.scrollY; render(false); window.scrollTo(0, y); } });
   getJSON("../parties.json").then(v => { D.partyData = v; cache.delete("eugroups"); if (route().page === "partei" || route().page === "analysen") { const y = window.scrollY; render(false); window.scrollTo(0, y); } }).catch(() => {});
   // Fresher German polls straight from DAWUM when the browser may read them.

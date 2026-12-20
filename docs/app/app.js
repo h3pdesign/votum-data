@@ -812,7 +812,7 @@ function lawFeedCard(parl, l, day) {
     <header><h3>${esc(name)}</h3><span class="tiny faint">${fmtDate(day)}</span></header>
     <div class="meta ellip">${t("Gesetzgebung")}${l.initiative?.length ? " · " + esc(l.initiative.join(", ")) : ""}</div>
     <b class="clamp3" style="display:block;margin-bottom:8px">${esc(lawTitle(l))}</b>
-    ${l.vote ? voteBars(l.vote, true) : ""}
+    ${l.vote ? voteBars(l.vote, true) : `<p class="tiny faint" style="margin:0 0 8px">${t("Abstimmungsergebnis liegt noch nicht vor.")}</p>`}
     ${l.vote && !l.vote.tally && (parl === BUNDESTAG || DE[parl]?.code) ? `<p class="tiny faint" style="margin:-4px 0 8px">${t("Per Handzeichen, ohne namentliches Ergebnis.")}</p>` : ""}
     <span class="law-meta">${badge(l)}${l.vote?.date ? `<span class="faint">${t("Abstimmung")} ${fmtDate(dayNum(l.vote.date))}</span>` : ""}</span></a>`;
 }

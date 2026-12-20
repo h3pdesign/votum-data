@@ -2218,3 +2218,7 @@ Object.assign(window.I18N.en, { "Wahlen": "Elections", "Wahlergebnis": "Election
 Object.assign(window.I18N.fr, { "Wahlen": "Élections", "Wahlergebnis": "Résultat électoral", "Parlamentswahlen aller Länder, Bundesländer und der USA": "Élections législatives de tous les pays, Länder allemands et des États-Unis" });
 Object.assign(window.I18N.es, { "Wahlen": "Elecciones", "Wahlergebnis": "Resultado electoral", "Parlamentswahlen aller Länder, Bundesländer und der USA": "Elecciones parlamentarias de todos los países, estados federados alemanes y EE. UU." });
 Object.assign(window.I18N.da, { "Wahlen": "Valg", "Wahlergebnis": "Valgresultat", "Parlamentswahlen aller Länder, Bundesländer und der USA": "Parlamentsvalg i alle lande, tyske delstater og USA" });
+Object.assign(window.I18N.en, { "Abstimmungsergebnis liegt noch nicht vor.": "Vote result not yet available." });
+Object.assign(window.I18N.fr, { "Abstimmungsergebnis liegt noch nicht vor.": "Résultat du vote pas encore disponible." });
+Object.assign(window.I18N.es, { "Abstimmungsergebnis liegt noch nicht vor.": "Resultado de la votación aún no disponible." });
+Object.assign(window.I18N.da, { "Abstimmungsergebnis liegt noch nicht vor.": "Afstemningsresultatet foreligger endnu ikke." });

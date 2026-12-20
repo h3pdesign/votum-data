@@ -2222,3 +2222,92 @@ Object.assign(window.I18N.en, { "Abstimmungsergebnis liegt noch nicht vor.": "Vo
 Object.assign(window.I18N.fr, { "Abstimmungsergebnis liegt noch nicht vor.": "Résultat du vote pas encore disponible." });
 Object.assign(window.I18N.es, { "Abstimmungsergebnis liegt noch nicht vor.": "Resultado de la votación aún no disponible." });
 Object.assign(window.I18N.da, { "Abstimmungsergebnis liegt noch nicht vor.": "Afstemningsresultatet foreligger endnu ikke." });
+// EU-Gesetzgebung (Ausland)
+Object.assign(window.I18N.en, {
+  "EU-Gesetzgebung": "EU legislation",
+  "Im Legislative Observatory öffnen": "Open in the Legislative Observatory",
+  "Abstimmung im Europäischen Parlament": "Vote in the European Parliament",
+  "Verfahren": "Procedure",
+  "Federführender Ausschuss": "Lead committee",
+  "An den Ausschuss überwiesen": "Referred to committee",
+  "Im Amtsblatt": "In the Official Journal",
+  "Open-Data-Portal des Europäischen Parlaments": "European Parliament Open Data Portal",
+  "Die Kommission hat den Vorschlag vorgelegt, er liegt beim zuständigen Ausschuss des Parlaments.": "The Commission has tabled the proposal; it is with the responsible committee of Parliament.",
+  "Ausschuss, Plenum und Verhandlungen mit dem Rat laufen, bis beide Seiten über denselben Text abgestimmt haben.": "Committee, plenary and talks with the Council continue until both sides have voted on the same text.",
+  "Das Parlament hat den mit dem Rat geeinten Text angenommen; der Rat stimmt noch formell zu oder der Rechtsakt wird unterzeichnet.": "Parliament has adopted the text agreed with the Council; the Council still gives formal approval or the act is being signed.",
+  "Der Rechtsakt ist im Amtsblatt der EU veröffentlicht und tritt zum genannten Datum in Kraft.": "The act is published in the Official Journal of the EU and enters into force on the date it states.",
+  "Vom Parlament abgelehnt.": "Rejected by Parliament.",
+  "Der federführende Ausschuss des Parlaments erarbeitet einen Bericht mit Änderungen.": "Parliament's lead committee drafts a report with amendments.",
+  "Parlament, Rat und Kommission verhandeln über einen gemeinsamen Text.": "Parliament, Council and Commission negotiate a joint text.",
+  "Parlament und Rat haben sich geeinigt; beide müssen den Text noch annehmen.": "Parliament and Council have reached a deal; both still have to adopt the text.",
+  "Das Plenum legt seinen Standpunkt fest. Stimmt der Rat ihm zu, ist der Rechtsakt erlassen.": "The plenary sets its position. If the Council approves it, the act is adopted.",
+  "Hat der Rat einen eigenen Standpunkt beschlossen, billigt oder ändert ihn das Parlament.": "If the Council has adopted its own position, Parliament approves or amends it.",
+  "Mit der Veröffentlichung im Amtsblatt der EU ist der Rechtsakt verkündet.": "Publication in the Official Journal of the EU makes the act law."
+});
+Object.assign(window.I18N.fr, {
+  "EU-Gesetzgebung": "Législation de l'UE",
+  "Im Legislative Observatory öffnen": "Ouvrir dans l'Observatoire législatif",
+  "Abstimmung im Europäischen Parlament": "Vote au Parlement européen",
+  "Verfahren": "Procédure",
+  "Federführender Ausschuss": "Commission compétente au fond",
+  "An den Ausschuss überwiesen": "Renvoyé en commission",
+  "Im Amtsblatt": "Au Journal officiel",
+  "Open-Data-Portal des Europäischen Parlaments": "portail de données ouvertes du Parlement européen",
+  "Die Kommission hat den Vorschlag vorgelegt, er liegt beim zuständigen Ausschuss des Parlaments.": "La Commission a présenté la proposition ; elle est examinée par la commission compétente du Parlement.",
+  "Ausschuss, Plenum und Verhandlungen mit dem Rat laufen, bis beide Seiten über denselben Text abgestimmt haben.": "Commission, plénière et négociations avec le Conseil se poursuivent jusqu'à ce que les deux aient voté le même texte.",
+  "Das Parlament hat den mit dem Rat geeinten Text angenommen; der Rat stimmt noch formell zu oder der Rechtsakt wird unterzeichnet.": "Le Parlement a adopté le texte convenu avec le Conseil ; le Conseil doit encore l'approuver formellement ou l'acte est en cours de signature.",
+  "Der Rechtsakt ist im Amtsblatt der EU veröffentlicht und tritt zum genannten Datum in Kraft.": "L'acte est publié au Journal officiel de l'UE et entre en vigueur à la date indiquée.",
+  "Vom Parlament abgelehnt.": "Rejeté par le Parlement.",
+  "Der federführende Ausschuss des Parlaments erarbeitet einen Bericht mit Änderungen.": "La commission compétente du Parlement rédige un rapport avec des amendements.",
+  "Parlament, Rat und Kommission verhandeln über einen gemeinsamen Text.": "Le Parlement, le Conseil et la Commission négocient un texte commun.",
+  "Parlament und Rat haben sich geeinigt; beide müssen den Text noch annehmen.": "Le Parlement et le Conseil sont parvenus à un accord ; tous deux doivent encore adopter le texte.",
+  "Das Plenum legt seinen Standpunkt fest. Stimmt der Rat ihm zu, ist der Rechtsakt erlassen.": "La plénière arrête sa position. Si le Conseil l'approuve, l'acte est adopté.",
+  "Hat der Rat einen eigenen Standpunkt beschlossen, billigt oder ändert ihn das Parlament.": "Si le Conseil a adopté sa propre position, le Parlement l'approuve ou la modifie.",
+  "Mit der Veröffentlichung im Amtsblatt der EU ist der Rechtsakt verkündet.": "La publication au Journal officiel de l'UE rend l'acte applicable."
+});
+Object.assign(window.I18N.es, {
+  "EU-Gesetzgebung": "Legislación de la UE",
+  "Im Legislative Observatory öffnen": "Abrir en el Observatorio Legislativo",
+  "Abstimmung im Europäischen Parlament": "Votación en el Parlamento Europeo",
+  "Verfahren": "Procedimiento",
+  "Federführender Ausschuss": "Comisión competente",
+  "An den Ausschuss überwiesen": "Remitido a comisión",
+  "Im Amtsblatt": "En el Diario Oficial",
+  "Open-Data-Portal des Europäischen Parlaments": "portal de datos abiertos del Parlamento Europeo",
+  "Die Kommission hat den Vorschlag vorgelegt, er liegt beim zuständigen Ausschuss des Parlaments.": "La Comisión ha presentado la propuesta; está en la comisión competente del Parlamento.",
+  "Ausschuss, Plenum und Verhandlungen mit dem Rat laufen, bis beide Seiten über denselben Text abgestimmt haben.": "Comisión, pleno y negociaciones con el Consejo continúan hasta que ambos hayan votado el mismo texto.",
+  "Das Parlament hat den mit dem Rat geeinten Text angenommen; der Rat stimmt noch formell zu oder der Rechtsakt wird unterzeichnet.": "El Parlamento ha aprobado el texto acordado con el Consejo; falta la aprobación formal del Consejo o la firma del acto.",
+  "Der Rechtsakt ist im Amtsblatt der EU veröffentlicht und tritt zum genannten Datum in Kraft.": "El acto está publicado en el Diario Oficial de la UE y entra en vigor en la fecha indicada.",
+  "Vom Parlament abgelehnt.": "Rechazado por el Parlamento.",
+  "Der federführende Ausschuss des Parlaments erarbeitet einen Bericht mit Änderungen.": "La comisión competente del Parlamento elabora un informe con enmiendas.",
+  "Parlament, Rat und Kommission verhandeln über einen gemeinsamen Text.": "Parlamento, Consejo y Comisión negocian un texto común.",
+  "Parlament und Rat haben sich geeinigt; beide müssen den Text noch annehmen.": "Parlamento y Consejo han llegado a un acuerdo; ambos deben aprobar aún el texto.",
+  "Das Plenum legt seinen Standpunkt fest. Stimmt der Rat ihm zu, ist der Rechtsakt erlassen.": "El pleno fija su posición. Si el Consejo la aprueba, el acto queda adoptado.",
+  "Hat der Rat einen eigenen Standpunkt beschlossen, billigt oder ändert ihn das Parlament.": "Si el Consejo ha adoptado su propia posición, el Parlamento la aprueba o la modifica.",
+  "Mit der Veröffentlichung im Amtsblatt der EU ist der Rechtsakt verkündet.": "Con la publicación en el Diario Oficial de la UE, el acto queda promulgado."
+});
+Object.assign(window.I18N.da, {
+  "EU-Gesetzgebung": "EU-lovgivning",
+  "Im Legislative Observatory öffnen": "Åbn i Legislative Observatory",
+  "Abstimmung im Europäischen Parlament": "Afstemning i Europa-Parlamentet",
+  "Verfahren": "Procedure",
+  "Federführender Ausschuss": "Korresponderende udvalg",
+  "An den Ausschuss überwiesen": "Henvist til udvalg",
+  "Im Amtsblatt": "I EU-Tidende",
+  "Open-Data-Portal des Europäischen Parlaments": "Europa-Parlamentets åbne dataportal",
+  "Die Kommission hat den Vorschlag vorgelegt, er liegt beim zuständigen Ausschuss des Parlaments.": "Kommissionen har fremsat forslaget; det ligger hos Parlamentets ansvarlige udvalg.",
+  "Ausschuss, Plenum und Verhandlungen mit dem Rat laufen, bis beide Seiten über denselben Text abgestimmt haben.": "Udvalg, plenum og forhandlinger med Rådet fortsætter, indtil begge har stemt om samme tekst.",
+  "Das Parlament hat den mit dem Rat geeinten Text angenommen; der Rat stimmt noch formell zu oder der Rechtsakt wird unterzeichnet.": "Parlamentet har vedtaget den tekst, der er aftalt med Rådet; Rådet mangler den formelle godkendelse, eller retsakten underskrives.",
+  "Der Rechtsakt ist im Amtsblatt der EU veröffentlicht und tritt zum genannten Datum in Kraft.": "Retsakten er offentliggjort i EU-Tidende og træder i kraft på den angivne dato.",
+  "Vom Parlament abgelehnt.": "Forkastet af Parlamentet.",
+  "Der federführende Ausschuss des Parlaments erarbeitet einen Bericht mit Änderungen.": "Parlamentets korresponderende udvalg udarbejder en betænkning med ændringer.",
+  "Parlament, Rat und Kommission verhandeln über einen gemeinsamen Text.": "Parlamentet, Rådet og Kommissionen forhandler om en fælles tekst.",
+  "Parlament und Rat haben sich geeinigt; beide müssen den Text noch annehmen.": "Parlamentet og Rådet er blevet enige; begge skal stadig vedtage teksten.",
+  "Das Plenum legt seinen Standpunkt fest. Stimmt der Rat ihm zu, ist der Rechtsakt erlassen.": "Plenum fastlægger sin holdning. Godkender Rådet den, er retsakten vedtaget.",
+  "Hat der Rat einen eigenen Standpunkt beschlossen, billigt oder ändert ihn das Parlament.": "Har Rådet vedtaget sin egen holdning, godkender eller ændrer Parlamentet den.",
+  "Mit der Veröffentlichung im Amtsblatt der EU ist der Rechtsakt verkündet.": "Med offentliggørelsen i EU-Tidende er retsakten kundgjort."
+});
+Object.assign(window.I18N.en, { "Ohne namentliche Abstimmung oder ohne veröffentlichtes Ergebnis.": "No roll-call vote, or no published result." });
+Object.assign(window.I18N.fr, { "Ohne namentliche Abstimmung oder ohne veröffentlichtes Ergebnis.": "Sans vote par appel nominal ou sans résultat publié." });
+Object.assign(window.I18N.es, { "Ohne namentliche Abstimmung oder ohne veröffentlichtes Ergebnis.": "Sin votación nominal o sin resultado publicado." });
+Object.assign(window.I18N.da, { "Ohne namentliche Abstimmung oder ohne veröffentlichtes Ergebnis.": "Uden navneafstemning eller uden offentliggjort resultat." });

@@ -1002,6 +1002,7 @@ PAGES.ausland = () => {
       <section class="card glass span-2">${cardTitle("globe", t("Europa auf einen Blick"), t("führende Partei im Trend"))}${map}</section>
       ${cards}
       ${euCard()}
+      ${legislationCard(EUROPE, t("EU-Gesetzgebung"))}
     </div>` + footNote().replace(t("Umfragen in Deutschland"), t("Umfragen in Deutschland (Bundestag auf der Karte)"));
 };
 
@@ -2018,6 +2019,23 @@ const LAW_TERMS = [
   ["Vermittlungsverfahren", "Bundestag und Bundesrat suchen im Vermittlungsausschuss einen Kompromiss."],
   ["Zustimmung Bundesrat", "Zustimmungsgesetze brauchen die Mehrheit im Bundesrat, bei Einspruchsgesetzen kann er nur Einspruch einlegen."],
 ];
+// The EU's ordinary legislative procedure: Commission proposal, Parliament and Council decide together.
+const EU_LAW_GROUPS = {
+  eingebracht: { label: "Eingebracht", color: "#2f7cf6", text: "Die Kommission hat den Vorschlag vorgelegt, er liegt beim zuständigen Ausschuss des Parlaments." },
+  beratung: { label: "In Beratung", color: "#f08a00", text: "Ausschuss, Plenum und Verhandlungen mit dem Rat laufen, bis beide Seiten über denselben Text abgestimmt haben." },
+  beschlossen: { label: "Beschlossen", color: "#0fa3a3", text: "Das Parlament hat den mit dem Rat geeinten Text angenommen; der Rat stimmt noch formell zu oder der Rechtsakt wird unterzeichnet." },
+  verkuendet: { label: "Im Amtsblatt", color: "#1f9d55", text: "Der Rechtsakt ist im Amtsblatt der EU veröffentlicht und tritt zum genannten Datum in Kraft." },
+  gescheitert: { label: "Gescheitert", color: "#8e8e93", text: "Vom Parlament abgelehnt." },
+};
+const EU_LAW_TERMS = [
+  ["Laufend", "Eingebracht oder in Beratung – das Verfahren ist noch offen."],
+  ["Im Ausschuss", "Der federführende Ausschuss des Parlaments erarbeitet einen Bericht mit Änderungen."],
+  ["Trilog", "Parlament, Rat und Kommission verhandeln über einen gemeinsamen Text."],
+  ["Vorläufige Einigung", "Parlament und Rat haben sich geeinigt; beide müssen den Text noch annehmen."],
+  ["1. Lesung", "Das Plenum legt seinen Standpunkt fest. Stimmt der Rat ihm zu, ist der Rechtsakt erlassen."],
+  ["2. Lesung", "Hat der Rat einen eigenen Standpunkt beschlossen, billigt oder ändert ihn das Parlament."],
+  ["Amtsblatt", "Mit der Veröffentlichung im Amtsblatt der EU ist der Rechtsakt verkündet."],
+];
 const LAW_FILTERS = {
   laufend: { label: "Laufend", test: l => l.group === "eingebracht" || l.group === "beratung" },
   beschlossen: { label: "Beschlossen", test: l => l.group === "beschlossen" || l.group === "verkuendet" },
@@ -2037,7 +2055,7 @@ function badge(l) {
   const g = LAW_GROUPS[l.group] || LAW_GROUPS.eingebracht;
   return `<span class="law-badge" style="--c:${g.color}">${esc(l.status)}</span>`;
 }
-function voteBars(vote, compact) {
+function voteBars(vote, compact, parl) {
   if (!vote) return "";
   const adopted = /annahme/i.test(vote.result);
   let html = `<div class="vote ${compact ? "compact" : ""}"><div class="vote-head"><span class="${adopted ? "ok" : "no"}">${adopted ? "✓" : "✕"}</span> ${esc(vote.result)}${!compact && vote.date ? `<span class="faint" style="margin-left:auto">${fmtDate(dayNum(vote.date))}</span>` : ""}</div>`;
@@ -2046,7 +2064,7 @@ function voteBars(vote, compact) {
     html += [["Ja", "var(--up)"], ["Nein", "var(--down)"], ["Enthaltung", "var(--text-3)"]].map(([label, c], i) =>
       `<div class="vote-row"><span>${t(label)}</span><span class="vote-track"><i style="width:${vote.tally[i] / total * 100}%;background:${c}"></i></span><b class="num">${vote.tally[i]}</b></div>`).join("");
     if (!compact) html += `<p class="tiny faint" style="margin:6px 0 0">${t("Namentliche Abstimmung, Stimmen der Abgeordneten.")}</p>`;
-  } else if (!compact) html += `<p class="tiny faint" style="margin:6px 0 0">${t("Abstimmung per Handzeichen; ein namentliches Ergebnis liegt nicht vor.")}</p>`;
+  } else if (!compact) html += `<p class="tiny faint" style="margin:6px 0 0">${parl === EUROPE ? t("Ohne namentliche Abstimmung oder ohne veröffentlichtes Ergebnis.") : t("Abstimmung per Handzeichen; ein namentliches Ergebnis liegt nicht vor.")}</p>`;
   return html + "</div>";
 }
 function lawRow(parl, l, compact = false) {
@@ -2055,9 +2073,10 @@ function lawRow(parl, l, compact = false) {
     ${l.vote && done ? voteBars(l.vote, true) : ""}
     <span class="law-meta">${badge(l)}${l.initiative?.length ? `<span class="muted ellip">${esc(l.initiative.join(", "))}</span>` : ""}<span class="faint" style="margin-left:auto;white-space:nowrap">${act ? fmtDate(act) : ""}</span></span></a>`;
 }
-function lawLegend() {
-  return `<div class="legend-list">${Object.values(LAW_GROUPS).map(g => `<div><span class="dot" style="background:${g.color}"></span><span><b>${t(g.label)}</b><br><small class="muted">${t(g.text)}</small></span></div>`).join("")}
-    <hr>${LAW_TERMS.map(([k, d]) => `<div><span></span><span><b class="small">${esc(k)}</b><br><small class="muted">${t(d)}</small></span></div>`).join("")}</div>`;
+function lawLegend(parl) {
+  const eu = parl === EUROPE, groups = eu ? { ...LAW_GROUPS, ...EU_LAW_GROUPS } : LAW_GROUPS;
+  return `<div class="legend-list">${Object.values(groups).map(g => `<div><span class="dot" style="background:${g.color}"></span><span><b>${t(g.label)}</b><br><small class="muted">${t(g.text)}</small></span></div>`).join("")}
+    <hr>${(eu ? EU_LAW_TERMS : LAW_TERMS).map(([k, d]) => `<div><span></span><span><b class="small">${esc(k)}</b><br><small class="muted">${t(d)}</small></span></div>`).join("")}</div>`;
 }
 function legislationCard(parl, title = t("Gesetzgebung")) {
   const p = D.laws?.[parl];
@@ -2066,7 +2085,7 @@ function legislationCard(parl, title = t("Gesetzgebung")) {
   const counter = (n, label, c, f) => `<a class="counter" href="#/gesetze/${parl}/${f}" style="--c:${c}"><b class="num">${n}</b><small>${label}</small></a>`;
   return `<section class="card glass" data-grow="list">${cardTitle("ballot", title)}
     <div class="counters">${counter(running.length, t("laufend"), "#f08a00", "laufend")}${counter(p.items.filter(LAW_FILTERS.beschlossen.test).length, t("beschlossen"), "#1f9d55", "beschlossen")}${counter(p.items.filter(LAW_FILTERS.gescheitert.test).length, t("gescheitert"), "#8e8e93", "gescheitert")}</div>
-    <details class="explain"><summary>${t("Was bedeuten die Stände?")}</summary>${lawLegend()}</details>
+    <details class="explain"><summary>${t("Was bedeuten die Stände?")}</summary>${lawLegend(parl)}</details>
     <div class="rows">${running.slice(0, 3).map(l => lawRow(parl, l, true)).join("")}</div>
     <a class="btn wide" href="#/gesetze/${parl}/alle">${t("Alle {0} Gesetzesvorhaben", p.items.length)}</a>
     <p class="tiny faint" style="margin:10px 0 0">${t("Quelle")}: ${esc(p.source)}, ${t("{0}. Wahlperiode", p.period)}</p></section>`;
@@ -2077,7 +2096,7 @@ function lawListPage(parl, filter = "laufend") {
   if (!p) return pageHead(t("Gesetzgebung")) + `<p class="empty">${D.lawsState === "failed" ? t("Die Gesetzgebung konnte nicht geladen werden.") : t("Gesetzgebung wird geladen …")}</p>`;
   if (!LAW_FILTERS[filter]) filter = "laufend";
   const areas = [...new Set(p.items.flatMap(l => l.areas || []))].sort((a, b) => a.localeCompare(b, "de"));
-  const backTo = parl === BUNDESTAG && homeParl() === BUNDESTAG ? ["#/inland", t("Inland")] : [`#/p/${parl}`, parliamentName(parl)];
+  const backTo = parl === BUNDESTAG && homeParl() === BUNDESTAG ? ["#/inland", t("Inland")] : parl === EUROPE ? ["#/ausland", t("Ausland")] : [`#/p/${parl}`, parliamentName(parl)];
   return `<a class="back" href="${backTo[0]}">‹ ${esc(backTo[1])}</a>` +
     pageHead(esc(p.name), t("{0}. Wahlperiode · {1} Gesetzesvorhaben", p.period, p.items.length)) +
     `<div class="law-tools">
@@ -2086,7 +2105,7 @@ function lawListPage(parl, filter = "laufend") {
       <select class="pick" id="lawArea" aria-label="${t("Sachgebiet")}"><option value="">${t("Alle Sachgebiete")}</option>${areas.map(a => `<option ${a === lawArea ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>
     </div>
     <div class="grid"><section class="card glass span-all" id="lawList" data-parl="${parl}" data-filter="${filter}">${lawListBody(parl, filter)}</section>
-    <section class="card glass span-all">${cardTitle("info", t("Stände erklärt"))}${lawLegend()}</section></div>` + footNote();
+    <section class="card glass span-all">${cardTitle("info", t("Stände erklärt"))}${lawLegend(parl)}</section></div>` + footNote();
 }
 function lawListBody(parl, filter) {
   const p = D.laws[parl], needle = lawQuery.trim().toLowerCase();
@@ -2109,15 +2128,15 @@ function lawPage(parl, id) {
   return `<a class="back" data-back href="#/gesetze/${parl}/${isRunning(l) ? "laufend" : "alle"}">‹ ${esc(p.name)}</a>
     <div class="grid">
     <section class="card glass span-all">${badge(l)}<h1 style="font-size:clamp(1.3rem,2.4vw,1.8rem);margin:12px 0 8px">${esc(lawTitle(l))}</h1>${l.abstract ? `<p class="muted" style="margin:0;white-space:pre-line">${esc(l.abstract)}</p>` : ""}
-      <div class="card-foot"><span class="tiny faint">${esc(p.name)}</span><span style="display:flex;gap:8px;flex-wrap:wrap">${l.url ? `<a class="btn primary" href="${esc(l.url)}" rel="noopener">${parl === BUNDESTAG ? t("Im DIP öffnen") : t("Dokument öffnen")} ↗</a>` : ""}<button class="btn" type="button" data-share="${esc(lawTitle(l))}">${t("Teilen")}</button></span></div></section>
-    ${l.vote ? `<section class="card glass">${cardTitle("people", parl === BUNDESTAG ? t("Abstimmung im Bundestag") : DE[parl]?.code ? t("Abstimmung im Landtag") : t("Abstimmung") + " · " + esc(D.laws?.[parl]?.name || parliamentName(parl)))}${voteBars(l.vote, false)}</section>` : ""}
+      <div class="card-foot"><span class="tiny faint">${esc(p.name)}</span><span style="display:flex;gap:8px;flex-wrap:wrap">${l.url ? `<a class="btn primary" href="${esc(l.url)}" rel="noopener">${parl === BUNDESTAG ? t("Im DIP öffnen") : parl === EUROPE ? t("Im Legislative Observatory öffnen") : t("Dokument öffnen")} ↗</a>` : ""}<button class="btn" type="button" data-share="${esc(lawTitle(l))}">${t("Teilen")}</button></span></div></section>
+    ${l.vote ? `<section class="card glass">${cardTitle("people", parl === BUNDESTAG ? t("Abstimmung im Bundestag") : parl === EUROPE ? t("Abstimmung im Europäischen Parlament") : DE[parl]?.code ? t("Abstimmung im Landtag") : t("Abstimmung") + " · " + esc(D.laws?.[parl]?.name || parliamentName(parl)))}${voteBars(l.vote, false, parl)}</section>` : ""}
     ${groups.length ? `<section class="card glass">${cardTitle("people", t("Stimmen der Fraktionen"), poll.accepted ? t("angenommen") : t("abgelehnt"))}
       ${groups.map(g => { const cast = g.yes + g.no + g.abstain + g.absent || 1; return `<a class="frak" href="#/partei/${g.id}"><span class="pill" style="background:${color(g.id)};color:${textOn(g.id)}">${esc(shortName(g.id))}</span>
         <span class="frak-bar"><i style="width:${g.yes / cast * 100}%;background:var(--up)"></i><i style="width:${g.no / cast * 100}%;background:var(--down)"></i><i style="width:${g.abstain / cast * 100}%;background:var(--text-3)"></i></span>
         <span class="num small">${g.yes} : ${g.no} : ${g.abstain}</span></a>`; }).join("")}
       <p class="tiny faint" style="margin:10px 0 0">${t("Ja : Nein : Enthaltung")}, ${poll.date ? fmtDate(dayNum(poll.date)) : ""}. ${t("Quelle")}: <a href="${esc(poll.url || "https://www.abgeordnetenwatch.de")}" rel="noopener">abgeordnetenwatch.de</a> (CC0).</p></section>` : ""}
-    <section class="card glass">${cardTitle("info", t("Eckdaten"))}${info(t("Initiative"), (l.initiative || []).join(", "))}${info(t("Sachgebiete"), (l.areas || []).join(", "))}
-      ${info(t("Eingebracht"), l.date ? fmtDate(dayNum(l.date), long) : "")}${info(t("Zuletzt"), lawActivity(l) ? fmtDate(lawActivity(l), long) : "")}
+    <section class="card glass">${cardTitle("info", t("Eckdaten"))}${info(t("Initiative"), (l.initiative || []).join(", "))}${info(t("Verfahren"), l.procedure)}${info(parl === EUROPE ? t("Federführender Ausschuss") : t("Sachgebiete"), (l.areas || []).join(", "))}
+      ${info(parl === EUROPE ? t("An den Ausschuss überwiesen") : t("Eingebracht"), l.date ? fmtDate(dayNum(l.date), long) : "")}${info(t("Zuletzt"), lawActivity(l) ? fmtDate(lawActivity(l), long) : "")}
       ${info(t("Zustimmung Bundesrat"), l.consent)}${info(t("Verkündung"), l.promulgation)}</section>
     ${steps ? `<section class="card glass" data-grow="list">${cardTitle("line", t("Verlauf"))}<div class="steps">${steps}</div></section>` : ""}
     ${pollCard(l, parl)}
@@ -2178,13 +2197,15 @@ PAGES.info = () => pageHead(t("Mehr"), t("Über Votum und die Daten")) + `<div c
     <li>${t("Ausland, Wahlergebnisse und Termine")}: <a href="https://github.com/h3pdesign/votum-data">votum-data</a> – ${t("Quelle je Umfrage verlinkt; für einige Länder Wikipedia (CC BY-SA 4.0).")}</li>
     <li>${t("USA")}: <a href="https://votehub.com/polls/">VoteHub</a> (CC BY 4.0), House Clerk, U.S. Senate, FEC, Wikipedia (CC BY-SA 4.0).</li>
     <li>${t("Karten: Natural Earth (gemeinfrei). Parteiprofile: Chapel Hill Expert Survey 2024.")}</li>
-    <li>${t("Europawahl 2024")}: ${t("Europäisches Parlament")}.</li></ul>
+    <li>${t("Europawahl 2024")}: ${t("Europäisches Parlament")}.</li>
+    <li>${t("Gesetzgebung")}: DIP (${t("Bundestag")}), PADOKA (Sachsen-Anhalt), ${t("Open-Data-Portal des Europäischen Parlaments")} (EU).</li></ul>
     <p class="small muted">${t("Votum ist kein Angebot einer Partei oder eines Umfrageinstituts. Kein Konto, keine Werbung, kein Tracking.")} <a href="../datenschutz.html">${t("Datenschutz")}</a></p></section>
   <section class="card glass">${cardTitle("target", t("Hauptland und Sprache"))}${homeSelect()}</section>
   <section class="card glass">${cardTitle("list", t("Mehr entdecken"))}<div class="rows">
     <a class="row" href="#/kalender"><span class="grow">${t("Wahlkalender")}</span><span class="chev">›</span></a>
     <a class="row" href="#/sachsen-anhalt"><span class="grow">${t("Sonderteil Sachsen-Anhalt")}</span><span class="chev">›</span></a>
     <a class="row" href="#/gesetze/0/laufend"><span class="grow">${t("Gesetzgebung im Bundestag")}</span><span class="chev">›</span></a>
+    <a class="row" href="#/gesetze/17/laufend"><span class="grow">${t("EU-Gesetzgebung")}</span><span class="chev">›</span></a>
     <a class="row" href="#/unterstuetzen"><span class="grow">${t("Votum unterstützen")}</span><span class="chev">›</span></a></div></section>
   <section class="card glass">${cardTitle("globe", t("Darstellung"))}
     <div class="seg" role="group" aria-label="${t("Darstellung")}">${[["", "System"], ["light", "Hell"], ["dark", "Dunkel"]].map(([v, l]) => [v, t(l)]).map(([v, l]) => `<button type="button" data-theme-set="${v}" aria-pressed="${(document.documentElement.dataset.theme || "") === v}">${l}</button>`).join("")}</div></section>
@@ -2233,7 +2254,7 @@ function render(scroll = true) {
   const { page, arg, raw, rest } = route();
   const view = document.getElementById("view");
   const home = homeParl();
-  const tab = (page === "gesetze" || page === "gesetz") && arg === US_CONGRESS ? "usa" : page === "gesetze" || page === "gesetz" ? (arg === home || home === BUNDESTAG && arg < 1000 ? "inland" : "ausland") : page === "p" ? (arg === home || home === BUNDESTAG && arg != null && arg < 1000 ? "inland" : "ausland") : page === "partei" || page === "kalender" ? "" : page === "eu" ? "ausland" : page === "sachsen-anhalt" ? "inland" : page;
+  const tab = (page === "gesetze" || page === "gesetz") && arg === US_CONGRESS ? "usa" : page === "gesetze" || page === "gesetz" ? (arg === home || home === BUNDESTAG && arg < 1000 && arg !== EUROPE ? "inland" : "ausland") : page === "p" ? (arg === home || home === BUNDESTAG && arg != null && arg < 1000 ? "inland" : "ausland") : page === "partei" || page === "kalender" ? "" : page === "eu" ? "ausland" : page === "sachsen-anhalt" ? "inland" : page;
   applyLanguage();
   document.querySelectorAll("#tabs a").forEach(a => { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   // On phones these tabs live under Mehr, so Mehr shows as current there.

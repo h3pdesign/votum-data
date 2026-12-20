@@ -1085,6 +1085,18 @@ function usPollTable() {
     <p class="tiny faint" style="margin:10px 0 0">${t("LV: wahrscheinliche Wähler, RV: registrierte Wähler, A: Erwachsene. Ohne interne und von Parteien beauftragte Umfragen.")}</p></section>`;
 }
 
+function usGovernorsCard() {
+  const G = D.usa.Governors;
+  if (!G?.States || !D.maps?.usa) return "";
+  const counts = {};
+  for (const g of Object.values(G.States)) counts[g.Party] = (counts[g.Party] || 0) + 1;
+  const map = mapSVG("usa", code => (G.States[code] ? color(G.States[code].Party) : null), () => null,
+    code => { const g = G.States[code]; return g ? `${g.State}: ${g.Name} (${D.parties[g.Party]?.name || ""})` : code === "DC" ? "Washington, D.C." : code; });
+  return `<section class="card glass span-2" data-grow="map">${cardTitle("map", t("Gouverneure"), t("Partei des Gouverneurs"))}${map}
+    <div class="legend" style="justify-content:center">${[US.DEM, US.REP, US.IND].filter(id => counts[id]).map(id => `<span><i class="dot" style="background:${color(id)}"></i>${esc(D.parties[id]?.name || "")} <b class="num">${counts[id]}</b></span>`).join("")}</div>
+    <p class="tiny faint" style="margin:10px 0 0">${t("Washington, D.C. hat keinen Gouverneur.")} <a href="${esc(G.Source)}" rel="noopener">${esc(t(G.SourceName))}</a></p></section>`;
+}
+
 PAGES.usa = () => {
   if (!D.usa) return pageHead(t("USA"), t("Präsident, Senat und Repräsentantenhaus")) + (D.usaState === "failed" ? `<p class="empty">${t("Daten nicht verfügbar")}</p>` : `<div class="loading"><div class="spinner"></div></div>`);
   usRegister();
@@ -1100,6 +1112,7 @@ PAGES.usa = () => {
       ${ap ? usApprovalCard(ap) : ""}
       ${usChamberCard("senate")}
       ${usChamberCard("house")}
+      ${usGovernorsCard()}
       ${ap ? usHistoryCard(ap, t("Zustimmung im Verlauf")) : ""}
       ${pd ? usPrimaryCard(pd) : ""}
       ${pr ? usPrimaryCard(pr) : ""}

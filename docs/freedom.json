@@ -4251,6 +4251,43 @@
    "inForceText": "geplant Anfang 2027"
   },
   {
+   "id": "us-702-ext-2026",
+   "country": "US",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 3,
+   "status": "proposed",
+   "date": "2026-12-16",
+   "inForce": null,
+   "until": null,
+   "title": {
+    "de": "Verlängerung von Section 702 bis Juni 2027",
+    "en": "Extension of Section 702 to June 2027"
+   },
+   "summary": {
+    "de": "Das Repräsentantenhaus stimmte am 16. Dezember 2026 mit 333 zu 88 Stimmen dafür, die im Juni 2026 ausgelaufene Section 702 ohne Richtervorbehalt bis Juni 2027 zu verlängern (angehängt an S. 1353). Der Senat muss noch zustimmen. Bis dahin läuft die Überwachung auf Grundlage der geltenden Zertifizierung des FISA-Gerichts bis etwa März 2027 weiter.",
+    "en": "On 16 December 2026 the House voted 333 to 88 to extend Section 702, which lapsed in June 2026, to June 2027 without a warrant requirement (attached to S. 1353). The Senate still has to agree. Until then surveillance continues under the FISA court's current certification, which runs to about March 2027."
+   },
+   "sources": [
+    {
+     "label": "Clerk of the House: Abstimmung Nr. 365 (2026)",
+     "url": "https://clerk.house.gov/evs/2026/roll365.xml",
+     "kind": "official"
+    },
+    {
+     "label": "Congress.gov: S.1353 (119th)",
+     "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1353",
+     "kind": "official"
+    },
+    {
+     "label": "Washington Times",
+     "url": "https://www.washingtontimes.com/news/2026/dec/16/house-renews-fisa-section-702-spy-tool-june-fate-senate/",
+     "kind": "independent"
+    }
+   ],
+   "review": "Senatsabstimmung beobachten; bei Inkrafttreten Status und Datum setzen."
+  },
+  {
    "id": "dk-ombud-2026",
    "country": "DK",
    "category": "press",

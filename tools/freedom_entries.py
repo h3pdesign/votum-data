@@ -994,6 +994,7 @@ data = {
        {"text": "Wir wollen ein Volk selbstbewussten Staatsbürgern und nicht von Staatskunden, nicht von Untertanen!"}
      ],
      "quoteNote": {"de": "Auszüge nach dem Video; ein vollständiger amtlicher Redetext ist nicht veröffentlicht.", "en": "Excerpts transcribed from the video; no complete official text of the speech has been published."},
+     "duration": "2:20",
      "post": "https://x.com/ki_agent/status/2134383576368238945"}
   ],
   "Indices": [

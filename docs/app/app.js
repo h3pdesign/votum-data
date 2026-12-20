@@ -1665,7 +1665,8 @@ function freedomPreamble(F) {
       <p class="f-dates">${esc(freedomText(v.occasion))} · ${fmtDate(dayNum(v.date))}</p>
       ${(v.quotes || []).map(q => `<blockquote class="f-quote">„${esc(q.text)}“${q.ref ? `<footer class="tiny faint">${q.refUrl ? `<a href="${esc(q.refUrl)}" rel="noopener" target="_blank">${esc(freedomText(q.ref))}</a>` : esc(freedomText(q.ref))}</footer>` : ""}</blockquote>`).join("")}
       <p class="tiny muted">${esc(freedomText(v.note))}${v.quoteNote ? " " + esc(freedomText(v.quoteNote)) : ""}</p>
-      <div class="f-embed" id="voice-${esc(v.id)}"><button type="button" class="btn" data-voice-load="${esc(v.id)}" data-voice-url="${esc(v.post)}">▶ ${t("Video von X laden")}</button>
+      <div class="f-embed" id="voice-${esc(v.id)}"><button type="button" class="f-poster" data-voice-load="${esc(v.id)}" data-voice-url="${esc(v.post)}" aria-label="${t("Video von X laden")}: ${esc(v.speaker)}">
+          <span class="f-play" aria-hidden="true">▶</span><span class="f-postertext"><b>${esc(v.speaker)}</b><span>${esc(freedomText(v.occasion))}</span><span>${t("Video von X laden")}${v.duration ? " · " + esc(v.duration) : ""}</span></span></button>
         <p class="tiny faint">${t("Erst beim Klick werden Inhalte von X (Twitter) geladen; dabei werden Daten wie deine IP-Adresse an X übertragen.")} <a href="${esc(v.post)}" rel="noopener" target="_blank">${t("Auf X öffnen")}</a></p></div></article>`).join("")}</section>`;
 }
 function loadVoice(id, url) {

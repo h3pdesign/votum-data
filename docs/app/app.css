@@ -471,3 +471,10 @@ td.inst { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
 .f-preamble { margin-bottom: 16px; }
 .f-quote { margin: 10px 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent); font-size: 1.05rem; line-height: 1.45; }
 .f-quote footer { margin-top: 4px; }
+.f-poster { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; padding: 0 24px; border: 0; border-radius: 16px; cursor: pointer; text-align: left; color: #fff;
+  background: radial-gradient(120% 90% at 20% 20%, #2b3f66 0%, #101626 70%); box-shadow: 0 6px 24px rgba(0,0,0,.18); font: inherit; }
+.f-poster:hover .f-play, .f-poster:focus-visible .f-play { transform: scale(1.08); }
+.f-play { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.92); color: #101626; font-size: 24px; padding-left: 4px; transition: transform .15s; }
+.f-postertext { display: grid; gap: 4px; }
+.f-postertext b { font-size: 1.15rem; }
+.f-postertext span { font-size: .85rem; opacity: .8; }

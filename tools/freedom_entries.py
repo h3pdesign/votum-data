@@ -778,13 +778,20 @@ add("pl-whistle-2024", "PL", "civil", "expand", 1, "in_force", "2024-06-14",
  in_force="2024-09-25")
 
 # ---------- Langzeit: wichtige Maßnahmen vor 2015 (und USA seit 2001) ----------
-add("us-patriot-2001", "US", "privacy", "restrict", 2, "in_force", "2001-10-26",
- "USA PATRIOT Act", "USA PATRIOT Act",
- "Nach den Anschlägen vom 11. September erlassen: erweiterte National Security Letters ohne Richtervorbehalt, verzögert mitgeteilte Durchsuchungen („sneak and peek“) und den Zugriff auf Geschäftsunterlagen nach Section 215. Section 215 lief am 15. März 2020 aus; andere Befugnisse gelten dauerhaft.",
- "Passed after the 11 September attacks: wider National Security Letters without a judge, delayed-notice searches (\"sneak and peek\") and access to business records under Section 215. Section 215 lapsed on 15 March 2020; other powers are permanent.",
+add("us-patriot-2001", "US", "privacy", "restrict", 1, "in_force", "2001-10-26",
+ "USA PATRIOT Act: dauerhafte Befugnisse", "USA PATRIOT Act: permanent powers",
+ "Nach den Anschlägen vom 11. September erlassen. Dauerhaft gelten u. a. erweiterte National Security Letters ohne Richtervorbehalt und verzögert mitgeteilte Durchsuchungen („sneak and peek“). Die befristeten Befugnisse sind ein eigener Eintrag.",
+ "Passed after the 11 September attacks. Permanent parts include wider National Security Letters without a judge and delayed-notice searches (\"sneak and peek\"). The time-limited powers are a separate entry.",
  [S("Congress.gov: H.R.3162 (107th)", "https://www.congress.gov/bill/107th-congress/house-bill/3162", "official"),
   S("ACLU: Surveillance under the Patriot Act", "https://www.aclu.org/surveillance-under-the-patriot-act", "independent")],
  in_force="2001-10-26")
+add("us-patriot-sunset-2001", "US", "privacy", "restrict", 1, "expired", "2001-10-26",
+ "PATRIOT Act: Section 215, „Roving Wiretaps“ und „Lone Wolf“", "PATRIOT Act: Section 215, roving wiretaps and \"lone wolf\"",
+ "Befristete Befugnisse: Herausgabe beliebiger Geschäftsunterlagen (Section 215), Abhören wechselnder Anschlüsse einer Person und Überwachung von Einzeltätern ohne Bezug zu einer ausländischen Macht. Mehrfach verlängert, am 15. März 2020 ausgelaufen, weil der Kongress sie nicht erneuerte.",
+ "Time-limited powers: production of any business records (Section 215), wiretaps following a person across devices, and surveillance of lone actors without a link to a foreign power. Renewed several times, lapsed on 15 March 2020 when Congress did not renew them.",
+ [S("Congressional Research Service R40138", "https://www.everycrsreport.com/reports/R40138.html", "official"),
+  S("EFF: Section 215 ist ausgelaufen", "https://www.eff.org/deeplinks/2020/04/yes-section-215-expired-now-what", "independent")],
+ in_force="2001-10-26", until="2020-03-15")
 add("us-psp-2001", "US", "privacy", "restrict", 3, "replaced", "2001-10-04",
  "Geheimes Überwachungsprogramm des Präsidenten (Stellarwind)", "President's Surveillance Program (Stellarwind)",
  "Per geheimer Anordnung des Präsidenten sammelte die NSA ohne Gerichtsbeschluss Inhalte und Verbindungsdaten von Telefon- und Internetkommunikation, auch von US-Bürgern. 2005 durch Presseberichte bekannt; ab Januar 2007 unter die Aufsicht des FISA-Gerichts gestellt.",
@@ -936,6 +943,28 @@ add("eu-charter-2009", "EU", "judiciary", "expand", 3, "in_force", "2007-12-13",
   S("EU-Grundrechteagentur (FRA)", "https://fra.europa.eu/en/node/49794", "official"),
   S("Library of Congress: 10 Jahre Grundrechtecharta", "https://blogs.loc.gov/law/2019/12/10th-anniversary-of-the-eu-charter-of-fundamental-rights/", "independent")],
  in_force="2009-12-01")
+
+add("us-torture-2015", "US", "judiciary", "expand", 1, "in_force", "2015-11-25",
+ "Gesetzliches Folterverbot (McCain-Feinstein, NDAA 2016)", "Statutory torture ban (McCain-Feinstein, NDAA 2016)",
+ "Beschränkt Verhöre durch alle US-Behörden auf die Methoden des Army Field Manual und verpflichtet sie, dem Roten Kreuz Zugang zu Gefangenen zu geben. Schreibt damit das Folterverbot von 2009, das bis dahin nur per Dekret galt, gesetzlich fest.",
+ "Limits interrogations by all US agencies to the Army Field Manual's methods and requires Red Cross access to detainees. This puts the 2009 torture ban, until then only an executive order, into law.",
+ [S("US-Senat: Mitteilung Sen. Reed", "https://www.reed.senate.gov/news/releases/us-senate-passes-bipartisan-anti-torture-amendment-to-ndaa", "official"),
+  S("Human Rights First", "https://www.humanrightsfirst.org/library/the-mccain-feinstein-amendment-rebuilding-the-bipartisan-consensus-against-torture", "independent")],
+ in_force="2015-11-25")
+add("us-redress-2016", "US", "privacy", "expand", 1, "in_force", "2016-02-24",
+ "Judicial Redress Act", "Judicial Redress Act",
+ "Gibt Bürgern bestimmter Staaten, darunter der EU, das Recht, vor US-Gerichten gegen den Missbrauch ihrer an US-Behörden übermittelten Daten zu klagen, wie es der Privacy Act für US-Bürger vorsieht. Datenschützer halten den Schutz für lückenhaft, weil Nachrichtendienste ausgenommen sind.",
+ "Gives citizens of designated countries, including the EU, the right to sue in US courts over misuse of their data shared with US agencies, as the Privacy Act provides for Americans. Privacy groups see gaps because intelligence agencies are excluded.",
+ [S("Congress.gov: H.R.1428 (Gesetzestext)", "https://www.congress.gov/114/bills/hr1428/BILLS-114hr1428enr.pdf", "official"),
+  S("EPIC", "https://archive.epic.org/2016/02/judicial-redress-act-provides-.html", "independent")],
+ in_force="2017-02-01")
+add("us-speech-eo-2025", "US", "speech", "expand", 1, "in_force", "2025-01-20",
+ "Dekret gegen staatlichen Druck auf Plattformen", "Executive order against government pressure on platforms",
+ "Verbietet Bundesbediensteten, Online-Plattformen zur Löschung oder Einschränkung rechtmäßiger Äußerungen zu drängen, und ordnet eine Überprüfung früherer Fälle an. Die Stiftung FIRE begrüßte das, wies aber darauf hin, dass andere Dekrete derselben Regierung in die Gegenrichtung gehen.",
+ "Bars federal officials from pressing online platforms to remove or restrict lawful speech and orders a review of past cases. The FIRE foundation welcomed it but noted that other orders of the same administration point the other way.",
+ [S("Weißes Haus: Executive Order 14149", "https://www.whitehouse.gov/presidential-actions/2025/01/restoring-freedom-of-speech-and-ending-federal-censorship/", "official"),
+  S("FIRE: Analyse der ersten Dekrete", "https://www.thefire.org/news/analysis-early-flurry-executive-orders-mixed-bag-free-speech", "independent")],
+ in_force="2025-01-20")
 
 data = {
   "Version": 2,

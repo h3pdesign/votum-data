@@ -40,6 +40,7 @@ Weitere Länder: Funktion in `convert.py` ergänzen und in `SOURCES` eintragen, 
 | Umfragen: Zustimmung zum Präsidenten, Generic Ballot, nationale Vorwahlen 2028 | [VoteHub Polling API](https://votehub.com/polls/) (CC BY 4.0), je Umfrage mit Link auf die Veröffentlichung; ohne interne und von Parteien beauftragte Umfragen; bei mehreren Grundgesamtheiten gilt LV vor RV vor A |
 | Sitze heute | amtliche Mitgliederlisten von [House Clerk](https://clerk.house.gov/Members) und [Senat](https://www.senate.gov/senators/); Delegierte ohne Stimmrecht zählen nicht |
 | Kongresswahl (letzte) | Infobox des Wikipedia-Artikels zur Wahl (CC BY-SA 4.0), der die Ergebnisse der Bundesstaaten belegt |
+| Gouverneure (Karte) | Wikipedia „List of current United States governors“ (CC BY-SA 4.0, belegt mit der National Governors Association); Kartenumrisse: U.S. Census Bureau 2017 über us-atlas (gemeinfrei), `tools/build_us_map.js` |
 | Präsidentschaftswahl 2024 | [FEC](https://www.fec.gov/resources/cms-content/documents/2024presgeresults.pdf), fest eingetragen |
 
 Der Wahltrend nutzt dieselbe Regel wie alle Parlamente (neueste Umfrage je Institut in 45 Tagen, Halbwertszeit 14 Tage). Kandidaten der Vorwahlen: in mindestens einem Fünftel der Umfragen des letzten Jahres genannt und dort im Schnitt ab 2 %, höchstens zehn. Fällt eine Quelle aus, bleiben ihre bisherigen Werte stehen (`Problems` in der Datei nennt sie).

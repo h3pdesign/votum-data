@@ -275,6 +275,46 @@ def congress_result(chamber, year):
             "SourceName": "Wikipedia (CC BY-SA 4.0)"}
 
 
+STATE_CODES = {"Alabama": "AL", "Alaska": "AK", "Arizona": "AZ", "Arkansas": "AR", "California": "CA", "Colorado": "CO",
+    "Connecticut": "CT", "Delaware": "DE", "Florida": "FL", "Georgia": "GA", "Hawaii": "HI", "Idaho": "ID", "Illinois": "IL",
+    "Indiana": "IN", "Iowa": "IA", "Kansas": "KS", "Kentucky": "KY", "Louisiana": "LA", "Maine": "ME", "Maryland": "MD",
+    "Massachusetts": "MA", "Michigan": "MI", "Minnesota": "MN", "Mississippi": "MS", "Missouri": "MO", "Montana": "MT",
+    "Nebraska": "NE", "Nevada": "NV", "New Hampshire": "NH", "New Jersey": "NJ", "New Mexico": "NM", "New York": "NY",
+    "North Carolina": "NC", "North Dakota": "ND", "Ohio": "OH", "Oklahoma": "OK", "Oregon": "OR", "Pennsylvania": "PA",
+    "Rhode Island": "RI", "South Carolina": "SC", "South Dakota": "SD", "Tennessee": "TN", "Texas": "TX", "Utah": "UT",
+    "Vermont": "VT", "Virginia": "VA", "Washington": "WA", "West Virginia": "WV", "Wisconsin": "WI", "Wyoming": "WY"}
+
+
+def governors():
+    """Governors of the 50 states from the Wikipedia list (which cites the National Governors Association)."""
+    title = "List of current United States governors"
+    raw = get(WIKI + urllib.parse.quote(title)).decode("utf-8")
+    table = raw[raw.find("{|"):]
+    table = table[:table.find("\n|}")]
+    out = {}
+    for row in re.split(r"\n\|-[^\n]*", table)[1:]:
+        state = re.search(r"\[\[Governor of ([^|\]]+)", row)
+        if not state or state.group(1) not in STATE_CODES:
+            continue
+        name = re.search(r"\{\{sortname\|([^|}]+)\|([^|}]+)", row)
+        party = re.search(r"\{\{party color\|([^}]+)\}\}", row)
+        if not name:  # plain link instead of {{sortname}}
+            link = re.search(r'scope="row"\s*\|\s*\[\[(?:[^|\]]+\|)?([^\]]+)\]\]', row)
+            name = link and re.match(r"(.*?)()$", link.group(1).strip())
+        start = re.search(r"\{\{dts\|(\d{4})\|(\d{1,2})\|(\d{1,2})", row)
+        if not (name and party):
+            continue
+        p = party.group(1)
+        out[STATE_CODES[state.group(1)]] = {
+            "Name": f"{name.group(1)} {name.group(2)}".strip(), "State": state.group(1),
+            "Party": DEM if "Democratic" in p else REP if "Republican" in p else IND,
+            "Since": f"{start.group(1)}-{int(start.group(2)):02d}-{int(start.group(3)):02d}" if start else None}
+    if len(out) != 50:
+        raise ValueError(f"Gouverneure: {len(out)} statt 50 Bundesstaaten")
+    return {"States": out, "Source": "https://en.wikipedia.org/wiki/" + title.replace(" ", "_"),
+            "SourceName": "Wikipedia (CC BY-SA 4.0), nach der National Governors Association"}
+
+
 def last_midterm_or_general(today):
     year = today.year - (today.year % 2)
     return year if next_election(dt.date(year, 1, 1)) < today else year - 2
@@ -300,6 +340,7 @@ def build(out):
     data["Polls"] = part("Umfragen (VoteHub)", lambda: build_polls(old.get("Polls", {}), today, ids), old.get("Polls", {}))
     data["House"] = part("Repräsentantenhaus (Clerk)", house_seats, old.get("House"))
     data["Senate"] = part("Senat (senate.gov)", senate_seats, old.get("Senate"))
+    data["Governors"] = part("Gouverneure (Wikipedia)", governors, old.get("Governors"))
     year = last_midterm_or_general(today)
     previous = {r["Office"]: r for r in old.get("Results", [])}
     data["Results"] = [PRESIDENT_2024,
@@ -319,6 +360,8 @@ def build(out):
         {"Name": "U.S. Senate", "Url": "https://www.senate.gov/senators/", "Use": "Sitze Senat"},
         {"Name": "Federal Election Commission", "Url": PRESIDENT_2024["Source"], "Use": "Präsidentschaftswahl 2024"},
         {"Name": "Wikipedia", "Url": "https://en.wikipedia.org/", "License": "CC BY-SA 4.0", "Use": "Ergebnisse der Kongresswahl"},
+        {"Name": "Wikipedia, List of current United States governors", "Url": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors", "License": "CC BY-SA 4.0", "Use": "Gouverneure"},
+        {"Name": "U.S. Census Bureau, Cartographic Boundary Files (us-atlas)", "Url": "https://www.census.gov/geographies/mapping-files/time-series/geo/carto-boundary-file.html", "License": "gemeinfrei", "Use": "Karte der Bundesstaaten"},
     ]
     if problems:
         data["Problems"] = problems

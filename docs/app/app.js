@@ -831,7 +831,7 @@ PAGES.feed = () => {
   const filters = { Alle: () => true, Bund: poll(p => p === BUNDESTAG), Länder: poll(p => DE[p]?.code), EU: poll(p => p === EUROPE), Ausland: poll(p => p >= 1000), USA: i => i.kind === "usa", Gesetze: i => i.kind === "law" };
   if (!filters[feedFilter]) feedFilter = "Alle";
   const list = feedItems().filter(filters[feedFilter]);
-  return pageHead(t("Neueste Umfragen"), t("{0} neue Umfragen in den letzten sieben Tagen", D.latest.filter(s => s.t >= today - 7).length)) +
+  return pageHead(feedFilter === "Gesetze" ? t("Abgeschlossene Gesetze") : feedFilter === "Alle" ? t("Neu im Feed") : t("Neueste Umfragen"), feedFilter === "Gesetze" ? t("Beschlossen, verkündet oder gescheitert in den letzten zwölf Monaten") : t("{0} neue Umfragen in den letzten sieben Tagen", D.latest.filter(s => s.t >= today - 7).length)) +
     `<div class="seg" role="group" aria-label="${t("Filter")}" style="margin:0 4px 16px;overflow-x:auto;max-width:100%;flex-wrap:nowrap;scrollbar-width:none">${Object.keys(filters).map(f => `<button type="button" data-filter="${f}" aria-pressed="${f === feedFilter}">${t(f)}</button>`).join("")}</div>
     <div class="grid dense">${list.slice(0, feedLimit).map(i => i.html()).join("") || `<p class="empty">${t("Keine Umfragen.")}</p>`}</div>
     ${list.length > feedLimit ? `<div class="more"><button class="btn" type="button" id="moreBtn">${t("Weitere Umfragen")}</button></div>` : ""}` + footNote();
@@ -2066,7 +2066,7 @@ function lawPage(parl, id) {
     <section class="card glass span-all">${badge(l)}<h1 style="font-size:clamp(1.3rem,2.4vw,1.8rem);margin:12px 0 8px">${esc(lawTitle(l))}</h1>${l.abstract ? `<p class="muted" style="margin:0;white-space:pre-line">${esc(l.abstract)}</p>` : ""}
       <div class="card-foot"><span class="tiny faint">${esc(p.name)}</span><span style="display:flex;gap:8px;flex-wrap:wrap">${l.url ? `<a class="btn primary" href="${esc(l.url)}" rel="noopener">${parl === BUNDESTAG ? t("Im DIP öffnen") : t("Dokument öffnen")} ↗</a>` : ""}<button class="btn" type="button" data-share="${esc(lawTitle(l))}">${t("Teilen")}</button></span></div></section>
     ${pollCard(l, parl)}
-    ${l.vote ? `<section class="card glass">${cardTitle("people", parl === BUNDESTAG ? t("Abstimmung im Bundestag") : t("Abstimmung im Landtag"))}${voteBars(l.vote, false)}</section>` : ""}
+    ${l.vote ? `<section class="card glass">${cardTitle("people", parl === BUNDESTAG ? t("Abstimmung im Bundestag") : DE[parl]?.code ? t("Abstimmung im Landtag") : t("Abstimmung") + " · " + esc(D.laws?.[parl]?.name || parliamentName(parl)))}${voteBars(l.vote, false)}</section>` : ""}
     ${groups.length ? `<section class="card glass">${cardTitle("people", t("Stimmen der Fraktionen"), poll.accepted ? t("angenommen") : t("abgelehnt"))}
       ${groups.map(g => { const cast = g.yes + g.no + g.abstain + g.absent || 1; return `<a class="frak" href="#/partei/${g.id}"><span class="pill" style="background:${color(g.id)};color:${textOn(g.id)}">${esc(shortName(g.id))}</span>
         <span class="frak-bar"><i style="width:${g.yes / cast * 100}%;background:var(--up)"></i><i style="width:${g.no / cast * 100}%;background:var(--down)"></i><i style="width:${g.abstain / cast * 100}%;background:var(--text-3)"></i></span>

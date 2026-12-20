@@ -2202,3 +2202,7 @@ Object.assign(window.I18N.en, { "Zustimmung zu Präsident {0}": "Approval of Pre
 Object.assign(window.I18N.fr, { "Zustimmung zu Präsident {0}": "Approbation du président {0}", "Gesetze": "Lois" });
 Object.assign(window.I18N.es, { "Zustimmung zu Präsident {0}": "Aprobación del presidente {0}", "Gesetze": "Leyes" });
 Object.assign(window.I18N.da, { "Zustimmung zu Präsident {0}": "Opbakning til præsident {0}", "Gesetze": "Love" });
+Object.assign(window.I18N.en, { "Abgeschlossene Gesetze": "Completed laws", "Neu im Feed": "Latest", "Beschlossen, verkündet oder gescheitert in den letzten zwölf Monaten": "Passed, promulgated or failed in the last twelve months", "Abstimmung": "Vote" });
+Object.assign(window.I18N.fr, { "Abgeschlossene Gesetze": "Lois achevées", "Neu im Feed": "Nouveautés", "Beschlossen, verkündet oder gescheitert in den letzten zwölf Monaten": "Adoptées, promulguées ou rejetées au cours des douze derniers mois", "Abstimmung": "Vote" });
+Object.assign(window.I18N.es, { "Abgeschlossene Gesetze": "Leyes concluidas", "Neu im Feed": "Novedades", "Beschlossen, verkündet oder gescheitert in den letzten zwölf Monaten": "Aprobadas, promulgadas o fracasadas en los últimos doce meses", "Abstimmung": "Votación" });
+Object.assign(window.I18N.da, { "Abgeschlossene Gesetze": "Afsluttede love", "Neu im Feed": "Nyt", "Beschlossen, verkündet oder gescheitert in den letzten zwölf Monaten": "Vedtaget, bekendtgjort eller faldet inden for de sidste tolv måneder", "Abstimmung": "Afstemning" });

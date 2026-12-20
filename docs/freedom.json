@@ -224,6 +224,42 @@
    "review": "Genaues Inkrafttreten bestätigen (angesetzt: 8. Juni 2002)."
   },
   {
+   "id": "eu-terror-2002",
+   "country": "EU",
+   "category": "speech",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2002-06-13",
+   "inForce": "2002-12-31",
+   "until": null,
+   "title": {
+    "de": "Gemeinsame Terrorismusdefinition (Rahmenbeschluss 2002, seit 2017 Richtlinie)",
+    "en": "Common definition of terrorism (2002 framework decision, directive since 2017)"
+   },
+   "summary": {
+    "de": "Verpflichtet alle Mitgliedstaaten auf eine gemeinsame, weit gefasste Definition terroristischer Straftaten; 2008 um öffentliche Aufforderung zu Terrorismus erweitert und 2017 durch die Richtlinie (EU) 2017/541 ersetzt. Bürgerrechtsgruppen kritisierten früh, die Definition könne auch Proteste erfassen.",
+    "en": "Commits all member states to a common, broad definition of terrorist offences; extended to public provocation in 2008 and replaced by Directive (EU) 2017/541 in 2017. Civil liberties groups warned early on that the definition could cover protests."
+   },
+   "sources": [
+    {
+     "label": "EUR-Lex: Rahmenbeschluss 2002/475/JI",
+     "url": "https://eur-lex.europa.eu/eli/dec_framw/2002/475/oj/eng",
+     "kind": "official"
+    },
+    {
+     "label": "Europäisches Parlament: Verfahrensübersicht",
+     "url": "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=639",
+     "kind": "official"
+    },
+    {
+     "label": "Statewatch",
+     "url": "https://www.statewatch.org/news/2001/dec/07terrdef.htm",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
    "id": "eu-dataret-2006",
    "country": "EU",
    "category": "privacy",
@@ -389,6 +425,42 @@
     {
      "label": "EDRi",
      "url": "https://edri.org/our-work/edrigramnumber8-5german-decision-data-retention-unconstitutional",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "eu-charter-2009",
+   "country": "EU",
+   "category": "judiciary",
+   "direction": "expand",
+   "weight": 3,
+   "status": "in_force",
+   "date": "2007-12-13",
+   "inForce": "2009-12-01",
+   "until": null,
+   "title": {
+    "de": "Charta der Grundrechte wird verbindlich (Vertrag von Lissabon)",
+    "en": "Charter of Fundamental Rights becomes binding (Lisbon Treaty)"
+   },
+   "summary": {
+    "de": "Mit dem Vertrag von Lissabon wurde die Grundrechtecharta rechtsverbindlich. EU-Organe und Mitgliedstaaten bei der Anwendung von EU-Recht sind an sie gebunden; der Europäische Gerichtshof stützte darauf u. a. die Urteile gegen die Vorratsdatenspeicherung.",
+    "en": "With the Lisbon Treaty the Charter of Fundamental Rights became legally binding. EU institutions and member states applying EU law are bound by it; the Court of Justice based rulings such as those against data retention on it."
+   },
+   "sources": [
+    {
+     "label": "EUR-Lex: Charta der Grundrechte",
+     "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12012P/TXT",
+     "kind": "official"
+    },
+    {
+     "label": "EU-Grundrechteagentur (FRA)",
+     "url": "https://fra.europa.eu/en/node/49794",
+     "kind": "official"
+    },
+    {
+     "label": "Library of Congress: 10 Jahre Grundrechtecharta",
+     "url": "https://blogs.loc.gov/law/2019/12/10th-anniversary-of-the-eu-charter-of-fundamental-rights/",
      "kind": "independent"
     }
    ]

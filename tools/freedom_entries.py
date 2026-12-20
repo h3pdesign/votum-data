@@ -920,6 +920,23 @@ add("dk-terror-2002", "DK", "privacy", "restrict", 2, "in_force", "2002-05-31",
  in_force="2002-06-08", until="2022-03-29",
  review="Genaues Inkrafttreten bestätigen (angesetzt: 8. Juni 2002).")
 
+add("eu-terror-2002", "EU", "speech", "restrict", 1, "in_force", "2002-06-13",
+ "Gemeinsame Terrorismusdefinition (Rahmenbeschluss 2002, seit 2017 Richtlinie)", "Common definition of terrorism (2002 framework decision, directive since 2017)",
+ "Verpflichtet alle Mitgliedstaaten auf eine gemeinsame, weit gefasste Definition terroristischer Straftaten; 2008 um öffentliche Aufforderung zu Terrorismus erweitert und 2017 durch die Richtlinie (EU) 2017/541 ersetzt. Bürgerrechtsgruppen kritisierten früh, die Definition könne auch Proteste erfassen.",
+ "Commits all member states to a common, broad definition of terrorist offences; extended to public provocation in 2008 and replaced by Directive (EU) 2017/541 in 2017. Civil liberties groups warned early on that the definition could cover protests.",
+ [S("EUR-Lex: Rahmenbeschluss 2002/475/JI", "https://eur-lex.europa.eu/eli/dec_framw/2002/475/oj/eng", "official"),
+  S("Europäisches Parlament: Verfahrensübersicht", "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=639", "official"),
+  S("Statewatch", "https://www.statewatch.org/news/2001/dec/07terrdef.htm", "independent")],
+ in_force="2002-12-31")
+add("eu-charter-2009", "EU", "judiciary", "expand", 3, "in_force", "2007-12-13",
+ "Charta der Grundrechte wird verbindlich (Vertrag von Lissabon)", "Charter of Fundamental Rights becomes binding (Lisbon Treaty)",
+ "Mit dem Vertrag von Lissabon wurde die Grundrechtecharta rechtsverbindlich. EU-Organe und Mitgliedstaaten bei der Anwendung von EU-Recht sind an sie gebunden; der Europäische Gerichtshof stützte darauf u. a. die Urteile gegen die Vorratsdatenspeicherung.",
+ "With the Lisbon Treaty the Charter of Fundamental Rights became legally binding. EU institutions and member states applying EU law are bound by it; the Court of Justice based rulings such as those against data retention on it.",
+ [S("EUR-Lex: Charta der Grundrechte", "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12012P/TXT", "official"),
+  S("EU-Grundrechteagentur (FRA)", "https://fra.europa.eu/en/node/49794", "official"),
+  S("Library of Congress: 10 Jahre Grundrechtecharta", "https://blogs.loc.gov/law/2019/12/10th-anniversary-of-the-eu-charter-of-fundamental-rights/", "independent")],
+ in_force="2009-12-01")
+
 data = {
   "Version": 2,
   "Updated": "2026-12-20",

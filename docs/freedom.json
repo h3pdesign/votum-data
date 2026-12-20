@@ -3,13 +3,25 @@
  "Updated": "2026-12-20",
  "Status": "draft",
  "Countries": {
+  "DE": {
+   "de": "Deutschland",
+   "en": "Germany"
+  },
   "DK": {
    "de": "Dänemark",
    "en": "Denmark"
   },
-  "DE": {
-   "de": "Deutschland",
-   "en": "Germany"
+  "FR": {
+   "de": "Frankreich",
+   "en": "France"
+  },
+  "UK": {
+   "de": "Großbritannien",
+   "en": "United Kingdom"
+  },
+  "US": {
+   "de": "USA",
+   "en": "United States"
   },
   "EU": {
    "de": "Europäische Union",
@@ -70,6 +82,68 @@
  ],
  "Entries": [
   {
+   "id": "us-freedom-2015",
+   "country": "US",
+   "category": "privacy",
+   "direction": "expand",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2015-06-02",
+   "inForce": "2015-06-02",
+   "until": null,
+   "title": {
+    "de": "USA FREEDOM Act",
+    "en": "USA FREEDOM Act"
+   },
+   "summary": {
+    "de": "Beendete die Massensammlung von Telefon-Verbindungsdaten durch die NSA; Daten bleiben bei den Anbietern und dürfen nur gezielt abgefragt werden. Mehr Transparenz beim Geheimgericht FISC.",
+    "en": "Ended the NSA's bulk collection of phone records; data stays with providers and may only be queried in targeted ways. More transparency at the FISA court."
+   },
+   "sources": [
+    {
+     "label": "Congress.gov: H.R.2048",
+     "url": "https://www.congress.gov/bill/114th-congress/house-bill/2048",
+     "kind": "official"
+    },
+    {
+     "label": "ACLU",
+     "url": "https://www.aclu.org/news/national-security/nsa-unplugged-government-finally-stopped-vacuuming",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "fr-renseignement-2015",
+   "country": "FR",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 3,
+   "status": "in_force",
+   "date": "2015-07-24",
+   "inForce": "2015-07-27",
+   "until": null,
+   "title": {
+    "de": "Geheimdienstgesetz (Loi relative au renseignement)",
+    "en": "Intelligence Act (Loi relative au renseignement)"
+   },
+   "summary": {
+    "de": "Erlaubt den Diensten u. a. algorithmische Auswertung von Verbindungsdaten bei Providern („boîtes noires“), Echtzeitzugriff auf Daten und IMSI-Catcher; Kontrolle durch eine Kommission statt vorab durch Richter. Der Conseil constitutionnel billigte den Kern.",
+    "en": "Allows the services algorithmic analysis of connection data at providers (\"black boxes\"), real-time data access and IMSI catchers, overseen by a commission rather than prior judicial approval. The Constitutional Council upheld the core."
+   },
+   "sources": [
+    {
+     "label": "vie-publique.fr (Regierung)",
+     "url": "https://www.vie-publique.fr/loi/20737-securite-loi-relative-au-renseignement",
+     "kind": "official"
+    },
+    {
+     "label": "Next: Schriftsatz von La Quadrature du Net",
+     "url": "https://next.ink/17918/95538-loi-renseignement-ce-que-dit-memoire-quadrature-fdn-et-ffdn/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
    "id": "de-vds-2015",
    "country": "DE",
    "category": "privacy",
@@ -127,6 +201,79 @@
     {
      "label": "noyb",
      "url": "https://noyb.eu/node/1611",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "uk-ipa-2016",
+   "country": "UK",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 3,
+   "status": "in_force",
+   "date": "2016-11-29",
+   "inForce": "2016-12-30",
+   "until": null,
+   "title": {
+    "de": "Investigatory Powers Act",
+    "en": "Investigatory Powers Act"
+   },
+   "summary": {
+    "de": "Regelt Massenüberwachung, Massenhacking und die Pflicht von Anbietern, Verbindungsdaten (Internet Connection Records) bis zu zwölf Monate zu speichern. Kritiker sprechen von einem der weitreichendsten Überwachungsgesetze einer Demokratie; Teile wurden nach EuGH- und Gerichtsurteilen nachgebessert.",
+    "en": "Governs bulk interception, bulk hacking and a duty for providers to keep internet connection records for up to twelve months. Critics call it one of the most far-reaching surveillance laws in a democracy; parts were amended after court rulings."
+   },
+   "sources": [
+    {
+     "label": "legislation.gov.uk, 2016 c. 25",
+     "url": "https://www.legislation.gov.uk/ukpga/2016/25/contents",
+     "kind": "official"
+    },
+    {
+     "label": "Privacy International",
+     "url": "https://privacyinternational.org/blog/1312/make-no-mistake-new-snoopers-charter-and-its-worse-ever",
+     "kind": "independent"
+    },
+    {
+     "label": "LSE Media Policy Project",
+     "url": "https://researchonline.lse.ac.uk/id/eprint/81536/1/How%20the%20UK%20passed%20the%20most%20invasive%20surveillance%20law%20in%20democratic%20history%20_%20LSE%20Media%20Policy%20Project.pdf",
+     "kind": "independent"
+    }
+   ],
+   "inForceText": "schrittweise ab Ende 2016"
+  },
+  {
+   "id": "dk-preachers-2017",
+   "country": "DK",
+   "category": "speech",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2016-12-19",
+   "inForce": "2017-01-01",
+   "until": null,
+   "title": {
+    "de": "Einreiseverbot für religiöse Prediger (Sanktionsliste)",
+    "en": "Entry ban for religious preachers (sanctions list)"
+   },
+   "summary": {
+    "de": "Ausländische Prediger können auf eine öffentliche nationale Sanktionsliste gesetzt werden, wenn die öffentliche Ordnung es erfordert; sie dürfen dann zwei Jahre (verlängerbar) nicht einreisen. Begleitend wurde die Billigung bestimmter Straftaten in religiöser Unterweisung strafbar.",
+    "en": "Foreign preachers can be put on a public national sanctions list if public order requires it; they may then not enter for two years (renewable). Alongside, condoning certain crimes in religious teaching became a criminal offence."
+   },
+   "sources": [
+    {
+     "label": "Folketinget L 48 (som vedtaget)",
+     "url": "https://www.ft.dk/ripdf/samling/20161/lovforslag/l48/20161_l48_som_vedtaget.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Retsinformation, LOV 1743/2016",
+     "url": "https://www.retsinformation.dk/eli/lta/2016/1743",
+     "kind": "official"
+    },
+    {
+     "label": "The Future of Free Speech: Denmark 2015 bis 2022",
+     "url": "https://futurefreespeech.org/wp-content/uploads/2023/12/denmark.pdf",
      "kind": "independent"
     }
    ]
@@ -267,6 +414,42 @@
    ]
   },
   {
+   "id": "fr-silt-2017",
+   "country": "FR",
+   "category": "civil",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2017-10-30",
+   "inForce": "2017-11-01",
+   "until": null,
+   "title": {
+    "de": "Anti-Terror-Gesetz SILT: Notstandsbefugnisse im Normalrecht",
+    "en": "SILT counter-terror law: emergency powers in ordinary law"
+   },
+   "summary": {
+    "de": "Zum Ende des Ausnahmezustands wurden Befugnisse wie Sicherheitszonen, Schließung von Gebetsstätten, Meldeauflagen und Hausdurchsuchungen auf Anordnung der Präfekten ins Dauerrecht übernommen. Human Rights Watch und Amnesty kritisierten die Normalisierung von Notstandsrecht.",
+    "en": "As the state of emergency ended, powers such as security zones, closing places of worship, reporting duties and searches ordered by prefects became permanent law. Human Rights Watch and Amnesty criticised normalising emergency law."
+   },
+   "sources": [
+    {
+     "label": "vie-publique.fr (Regierung)",
+     "url": "https://www.vie-publique.fr/loi/20775-loi-securite-interieure-et-la-lutte-contre-le-terrorisme",
+     "kind": "official"
+    },
+    {
+     "label": "Human Rights Watch",
+     "url": "https://www.hrw.org/fr/news/2017/11/01/fin-de-letat-durgence-la-france-en-marche-vers-une-inquietante-nouvelle-normalite",
+     "kind": "independent"
+    },
+    {
+     "label": "Amnesty International",
+     "url": "https://www.amnesty.org/en/latest/news/2017/09/a-permanent-state-of-emergency-in-france/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
    "id": "eu-ees-2025",
    "country": "EU",
    "category": "privacy",
@@ -298,6 +481,37 @@
     {
      "label": "eucrim",
      "url": "https://eucrim.eu/news/gradual-roll-out-of-entryexit-system-started/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "us-fosta-2018",
+   "country": "US",
+   "category": "speech",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2018-04-11",
+   "inForce": "2018-04-11",
+   "until": null,
+   "title": {
+    "de": "FOSTA-SESTA",
+    "en": "FOSTA-SESTA"
+   },
+   "summary": {
+    "de": "Schränkt die Haftungsfreistellung von Plattformen (Section 230) bei Inhalten ein, die Prostitution oder Menschenhandel fördern. Viele Plattformen löschten daraufhin vorsorglich ganze Bereiche; die EFF klagte gegen das Gesetz.",
+    "en": "Narrows platforms' liability shield (Section 230) for content promoting prostitution or sex trafficking. Many platforms then removed whole sections as a precaution; the EFF sued against the law."
+   },
+   "sources": [
+    {
+     "label": "Congress.gov: H.R.1865",
+     "url": "https://www.congress.gov/bill/115th-congress/house-bill/1865",
+     "kind": "official"
+    },
+    {
+     "label": "EFF",
+     "url": "https://www.eff.org/deeplinks/2018/03/how-congress-censored-internet",
      "kind": "independent"
     }
    ]
@@ -369,6 +583,43 @@
      "kind": "independent"
     }
    ]
+  },
+  {
+   "id": "dk-influence-2019",
+   "country": "DK",
+   "category": "speech",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2019-03-19",
+   "inForce": "2019-04-01",
+   "until": null,
+   "title": {
+    "de": "Strafbarkeit der Mitwirkung an ausländischer Einflussnahme",
+    "en": "Criminalising help with foreign influence operations"
+   },
+   "summary": {
+    "de": "§ 108 Strafgesetzbuch erfasst seither auch die Mitwirkung an Einflussaktivitäten eines ausländischen Nachrichtendienstes, die Regierungsentscheidungen, die öffentliche Meinung oder Wahlen beeinflussen sollen. Juristen warnten vor unklaren Grenzen für Meinungsäußerung und Journalismus.",
+    "en": "Section 108 of the criminal code now also covers helping a foreign intelligence service with influence activities aimed at government decisions, public opinion or elections. Lawyers warned of unclear limits for speech and journalism."
+   },
+   "sources": [
+    {
+     "label": "Folketinget L 95 (som vedtaget)",
+     "url": "https://eu.dk/ripdf/samling/20181/lovforslag/l95/20181_l95_som_vedtaget.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Retsinformation, LOV 269/2019",
+     "url": "https://www.retsinformation.dk/eli/lta/2019/269",
+     "kind": "official"
+    },
+    {
+     "label": "Altinget: Professor zur Meinungsfreiheit",
+     "url": "https://www.altinget.dk/artikel/professor-ny-lov-mod-meningsagenter-risikerer-at-ramme-ytringsfriheden",
+     "kind": "independent"
+    }
+   ],
+   "inForceText": "Ende März 2019"
   },
   {
    "id": "eu-idfinger-2019",
@@ -443,6 +694,42 @@
     {
      "label": "Whistleblower-Netzwerk (Umsetzung DE)",
      "url": "https://www.whistleblower-net.de/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "fr-avia-2020",
+   "country": "FR",
+   "category": "speech",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "struck_down",
+   "date": "2020-05-13",
+   "inForce": null,
+   "until": null,
+   "title": {
+    "de": "Loi Avia gegen Hass im Netz",
+    "en": "Avia law against online hate"
+   },
+   "summary": {
+    "de": "Plattformen sollten offensichtlich hasserfüllte Inhalte binnen 24 Stunden, terroristische binnen einer Stunde löschen. Der Conseil constitutionnel strich die Kernpflichten am 18. Juni 2020 als unverhältnismäßigen Eingriff in die Meinungsfreiheit; sie traten nie in Kraft.",
+    "en": "Platforms were to remove manifestly hateful content within 24 hours and terrorist content within one hour. The Constitutional Council struck the core duties on 18 June 2020 as a disproportionate interference with free speech; they never took effect."
+   },
+   "sources": [
+    {
+     "label": "vie-publique.fr (Regierung)",
+     "url": "https://www.vie-publique.fr/loi/268070-loi-avia-lutte-contre-les-contenus-haineux-sur-internet",
+     "kind": "official"
+    },
+    {
+     "label": "Sénat: Pressemitteilung",
+     "url": "https://www.senat.fr/presse/cp20200619b.html",
+     "kind": "official"
+    },
+    {
+     "label": "EFF",
+     "url": "https://www.eff.org/node/103194",
      "kind": "independent"
     }
    ]
@@ -707,6 +994,42 @@
    ]
   },
   {
+   "id": "fr-securite-globale-2021",
+   "country": "FR",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2021-05-25",
+   "inForce": "2021-05-27",
+   "until": null,
+   "title": {
+    "de": "Gesetz „Sécurité globale“",
+    "en": "\"Global security\" law"
+   },
+   "summary": {
+    "de": "Ausweitung der Videoüberwachung und Körperkameras, mehr Befugnisse für Gemeindepolizei und private Sicherheitsdienste. Der Conseil constitutionnel strich sieben Artikel, darunter das Verbot, Polizisten erkennbar zu filmen, und die Drohnenregelung.",
+    "en": "Expanded video surveillance and body cameras, more powers for municipal police and private security. The Constitutional Council struck seven articles, including the ban on identifiably filming police officers and the drone rules."
+   },
+   "sources": [
+    {
+     "label": "vie-publique.fr (Regierung)",
+     "url": "https://www.vie-publique.fr/loi/277157-loi-de-securite-globale-police",
+     "kind": "official"
+    },
+    {
+     "label": "Sénat",
+     "url": "https://www.senat.fr/leg/tas20-091.html",
+     "kind": "official"
+    },
+    {
+     "label": "CIVICUS Monitor",
+     "url": "https://monitor.civicus.org/explore/controversial-global-security-law-adopted-creating-state-generalised-surveillance-qou1/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
    "id": "de-vsr-2021",
    "country": "DE",
    "category": "privacy",
@@ -806,6 +1129,42 @@
    ]
   },
   {
+   "id": "fr-separatisme-2021",
+   "country": "FR",
+   "category": "civil",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2021-08-24",
+   "inForce": "2021-08-26",
+   "until": null,
+   "title": {
+    "de": "Gesetz zur Achtung der Prinzipien der Republik („Separatismus“)",
+    "en": "Law on respect for the principles of the Republic (\"separatism\")"
+   },
+   "summary": {
+    "de": "Vereine, die öffentliche Mittel erhalten, müssen einen „republikanischen Vertrag“ unterzeichnen; erweiterte Gründe zur Auflösung von Vereinen, strengere Aufsicht über Religionsgemeinschaften und Hausunterricht. Amnesty warnte vor Einschränkungen der Vereinigungsfreiheit und Diskriminierung.",
+    "en": "Associations receiving public funds must sign a \"republican commitment contract\"; wider grounds to dissolve associations, tighter oversight of religious bodies and home schooling. Amnesty warned of limits on freedom of association and discrimination."
+   },
+   "sources": [
+    {
+     "label": "vie-publique.fr (Regierung)",
+     "url": "https://www.vie-publique.fr/loi/277621-loi-separatisme-respect-des-principes-de-la-republique-24-aout-2021",
+     "kind": "official"
+    },
+    {
+     "label": "Légifrance: LOI n° 2021-1109",
+     "url": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000043964886",
+     "kind": "official"
+    },
+    {
+     "label": "Amnesty International",
+     "url": "https://www.amnesty.org/en/documents/eur21/3912/2021/en/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
    "id": "de-versg-nrw-2021",
    "country": "DE",
    "category": "assembly",
@@ -874,6 +1233,37 @@
    ]
   },
   {
+   "id": "fr-whistle-2022",
+   "country": "FR",
+   "category": "civil",
+   "direction": "expand",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2022-03-21",
+   "inForce": "2022-09-01",
+   "until": null,
+   "title": {
+    "de": "Loi Waserman: Schutz von Hinweisgebern",
+    "en": "Waserman law: whistleblower protection"
+   },
+   "summary": {
+    "de": "Erweitert den Hinweisgeberschutz über die EU-Richtlinie hinaus: direkte externe Meldung möglich, Schutz auch für Helfer und Organisationen, Unterstützung durch den Défenseur des droits.",
+    "en": "Extends whistleblower protection beyond the EU directive: direct external reporting possible, protection also for helpers and organisations, support from the Defender of Rights."
+   },
+   "sources": [
+    {
+     "label": "vie-publique.fr (Regierung)",
+     "url": "https://www.vie-publique.fr/loi/282472-loi-21-mars-2022-waserman-protection-des-lanceurs-dalerte",
+     "kind": "official"
+    },
+    {
+     "label": "CMS Law",
+     "url": "https://cms.law/en/fra/legal-updates/la-loi-sur-le-renforcement-de-la-protection-des-lanceurs-d-alerte-est-publiee",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
    "id": "dk-logning-2022",
    "country": "DK",
    "category": "privacy",
@@ -900,6 +1290,37 @@
     {
      "label": "Institut for Menneskerettigheder",
      "url": "https://menneskeret.dk/files/media/document/Logning%20af%20teledata%20i%20et%20menneskeretligt%20perspektiv%20notat.pdf",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "uk-pcsc-2022",
+   "country": "UK",
+   "category": "assembly",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2022-04-28",
+   "inForce": "2022-06-28",
+   "until": null,
+   "title": {
+    "de": "Police, Crime, Sentencing and Courts Act: Protestauflagen",
+    "en": "Police, Crime, Sentencing and Courts Act: protest conditions"
+   },
+   "summary": {
+    "de": "Die Polizei darf Auflagen für Versammlungen auch wegen Lärm erteilen; neue Straftat der „öffentlichen Belästigung“ mit bis zu zehn Jahren Haft. Bürgerrechtsgruppen sehen eine erhebliche Einschränkung des Protestrechts.",
+    "en": "Police may impose conditions on protests also because of noise; a new offence of \"public nuisance\" carries up to ten years. Civil liberties groups see a significant restriction of the right to protest."
+   },
+   "sources": [
+    {
+     "label": "legislation.gov.uk, 2022 c. 32, Part 3",
+     "url": "https://www.legislation.gov.uk/ukpga/2022/32/part/3",
+     "kind": "official"
+    },
+    {
+     "label": "Liberty",
+     "url": "https://libertyhumanrights.org.uk/?p=3768",
      "kind": "independent"
     }
    ]
@@ -1071,6 +1492,78 @@
    "inForceText": "Oktober 2022"
   },
   {
+   "id": "uk-poa-2023",
+   "country": "UK",
+   "category": "assembly",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2023-05-02",
+   "inForce": "2023-05-03",
+   "until": null,
+   "title": {
+    "de": "Public Order Act 2023",
+    "en": "Public Order Act 2023"
+   },
+   "summary": {
+    "de": "Neue Straftaten wie „Locking on“ und Tunnelbau bei Protesten, verdachtsunabhängige Durchsuchungen bei Demonstrationen und gerichtliche Protestverbote für Einzelne. Human Rights Watch sieht das Demonstrationsrecht unter Druck; die Regierung verweist auf Schutz vor schweren Störungen.",
+    "en": "New offences such as \"locking on\" and tunnelling at protests, suspicion-less searches at demonstrations and court orders banning individuals from protesting. Human Rights Watch sees the right to protest under pressure; the government cites protection from serious disruption."
+   },
+   "sources": [
+    {
+     "label": "legislation.gov.uk, 2023 c. 15",
+     "url": "https://www.legislation.gov.uk/ukpga/2023/15/contents",
+     "kind": "official"
+    },
+    {
+     "label": "Human Rights Watch: Silencing the Streets (2026)",
+     "url": "https://www.hrw.org/report/2026/01/08/silencing-the-streets/the-right-to-protest-under-attack-in-the-united-kingdom",
+     "kind": "independent"
+    },
+    {
+     "label": "Liberty: Was das Gesetz bedeutet",
+     "url": "https://www.libertyhumanrights.org.uk/issue/public-order-act-what-do-you-need-to-know/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "uk-hefs-2023",
+   "country": "UK",
+   "category": "speech",
+   "direction": "expand",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2023-05-11",
+   "inForce": "2025-08-01",
+   "until": null,
+   "title": {
+    "de": "Gesetz zur Meinungsfreiheit an Hochschulen",
+    "en": "Higher Education (Freedom of Speech) Act"
+   },
+   "summary": {
+    "de": "Hochschulen in England müssen Meinungs- und Wissenschaftsfreiheit aktiv schützen; die Aufsicht Office for Students kann Verstöße prüfen, Knebel-Vereinbarungen bei Belästigung sind verboten. Kernpflichten gelten seit 1. August 2025; das Beschwerdeverfahren startete später.",
+    "en": "Universities in England must actively protect freedom of speech and academic freedom; the Office for Students can examine breaches, and non-disclosure agreements in harassment cases are banned. Core duties apply since 1 August 2025; the complaints scheme started later."
+   },
+   "sources": [
+    {
+     "label": "legislation.gov.uk, SI 2025/528",
+     "url": "https://www.legislation.gov.uk/uksi/2025/528/made",
+     "kind": "official"
+    },
+    {
+     "label": "GOV.UK: Inkrafttreten",
+     "url": "https://www.gov.uk/government/news/free-speech-rules-to-protect-academic-freedom-come-into-force",
+     "kind": "official"
+    },
+    {
+     "label": "CMS Law",
+     "url": "https://cms.law/en/gbr/legal-updates/higher-education-freedom-of-speech-act-2023-what-the-labour-government-s-implementation-means-for-uk-universities",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
    "id": "de-hinschg-2023",
    "country": "DE",
    "category": "civil",
@@ -1097,6 +1590,106 @@
     {
      "label": "Whistleblower-Netzwerk",
      "url": "https://www.whistleblower-net.de/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "fr-vsa-2023",
+   "country": "FR",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "expired",
+   "date": "2023-05-19",
+   "inForce": "2023-05-20",
+   "until": "2025-03-31",
+   "title": {
+    "de": "Algorithmische Videoüberwachung (Olympia-Gesetz 2023)",
+    "en": "Algorithmic video surveillance (2023 Olympics law)"
+   },
+   "summary": {
+    "de": "Erlaubte versuchsweise die KI-Auswertung von Kamerabildern bei Großveranstaltungen. Eine Verlängerung 2025 strich der Conseil constitutionnel aus formalen Gründen; der Versuch endete am 31. März 2025.",
+    "en": "Allowed AI analysis of camera footage at large events on a trial basis. The Constitutional Council struck a 2025 extension on formal grounds; the trial ended on 31 March 2025."
+   },
+   "sources": [
+    {
+     "label": "Assemblée nationale: Bericht",
+     "url": "https://www.assemblee-nationale.fr/dyn/16/rapports/809/l16b1066_rapport-fond.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Amnesty International France",
+     "url": "https://www.amnesty.fr/actualites/voici-comment-le-gouvernement-a-prolonge-la-videosurveillance-algorithmique/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "us-tx-age-2023",
+   "country": "US",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2023-06-12",
+   "inForce": "2024-04-30",
+   "until": null,
+   "title": {
+    "de": "Texas: Ausweispflicht für Pornografie-Seiten",
+    "en": "Texas: ID checks for pornography sites"
+   },
+   "summary": {
+    "de": "Websites mit überwiegend pornografischen Inhalten müssen das Alter aller Nutzer verifizieren. Der Supreme Court hielt das am 27. Juni 2025 für vereinbar mit der Meinungsfreiheit; über 20 weitere Bundesstaaten haben ähnliche Gesetze.",
+    "en": "Websites with mostly pornographic content must verify every user's age. The Supreme Court found this compatible with free speech on 27 June 2025; more than 20 other states have similar laws."
+   },
+   "sources": [
+    {
+     "label": "Supreme Court: Free Speech Coalition v. Paxton",
+     "url": "https://supremecourt.gov/opinions/24pdf/23-1122_3e04.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "EFF",
+     "url": "https://www.eff.org/node/110891",
+     "kind": "independent"
+    }
+   ],
+   "region": "Texas",
+   "inForceText": "durchsetzbar seit 2024"
+  },
+  {
+   "id": "uk-osa-2023",
+   "country": "UK",
+   "category": "speech",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2023-10-26",
+   "inForce": "2025-07-25",
+   "until": null,
+   "title": {
+    "de": "Online Safety Act: Altersprüfung und Inhaltspflichten",
+    "en": "Online Safety Act: age checks and content duties"
+   },
+   "summary": {
+    "de": "Plattformen müssen illegale und für Kinder schädliche Inhalte eindämmen; seit 25. Juli 2025 gilt eine strenge Altersprüfung für Pornografie und weitere als schädlich eingestufte Inhalte. Die Aufsicht Ofcom kann hohe Bußgelder verhängen. Kritiker warnen vor Überblockung und Datenrisiken durch Ausweisprüfungen.",
+    "en": "Platforms must curb illegal content and content harmful to children; since 25 July 2025 strict age checks apply to pornography and other content classed as harmful. The regulator Ofcom can impose large fines. Critics warn of over-blocking and data risks from ID checks."
+   },
+   "sources": [
+    {
+     "label": "legislation.gov.uk, 2023 c. 50",
+     "url": "https://www.legislation.gov.uk/ukpga/2023/50/contents",
+     "kind": "official"
+    },
+    {
+     "label": "Ofcom: Altersprüfung ab 25. Juli 2025",
+     "url": "https://www.ofcom.org.uk/online-safety/protecting-children/online-age-checks-must-be-in-force-from-tomorrow",
+     "kind": "official"
+    },
+    {
+     "label": "EFF",
+     "url": "https://www.eff.org/deeplinks/2025/08/no-uks-online-safety-act-doesnt-make-children-safer-online",
      "kind": "independent"
     }
    ]
@@ -1232,6 +1825,114 @@
    ]
   },
   {
+   "id": "us-risaa-2024",
+   "country": "US",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "expired",
+   "date": "2024-04-20",
+   "inForce": "2024-04-20",
+   "until": "2026-06-12",
+   "title": {
+    "de": "Verlängerung der Auslandsüberwachung nach Section 702",
+    "en": "Reauthorisation of Section 702 foreign surveillance"
+   },
+   "summary": {
+    "de": "Verlängerte die anlasslose Überwachung von Ausländern, bei der auch Kommunikation von US-Bürgern erfasst wird, und weitete den Kreis verpflichteter Anbieter aus. Section 702 lief am 12. Juni 2026 aus, weil der Kongress sich nicht auf eine Verlängerung einigte; bestehende Anordnungen gelten bis zu ihrem Ablauf weiter.",
+    "en": "Extended warrantless surveillance of foreigners, which also captures Americans' communications, and widened the range of providers that must assist. Section 702 lapsed on 12 June 2026 when Congress failed to agree on renewal; existing orders run until they expire."
+   },
+   "sources": [
+    {
+     "label": "GovInfo: Public Law 118-49",
+     "url": "https://www.govinfo.gov/app/details/PLAW-118publ49",
+     "kind": "official"
+    },
+    {
+     "label": "Congressional Research Service: Folgen des Auslaufens",
+     "url": "https://www.everycrsreport.com/reports/LSB11444.html",
+     "kind": "official"
+    },
+    {
+     "label": "EFF",
+     "url": "https://www.eff.org/deeplinks/2026/06/victory-702-has-expired",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "us-tiktok-2024",
+   "country": "US",
+   "category": "speech",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2024-04-24",
+   "inForce": "2025-01-19",
+   "until": null,
+   "title": {
+    "de": "Verkaufs-oder-Verbot-Gesetz für TikTok",
+    "en": "Divest-or-ban law for TikTok"
+   },
+   "summary": {
+    "de": "Verbietet App-Stores und Hostern, Apps unter Kontrolle „ausländischer Gegner“ anzubieten, wenn sie nicht verkauft werden. Der Supreme Court bestätigte das Gesetz am 17. Januar 2025. Die Regierung setzte die Durchsetzung per Dekret aus; Anfang 2026 ging das US-Geschäft an ein Gemeinschaftsunternehmen.",
+    "en": "Bars app stores and hosts from offering apps controlled by \"foreign adversaries\" unless they are sold. The Supreme Court upheld the law on 17 January 2025. The administration paused enforcement by executive order; in early 2026 the US business passed to a joint venture."
+   },
+   "sources": [
+    {
+     "label": "Supreme Court: TikTok v. Garland",
+     "url": "https://www.supremecourt.gov/opinions/24pdf/24-656_ca7d.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Center for American Progress",
+     "url": "https://www.americanprogress.org/article/the-tiktok-deal-leaves-many-questions-unanswered/",
+     "kind": "independent"
+    },
+    {
+     "label": "Malwarebytes",
+     "url": "https://www.malwarebytes.com/blog/news/2026/01/tiktok-narrowly-avoids-a-us-ban-by-spinning-up-a-new-american-joint-venture",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "uk-ipa-2024",
+   "country": "UK",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2024-04-25",
+   "inForce": "2024-04-25",
+   "until": null,
+   "title": {
+    "de": "Investigatory Powers (Amendment) Act",
+    "en": "Investigatory Powers (Amendment) Act"
+   },
+   "summary": {
+    "de": "Erleichtert Massendatensätze mit „geringer Privatheitserwartung“ und verpflichtet Anbieter, das Innenministerium vorab über technische Änderungen zu informieren, die Überwachung erschweren könnten. Technologieverbände warnten vor Folgen für Verschlüsselung.",
+    "en": "Eases bulk datasets with a \"low expectation of privacy\" and requires providers to tell the Home Office in advance of technical changes that could hinder surveillance. Technology groups warned about effects on encryption."
+   },
+   "sources": [
+    {
+     "label": "legislation.gov.uk, 2024 c. 9",
+     "url": "https://www.legislation.gov.uk/ukpga/2024/9/contents",
+     "kind": "official"
+    },
+    {
+     "label": "Internet Society: Stellungnahme 2025",
+     "url": "https://www.internetsociety.org/resources/doc/2025/investigatory-powers-amendment-act-2024-consultation-response-to-the-home-office/",
+     "kind": "independent"
+    },
+    {
+     "label": "CSIS",
+     "url": "https://www.csis.org/analysis/new-investigatory-powers-act-united-kingdom-enhances-government-surveillance-powers",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
    "id": "eu-cjeu-lqdn2-2024",
    "country": "EU",
    "category": "privacy",
@@ -1298,6 +1999,37 @@
     }
    ],
    "inForceText": "10. Juli 2027"
+  },
+  {
+   "id": "dk-pet-oversight-2024",
+   "country": "DK",
+   "category": "judiciary",
+   "direction": "expand",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2024-06-11",
+   "inForce": "2024-10-01",
+   "until": null,
+   "title": {
+    "de": "Stärkere Aufsicht über die Nachrichtendienste",
+    "en": "Stronger oversight of the intelligence services"
+   },
+   "summary": {
+    "de": "Die Aufsichtsbehörde über PET und den Militärnachrichtendienst erhält ein eigenes Sekretariat, risikobasierte Kontrollen, Fristen für Antworten und Meldungen über Regelverstöße; der Ausschuss des Folketing kann sie mit Prüfungen beauftragen.",
+    "en": "The oversight body for PET and military intelligence gets its own secretariat, risk-based inspections, reply deadlines and reports of rule breaches; the Folketing committee can ask it to examine cases."
+   },
+   "sources": [
+    {
+     "label": "Retsinformation, LOV 666/2024",
+     "url": "https://www.retsinformation.dk/api/pdf/244028",
+     "kind": "official"
+    },
+    {
+     "label": "Justitia: Statusrapport Retssikkerhed 2024",
+     "url": "https://justitia-int.org/wp-content/uploads/2024/12/Statusrapport-Retssikkerhed-2024.pdf",
+     "kind": "independent"
+    }
+   ]
   },
   {
    "id": "eu-aiact-2024",
@@ -1407,10 +2139,20 @@
     "en": "Debate on banning the AfD"
    },
    "summary": {
-    "de": "Ein Parteiverbot kann nur das Bundesverfassungsgericht auf Antrag von Bundestag, Bundesrat oder Bundesregierung aussprechen. Ein Gruppenantrag kam im Januar 2025 im Bundestag zur Beratung, wurde aber nicht beschlossen. Bis November 2026 ist kein Antrag gestellt; SPD und Linke fordern ihn, die Koalition ist uneins.",
-    "en": "Only the Federal Constitutional Court can ban a party, on application by the Bundestag, Bundesrat or federal government. A cross-party motion was debated in the Bundestag in January 2025 but not adopted. As of November 2026 no application has been filed; SPD and Left call for one, the coalition is divided."
+    "de": "Ein Parteiverbot kann nur das Bundesverfassungsgericht auf Antrag von Bundestag, Bundesrat oder Bundesregierung aussprechen. Ein fraktionsübergreifender Gruppenantrag (Drucksache 20/13750, eingebracht am 13. November 2024) kam im Januar 2025 im Bundestag zur Beratung, wurde aber nicht beschlossen. Bis November 2026 ist kein Antrag gestellt; SPD und Linke fordern ihn, die Koalition ist uneins.",
+    "en": "Only the Federal Constitutional Court can ban a party, on application by the Bundestag, Bundesrat or federal government. A cross-party motion (printed paper 20/13750, tabled 13 November 2024) was debated in the Bundestag in January 2025 but not adopted. As of November 2026 no application has been filed; SPD and Left call for one, the coalition is divided."
    },
    "sources": [
+    {
+     "label": "Deutscher Bundestag, Drucksache 20/13750",
+     "url": "https://dserver.bundestag.de/btd/20/137/2013750.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Deutscher Bundestag: Debatte 30. Januar 2025",
+     "url": "https://www.bundestag.de/dokumente/textarchiv/2025/kw05-de-afd-1042014",
+     "kind": "official"
+    },
     {
      "label": "ZDFheute",
      "url": "https://www.zdfheute.de/politik/deutschland/afd-gericht-einstufung-rechtsextrem-100.html",
@@ -1421,8 +2163,123 @@
      "url": "https://politfacts.de/demokratie-politik/afd-verbot-pruefung",
      "kind": "independent"
     }
+   ]
+  },
+  {
+   "id": "us-ap-2025",
+   "country": "US",
+   "category": "press",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2025-02-11",
+   "inForce": null,
+   "until": null,
+   "title": {
+    "de": "Ausschluss der Nachrichtenagentur AP aus dem Pressepool",
+    "en": "Exclusion of the AP news agency from the press pool"
+   },
+   "summary": {
+    "de": "Das Weiße Haus schloss AP von Terminen im Oval Office und an Bord der Air Force One aus, weil die Agentur den „Golf von Mexiko“ nicht in „Golf von Amerika“ umbenannte, und übernahm die Auswahl des Pressepools. Ein Berufungsgericht ließ den Ausschluss im Juni 2025 vorläufig zu.",
+    "en": "The White House barred AP from Oval Office and Air Force One events because the agency did not rename the \"Gulf of Mexico\" to \"Gulf of America\", and took over selecting the press pool. An appeals court let the exclusion stand provisionally in June 2025."
+   },
+   "sources": [
+    {
+     "label": "Reporters Committee for Freedom of the Press",
+     "url": "https://www.rcfp.org/briefs-comments/associated-press-v-budowich/",
+     "kind": "independent"
+    },
+    {
+     "label": "Knight First Amendment Institute",
+     "url": "https://knightcolumbia.org/content/court-decision-to-uphold-ap-ban-from-white-house-press-pool-undermines-press-freedom-knight-institute-says",
+     "kind": "independent"
+    },
+    {
+     "label": "JURIST",
+     "url": "https://www.jurist.org/news/2025/06/federal-court-upholds-white-house-restrictions-on-associated-press",
+     "kind": "independent"
+    }
    ],
-   "review": "Amtliche Quelle (Bundestags-Drucksache des Gruppenantrags 2025) und Datum prüfen."
+   "review": "Amtliche Quelle fehlt (Urteil D.C. Circuit oder Mitteilung des Weißen Hauses); aktuellen Stand des Verfahrens prüfen."
+  },
+  {
+   "id": "us-deport-2025",
+   "country": "US",
+   "category": "speech",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "struck_down",
+   "date": "2025-03-08",
+   "inForce": "2025-03-08",
+   "until": "2026-01-22",
+   "title": {
+    "de": "Ausweisung ausländischer Studierender wegen Protestäußerungen",
+    "en": "Deporting foreign students over protest speech"
+   },
+   "summary": {
+    "de": "Die Regierung entzog Studierenden und Wissenschaftlern wegen pro-palästinensischer Äußerungen Visa und leitete Abschiebungen ein. Ein Bundesgericht erklärte die Praxis am 30. September 2025 für verfassungswidrig und hob sie am 22. Januar 2026 auf; Berufung läuft.",
+    "en": "The administration revoked visas of students and scholars over pro-Palestinian speech and started deportations. A federal court found the practice unconstitutional on 30 September 2025 and set it aside on 22 January 2026; an appeal is pending."
+   },
+   "sources": [
+    {
+     "label": "Knight Institute: Urteil vom 22. Januar 2026",
+     "url": "https://knightcolumbia.org/news/federal-court-restricts-trump-administrations-ability-to-deport-noncitizens-for-pro-palestinian-advocacy",
+     "kind": "independent"
+    },
+    {
+     "label": "AAUP: Fallübersicht",
+     "url": "https://www.aaup.org/aaup-v-rubio-detailed-case-summary",
+     "kind": "independent"
+    },
+    {
+     "label": "First Amendment Encyclopedia (MTSU)",
+     "url": "https://firstamendment.mtsu.edu/article/aaup-v-rubio-district-court-ma-2025/",
+     "kind": "independent"
+    }
+   ],
+   "review": "Amtliche Quelle fehlt (Urteil D. Mass. 1:25-cv-10685); Stand der Berufung prüfen."
+  },
+  {
+   "id": "dk-pet-2025",
+   "country": "DK",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "proposed",
+   "date": "2025-04-23",
+   "inForce": null,
+   "until": null,
+   "title": {
+    "de": "Neue Befugnisse für den Inlandsgeheimdienst PET",
+    "en": "New powers for the domestic intelligence service PET"
+   },
+   "summary": {
+    "de": "Gesetzentwurf L 218: PET soll Daten aus sozialen Medien, Behördenregistern und Überwachung in großem Umfang zusammenführen und auch mit KI auswerten dürfen. Nach breiter Kritik wurde die erste Lesung im Mai 2025 vertagt; die Regierung kündigte eine neue Fassung für 2026 an.",
+    "en": "Bill L 218: PET would be allowed to combine data from social media, public registers and surveillance at scale and analyse it, including with AI. After broad criticism the first reading was postponed in May 2025; the government announced a new version for 2026."
+   },
+   "sources": [
+    {
+     "label": "Folketinget L 218 (2024-25)",
+     "url": "https://www.ft.dk/samling/20241/lovforslag/L218/bilag/1/3009923.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Statsministeriet: Lovprogram Dezember 2025",
+     "url": "https://stm.dk/media/yq0netia/december-redegoerelse-25-26.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Ingeniøren: Gesetzentwurf vertagt",
+     "url": "https://ing.dk/artikel/sparkes-til-hjoerne-pet-lovforslag-udskudt-efter-kritik",
+     "kind": "independent"
+    },
+    {
+     "label": "Altinget: Institut for Menneskerettigheder",
+     "url": "https://www.altinget.dk/sundhed/artikel/institut-for-menneskerettigheder-pets-nye-befoejelser-kan-goere-os-alle-til-mistaenkte",
+     "kind": "independent"
+    }
+   ],
+   "review": "Datum der Einbringung (April 2025) und ob die neue Fassung 2026 eingebracht wurde prüfen."
   },
   {
    "id": "de-afd-gesichert-2025",
@@ -1444,6 +2301,11 @@
    },
    "sources": [
     {
+     "label": "Bundesregierung: Regierungspressekonferenz 5. Mai 2025",
+     "url": "https://www.bundesregierung.de/breg-de/aktuelles/regierungspressekonferenz-vom-5-mai-2025-2345120",
+     "kind": "official"
+    },
+    {
      "label": "Legal Tribune Online: Stillhaltezusage",
      "url": "https://www.lto.de/recht/nachrichten/n/13l110925-vg-koeln-verfassungsschutz-gibt-stillhaltezusage-ab-afd",
      "kind": "independent"
@@ -1458,8 +2320,121 @@
      "url": "https://www.zdfheute.de/politik/deutschland/afd-gericht-einstufung-rechtsextrem-100.html",
      "kind": "independent"
     }
+   ]
+  },
+  {
+   "id": "us-takeitdown-2025",
+   "country": "US",
+   "category": "speech",
+   "direction": "mixed",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2025-05-19",
+   "inForce": "2025-05-19",
+   "until": null,
+   "title": {
+    "de": "TAKE IT DOWN Act",
+    "en": "TAKE IT DOWN Act"
+   },
+   "summary": {
+    "de": "Macht das Veröffentlichen nicht einvernehmlicher intimer Bilder, auch KI-erzeugter, strafbar; Plattformen müssen gemeldete Bilder binnen 48 Stunden entfernen (ab Mai 2026). Schützt Betroffene, Kritiker warnen aber vor Missbrauch des Löschverfahrens ohne Prüfung, daher „gemischt“.",
+    "en": "Criminalises publishing non-consensual intimate images, including AI-generated ones; platforms must remove reported images within 48 hours (from May 2026). Protects victims, but critics warn of abuse of the takedown process without review, hence \"mixed\"."
+   },
+   "sources": [
+    {
+     "label": "Congress.gov: Public Law 119-12",
+     "url": "https://www.congress.gov/119/plaws/publ12/PLAW-119publ12.htm",
+     "kind": "official"
+    },
+    {
+     "label": "Congressional Research Service",
+     "url": "https://www.everycrsreport.com/files/2025-05-20_LSB11314_03fca49432d79d3eab4a37663b1cce578dac2df6.html",
+     "kind": "official"
+    },
+    {
+     "label": "Orrick",
+     "url": "https://www.orrick.com/insights/2025/05/TAKE-IT-DOWN-Act-Becomes-Law",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "uk-pa-2025",
+   "country": "UK",
+   "category": "assembly",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2025-07-05",
+   "inForce": "2025-07-05",
+   "until": null,
+   "title": {
+    "de": "Verbot von Palestine Action als Terrororganisation",
+    "en": "Proscription of Palestine Action as a terrorist group"
+   },
+   "summary": {
+    "de": "Die Gruppe wurde nach Sachbeschädigungen auf einer Luftwaffenbasis verboten; Mitgliedschaft und öffentliche Unterstützung sind seitdem strafbar. Bei Protesten mit Unterstützungsschildern gab es über 3.000 Festnahmen. Der High Court hielt das Verbot im Februar 2026 für rechtswidrig, der Court of Appeal im Juni 2026 für rechtmäßig.",
+    "en": "The group was banned after damage at an air force base; membership and public support have been criminal since. Protests with support signs led to more than 3,000 arrests. The High Court found the ban unlawful in February 2026, the Court of Appeal lawful in June 2026."
+   },
+   "sources": [
+    {
+     "label": "legislation.gov.uk, SI 2025/803",
+     "url": "https://www.legislation.gov.uk/uksi/2025/803/made",
+     "kind": "official"
+    },
+    {
+     "label": "Judiciary: High Court, Ammori v SSHD (Zusammenfassung)",
+     "url": "https://www.judiciary.uk/wp-content/uploads/2026/02/Press-summary-Ammori-130226-002.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Human Rights Watch: Court of Appeal",
+     "url": "https://www.hrw.org/news/2026/06/15/uk-court-upholds-terrorism-ban-on-palestine-action",
+     "kind": "independent"
+    },
+    {
+     "label": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/6/15/uk-court-says-proscribing-palestine-action-as-terrorist-group-was-lawful",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "dk-defence-build-2025",
+   "country": "DK",
+   "category": "judiciary",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2025-09-09",
+   "inForce": "2025-09-15",
+   "until": "2028-12-31",
+   "title": {
+    "de": "Sondergesetz für Verteidigungsbauten",
+    "en": "Special act for defence construction"
+   },
+   "summary": {
+    "de": "Minister dürfen für Bau- und Betriebsprojekte mit wesentlichem Verteidigungs- oder Bereitschaftszweck andere Gesetze abweichen lassen, Befugnisse übernehmen und Klagewege ausschließen. Mit 91 zu 10 Stimmen beschlossen; befristet bis Ende 2028. Justitia kritisiert das als Abkehr von rechtsstaatlichen Grundsätzen.",
+    "en": "Ministers may set aside other laws, take over powers and exclude appeals for construction and operations with a significant defence or preparedness purpose. Passed 91 to 10; limited to the end of 2028. Justitia criticises it as a departure from rule-of-law principles."
+   },
+   "sources": [
+    {
+     "label": "Retsinformation, LOV 1097/2025",
+     "url": "https://www.retsinformation.dk/eli/lta/2025/1097/pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Folketinget L 222 (som fremsat)",
+     "url": "https://www.ft.dk/ripdf/samling/20241/lovforslag/l222/20241_l222_som_fremsat.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Dreyers Fond / Justitia: Rückblick 2025",
+     "url": "https://dreyersfond.dk/nyheder/pet-lov-deepfakes-og-lukkede-doere-i-2025/",
+     "kind": "independent"
+    }
    ],
-   "review": "Amtliche Quelle (Pressemitteilung BfV 2025 oder VG Köln) noch ergänzen."
+   "inForceText": "September 2025"
   },
   {
    "id": "eu-omnibus-2025",
@@ -1481,6 +2456,11 @@
    },
    "sources": [
     {
+     "label": "EUR-Lex COM(2025) 837",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:52025PC0837",
+     "kind": "official"
+    },
+    {
      "label": "EDPB/EDPS-Stellungnahme",
      "url": "https://www.edpb.europa.eu/node/9297_en",
      "kind": "official"
@@ -1495,8 +2475,7 @@
      "url": "https://noyb.eu/node/1611",
      "kind": "independent"
     }
-   ],
-   "review": "Datum des Kommissionsvorschlags (November 2025) im Amtsblatt prüfen."
+   ]
   },
   {
    "id": "eu-hybrid-2025",
@@ -1518,9 +2497,14 @@
    },
    "sources": [
     {
-     "label": "EU, Listung Dezember 2025",
-     "url": "https://euneighbourseast.eu/news/latest-news/russian-hybrid-threats-eu-sanctions-twelve-individuals-and-two-entities-over-information-manipulation-and-cyber-attacks/",
+     "label": "EUR-Lex, Beschluss (GASP) 2025/2572",
+     "url": "https://eur-lex.europa.eu/eli/dec/2025/2572/oj",
      "kind": "official"
+    },
+    {
+     "label": "EU Neighbours East: Listung Dezember 2025",
+     "url": "https://euneighbourseast.eu/news/latest-news/russian-hybrid-threats-eu-sanctions-twelve-individuals-and-two-entities-over-information-manipulation-and-cyber-attacks/",
+     "kind": "independent"
     },
     {
      "label": "Verfassungsblog",
@@ -1533,6 +2517,43 @@
      "kind": "independent"
     }
    ]
+  },
+  {
+   "id": "fr-vsa-2026",
+   "country": "FR",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2026-03-20",
+   "inForce": "2026-03-21",
+   "until": "2027-12-31",
+   "title": {
+    "de": "Algorithmische Videoüberwachung wieder erlaubt (Olympia-Gesetz 2030)",
+    "en": "Algorithmic video surveillance reinstated (2030 Olympics law)"
+   },
+   "summary": {
+    "de": "Das Gesetz zu den Winterspielen 2030 öffnet den Versuch mit KI-gestützter Videoüberwachung erneut bis Ende 2027. Der Conseil constitutionnel billigte das Gesetz vollständig.",
+    "en": "The law on the 2030 Winter Games reopens the trial of AI-assisted video surveillance until the end of 2027. The Constitutional Council upheld the whole law."
+   },
+   "sources": [
+    {
+     "label": "vie-publique.fr: Loi n° 2026-201",
+     "url": "https://www.vie-publique.fr/loi/298606-jo-hiver-2030-loi-organisation-jeux-olympiques-paralympiques",
+     "kind": "official"
+    },
+    {
+     "label": "Amnesty International France",
+     "url": "https://www.amnesty.fr/actualites/voici-comment-le-gouvernement-a-prolonge-la-videosurveillance-algorithmique/",
+     "kind": "independent"
+    },
+    {
+     "label": "LCP",
+     "url": "https://lcp.fr/actualites/videosurveillance-environnement-travail-le-conseil-constitutionnel-donne-son-feu-vert-a",
+     "kind": "independent"
+    }
+   ],
+   "review": "Endgültigen Wortlaut zur Videoüberwachung im Gesetz 2026-201 bestätigen."
   },
   {
    "id": "de-sicherheitspaket-2026",
@@ -1608,22 +2629,27 @@
    "category": "privacy",
    "direction": "restrict",
    "weight": 2,
-   "status": "adopted",
+   "status": "in_force",
    "date": "2026-09-25",
-   "inForce": null,
+   "inForce": "2026-10-28",
    "until": null,
    "title": {
     "de": "Neues Bundespolizeigesetz",
     "en": "New Federal Police Act"
    },
    "summary": {
-    "de": "Die Bundespolizei erhält Befugnisse zur Telekommunikationsüberwachung bei Extremismus und Schleusung sowie anlasslose Stichprobenkontrollen in Waffen- und Messerverbotszonen an Bahnhöfen und in Zügen. Im zweiten Anlauf mit Kanzlermehrheit beschlossen.",
-    "en": "The Federal Police gain telecom interception powers for extremism and smuggling, plus suspicion-less random checks in weapon and knife ban zones at stations and on trains. Passed with an absolute majority at the second attempt."
+    "de": "Die Bundespolizei erhält Befugnisse zur Telekommunikationsüberwachung bei Extremismus und Schleusung sowie anlasslose Stichprobenkontrollen in Waffen- und Messerverbotszonen an Bahnhöfen und in Zügen. Im zweiten Anlauf mit Kanzlermehrheit beschlossen; in Kraft seit 28. Oktober 2026.",
+    "en": "The Federal Police gain telecom interception powers for extremism and smuggling, plus suspicion-less random checks in weapon and knife ban zones at stations and on trains. Passed with an absolute majority at the second attempt; in force since 28 October 2026."
    },
    "sources": [
     {
      "label": "Deutscher Bundestag",
      "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw39-de-bundespolizeigesetz-1211314",
+     "kind": "official"
+    },
+    {
+     "label": "Bundesrat, Drucksache 559/26",
+     "url": "https://dserver.bundestag.de/brd/2026/0559-26.pdf",
      "kind": "official"
     },
     {
@@ -1636,8 +2662,7 @@
      "url": "https://www.lto.de/recht/hintergruende/h/neues-bundespolizei-gesetz-zweimal-beschlossen-kanzlermehrheit",
      "kind": "independent"
     }
-   ],
-   "review": "Inkrafttreten nach Verkündung eintragen."
+   ]
   },
   {
    "id": "dk-deepfake-2026",
@@ -1654,10 +2679,20 @@
     "en": "Protecting face and voice from deepfakes"
    },
    "summary": {
-    "de": "Gesetzentwurf: Realistische Deepfakes von Gesicht und Stimme einer Person dürfen ohne deren Zustimmung nicht geteilt werden. Satire, Parodie und Kritik bleiben erlaubt. Schützt Persönlichkeitsrechte, schränkt aber auch Veröffentlichungen ein, daher „gemischt“.",
-    "en": "Bill: realistic deepfakes of a person's face and voice may not be shared without consent. Satire, parody and criticism stay allowed. Protects personal rights but also limits publication, hence \"mixed\"."
+    "de": "Gesetzentwurf L 49, eingebracht am 8. Oktober 2026: Realistische Deepfakes von Gesicht und Stimme einer Person dürfen ohne deren Zustimmung nicht geteilt werden. Satire, Parodie und Kritik bleiben erlaubt. Schützt Persönlichkeitsrechte, schränkt aber auch Veröffentlichungen ein, daher „gemischt“.",
+    "en": "Bill L 49, tabled on 8 October 2026: realistic deepfakes of a person's face and voice may not be shared without consent. Satire, parody and criticism stay allowed. Protects personal rights but also limits publication, hence \"mixed\"."
    },
    "sources": [
+    {
+     "label": "Folketinget L 49 (2026-27)",
+     "url": "https://www.ft.dk/samling/20261/lovforslag/l49/index.htm",
+     "kind": "official"
+    },
+    {
+     "label": "Kulturministeriet: politische Einigung",
+     "url": "https://kum.dk/fileadmin/_kum/1_Nyheder_og_presse/2025/Aftale.pdf",
+     "kind": "official"
+    },
     {
      "label": "EU-Kommission, IP Helpdesk",
      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/denmarks-proposed-copyright-rules-deepfakes-2026-06-01_en",

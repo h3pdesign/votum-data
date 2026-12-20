@@ -1260,7 +1260,7 @@ PAGES.kalender = () => {
 
 // MARK: - Freiheitsbarometer (docs/freedom.json, Regeln dort unter "Method")
 
-let freedomCountry = "DE", freedomFilter = "all", freedomCat = "";
+let freedomCountry = null, freedomFilter = "all", freedomCat = "";
 const FREEDOM_SIGN = { restrict: -1, expand: 1, mixed: 0 };
 const FREEDOM_FROM = 2015;
 const freedomText = o => (o && (LANG === "de" ? o.de : o.en || o.de)) || "";
@@ -1295,12 +1295,19 @@ function freedomGauge(v, scale, compact = false, pot = null) {
       <span class="f-mid"></span>${ghost ? `<span class="f-pot" style="left:${(50 + pot.net / scale * 50).toFixed(2)}%"></span>` : ""}<span class="f-net" style="left:${(50 + v.net / scale * 50).toFixed(2)}%"></span></div>
     <div class="f-scale"><span>−${v.restrict}<span class="f-word"> ${t("Einschränkungen")}</span></span><b>${t("Bilanz")} ${fSigned(v.net)}${ghost ? ` <span class="f-potlabel" title="${t("möglich")}">→ <span class="f-word">${t("möglich")} </span>${fSigned(pot.net)}</span>` : ""}</b><span><span class="f-word">${t("Stärkungen")} </span>+${v.expand}</span></div></div>`;
 }
+/** The home country (setting under Mehr) leads the barometer; without one, Germany. */
+function freedomHome(F) {
+  const h = homeParl(); let c = h === BUNDESTAG ? "DE" : parliamentCode(h);
+  if (c === "GB") c = "UK";
+  return F.Countries[c] ? c : "DE";
+}
 function freedomCompare(F, compact = false) {
-  const year = new Date().getUTCFullYear();
-  const rows = Object.keys(F.Countries).map(c => { const l = F.Entries.filter(e => e.country === c); return { c, v: freedomIndex(l, year), p: freedomIndex(l, year, true) }; });
+  const year = new Date().getUTCFullYear(), home = freedomHome(F);
+  const rows = [home, ...Object.keys(F.Countries).filter(c => c !== home)].map(c => { const l = F.Entries.filter(e => e.country === c); return { c, v: freedomIndex(l, year), p: freedomIndex(l, year, true) }; });
   const scale = Math.max(4, ...rows.map(r => Math.max(r.p.restrict, r.p.expand)));
-  return `<div class="f-compare">${rows.map(r => `<${compact ? "a href=\"#/freiheit\" data-freedom-go" : "button type=\"button\" data-freedom"}="${r.c}" class="f-row${!compact && r.c === freedomCountry ? " on" : ""}"${compact ? "" : ` aria-pressed="${r.c === freedomCountry}"`}>
-      <span class="f-country">${esc(freedomText(F.Countries[r.c]))}</span>${freedomGauge(r.v, scale, compact, r.p)}</${compact ? "a" : "button"}>`).join("")}</div>`;
+  const row = r => `<${compact ? "a href=\"#/freiheit\" data-freedom-go" : "button type=\"button\" data-freedom"}="${r.c}" class="f-row${!compact && r.c === freedomCountry ? " on" : ""}"${compact ? "" : ` aria-pressed="${r.c === freedomCountry}"`}>
+      <span class="f-country">${esc(freedomText(F.Countries[r.c]))}</span>${freedomGauge(r.v, scale, compact, r.p)}</${compact ? "a" : "button"}>`;
+  return `<div class="f-compare"><p class="f-group">${t("Ihr Land")}</p>${row(rows[0])}<p class="f-group">${t("Weitere Länder")}</p>${rows.slice(1).map(row).join("")}</div>`;
 }
 let FREEDOM_YEARS = [];
 function freedomChart(list) {
@@ -1379,8 +1386,9 @@ function freedomTeaser() {
 const FREEDOM_FILTERS = { all: "Alle", restrict: "Einschränkungen", expand: "Stärkungen", mixed: "Gemischt", pending: "Im Verfahren" };
 PAGES.freiheit = () => {
   const F = D.freedom;
-  const head = pageHead(t("Freiheitsbarometer"), t("Wie Gesetze in Dänemark, Deutschland und der EU Grundrechte einschränken oder stärken, mit Quellen belegt"));
+  const head = pageHead(t("Freiheitsbarometer"), t("Wie Gesetze in Europa und den USA Grundrechte einschränken oder stärken, mit Quellen belegt"));
   if (!F) return head + `<div class="empty"><p class="muted">${D.freedomState === "failed" ? t("Daten nicht verfügbar") : t("Wird geladen …")}</p></div>`;
+  if (!freedomCountry || !F.Countries[freedomCountry]) freedomCountry = freedomHome(F);
   const draft = F.Status === "draft", cname = esc(freedomText(F.Countries[freedomCountry]));
   const all = F.Entries.filter(e => e.country === freedomCountry);
   const list = all.filter(e => (freedomFilter === "all" || (freedomFilter === "pending" ? freedomPending(e) : e.direction === freedomFilter)) && (!freedomCat || e.category === freedomCat))

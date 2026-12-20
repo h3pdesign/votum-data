@@ -377,6 +377,10 @@ td.inst { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
 .f-expand-fill { fill: var(--f-expand); } .f-restrict-fill { fill: var(--f-restrict); }
 .f-draft { margin: 0 4px 14px; padding: 10px 16px; border-radius: 14px; background: rgba(245, 166, 35, .14); border: 1px solid rgba(245, 166, 35, .35); font-weight: 600; font-size: .88rem; }
 .f-compare { display: flex; flex-direction: column; gap: 4px; }
+.f-group { margin: 6px 12px 0; font-size: .72rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+.f-group + .f-row { margin-top: -2px; }
+.f-compare .f-row:first-of-type { background: var(--hair); }
+.f-compare .f-row.on:first-of-type { background: var(--accent-soft); }
 .f-row { display: grid; grid-template-columns: minmax(110px, 180px) 1fr; align-items: center; gap: 16px; padding: 10px 12px; border-radius: 16px; border: 1px solid transparent; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: none !important; }
 .f-row:hover { background: var(--hair); }
 .f-row.on { background: var(--accent-soft); border-color: rgba(79, 140, 255, .35); }

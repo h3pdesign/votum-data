@@ -2,7 +2,9 @@
 window.I18N = {
  "da": {
   "Freiheitsbarometer": "Frihedsbarometer",
-  "Wie Gesetze in Dänemark, Deutschland und der EU Grundrechte einschränken oder stärken, mit Quellen belegt": "Hvordan love i Danmark, Tyskland og EU begrænser eller styrker grundrettigheder, med kilder",
+  "Wie Gesetze in Europa und den USA Grundrechte einschränken oder stärken, mit Quellen belegt": "Hvordan love i Europa og USA begrænser eller styrker grundrettigheder, med kilder",
+  "Ihr Land": "Dit land",
+  "Weitere Länder": "Andre lande",
   "Bilanz heute im Ländervergleich": "Balance i dag pr. land",
   "gemeinsame Skala": "fælles skala",
   "Nach Grundrechtsbereich": "Efter rettighedsområde",
@@ -480,7 +482,9 @@ window.I18N = {
  },
  "en": {
   "Freiheitsbarometer": "Freedom Barometer",
-  "Wie Gesetze in Dänemark, Deutschland und der EU Grundrechte einschränken oder stärken, mit Quellen belegt": "How laws in Denmark, Germany and the EU restrict or strengthen fundamental rights, with sources",
+  "Wie Gesetze in Europa und den USA Grundrechte einschränken oder stärken, mit Quellen belegt": "How laws in Europe and the US restrict or strengthen fundamental rights, with sources",
+  "Ihr Land": "Your country",
+  "Weitere Länder": "Other countries",
   "Bilanz heute im Ländervergleich": "Today's balance by country",
   "gemeinsame Skala": "shared scale",
   "Nach Grundrechtsbereich": "By area of rights",
@@ -963,7 +967,9 @@ window.I18N = {
  },
  "es": {
   "Freiheitsbarometer": "Barómetro de libertades",
-  "Wie Gesetze in Dänemark, Deutschland und der EU Grundrechte einschränken oder stärken, mit Quellen belegt": "Cómo las leyes en Dinamarca, Alemania y la UE restringen o refuerzan los derechos fundamentales, con fuentes",
+  "Wie Gesetze in Europa und den USA Grundrechte einschränken oder stärken, mit Quellen belegt": "Cómo las leyes en Europa y EE. UU. restringen o refuerzan los derechos fundamentales, con fuentes",
+  "Ihr Land": "Tu país",
+  "Weitere Länder": "Otros países",
   "Bilanz heute im Ländervergleich": "Balance actual por país",
   "gemeinsame Skala": "escala común",
   "Nach Grundrechtsbereich": "Por ámbito de derechos",
@@ -1449,7 +1455,9 @@ window.I18N = {
  },
  "fr": {
   "Freiheitsbarometer": "Baromètre des libertés",
-  "Wie Gesetze in Dänemark, Deutschland und der EU Grundrechte einschränken oder stärken, mit Quellen belegt": "Comment les lois au Danemark, en Allemagne et dans l’UE restreignent ou renforcent les droits fondamentaux, sources à l’appui",
+  "Wie Gesetze in Europa und den USA Grundrechte einschränken oder stärken, mit Quellen belegt": "Comment les lois en Europe et aux États-Unis restreignent ou renforcent les droits fondamentaux, sources à l’appui",
+  "Ihr Land": "Votre pays",
+  "Weitere Länder": "Autres pays",
   "Bilanz heute im Ländervergleich": "Bilan actuel par pays",
   "gemeinsame Skala": "échelle commune",
   "Nach Grundrechtsbereich": "Par domaine de droits",

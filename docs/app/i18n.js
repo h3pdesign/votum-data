@@ -2198,3 +2198,7 @@ Object.assign(window.I18N.en, { "Bereiche": "Sections" });
 Object.assign(window.I18N.fr, { "Bereiche": "Rubriques" });
 Object.assign(window.I18N.es, { "Bereiche": "Secciones" });
 Object.assign(window.I18N.da, { "Bereiche": "Sektioner" });
+Object.assign(window.I18N.en, { "Zustimmung zu Präsident {0}": "Approval of President {0}", "Gesetze": "Laws" });
+Object.assign(window.I18N.fr, { "Zustimmung zu Präsident {0}": "Approbation du président {0}", "Gesetze": "Lois" });
+Object.assign(window.I18N.es, { "Zustimmung zu Präsident {0}": "Aprobación del presidente {0}", "Gesetze": "Leyes" });
+Object.assign(window.I18N.da, { "Zustimmung zu Präsident {0}": "Opbakning til præsident {0}", "Gesetze": "Love" });

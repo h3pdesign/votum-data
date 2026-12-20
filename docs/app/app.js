@@ -1639,8 +1639,26 @@ PAGES.freiheit = () => {
   const head = pageHead(t("Freiheitsbarometer"), t("Wie Gesetze in Europa und den USA Grundrechte einschränken oder stärken, mit Quellen belegt"));
   if (!F) return head + `<div class="empty"><p class="muted">${D.freedomState === "failed" ? t("Daten nicht verfügbar") : t("Wird geladen …")}</p></div>`;
   if (!freedomCountry || !F.Countries[freedomCountry]) freedomCountry = freedomHome(F);
-  const draft = F.Status === "draft", cname = esc(freedomText(F.Countries[freedomCountry]));
-  const all = F.Entries.filter(e => e.country === freedomCountry);
+  const draft = F.Status === "draft";
+  // The chosen country first, then the EU and the USA, each with all its cards.
+  const others = ["EU", "US"].filter(c => c !== freedomCountry && F.Countries[c]);
+  return head + `${draft ? `<p class="f-draft">${t("Entwurf: Die Einträge sind in Prüfung und noch nicht veröffentlicht.")}</p>` : ""}
+    <div class="grid">
+      <section class="card glass span-all">${cardTitle("shield", t("Bilanz heute im Ländervergleich"), t("gemeinsame Skala"))}${freedomCompare(F)}
+        <p class="tiny faint" style="margin:10px 0 0">${t("Nach links wächst das Gewicht der geltenden Einschränkungen, nach rechts das der geltenden Stärkungen. Der Punkt zeigt die Bilanz heute. Ring und gestrichelte Flächen zeigen, wohin sie sich bewegt, wenn Beschlossenes und Geplantes in Kraft tritt. Ein Land antippen, um es unten zu zeigen.")}</p></section>
+      ${freedomCountryCards(F, freedomCountry, true)}
+    </div>
+    ${others.map(c => `<h2 class="f-country-head">${esc(freedomText(F.Countries[c]))}</h2><div class="grid">${freedomCountryCards(F, c, false)}</div>`).join("")}
+    <div class="grid">
+      <section class="card glass span-all">${cardTitle("list", t("Methode"))}<p style="margin:0 0 10px">${esc(freedomText(F.Method))}</p>
+        <p class="tiny muted" style="margin:0">${t("Zum Abgleich: etablierte Indizes")}: ${F.Indices.map(i => `<a href="${esc(i.url)}" rel="noopener" target="_blank">${esc(i.name)}</a>`).join(" · ")}</p>
+        <p class="tiny faint" style="margin:8px 0 0">${t("Stand {0}", fmtDate(dayNum(F.Updated)))} · <a href="../freedom.json">freedom.json</a></p></section>
+    </div>` + footNote();
+};
+/** All cards of one country: trend, fundamental-rights areas, pending measures, entries and its reference list. */
+function freedomCountryCards(F, code, main) {
+  const draft = F.Status === "draft", cname = esc(freedomText(F.Countries[code]));
+  const all = F.Entries.filter(e => e.country === code);
   const list = all.filter(e => (freedomFilter === "all" || (freedomFilter === "pending" ? freedomPending(e) : e.direction === freedomFilter)) && (!freedomCat || e.category === freedomCat))
     .sort((a, b) => b.date.localeCompare(a.date));
   const byCat = Object.keys(F.Categories).map(c => {
@@ -1649,30 +1667,22 @@ PAGES.freiheit = () => {
   }).filter(v => v.r || v.x);
   const catMax = Math.max(1, ...byCat.map(v => Math.max(v.r, v.x)));
   const pending = all.filter(freedomPending).sort((a, b) => b.date.localeCompare(a.date));
-  // One numbering for the whole country: entries newest first, each source numbered once.
+  // One numbering per country: entries newest first, each source numbered once.
   const refs = new Map(), sources = [];
   for (const e of [...all].sort((a, b) => b.date.localeCompare(a.date))) for (const s of e.sources) if (!refs.has(s.url)) { refs.set(s.url, refs.size + 1); sources.push({ s, e }); }
   const entries = list.map(e => freedomEntry(e, F.Categories, draft, refs)).join("");
-  return head + `${draft ? `<p class="f-draft">${t("Entwurf: Die Einträge sind in Prüfung und noch nicht veröffentlicht.")}</p>` : ""}
-    <div class="grid">
-      <section class="card glass span-all">${cardTitle("shield", t("Bilanz heute im Ländervergleich"), t("gemeinsame Skala"))}${freedomCompare(F)}
-        <p class="tiny faint" style="margin:10px 0 0">${t("Nach links wächst das Gewicht der geltenden Einschränkungen, nach rechts das der geltenden Stärkungen. Der Punkt zeigt die Bilanz heute. Ring und gestrichelte Flächen zeigen, wohin sie sich bewegt, wenn Beschlossenes und Geplantes in Kraft tritt. Ein Land antippen, um es unten zu zeigen.")}</p></section>
-      <section class="card glass span-all">${cardTitle("chart", t("Verlauf seit {0}", freedomFrom()), cname)}<div class="seg f-range" role="group" aria-label="${t("Zeitraum")}">${[FREEDOM_FROM, FREEDOM_LONG_FROM].map(y => `<button type="button" data-freedom-range="${y}" aria-pressed="${y === freedomFrom()}">${t("Seit {0}", y)}</button>`).join("")}</div>${freedomChart(all)}${freedomLong ? `<p class="tiny faint" style="margin:8px 0 0">${t("Vor 2015 sind nur die wichtigsten Maßnahmen erfasst, vor allem zu Überwachung und Terrorabwehr.")}</p>` : ""}</section>
-      ${["EU", "US"].filter(c => c !== freedomCountry && F.Countries[c]).map(c => `<section class="card glass span-all">${cardTitle("chart", t("Verlauf seit {0}", freedomFrom()), esc(freedomText(F.Countries[c])))}${freedomChart(F.Entries.filter(e => e.country === c), "freedomChart-" + c)}</section>`).join("")}
+  return `
+      <section class="card glass span-all">${cardTitle("chart", t("Verlauf seit {0}", freedomFrom()), cname)}${main ? `<div class="seg f-range" role="group" aria-label="${t("Zeitraum")}">${[FREEDOM_FROM, FREEDOM_LONG_FROM].map(y => `<button type="button" data-freedom-range="${y}" aria-pressed="${y === freedomFrom()}">${t("Seit {0}", y)}</button>`).join("")}</div>` : ""}${main ? freedomChart(all) : freedomChart(all, "freedomChart-" + code)}${main && freedomLong ? `<p class="tiny faint" style="margin:8px 0 0">${t("Vor 2015 sind nur die wichtigsten Maßnahmen erfasst, vor allem zu Überwachung und Terrorabwehr.")}</p>` : ""}</section>
       <section class="card glass">${cardTitle("list", t("Nach Grundrechtsbereich"), `${cname} · ${t("geltende Maßnahmen, gewichtet")}`)}<div class="f-cats">${byCat.map(v => `<button type="button" class="f-cat${freedomCat === v.c ? " on" : ""}" data-freedom-cat="${v.c}"><span class="f-catname">${esc(freedomText(F.Categories[v.c]))}</span>
           <span class="f-catbar"><span class="f-restrict-bg" style="width:${v.r / catMax * 50}%;right:50%"></span><span class="f-expand-bg" style="width:${v.x / catMax * 50}%;left:50%"></span></span><span class="f-catnum">−${v.r} / +${v.x}</span></button>`).join("") || `<p class="muted">${t("Keine")}</p>`}</div></section>
       <section class="card glass">${cardTitle("list", t("Im Verfahren"), `${cname} · ${t("zählt ab Inkrafttreten")}`)}<div class="rows">${pending.map(e => `<a class="row" href="#/freiheit" data-freedom-jump="${esc(e.id)}"><span class="grow">${esc(freedomText(e.title))}<br><small class="muted">${t(FREEDOM_STATUS[e.status] || e.status)}${e.inForceText ? " · " + esc(e.inForceText) : ""}</small></span>${freedomBadge(e)}</a>`).join("") || `<p class="muted">${t("Keine")}</p>`}</div></section>
-      <section class="card glass span-all" id="f-list">${cardTitle("list", t("Einträge"), `${cname} · ${t("{0} von {1}", list.length, all.length)}`)}
+      <section class="card glass span-all"${main ? ' id="f-list"' : ""}>${cardTitle("list", t("Einträge"), `${cname} · ${t("{0} von {1}", list.length, all.length)}`)}
         <div class="f-tools"><div class="seg" role="group" aria-label="${t("Filter")}">${Object.entries(FREEDOM_FILTERS).map(([k, v]) => `<button type="button" data-freedom-filter="${k}" aria-pressed="${k === freedomFilter}">${t(v)}</button>`).join("")}</div>
           ${freedomCat ? `<button type="button" class="btn" data-freedom-cat="">${esc(freedomText(F.Categories[freedomCat]))} ✕</button>` : ""}</div>
         ${entries || `<p class="muted">${t("Keine")}</p>`}</section>
-      <section class="card glass span-all">${cardTitle("list", t("Methode"))}<p style="margin:0 0 10px">${esc(freedomText(F.Method))}</p>
-        <p class="tiny muted" style="margin:0">${t("Zum Abgleich: etablierte Indizes")}: ${F.Indices.map(i => `<a href="${esc(i.url)}" rel="noopener" target="_blank">${esc(i.name)}</a>`).join(" · ")}</p>
-        <p class="tiny faint" style="margin:8px 0 0">${t("Stand {0}", fmtDate(dayNum(F.Updated)))} · <a href="../freedom.json">freedom.json</a></p></section>
       <section class="card glass span-all">${cardTitle("list", t("Quellenverzeichnis"), `${cname} · ${t("{0} Quellen", sources.length)}`)}
-        <ol class="f-refs">${sources.map(({ s, e }) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.label)}</a> <span class="faint">· ${t(s.kind === "official" ? "amtlich" : "unabhängig")} · </span><a class="faint" href="#/freiheit" data-freedom-jump="${esc(e.id)}">${esc(freedomText(e.title))}</a></li>`).join("")}</ol></section>
-    </div>` + footNote();
-};
+        <ol class="f-refs">${sources.map(({ s, e }) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.label)}</a> <span class="faint">· ${t(s.kind === "official" ? "amtlich" : "unabhängig")} · </span><a class="faint" href="#/freiheit" data-freedom-jump="${esc(e.id)}">${esc(freedomText(e.title))}</a></li>`).join("")}</ol></section>`;
+}
 
 // MARK: - Sachsen-Anhalt
 

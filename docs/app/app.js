@@ -1833,7 +1833,7 @@ function pollCard(l, parl) {
   const signIn = POLL.auth !== "in" ? `<div class="signin"><span class="small muted">${t("Zum Abstimmen mit der Apple-ID anmelden – dieselbe Stimme wie in der App.")}</span><div id="apple-sign-in-button"></div><span class="tiny faint">${t("Zeigt Apple „Authentication Error“? Das liegt an Apple oder an den Kontoeinstellungen, oft am „Erweiterten Datenschutz für iCloud“. In der Votum-App kannst du immer abstimmen, es ist dieselbe Stimme.")}</span></div>` : "";
   const status = mine != null ? `<p class="small" style="color:var(--up);margin:10px 0 0">${t("Du hast mit „{0}“ abgestimmt. Wähle eine andere Antwort, um deine Stimme zu ändern.", t(VOTES[mine][0]))}
     ${POLL.auth === "in" ? ` <button type="button" class="linkish" data-withdraw="${esc(l.id)}" ${POLL.sending ? "disabled" : ""}>${t("Stimme zurücknehmen")}</button>` : ""}</p>` : "";
-  return `<section class="card glass">${cardTitle("people", t("Deine Meinung"))}<b>${q}</b>${buttons}${signIn}${status}
+  return `<section class="card glass span-all">${cardTitle("people", t("Deine Meinung"))}<b>${q}</b>${buttons}${signIn}${status}
     <p class="privacy-note small"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>${t("Deine Stimme wird in Apples iCloud (CloudKit) mit einer pseudonymen, nur für Votum gültigen Kennung gespeichert, damit jede Person einmal abstimmt und ihre Stimme ändern kann. Name und E-Mail-Adresse erhält Votum nicht. Angezeigt werden nur Summen.")} <a href="../datenschutz.html#umfragen">${t("Mehr zum Datenschutz")}</a></span></p>
     ${c && votesTotal(c) ? resultBars(c) : state === "loaded" ? `<p class="small muted">${t("Noch keine Stimmen.")}</p>` : state === "failed" ? `<p class="small" style="color:orange">${t("Das Ergebnis konnte nicht geladen werden.")}</p>` : `<p class="small muted">${t("Ergebnis wird geladen …")}</p>`}
     ${POLL.message ? `<p class="small" style="color:orange">${esc(POLL.message)}</p>` : ""}
@@ -2078,7 +2078,6 @@ function lawPage(parl, id) {
     <div class="grid">
     <section class="card glass span-all">${badge(l)}<h1 style="font-size:clamp(1.3rem,2.4vw,1.8rem);margin:12px 0 8px">${esc(lawTitle(l))}</h1>${l.abstract ? `<p class="muted" style="margin:0;white-space:pre-line">${esc(l.abstract)}</p>` : ""}
       <div class="card-foot"><span class="tiny faint">${esc(p.name)}</span><span style="display:flex;gap:8px;flex-wrap:wrap">${l.url ? `<a class="btn primary" href="${esc(l.url)}" rel="noopener">${parl === BUNDESTAG ? t("Im DIP öffnen") : t("Dokument öffnen")} ↗</a>` : ""}<button class="btn" type="button" data-share="${esc(lawTitle(l))}">${t("Teilen")}</button></span></div></section>
-    ${pollCard(l, parl)}
     ${l.vote ? `<section class="card glass">${cardTitle("people", parl === BUNDESTAG ? t("Abstimmung im Bundestag") : DE[parl]?.code ? t("Abstimmung im Landtag") : t("Abstimmung") + " · " + esc(D.laws?.[parl]?.name || parliamentName(parl)))}${voteBars(l.vote, false)}</section>` : ""}
     ${groups.length ? `<section class="card glass">${cardTitle("people", t("Stimmen der Fraktionen"), poll.accepted ? t("angenommen") : t("abgelehnt"))}
       ${groups.map(g => { const cast = g.yes + g.no + g.abstain + g.absent || 1; return `<a class="frak" href="#/partei/${g.id}"><span class="pill" style="background:${color(g.id)};color:${textOn(g.id)}">${esc(shortName(g.id))}</span>
@@ -2089,6 +2088,7 @@ function lawPage(parl, id) {
       ${info(t("Eingebracht"), l.date ? fmtDate(dayNum(l.date), long) : "")}${info(t("Zuletzt"), lawActivity(l) ? fmtDate(lawActivity(l), long) : "")}
       ${info(t("Zustimmung Bundesrat"), l.consent)}${info(t("Verkündung"), l.promulgation)}</section>
     ${steps ? `<section class="card glass" data-grow="list">${cardTitle("line", t("Verlauf"))}<div class="steps">${steps}</div></section>` : ""}
+    ${pollCard(l, parl)}
     </div>` + footNote();
 }
 

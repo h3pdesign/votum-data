@@ -31,6 +31,19 @@ Frankreich und Belgien fehlen bewusst: In Frankreich werden derzeit nur Präside
 
 Weitere Länder: Funktion in `convert.py` ergänzen und in `SOURCES` eintragen, Parteien in `config.json`.
 
+## USA (docs/usa.json)
+
+`usa.py` schreibt bei jedem Lauf der Action `docs/usa.json` für den USA-Tab (Präsident, Senat, Repräsentantenhaus):
+
+| Teil | Quelle |
+|---|---|
+| Umfragen: Zustimmung zum Präsidenten, Generic Ballot, nationale Vorwahlen 2028 | [VoteHub Polling API](https://votehub.com/polls/) (CC BY 4.0), je Umfrage mit Link auf die Veröffentlichung; ohne interne und von Parteien beauftragte Umfragen; bei mehreren Grundgesamtheiten gilt LV vor RV vor A |
+| Sitze heute | amtliche Mitgliederlisten von [House Clerk](https://clerk.house.gov/Members) und [Senat](https://www.senate.gov/senators/); Delegierte ohne Stimmrecht zählen nicht |
+| Kongresswahl (letzte) | Infobox des Wikipedia-Artikels zur Wahl (CC BY-SA 4.0), der die Ergebnisse der Bundesstaaten belegt |
+| Präsidentschaftswahl 2024 | [FEC](https://www.fec.gov/resources/cms-content/documents/2024presgeresults.pdf), fest eingetragen |
+
+Der Wahltrend nutzt dieselbe Regel wie alle Parlamente (neueste Umfrage je Institut in 45 Tagen, Halbwertszeit 14 Tage). Kandidaten der Vorwahlen: in mindestens einem Fünftel der Umfragen des letzten Jahres genannt und dort im Schnitt ab 2 %, höchstens zehn. Fällt eine Quelle aus, bleiben ihre bisherigen Werte stehen (`Problems` in der Datei nennt sie).
+
 ## Wahlergebnisse
 
 `Votum.Results` im Feed enthält die amtlichen Ergebnisse der letzten Wahl je Parlament (Parteianteile in %, Quelle je Ergebnis):

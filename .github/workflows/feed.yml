@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [convert.py, wiki.py, laws.py, elections.py, parties.py, config.json, data/governments.json, data/profiles.json, data/results.json]
+    paths: [convert.py, usa.py, wiki.py, laws.py, elections.py, parties.py, config.json, data/governments.json, data/profiles.json, data/results.json]
 permissions:
   contents: write
   issues: write
@@ -23,6 +23,7 @@ jobs:
         env:
           DIP_API_KEY: ${{ secrets.DIP_API_KEY }}
       - run: python3 germany.py docs
+      - run: python3 usa.py docs
       - name: Commit new polls
         # Committed through the GitHub API so GitHub signs it: main requires signed commits.
         env:

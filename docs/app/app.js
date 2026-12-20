@@ -81,7 +81,7 @@ function applyLanguage() {
   LANG = LANGS[pick] ? pick : langForCountry(parliamentCode(homeParl()));
   LOCALE = LOCALES[LANG];
   document.documentElement.lang = LANG;
-  const tabs = { feed: "Feed", inland: null, ausland: "Ausland", analysen: "Analysen", unterstuetzen: "Unterstützen", info: "Mehr" };
+  const tabs = { feed: "Feed", inland: null, ausland: "Ausland", analysen: "Analysen", freiheit: "Freiheit", unterstuetzen: "Unterstützen", info: "Mehr" };
   document.querySelectorAll("#tabs a").forEach(a => { const k = a.dataset.tab; a.querySelector("span").textContent = k === "inland" ? homeLabel() : t(tabs[k]); });
   document.querySelector(".brand small").textContent = t("Web-Version");
   document.querySelector(".skip").textContent = t("Zum Inhalt");
@@ -1257,6 +1257,93 @@ PAGES.kalender = () => {
     <p class="tiny faint" style="margin:10px 0 0">${t("Termine: Wikidata und Wahlleitungen, über den votum-data-Feed. Ungefähre Termine stehen mit Jahr oder Monat.")}</p></section></div>` + footNote();
 };
 
+// MARK: - Freiheitsmesser (docs/freedom.json, Regeln dort unter "Method")
+
+let freedomCountry = "DE";
+const FREEDOM_SIGN = { restrict: -1, expand: 1, mixed: 0 };
+const freedomText = o => (o && (LANG === "de" ? o.de : o.en || o.de)) || "";
+/** Active on 31 Dec of the year: in force by then and not ended before. */
+function freedomActive(e, year) {
+  const end = `${year}-12-31`;
+  return !!e.inForce && e.inForce <= end && (!e.until || e.until > end);
+}
+function freedomIndex(list, year) {
+  let net = 0, restrict = 0, expand = 0;
+  for (const e of list) if (freedomActive(e, year)) {
+    net += FREEDOM_SIGN[e.direction] * e.weight;
+    if (e.direction === "restrict") restrict += e.weight; else if (e.direction === "expand") expand += e.weight;
+  }
+  return { net, restrict, expand };
+}
+function freedomChart(list) {
+  const last = new Date().getUTCFullYear(), years = [];
+  for (let y = 2015; y <= last; y++) years.push({ y, ...freedomIndex(list, y) });
+  const max = Math.max(4, ...years.map(v => Math.max(v.restrict, v.expand)));
+  const W = 640, H = 220, mid = H / 2, bw = W / years.length, sc = (mid - 22) / max;
+  const bars = years.map((v, i) => {
+    const x = i * bw + bw * .18, w = bw * .64, up = v.expand * sc, dn = v.restrict * sc;
+    const tip = esc(`${v.y}: ${t("Erweiterungen")} +${v.expand}, ${t("Einschränkungen")} −${v.restrict}, ${t("Saldo")} ${v.net > 0 ? "+" : ""}${v.net}`);
+    return `<g><title>${tip}</title>
+      ${up ? `<rect x="${x}" y="${mid - up}" width="${w}" height="${up}" rx="3" fill="var(--up)" opacity=".85"/>` : ""}
+      ${dn ? `<rect x="${x}" y="${mid}" width="${w}" height="${dn}" rx="3" fill="var(--down)" opacity=".85"/>` : ""}
+      <circle cx="${x + w / 2}" cy="${mid - v.net * sc}" r="3.6" fill="var(--text)"/>
+      <text x="${x + w / 2}" y="${H - 2}" text-anchor="middle" font-size="11" fill="var(--text-2)">${String(v.y).slice(2)}</text></g>`;
+  }).join("");
+  const line = years.map((v, i) => `${i ? "L" : "M"}${(i * bw + bw / 2).toFixed(1)},${(mid - v.net * sc).toFixed(1)}`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" class="freedom-chart" role="img" aria-label="${t("Freiheitsindex nach Jahr")}">
+    <line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="var(--hair)" stroke-width="2"/>${bars}
+    <path d="${line}" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-dasharray="4 3"/></svg>
+    <p class="tiny faint" style="margin:6px 0 0"><i class="dot" style="background:var(--up)"></i> ${t("Erweiterungen")} · <i class="dot" style="background:var(--down)"></i> ${t("Einschränkungen")} · ● ${t("Saldo (gewichtet, in Kraft am Jahresende)")}</p>`;
+}
+function freedomBadge(e) {
+  const label = { restrict: t("Einschränkung"), expand: t("Erweiterung"), mixed: t("Gemischt") }[e.direction];
+  const bg = { restrict: "var(--down)", expand: "var(--up)", mixed: "var(--text-3)" }[e.direction];
+  return `<span class="pill" style="background:${bg};color:#fff">${label}</span>`;
+}
+const FREEDOM_STATUS = { in_force: "In Kraft", adopted: "Beschlossen, noch nicht in Kraft", proposed: "Im Verfahren", struck_down: "Vom Gericht gekippt", suspended: "Ausgesetzt", expired: "Ausgelaufen", replaced: "Abgelöst", ruling: "Gerichtsurteil" };
+function freedomEntry(e, cats, draft) {
+  const date = d => fmtDate(dayNum(d));
+  const dates = [t(e.status === "proposed" ? "Vorgelegt {0}" : e.status === "ruling" ? "Urteil vom {0}" : "Beschluss {0}", date(e.date)), e.inForce ? t("in Kraft ab {0}", date(e.inForce)) : "", e.until ? t("bis {0}", date(e.until)) : ""].filter(Boolean).join(" · ");
+  return `<article class="freedom-entry" id="f-${esc(e.id)}">
+    <div class="freedom-meta">${freedomBadge(e)} <span class="tiny faint">${esc(freedomText(cats[e.category]))}${e.region ? " · " + esc(e.region) : ""} · ${t("Gewicht")} ${"●".repeat(e.weight)}${"○".repeat(3 - e.weight)}</span></div>
+    <h3>${esc(freedomText(e.title))}</h3>
+    <p class="tiny faint" style="margin:0 0 6px">${t(FREEDOM_STATUS[e.status] || e.status)} · ${dates}</p>
+    <p style="margin:0 0 8px">${esc(freedomText(e.summary))}</p>
+    <p class="tiny" style="margin:0">${e.sources.map(s => `<a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.label)}</a> <span class="faint">(${t(s.kind === "official" ? "amtlich" : "unabhängig")})</span>`).join(" · ")}</p>
+    ${draft && e.review ? `<p class="tiny freedom-review">${t("Zu prüfen")}: ${esc(e.review)}</p>` : ""}</article>`;
+}
+PAGES.freiheit = () => {
+  const F = D.freedom;
+  const head = pageHead(t("Freiheitsmesser"), t("Gesetze und Maßnahmen, die Freiheitsrechte einschränken oder erweitern"));
+  if (!F) return head + `<div class="empty"><p class="muted">${D.freedomState === "failed" ? t("Daten nicht verfügbar") : t("Wird geladen …")}</p></div>`;
+  const draft = F.Status === "draft";
+  const list = F.Entries.filter(e => e.country === freedomCountry);
+  const now = freedomIndex(list, new Date().getUTCFullYear());
+  const pending = list.filter(e => e.status === "proposed" || (e.inForce && e.inForce > new Date().toISOString().slice(0, 10)));
+  const byCat = Object.keys(F.Categories).map(c => {
+    const xs = list.filter(e => e.category === c);
+    return { c, r: xs.filter(e => e.direction === "restrict").length, x: xs.filter(e => e.direction === "expand").length, n: xs.length };
+  }).filter(v => v.n);
+  const sorted = [...list].sort((a, b) => b.date.localeCompare(a.date));
+  return head + `${draft ? `<p class="freedom-draft">${t("Entwurf: Die Einträge werden noch geprüft und sind nicht veröffentlicht.")}</p>` : ""}
+    <div class="seg" role="group" aria-label="${t("Land")}" style="margin:0 4px 16px">${Object.keys(F.Countries).map(c => `<button type="button" data-freedom="${c}" aria-pressed="${c === freedomCountry}">${esc(freedomText(F.Countries[c]))}</button>`).join("")}</div>
+    <div class="grid">
+      <section class="card glass span-all">${cardTitle("chart", t("Freiheitsindex seit 2015"), esc(freedomText(F.Countries[freedomCountry])))}
+        <div class="facts" style="margin-bottom:12px">
+          <div class="fact"><b>${now.net > 0 ? "+" : ""}${now.net}</b><small>${t("Saldo heute")}</small></div>
+          <div class="fact"><b style="color:var(--down)">−${now.restrict}</b><small>${t("Einschränkungen in Kraft")}</small></div>
+          <div class="fact"><b style="color:var(--up)">+${now.expand}</b><small>${t("Erweiterungen in Kraft")}</small></div>
+          <div class="fact"><b>${pending.length}</b><small>${t("im Verfahren oder bald in Kraft")}</small></div>
+        </div>${freedomChart(list)}</section>
+      <section class="card glass">${cardTitle("list", t("Nach Bereich"))}<div class="rows">${byCat.map(v => `<div class="row"><span class="grow">${esc(freedomText(F.Categories[v.c]))}</span><span class="delta down">−${v.r}</span><span class="delta up">+${v.x}</span></div>`).join("")}</div></section>
+      <section class="card glass">${cardTitle("list", t("Im Verfahren"))}<div class="rows">${pending.map(e => `<a class="row" href="#/freiheit" data-freedom-jump="${esc(e.id)}"><span class="grow">${esc(freedomText(e.title))}<br><small class="muted">${t(FREEDOM_STATUS[e.status] || e.status)}</small></span>${freedomBadge(e)}</a>`).join("") || `<p class="muted">${t("Keine")}</p>`}</div></section>
+      <section class="card glass span-all">${cardTitle("list", t("Alle Einträge"), t("{0} Einträge", list.length))}${sorted.map(e => freedomEntry(e, F.Categories, draft)).join("")}</section>
+      <section class="card glass span-all">${cardTitle("list", t("Methode"))}<p style="margin:0 0 10px">${esc(freedomText(F.Method))}</p>
+        <p class="tiny muted" style="margin:0">${t("Zum Abgleich: etablierte Indizes")}: ${F.Indices.map(i => `<a href="${esc(i.url)}" rel="noopener" target="_blank">${esc(i.name)}</a>`).join(" · ")}</p>
+        <p class="tiny faint" style="margin:8px 0 0">${t("Stand {0}", fmtDate(dayNum(F.Updated)))} · <a href="../freedom.json">freedom.json</a></p></section>
+    </div>` + footNote();
+};
+
 // MARK: - Sachsen-Anhalt
 
 const SACHSEN_ANHALT = 14;
@@ -1835,6 +1922,8 @@ function render(scroll = true) {
 
 let appNavs = 0;
 document.addEventListener("click", e => {
+  const fj = e.target.closest("a[data-freedom-jump]");
+  if (fj) { e.preventDefault(); document.getElementById("f-" + fj.dataset.freedomJump)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   if (e.target.closest("a[data-back]") && appNavs > 0) { e.preventDefault(); history.back(); return; }
   const b = e.target.closest("button");
   if (!b) return;
@@ -1854,6 +1943,7 @@ document.addEventListener("click", e => {
     document.querySelectorAll("[data-overlay]")[at]?.focus({ preventScroll: true });
     return;
   }
+  if (b.dataset.freedom) { freedomCountry = b.dataset.freedom; const y = window.scrollY; render(false); window.scrollTo(0, y); return; }
   if (b.dataset.filter) { feedFilter = b.dataset.filter; feedLimit = 30; render(false); }
   else if (b.id === "moreBtn") { feedLimit += 30; render(false); }
   else if (b.dataset.range) {
@@ -1908,6 +1998,7 @@ async function boot() {
     for (const x of v.Parliaments || []) D.laws[Number(x.ID)] = { id: Number(x.ID), name: x.Name, period: x.Period, source: x.Source, items: x.Items || [] };
     D.lawsState = "loaded";
   }).catch(() => { D.lawsState = "failed"; }).finally(() => { const y = window.scrollY; render(false); window.scrollTo(0, y); });
+  getJSON("../freedom.json").then(v => { D.freedom = v; }).catch(() => { D.freedomState = "failed"; }).finally(() => { if (route().page === "freiheit") { const y = window.scrollY; render(false); window.scrollTo(0, y); } });
   getJSON("../parties.json").then(v => { D.partyData = v; cache.delete("eugroups"); if (route().page === "partei" || route().page === "analysen") { const y = window.scrollY; render(false); window.scrollTo(0, y); } }).catch(() => {});
   // Fresher German polls straight from DAWUM when the browser may read them.
   try {

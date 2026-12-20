@@ -368,3 +368,12 @@ td.inst { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
 .privacy-note .icon { flex: none; width: 16px; height: 16px; margin-top: 2px; fill: none; stroke: var(--up); stroke-width: 1.8; }
 .linkish { background: none; border: 0; padding: 0; margin-left: 6px; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
 .linkish:disabled { opacity: .5; cursor: default; }
+
+/* Freiheitsmesser */
+.freedom-chart { width: 100%; height: auto; display: block; }
+.freedom-entry { padding: 14px 0; border-top: 1px solid var(--hair); }
+.freedom-entry:first-of-type { border-top: 0; }
+.freedom-entry h3 { margin: 6px 0 2px; font-size: 1.02rem; }
+.freedom-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.freedom-review { margin: 8px 0 0; padding: 6px 10px; border-radius: 10px; background: rgba(245, 166, 35, .16); }
+.freedom-draft { margin: 0 4px 12px; padding: 8px 14px; border-radius: 14px; background: rgba(245, 166, 35, .16); font-weight: 600; font-size: .9rem; }

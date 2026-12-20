@@ -1,0 +1,1111 @@
+{
+ "Version": 1,
+ "Updated": "2026-12-20",
+ "Status": "draft",
+ "Countries": {
+  "DK": {
+   "de": "Dänemark",
+   "en": "Denmark"
+  },
+  "DE": {
+   "de": "Deutschland",
+   "en": "Germany"
+  },
+  "EU": {
+   "de": "Europäische Union",
+   "en": "European Union"
+  }
+ },
+ "Categories": {
+  "press": {
+   "de": "Presse & Medien",
+   "en": "Press & media"
+  },
+  "speech": {
+   "de": "Meinung & Internet",
+   "en": "Speech & internet"
+  },
+  "privacy": {
+   "de": "Privatsphäre & Überwachung",
+   "en": "Privacy & surveillance"
+  },
+  "assembly": {
+   "de": "Versammlung & öffentlicher Raum",
+   "en": "Assembly & public space"
+  },
+  "judiciary": {
+   "de": "Justiz & Rechtsstaat",
+   "en": "Courts & rule of law"
+  },
+  "civil": {
+   "de": "Zivilgesellschaft & Transparenz",
+   "en": "Civil society & transparency"
+  }
+ },
+ "Method": {
+  "de": "Jede Maßnahme hat ein Gewicht: 1 = betrifft eine Gruppe, eine Region oder einen engen Bereich, 2 = betrifft viele Menschen, 3 = betrifft praktisch alle (z. B. alle Kommunikationsdaten) oder die Grundstruktur des Staates. Einschränkungen zählen negativ, Erweiterungen positiv, gemischte Maßnahmen mit 0. Gezählt wird nur, was am Jahresende in Kraft ist; aufgehobene, ausgesetzte oder vom Gericht gekippte Maßnahmen fallen ab dem Datum heraus. Entwürfe und beschlossene, noch nicht geltende Gesetze stehen in der Liste, zählen aber erst ab Inkrafttreten. Gerichtsurteile zählen nicht selbst, sie beenden oder begrenzen Maßnahmen. Jeder Eintrag braucht eine amtliche und eine unabhängige Quelle.",
+  "en": "Each measure has a weight: 1 = affects one group, region or narrow area, 2 = affects many people, 3 = affects practically everyone (e.g. all communications data) or the basic structure of the state. Restrictions count negative, expansions positive, mixed measures as 0. Only measures in force at year end count; repealed, suspended or struck-down measures drop out from that date. Proposals and passed laws not yet in force are listed but count only from entry into force. Court rulings do not count themselves; they end or limit measures. Every entry needs an official and an independent source."
+ },
+ "Indices": [
+  {
+   "name": "V-Dem Liberal Democracy Index",
+   "url": "https://v-dem.net/data_analysis/CountryGraph/"
+  },
+  {
+   "name": "Freedom House – Freedom in the World",
+   "url": "https://freedomhouse.org/countries/freedom-world/scores"
+  },
+  {
+   "name": "RSF – World Press Freedom Index",
+   "url": "https://rsf.org/en/index"
+  },
+  {
+   "name": "EU Rule of Law Report",
+   "url": "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/upholding-rule-law/rule-law/rule-law-mechanism/2025-rule-law-report_en"
+  }
+ ],
+ "Entries": [
+  {
+   "id": "de-vds-2015",
+   "country": "DE",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 3,
+   "status": "suspended",
+   "date": "2015-10-16",
+   "inForce": null,
+   "until": "2022-09-20",
+   "title": {
+    "de": "Vorratsdatenspeicherung (Speicherpflicht für Verkehrsdaten)",
+    "en": "Data retention act (traffic data)"
+   },
+   "summary": {
+    "de": "Pflicht für Anbieter, Verkehrs- und Standortdaten anlasslos 4 bis 10 Wochen zu speichern. Wurde vor dem Start 2017 ausgesetzt; nach dem EuGH-Urteil SpaceNet (2022) unanwendbar.",
+    "en": "Required providers to retain traffic and location data for 4 to 10 weeks without suspicion. Suspended before it started in 2017; inapplicable after the CJEU SpaceNet ruling (2022)."
+   },
+   "sources": [
+    {
+     "label": "EuGH C-793/19 SpaceNet",
+     "url": "https://curia.europa.eu/juris/liste.jsf?num=C-793/19",
+     "kind": "official"
+    },
+    {
+     "label": "netzpolitik.org",
+     "url": "https://netzpolitik.org/2026/vorratsdatenspeicherung-bundestag-beschliesst-drei-monate-speicherfrist/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "eu-gdpr-2016",
+   "country": "EU",
+   "category": "privacy",
+   "direction": "expand",
+   "weight": 3,
+   "status": "in_force",
+   "date": "2016-04-27",
+   "inForce": "2018-05-25",
+   "until": null,
+   "title": {
+    "de": "Datenschutz-Grundverordnung (DSGVO)",
+    "en": "General Data Protection Regulation (GDPR)"
+   },
+   "summary": {
+    "de": "Einheitliche Datenschutzrechte für alle in der EU: Auskunft, Löschung, Widerspruch, hohe Bußgelder bei Verstößen.",
+    "en": "Uniform data protection rights across the EU: access, erasure, objection, high fines for breaches."
+   },
+   "sources": [
+    {
+     "label": "EUR-Lex 2016/679",
+     "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+     "kind": "official"
+    },
+    {
+     "label": "EDRi",
+     "url": "https://edri.org/",
+     "kind": "independent"
+    }
+   ],
+   "review": "Unabhängige Quelle: konkreten Artikel einsetzen."
+  },
+  {
+   "id": "de-bnd-2016",
+   "country": "DE",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "struck_down",
+   "date": "2016-12-23",
+   "inForce": "2017-01-01",
+   "until": "2020-05-19",
+   "title": {
+    "de": "BND-Gesetz: Ausland-Ausland-Fernmeldeaufklärung",
+    "en": "BND Act: foreign-to-foreign signals intelligence"
+   },
+   "summary": {
+    "de": "Gesetzliche Grundlage für die strategische Überwachung von Kommunikation zwischen Ausländern im Ausland. Das Bundesverfassungsgericht erklärte sie 2020 in wesentlichen Teilen für verfassungswidrig; 2021 neu gefasst.",
+    "en": "Legal basis for bulk interception of communications between foreigners abroad. The Federal Constitutional Court found key parts unconstitutional in 2020; rewritten in 2021."
+   },
+   "sources": [
+    {
+     "label": "BVerfG 1 BvR 2835/17",
+     "url": "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2020/bvg20-037.html",
+     "kind": "official"
+    },
+    {
+     "label": "Gesellschaft für Freiheitsrechte (Klägerin)",
+     "url": "https://freiheitsrechte.org/themen/freiheit-im-digitalen/bnd-gesetz",
+     "kind": "independent"
+    }
+   ],
+   "review": "Link der GFF prüfen."
+  },
+  {
+   "id": "dk-blasphemy-2017",
+   "country": "DK",
+   "category": "speech",
+   "direction": "expand",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2017-06-02",
+   "inForce": "2017-06-02",
+   "until": null,
+   "title": {
+    "de": "Blasphemie-Paragraf abgeschafft",
+    "en": "Blasphemy law repealed"
+   },
+   "summary": {
+    "de": "Das Folketing strich § 140 des Strafgesetzbuchs, der Gotteslästerung unter Strafe stellte.",
+    "en": "The Folketing repealed section 140 of the Criminal Code, which made blasphemy a crime."
+   },
+   "sources": [
+    {
+     "label": "End Blasphemy Laws",
+     "url": "https://end-blasphemy-laws.org/2017/06/blasphemy-law-abolished-denmark/",
+     "kind": "independent"
+    },
+    {
+     "label": "CIVICUS Monitor",
+     "url": "https://monitor.civicus.org/explore/blasphemy-law-scrapped-healthy-press-freedom-denmark/",
+     "kind": "independent"
+    }
+   ],
+   "review": "Amtliche Quelle (Folketinget/Retsinformation) fehlt noch."
+  },
+  {
+   "id": "de-trojaner-2017",
+   "country": "DE",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2017-06-22",
+   "inForce": "2017-08-24",
+   "until": null,
+   "title": {
+    "de": "Staatstrojaner in der Strafprozessordnung",
+    "en": "State spyware in criminal procedure"
+   },
+   "summary": {
+    "de": "Erlaubt Quellen-Telekommunikationsüberwachung und Online-Durchsuchung von Geräten im Strafverfahren. Das Bundesverfassungsgericht beschränkte 2025 die Quellen-TKÜ auf schwere Straftaten, hielt den Rest aber für verfassungsgemäß.",
+    "en": "Allows interception at the source and remote searches of devices in criminal cases. In 2025 the Federal Constitutional Court limited source interception to serious crimes and upheld the rest."
+   },
+   "sources": [
+    {
+     "label": "BVerfG 1 BvR 180/23",
+     "url": "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/EN/2025/bvg25-069.html",
+     "kind": "official"
+    },
+    {
+     "label": "netzpolitik.org",
+     "url": "https://netzpolitik.org/2025/bundesverfassungsgericht-teilerfolg-gegen-staatstrojaner/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "de-netzdg-2017",
+   "country": "DE",
+   "category": "speech",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "replaced",
+   "date": "2017-06-30",
+   "inForce": "2017-10-01",
+   "until": "2024-05-14",
+   "title": {
+    "de": "Netzwerkdurchsetzungsgesetz (NetzDG)",
+    "en": "Network Enforcement Act (NetzDG)"
+   },
+   "summary": {
+    "de": "Große Plattformen mussten offensichtlich rechtswidrige Inhalte binnen 24 Stunden löschen, sonst drohten Bußgelder. Kritik: Anreiz zum übermäßigen Löschen. Seit 2024 weitgehend durch den Digital Services Act abgelöst.",
+    "en": "Large platforms had to remove manifestly unlawful content within 24 hours or face fines. Critics warned of over-removal. Largely superseded by the Digital Services Act in 2024."
+   },
+   "sources": [
+    {
+     "label": "Gesetzestext",
+     "url": "https://www.gesetze-im-internet.de/netzdg/",
+     "kind": "official"
+    },
+    {
+     "label": "Human Rights Watch",
+     "url": "https://www.hrw.org/de/news/2018/02/14/deutschland-netzdg-mangelhafter-ansatz-gegen-online-vergehen",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "de-baypag-2018",
+   "country": "DE",
+   "category": "assembly",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2018-05-15",
+   "inForce": "2018-05-25",
+   "until": null,
+   "title": {
+    "de": "Bayern: Polizeiaufgabengesetz („drohende Gefahr“)",
+    "en": "Bavaria: Police Tasks Act (\"impending danger\")"
+   },
+   "summary": {
+    "de": "Erlaubt der bayerischen Polizei Eingriffe schon bei „drohender Gefahr“, einschließlich längerer Präventivhaft. Landesrecht, gilt nur in Bayern.",
+    "en": "Lets Bavarian police intervene at the stage of an \"impending danger\", including longer preventive detention. State law, applies in Bavaria only."
+   },
+   "sources": [
+    {
+     "label": "Bayerisches GVBl. 2018, S. 301",
+     "url": "https://www.bayern.landtag.de/www/ElanTextAblage_WP17/GVBl/2018/2018_09/GVBL-2018-09%20S%20301%2017-20425.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Legal Tribune Online",
+     "url": "https://www.lto.de/recht/hintergruende/h/bayern-polizeiaufgabengesetz-landtag-beschlossen-proteste-verfassungsklagen",
+     "kind": "independent"
+    }
+   ],
+   "region": "Bayern"
+  },
+  {
+   "id": "dk-veil-2018",
+   "country": "DK",
+   "category": "assembly",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2018-05-31",
+   "inForce": "2018-08-01",
+   "until": null,
+   "title": {
+    "de": "Verbot der Gesichtsverhüllung im öffentlichen Raum",
+    "en": "Ban on face coverings in public"
+   },
+   "summary": {
+    "de": "Verbietet das Verhüllen des Gesichts in der Öffentlichkeit, mit Bußgeld. Betrifft vor allem Burka und Nikab.",
+    "en": "Bans covering the face in public, punishable by a fine. Mainly affects burqa and niqab."
+   },
+   "sources": [
+    {
+     "label": "Amnesty International",
+     "url": "https://amnesty.org/en/latest/news/2018/05/denmark-face-veil-ban-a-discriminatory-violation-of-womens-rights",
+     "kind": "independent"
+    },
+    {
+     "label": "Human Rights Watch",
+     "url": "https://www.hrw.org/news/2018/06/01/denmarks-face-veil-ban-latest-harmful-trend",
+     "kind": "independent"
+    }
+   ],
+   "review": "Amtliche Quelle (Folketinget/Retsinformation) fehlt noch."
+  },
+  {
+   "id": "eu-whistle-2019",
+   "country": "EU",
+   "category": "civil",
+   "direction": "expand",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2019-10-23",
+   "inForce": "2021-12-17",
+   "until": null,
+   "title": {
+    "de": "Whistleblower-Richtlinie",
+    "en": "Whistleblower Directive"
+   },
+   "summary": {
+    "de": "EU-weiter Mindestschutz für Hinweisgeber; Umsetzungsfrist Dezember 2021.",
+    "en": "EU-wide minimum protection for whistleblowers; transposition deadline December 2021."
+   },
+   "sources": [
+    {
+     "label": "EUR-Lex 2019/1937",
+     "url": "https://eur-lex.europa.eu/eli/dir/2019/1937/oj",
+     "kind": "official"
+    },
+    {
+     "label": "Whistleblowing International Network",
+     "url": "https://whistleblowingnetwork.org/",
+     "kind": "independent"
+    }
+   ],
+   "review": "Unabhängige Quelle: konkreten Artikel einsetzen."
+  },
+  {
+   "id": "eu-cjeu-lqdn-2020",
+   "country": "EU",
+   "category": "privacy",
+   "direction": "expand",
+   "weight": 0,
+   "status": "ruling",
+   "date": "2020-10-06",
+   "inForce": null,
+   "until": null,
+   "title": {
+    "de": "EuGH: allgemeine Vorratsdatenspeicherung nur ausnahmsweise",
+    "en": "CJEU: general data retention only as an exception"
+   },
+   "summary": {
+    "de": "Urteil La Quadrature du Net: anlasslose Speicherung von Verkehrsdaten ist nur bei ernster Bedrohung der nationalen Sicherheit und befristet zulässig. Urteile zählen nicht selbst in den Index, sondern beenden oder begrenzen die betroffenen Maßnahmen.",
+    "en": "La Quadrature du Net ruling: suspicionless retention of traffic data is allowed only for a serious threat to national security and for a limited time. Rulings do not count in the index themselves; they end or limit the measures concerned."
+   },
+   "sources": [
+    {
+     "label": "EuGH C-511/18",
+     "url": "https://curia.europa.eu/juris/liste.jsf?num=C-511/18",
+     "kind": "official"
+    },
+    {
+     "label": "La Quadrature du Net",
+     "url": "https://www.laquadrature.net/en/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "eu-rol-2020",
+   "country": "EU",
+   "category": "judiciary",
+   "direction": "expand",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2020-12-16",
+   "inForce": "2021-01-01",
+   "until": null,
+   "title": {
+    "de": "Rechtsstaatsmechanismus für EU-Gelder",
+    "en": "Rule-of-law conditionality for EU funds"
+   },
+   "summary": {
+    "de": "EU-Mittel können gekürzt werden, wenn Verstöße gegen die Rechtsstaatlichkeit den EU-Haushalt gefährden. 2022 erstmals gegen Ungarn angewendet.",
+    "en": "EU funds can be cut where rule-of-law breaches threaten the EU budget. First used against Hungary in 2022."
+   },
+   "sources": [
+    {
+     "label": "EUR-Lex 2020/2092",
+     "url": "https://eur-lex.europa.eu/eli/reg/2020/2092/oj",
+     "kind": "official"
+    },
+    {
+     "label": "Human Rights Watch",
+     "url": "https://www.hrw.org/news/2022/02/16/eu-top-court-approves-linking-eu-funds-rule-law",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "de-lobbyreg-2022",
+   "country": "DE",
+   "category": "civil",
+   "direction": "expand",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2021-03-25",
+   "inForce": "2022-01-01",
+   "until": null,
+   "title": {
+    "de": "Lobbyregistergesetz",
+    "en": "Lobbying Register Act"
+   },
+   "summary": {
+    "de": "Pflichtregister für Interessenvertretung gegenüber Bundestag und Bundesregierung; mehr Transparenz.",
+    "en": "Mandatory register for lobbying of the Bundestag and federal government; more transparency."
+   },
+   "sources": [
+    {
+     "label": "Gesetzestext",
+     "url": "https://www.gesetze-im-internet.de/lobbyrg/",
+     "kind": "official"
+    },
+    {
+     "label": "Lobbyregister des Bundestags",
+     "url": "https://www.lobbyregister.bundestag.de/",
+     "kind": "official"
+    }
+   ],
+   "review": "Zweite, unabhängige Quelle fehlt (z. B. LobbyControl)."
+  },
+  {
+   "id": "de-notbremse-2021",
+   "country": "DE",
+   "category": "assembly",
+   "direction": "restrict",
+   "weight": 3,
+   "status": "expired",
+   "date": "2021-04-22",
+   "inForce": "2021-04-23",
+   "until": "2021-06-30",
+   "title": {
+    "de": "Bundesnotbremse (Ausgangssperren, Kontaktbeschränkungen)",
+    "en": "Federal emergency brake (curfews, contact limits)"
+   },
+   "summary": {
+    "de": "Bundesweit automatische nächtliche Ausgangssperren und Kontaktbeschränkungen bei hohen Corona-Inzidenzen. Befristet bis Ende Juni 2021; vom Bundesverfassungsgericht als verfassungsgemäß bestätigt.",
+    "en": "Automatic nationwide night curfews and contact limits at high COVID incidence. Limited to end of June 2021; upheld by the Federal Constitutional Court."
+   },
+   "sources": [
+    {
+     "label": "BVerfG 1 BvR 781/21",
+     "url": "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2021/bvg21-101.html",
+     "kind": "official"
+    },
+    {
+     "label": "Legal Tribune Online",
+     "url": "https://www.lto.de/recht/hintergruende/h/bverfg-1bvr78121-1bvr97121-corona-bundes-notbremse-massnahmen-kontakt-ausgang-schule-kinder-covid-grundrechte",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "eu-tco-2021",
+   "country": "EU",
+   "category": "speech",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2021-04-29",
+   "inForce": "2022-06-07",
+   "until": null,
+   "title": {
+    "de": "Verordnung gegen terroristische Online-Inhalte",
+    "en": "Terrorist Content Online Regulation"
+   },
+   "summary": {
+    "de": "Behörden können Plattformen anweisen, terroristische Inhalte binnen einer Stunde zu entfernen, auch grenzüberschreitend ohne richterliche Anordnung.",
+    "en": "Authorities can order platforms to remove terrorist content within one hour, also across borders and without a court order."
+   },
+   "sources": [
+    {
+     "label": "EUR-Lex 2021/784",
+     "url": "https://eur-lex.europa.eu/eli/reg/2021/784/oj",
+     "kind": "official"
+    },
+    {
+     "label": "EDRi",
+     "url": "https://edri.org/our-work/european-parliament-confirms-new-online-censorship-powers/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "dk-whistle-2021",
+   "country": "DK",
+   "category": "civil",
+   "direction": "expand",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2021-06-29",
+   "inForce": "2021-12-17",
+   "until": null,
+   "title": {
+    "de": "Whistleblower-Gesetz",
+    "en": "Whistleblower Protection Act"
+   },
+   "summary": {
+    "de": "Schützt Hinweisgeber in Unternehmen und Behörden; setzt die EU-Richtlinie um.",
+    "en": "Protects whistleblowers in companies and authorities; implements the EU directive."
+   },
+   "sources": [
+    {
+     "label": "Retsinformation",
+     "url": "https://www.retsinformation.dk/eli/lta/2021/1436",
+     "kind": "official"
+    },
+    {
+     "label": "Datatilsynet",
+     "url": "https://www.datatilsynet.dk/",
+     "kind": "official"
+    }
+   ],
+   "review": "Gesetzesnummer prüfen; unabhängige Quelle fehlt."
+  },
+  {
+   "id": "eu-chat1-2021",
+   "country": "EU",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2021-07-14",
+   "inForce": "2021-08-02",
+   "until": null,
+   "title": {
+    "de": "Chatkontrolle 1.0 (Übergangsverordnung)",
+    "en": "Chat Control 1.0 (interim regulation)"
+   },
+   "summary": {
+    "de": "Erlaubt Anbietern, private Nachrichten freiwillig nach Missbrauchsdarstellungen zu durchsuchen, als Ausnahme von der ePrivacy-Richtlinie. Mehrfach verlängert.",
+    "en": "Lets providers voluntarily scan private messages for child sexual abuse material, as an exception to the ePrivacy Directive. Extended several times."
+   },
+   "sources": [
+    {
+     "label": "EUR-Lex 2021/1232",
+     "url": "https://eur-lex.europa.eu/eli/reg/2021/1232/oj",
+     "kind": "official"
+    },
+    {
+     "label": "Patrick Breyer",
+     "url": "https://www.patrick-breyer.de/en/chat-control-2-0-trilogue-update-no-mass-scanning-deal-for-now-european-parliament-stands-firm-against-search-plans/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "de-versg-nrw-2021",
+   "country": "DE",
+   "category": "assembly",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2021-12-17",
+   "inForce": "2022-01-07",
+   "until": null,
+   "title": {
+    "de": "NRW: Versammlungsgesetz",
+    "en": "North Rhine-Westphalia: Assembly Act"
+   },
+   "summary": {
+    "de": "Neues Landesversammlungsrecht mit u. a. einem „Militanzverbot“ und Kontrollstellen. Landesrecht, gilt nur in NRW.",
+    "en": "New state assembly law including a \"militancy ban\" and checkpoints. State law, applies in NRW only."
+   },
+   "sources": [
+    {
+     "label": "recht.nrw.de: VersG NRW",
+     "url": "https://recht.nrw.de/lrgv/gesetz/07012022-versammlungsgesetz-des-landes-nordrhein-westfalen-versammlungsgesetz-nrw-versg/",
+     "kind": "official"
+    },
+    {
+     "label": "netzpolitik.org",
+     "url": "https://netzpolitik.org/2023/versammlungsgesetz-nrw-verfassungsbeschwerde-gegen-einschraenkung-der-versammlungsfreiheit-eingereicht/",
+     "kind": "independent"
+    }
+   ],
+   "region": "Nordrhein-Westfalen"
+  },
+  {
+   "id": "dk-logning-2022",
+   "country": "DK",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 3,
+   "status": "in_force",
+   "date": "2022-03-29",
+   "inForce": "2022-03-30",
+   "until": null,
+   "title": {
+    "de": "Logning: allgemeine Speicherung von Verkehrsdaten",
+    "en": "Logging: general retention of traffic data"
+   },
+   "summary": {
+    "de": "Nach EuGH-Vorgaben neu geregelt: Anbieter speichern Verkehrsdaten aller Nutzer ein Jahr lang, gestützt auf eine Bedrohung der nationalen Sicherheit. Wird jährlich per Verordnung verlängert, zuletzt bis März 2027.",
+    "en": "Reworked after CJEU rulings: providers retain all users' traffic data for one year, justified by a national security threat. Renewed each year by order, latest until March 2027."
+   },
+   "sources": [
+    {
+     "label": "Retsinformation, BEK 397/2026",
+     "url": "https://www.retsinformation.dk/eli/lta/2026/397/dan/pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Institut for Menneskerettigheder",
+     "url": "https://menneskeret.dk/files/media/document/Logning%20af%20teledata%20i%20et%20menneskeretligt%20perspektiv%20notat.pdf",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "eu-csar-2022",
+   "country": "EU",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 3,
+   "status": "proposed",
+   "date": "2022-05-11",
+   "inForce": null,
+   "until": null,
+   "title": {
+    "de": "Chatkontrolle 2.0 (CSA-Verordnung)",
+    "en": "Chat Control 2.0 (CSA Regulation)"
+   },
+   "summary": {
+    "de": "Entwurf, nach dem Anbieter per Anordnung private Kommunikation nach Missbrauchsdarstellungen durchsuchen müssten. Rat und Parlament verhandeln; im Dezember 2026 ohne Einigung.",
+    "en": "Proposal under which providers could be ordered to scan private communications for abuse material. Council and Parliament are negotiating; no deal as of December 2026."
+   },
+   "sources": [
+    {
+     "label": "EUR-Lex COM(2022) 209",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52022PC0209",
+     "kind": "official"
+    },
+    {
+     "label": "Patrick Breyer",
+     "url": "https://www.patrick-breyer.de/en/chat-control-2-0-trilogue-update-no-mass-scanning-deal-for-now-european-parliament-stands-firm-against-search-plans/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "eu-cjeu-spacenet-2022",
+   "country": "EU",
+   "category": "privacy",
+   "direction": "expand",
+   "weight": 0,
+   "status": "ruling",
+   "date": "2022-09-20",
+   "inForce": null,
+   "until": null,
+   "title": {
+    "de": "EuGH SpaceNet: deutsche Vorratsdatenspeicherung unionsrechtswidrig",
+    "en": "CJEU SpaceNet: German data retention breaches EU law"
+   },
+   "summary": {
+    "de": "Das deutsche Gesetz von 2015 ist mit EU-Recht unvereinbar. Gezielte Speicherung und IP-Adressen bleiben unter Bedingungen möglich.",
+    "en": "Germany's 2015 law is incompatible with EU law. Targeted retention and IP addresses remain possible under conditions."
+   },
+   "sources": [
+    {
+     "label": "EuGH C-793/19",
+     "url": "https://curia.europa.eu/juris/liste.jsf?num=C-793/19",
+     "kind": "official"
+    },
+    {
+     "label": "netzpolitik.org",
+     "url": "https://netzpolitik.org/2026/vorratsdatenspeicherung-bundestag-beschliesst-drei-monate-speicherfrist/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "eu-dsa-2022",
+   "country": "EU",
+   "category": "speech",
+   "direction": "mixed",
+   "weight": 3,
+   "status": "in_force",
+   "date": "2022-10-19",
+   "inForce": "2024-02-17",
+   "until": null,
+   "title": {
+    "de": "Digital Services Act",
+    "en": "Digital Services Act"
+   },
+   "summary": {
+    "de": "Pflichten für Plattformen beim Umgang mit illegalen Inhalten und systemischen Risiken, zugleich neue Rechte für Nutzer (Begründung, Beschwerde, Transparenz). Bewertung umstritten, daher „gemischt“.",
+    "en": "Duties for platforms on illegal content and systemic risks, plus new user rights (reasons, appeals, transparency). Assessment contested, hence \"mixed\"."
+   },
+   "sources": [
+    {
+     "label": "EUR-Lex 2022/2065",
+     "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+     "kind": "official"
+    },
+    {
+     "label": "EDRi",
+     "url": "https://edri.org/our-work/the-dsa-fails-to-reign-in-the-most-harmful-digital-platform-businesses-but-it-is-still-useful/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "de-hinschg-2023",
+   "country": "DE",
+   "category": "civil",
+   "direction": "expand",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2023-05-12",
+   "inForce": "2023-07-02",
+   "until": null,
+   "title": {
+    "de": "Hinweisgeberschutzgesetz",
+    "en": "Whistleblower Protection Act"
+   },
+   "summary": {
+    "de": "Schützt Personen, die Missstände in Unternehmen und Behörden melden, vor Repressalien. Setzt die EU-Whistleblower-Richtlinie um.",
+    "en": "Protects people who report wrongdoing in companies and authorities from retaliation. Implements the EU Whistleblower Directive."
+   },
+   "sources": [
+    {
+     "label": "Gesetzestext",
+     "url": "https://www.gesetze-im-internet.de/hinschg/",
+     "kind": "official"
+    },
+    {
+     "label": "Whistleblower-Netzwerk",
+     "url": "https://www.whistleblower-net.de/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "dk-quran-2023",
+   "country": "DK",
+   "category": "speech",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2023-12-07",
+   "inForce": "2023-12-21",
+   "until": null,
+   "title": {
+    "de": "Verbot unangemessener Behandlung religiöser Schriften",
+    "en": "Ban on improper treatment of religious texts"
+   },
+   "summary": {
+    "de": "Stellt das öffentliche Verbrennen, Zerreißen oder Beschmutzen von Schriften mit großer religiöser Bedeutung (z. B. Koran, Bibel) unter Strafe. Begründet mit der Sicherheitslage nach Koranverbrennungen 2023.",
+    "en": "Criminalises publicly burning, tearing or defiling texts of significant religious importance (e.g. Quran, Bible). Justified by the security situation after Quran burnings in 2023."
+   },
+   "sources": [
+    {
+     "label": "Folketinget L 65",
+     "url": "https://www.ft.dk/samling/20231/lovforslag/l65/index.htm",
+     "kind": "official"
+    },
+    {
+     "label": "Library of Congress",
+     "url": "https://www.loc.gov/item/global-legal-monitor/2023-12-14/denmark-parliament-approves-government-amendment-of-penal-code-criminalizing-inappropriate-treatment-of-holy-texts/",
+     "kind": "independent"
+    }
+   ],
+   "review": "Datum des Inkrafttretens prüfen."
+  },
+  {
+   "id": "eu-slapp-2024",
+   "country": "EU",
+   "category": "press",
+   "direction": "expand",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2024-04-11",
+   "inForce": "2026-05-07",
+   "until": null,
+   "title": {
+    "de": "Anti-SLAPP-Richtlinie",
+    "en": "Anti-SLAPP Directive"
+   },
+   "summary": {
+    "de": "Schutz von Journalisten und Aktivisten vor missbräuchlichen Klagen in grenzüberschreitenden Fällen; Umsetzung bis Mai 2026.",
+    "en": "Protects journalists and activists from abusive lawsuits in cross-border cases; transposition by May 2026."
+   },
+   "sources": [
+    {
+     "label": "EUR-Lex 2024/1069",
+     "url": "https://eur-lex.europa.eu/eli/dir/2024/1069/oj",
+     "kind": "official"
+    },
+    {
+     "label": "IPI / MFRR",
+     "url": "https://ipi.media/as-deadline-passes-mfrr-renews-call-for-urgent-transposition-of-eu-anti-slapp-directive/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "eu-emfa-2024",
+   "country": "EU",
+   "category": "press",
+   "direction": "expand",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2024-04-11",
+   "inForce": "2025-08-08",
+   "until": null,
+   "title": {
+    "de": "Europäisches Medienfreiheitsgesetz (EMFA)",
+    "en": "European Media Freedom Act (EMFA)"
+   },
+   "summary": {
+    "de": "Schützt redaktionelle Unabhängigkeit und Quellen, verbietet Spähsoftware gegen Journalisten bis auf eng begrenzte Ausnahmen, schafft Transparenz bei Medieneigentum und staatlicher Werbung.",
+    "en": "Protects editorial independence and sources, bans spyware against journalists save narrow exceptions, requires transparency of media ownership and state advertising."
+   },
+   "sources": [
+    {
+     "label": "EUR-Lex 2024/1083",
+     "url": "https://eur-lex.europa.eu/eli/reg/2024/1083/oj",
+     "kind": "official"
+    },
+    {
+     "label": "IPI",
+     "url": "https://ipi.media/eu-after-entry-into-force-political-will-now-crucial-for-european-media-freedom-act-success/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "eu-cjeu-lqdn2-2024",
+   "country": "EU",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 0,
+   "status": "ruling",
+   "date": "2024-04-30",
+   "inForce": null,
+   "until": null,
+   "title": {
+    "de": "EuGH: IP-Speicherung auch für einfache Straftaten möglich",
+    "en": "CJEU: IP retention possible for ordinary crime"
+   },
+   "summary": {
+    "de": "Urteil La Quadrature du Net II: allgemeine Speicherung von IP-Adressen ist zur Verfolgung von Straftaten generell zulässig, wenn sie streng von anderen Daten getrennt wird.",
+    "en": "La Quadrature du Net II: general retention of IP addresses is allowed to prosecute crime in general if strictly separated from other data."
+   },
+   "sources": [
+    {
+     "label": "EuGH C-470/21",
+     "url": "https://curia.europa.eu/juris/liste.jsf?num=C-470/21",
+     "kind": "official"
+    },
+    {
+     "label": "La Quadrature du Net",
+     "url": "https://www.laquadrature.net/en/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "eu-aiact-2024",
+   "country": "EU",
+   "category": "privacy",
+   "direction": "mixed",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2024-06-13",
+   "inForce": "2025-02-02",
+   "until": null,
+   "title": {
+    "de": "KI-Verordnung: verbotene Praktiken",
+    "en": "AI Act: prohibited practices"
+   },
+   "summary": {
+    "de": "Verbietet u. a. Social Scoring und das ungezielte Sammeln von Gesichtsbildern, erlaubt aber Echtzeit-Gesichtserkennung durch Polizei in Ausnahmefällen. Daher „gemischt“.",
+    "en": "Bans social scoring and untargeted scraping of face images, among others, but allows real-time police facial recognition in exceptional cases. Hence \"mixed\"."
+   },
+   "sources": [
+    {
+     "label": "EUR-Lex 2024/1689",
+     "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+     "kind": "official"
+    },
+    {
+     "label": "EDRi",
+     "url": "https://edri.org/our-work/how-to-fight-biometric-mass-surveillance-after-the-ai-act-a-legal-and-practical-guide/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "de-compact-2024",
+   "country": "DE",
+   "category": "press",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "struck_down",
+   "date": "2024-07-16",
+   "inForce": "2024-07-16",
+   "until": "2025-06-24",
+   "title": {
+    "de": "Verbot des Magazins „Compact“",
+    "en": "Ban of the magazine \"Compact\""
+   },
+   "summary": {
+    "de": "Das Bundesinnenministerium verbot die Compact-Magazin GmbH als Verein. Das Bundesverwaltungsgericht hob das Verbot 2025 auf: Die Äußerungen rechtfertigten unter Abwägung mit der Presse- und Meinungsfreiheit kein Verbot.",
+    "en": "The Federal Interior Ministry banned Compact-Magazin GmbH as an association. The Federal Administrative Court lifted the ban in 2025, weighing press and speech freedom."
+   },
+   "sources": [
+    {
+     "label": "BVerwG 6 A 4.24",
+     "url": "https://www.bverwg.de/pm/2025/48",
+     "kind": "official"
+    },
+    {
+     "label": "netzpolitik.org",
+     "url": "https://netzpolitik.org/2026/compact-verfassungsfeindlich-aber-nicht-verboten/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "de-bverfg-gg-2024",
+   "country": "DE",
+   "category": "judiciary",
+   "direction": "expand",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2024-12-19",
+   "inForce": "2024-12-28",
+   "until": null,
+   "title": {
+    "de": "Grundgesetz schützt Struktur des Bundesverfassungsgerichts",
+    "en": "Basic Law protects the Constitutional Court's structure"
+   },
+   "summary": {
+    "de": "Amtszeit, Altersgrenze, Zahl der Richter und Senate sowie die Bindungswirkung der Urteile stehen nun im Grundgesetz und sind nur noch mit Zweidrittelmehrheit änderbar.",
+    "en": "Term, age limit, number of judges and senates and the binding effect of rulings are now in the Basic Law and need a two-thirds majority to change."
+   },
+   "sources": [
+    {
+     "label": "Deutscher Bundestag",
+     "url": "https://www.bundestag.de/dokumente/textarchiv/2024/kw51-de-bundesverfassungsgericht-1033220",
+     "kind": "official"
+    },
+    {
+     "label": "Legal Tribune Online",
+     "url": "https://www.lto.de/recht/nachrichten/n/bverfg-grundgesetz-verfassungsaenderung-bundesrat-resilienz",
+     "kind": "independent"
+    }
+   ],
+   "review": "Datum des Inkrafttretens prüfen."
+  },
+  {
+   "id": "dk-u15-2025",
+   "country": "DK",
+   "category": "speech",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "proposed",
+   "date": "2025-11-07",
+   "inForce": null,
+   "until": null,
+   "title": {
+    "de": "Altersgrenze 15 für soziale Medien",
+    "en": "Age limit of 15 for social media"
+   },
+   "summary": {
+    "de": "Politische Einigung, Kindern unter 15 den Zugang zu bestimmten sozialen Medien zu verwehren; Eltern können ab 13 zustimmen. Durchsetzung über eine staatliche Altersprüfung geplant. Gesetzesstand offen.",
+    "en": "Political agreement to bar children under 15 from certain social media; parents can consent from age 13. Enforcement via a state age check is planned. Legislative status open."
+   },
+   "sources": [
+    {
+     "label": "JURIST",
+     "url": "https://www.jurist.org/news/2025/11/denmark-announces-national-minimum-age-requirement-for-certain-social-media/",
+     "kind": "independent"
+    },
+    {
+     "label": "AP / PBS",
+     "url": "https://www.pbs.org/newshour/world/denmarks-government-aims-to-ban-access-to-social-media-for-children-aged-under-15",
+     "kind": "independent"
+    }
+   ],
+   "review": "Amtliche Quelle und aktueller Gesetzesstand fehlen. Ob als Einschränkung oder als Schutzmaßnahme zu werten ist, bitte entscheiden."
+  },
+  {
+   "id": "de-sicherheitspaket-2026",
+   "country": "DE",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 3,
+   "status": "proposed",
+   "date": "2026-04-29",
+   "inForce": null,
+   "until": null,
+   "title": {
+    "de": "Überwachungspaket: biometrischer Internetabgleich und Datenanalyse",
+    "en": "Surveillance package: biometric web matching and data analysis"
+   },
+   "summary": {
+    "de": "Drei Gesetzentwürfe der Bundesregierung: Polizei soll Fotos von Verdächtigen mit Bildern aus dem Internet abgleichen und Daten automatisiert analysieren dürfen. Im parlamentarischen Verfahren.",
+    "en": "Three government bills: police could match suspects' photos against images from the internet and run automated data analysis. In parliament."
+   },
+   "sources": [
+    {
+     "label": "Deutscher Bundestag (hib 431/2026)",
+     "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1182468",
+     "kind": "official"
+    },
+    {
+     "label": "netzpolitik.org",
+     "url": "https://netzpolitik.org/2026/faq-das-ueberwachungspaket-der-bundesregierung/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "dk-ombud-2026",
+   "country": "DK",
+   "category": "press",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "adopted",
+   "date": "2026-12-17",
+   "inForce": "2027-01-01",
+   "until": null,
+   "title": {
+    "de": "Medienombudsmann",
+    "en": "Media Ombudsman Act"
+   },
+   "summary": {
+    "de": "Neue unabhängige Behörde, die Influencer, Blogs und Online-Medien (in der Regel ab 15.000 Followern, nur bei Nachrichten und Tatsachenbehauptungen) an „gute Veröffentlichungspraxis“ bindet und Gegendarstellungen anordnen kann; Nichtbefolgen wird mit Bußgeld bestraft. Mit 67 zu 41 Stimmen beschlossen. Kritiker wie Justitia sehen Risiken für die Meinungsfreiheit, die Regierung spricht von Verantwortung für alle Medien.",
+    "en": "New independent body that holds influencers, blogs and online media (usually from 15,000 followers, only for news and factual claims) to \"good publication practice\" and can order replies; non-compliance is fined. Passed 67 to 41. Critics such as Justitia see risks for free speech; the government frames it as equal accountability for all media."
+   },
+   "sources": [
+    {
+     "label": "Folketinget L 83",
+     "url": "https://www.ft.dk/samling/20261/lovforslag/l83/index.htm",
+     "kind": "official"
+    },
+    {
+     "label": "Kulturministeriet: politische Einigung",
+     "url": "https://kum.dk/fileadmin/_kum/4_Ministeriet/Politiske_aftaler/2025/Aftale_om_opdatering_af_medieansvarssystemet.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Nordisk Post",
+     "url": "https://www.nordiskpost.com/2026/12/19/denmark-media-ombudsman-law-free-speech/",
+     "kind": "independent"
+    }
+   ],
+   "review": "Teile treten erst zu einem vom Minister bestimmten Datum in Kraft."
+  },
+  {
+   "id": "de-ip-2026",
+   "country": "DE",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 3,
+   "status": "adopted",
+   "date": "2026-12-18",
+   "inForce": "2027-06-01",
+   "until": null,
+   "title": {
+    "de": "IP-Adressspeicherung (drei Monate)",
+    "en": "IP address retention (three months)"
+   },
+   "summary": {
+    "de": "Internetanbieter müssen anlasslos drei Monate speichern, welchem Anschluss sie wann welche IP-Adresse zugeteilt haben. Inhalte und besuchte Seiten werden nicht gespeichert. Vom Bundestag beschlossen; Pflicht ab 2027.",
+    "en": "Internet providers must retain, without suspicion, for three months which connection was assigned which IP address and when. Content and sites visited are not stored. Passed by the Bundestag; obligation from 2027."
+   },
+   "sources": [
+    {
+     "label": "Deutscher Bundestag",
+     "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw26-de-ip-adressen-1191866",
+     "kind": "official"
+    },
+    {
+     "label": "netzpolitik.org",
+     "url": "https://netzpolitik.org/2026/vorratsdatenspeicherung-bundestag-beschliesst-drei-monate-speicherfrist/",
+     "kind": "independent"
+    }
+   ],
+   "review": "Genaues Datum des Inkrafttretens nach Verkündung eintragen (Quelle nennt „Mitte 2027“)."
+  }
+ ]
+}

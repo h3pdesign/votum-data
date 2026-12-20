@@ -129,18 +129,18 @@
    "country": "US",
    "category": "privacy",
    "direction": "restrict",
-   "weight": 2,
+   "weight": 1,
    "status": "in_force",
    "date": "2001-10-26",
    "inForce": "2001-10-26",
    "until": null,
    "title": {
-    "de": "USA PATRIOT Act",
-    "en": "USA PATRIOT Act"
+    "de": "USA PATRIOT Act: dauerhafte Befugnisse",
+    "en": "USA PATRIOT Act: permanent powers"
    },
    "summary": {
-    "de": "Nach den Anschlägen vom 11. September erlassen: erweiterte National Security Letters ohne Richtervorbehalt, verzögert mitgeteilte Durchsuchungen („sneak and peek“) und den Zugriff auf Geschäftsunterlagen nach Section 215. Section 215 lief am 15. März 2020 aus; andere Befugnisse gelten dauerhaft.",
-    "en": "Passed after the 11 September attacks: wider National Security Letters without a judge, delayed-notice searches (\"sneak and peek\") and access to business records under Section 215. Section 215 lapsed on 15 March 2020; other powers are permanent."
+    "de": "Nach den Anschlägen vom 11. September erlassen. Dauerhaft gelten u. a. erweiterte National Security Letters ohne Richtervorbehalt und verzögert mitgeteilte Durchsuchungen („sneak and peek“). Die befristeten Befugnisse sind ein eigener Eintrag.",
+    "en": "Passed after the 11 September attacks. Permanent parts include wider National Security Letters without a judge and delayed-notice searches (\"sneak and peek\"). The time-limited powers are a separate entry."
    },
    "sources": [
     {
@@ -151,6 +151,37 @@
     {
      "label": "ACLU: Surveillance under the Patriot Act",
      "url": "https://www.aclu.org/surveillance-under-the-patriot-act",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "us-patriot-sunset-2001",
+   "country": "US",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "expired",
+   "date": "2001-10-26",
+   "inForce": "2001-10-26",
+   "until": "2020-03-15",
+   "title": {
+    "de": "PATRIOT Act: Section 215, „Roving Wiretaps“ und „Lone Wolf“",
+    "en": "PATRIOT Act: Section 215, roving wiretaps and \"lone wolf\""
+   },
+   "summary": {
+    "de": "Befristete Befugnisse: Herausgabe beliebiger Geschäftsunterlagen (Section 215), Abhören wechselnder Anschlüsse einer Person und Überwachung von Einzeltätern ohne Bezug zu einer ausländischen Macht. Mehrfach verlängert, am 15. März 2020 ausgelaufen, weil der Kongress sie nicht erneuerte.",
+    "en": "Time-limited powers: production of any business records (Section 215), wiretaps following a person across devices, and surveillance of lone actors without a link to a foreign power. Renewed several times, lapsed on 15 March 2020 when Congress did not renew them."
+   },
+   "sources": [
+    {
+     "label": "Congressional Research Service R40138",
+     "url": "https://www.everycrsreport.com/reports/R40138.html",
+     "kind": "official"
+    },
+    {
+     "label": "EFF: Section 215 ist ausgelaufen",
+     "url": "https://www.eff.org/deeplinks/2020/04/yes-section-215-expired-now-what",
      "kind": "independent"
     }
    ]
@@ -775,6 +806,37 @@
    ]
   },
   {
+   "id": "us-torture-2015",
+   "country": "US",
+   "category": "judiciary",
+   "direction": "expand",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2015-11-25",
+   "inForce": "2015-11-25",
+   "until": null,
+   "title": {
+    "de": "Gesetzliches Folterverbot (McCain-Feinstein, NDAA 2016)",
+    "en": "Statutory torture ban (McCain-Feinstein, NDAA 2016)"
+   },
+   "summary": {
+    "de": "Beschränkt Verhöre durch alle US-Behörden auf die Methoden des Army Field Manual und verpflichtet sie, dem Roten Kreuz Zugang zu Gefangenen zu geben. Schreibt damit das Folterverbot von 2009, das bis dahin nur per Dekret galt, gesetzlich fest.",
+    "en": "Limits interrogations by all US agencies to the Army Field Manual's methods and requires Red Cross access to detainees. This puts the 2009 torture ban, until then only an executive order, into law."
+   },
+   "sources": [
+    {
+     "label": "US-Senat: Mitteilung Sen. Reed",
+     "url": "https://www.reed.senate.gov/news/releases/us-senate-passes-bipartisan-anti-torture-amendment-to-ndaa",
+     "kind": "official"
+    },
+    {
+     "label": "Human Rights First",
+     "url": "https://www.humanrightsfirst.org/library/the-mccain-feinstein-amendment-rebuilding-the-bipartisan-consensus-against-torture",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
    "id": "pl-tk-2015",
    "country": "PL",
    "category": "judiciary",
@@ -864,6 +926,37 @@
     {
      "label": "JURIST",
      "url": "https://www.jurist.org/news/2016/06/venice-commission-poland-surveillance-powers-reach-too-far",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "us-redress-2016",
+   "country": "US",
+   "category": "privacy",
+   "direction": "expand",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2016-02-24",
+   "inForce": "2017-02-01",
+   "until": null,
+   "title": {
+    "de": "Judicial Redress Act",
+    "en": "Judicial Redress Act"
+   },
+   "summary": {
+    "de": "Gibt Bürgern bestimmter Staaten, darunter der EU, das Recht, vor US-Gerichten gegen den Missbrauch ihrer an US-Behörden übermittelten Daten zu klagen, wie es der Privacy Act für US-Bürger vorsieht. Datenschützer halten den Schutz für lückenhaft, weil Nachrichtendienste ausgenommen sind.",
+    "en": "Gives citizens of designated countries, including the EU, the right to sue in US courts over misuse of their data shared with US agencies, as the Privacy Act provides for Americans. Privacy groups see gaps because intelligence agencies are excluded."
+   },
+   "sources": [
+    {
+     "label": "Congress.gov: H.R.1428 (Gesetzestext)",
+     "url": "https://www.congress.gov/114/bills/hr1428/BILLS-114hr1428enr.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "EPIC",
+     "url": "https://archive.epic.org/2016/02/judicial-redress-act-provides-.html",
      "kind": "independent"
     }
    ]
@@ -3324,6 +3417,37 @@
     {
      "label": "Legal Tribune Online",
      "url": "https://www.lto.de/recht/nachrichten/n/bverfg-grundgesetz-verfassungsaenderung-bundesrat-resilienz",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "us-speech-eo-2025",
+   "country": "US",
+   "category": "speech",
+   "direction": "expand",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2025-01-20",
+   "inForce": "2025-01-20",
+   "until": null,
+   "title": {
+    "de": "Dekret gegen staatlichen Druck auf Plattformen",
+    "en": "Executive order against government pressure on platforms"
+   },
+   "summary": {
+    "de": "Verbietet Bundesbediensteten, Online-Plattformen zur Löschung oder Einschränkung rechtmäßiger Äußerungen zu drängen, und ordnet eine Überprüfung früherer Fälle an. Die Stiftung FIRE begrüßte das, wies aber darauf hin, dass andere Dekrete derselben Regierung in die Gegenrichtung gehen.",
+    "en": "Bars federal officials from pressing online platforms to remove or restrict lawful speech and orders a review of past cases. The FIRE foundation welcomed it but noted that other orders of the same administration point the other way."
+   },
+   "sources": [
+    {
+     "label": "Weißes Haus: Executive Order 14149",
+     "url": "https://www.whitehouse.gov/presidential-actions/2025/01/restoring-freedom-of-speech-and-ending-federal-censorship/",
+     "kind": "official"
+    },
+    {
+     "label": "FIRE: Analyse der ersten Dekrete",
+     "url": "https://www.thefire.org/news/analysis-early-flurry-executive-orders-mixed-bag-free-speech",
      "kind": "independent"
     }
    ]

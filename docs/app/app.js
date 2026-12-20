@@ -81,7 +81,7 @@ function applyLanguage() {
   LANG = LANGS[pick] ? pick : langForCountry(parliamentCode(homeParl()));
   LOCALE = LOCALES[LANG];
   document.documentElement.lang = LANG;
-  const tabs = { feed: "Feed", inland: null, ausland: "Ausland", analysen: "Analysen", unterstuetzen: "Unterstützen", info: "Mehr" };
+  const tabs = { feed: "Feed", inland: null, ausland: "Ausland", usa: "USA", analysen: "Analysen", unterstuetzen: "Unterstützen", info: "Mehr" };
   document.querySelectorAll("#tabs a").forEach(a => { const k = a.dataset.tab; a.querySelector("span").textContent = k === "inland" ? homeLabel() : t(tabs[k]); });
   document.querySelector(".brand small").textContent = t("Web-Version");
   document.querySelector(".skip").textContent = t("Zum Inhalt");
@@ -951,6 +951,169 @@ function euCard() {
     <p class="tiny faint" style="margin:10px 0 0">${t("Konstituierende Sitzung 2024. Quelle: Europäisches Parlament.")}</p></section>`;
 }
 
+// MARK: - USA (docs/usa.json from usa.py: VoteHub polls, House Clerk, Senate, FEC, Wikipedia)
+
+const US = { DEM: 950001, REP: 950002, IND: 950003, VACANT: 950004, APPROVE: 950010, DISAPPROVE: 950011 };
+let usRange = {};
+/** Registers the US series (parties, approval, candidates) as parties with colours, so charts and legends work. */
+function usRegister() {
+  const U = D.usa;
+  const add = (id, s) => { D.parties[id] = { id: +id, short: t(s.Short), name: t(s.Name) }; D.colors[id] = parseInt(s.Color, 16); };
+  for (const [id, s] of Object.entries(U.Series || {})) add(id, s);
+  for (const p of Object.values(U.Polls || {})) for (const [id, s] of Object.entries(p.Series || {})) add(id, { ...s, Short: s.Short, Name: s.Name });
+}
+/** Same poll of polls as everywhere (trend(): latest poll per pollster in 45 days, half-life 14 days). */
+function usAnalytics(key) {
+  const ck = "us:" + key;
+  if (cache.has(ck)) return cache.get(ck);
+  const src = D.usa?.Polls?.[key];
+  if (!src?.Polls?.length) { cache.set(ck, null); return null; }
+  const surveys = src.Polls.map((p, i) => ({ id: i, t: dayNum(p.Date), inst: p.Pollster, n: p.N, src: p,
+    results: Object.entries(p.Results).map(([id, v]) => ({ id: +id, pct: +v })) })).sort((a, b) => a.t - b.t || a.id - b.id);
+  const latest = surveys[surveys.length - 1].t, asOf = Math.min(today, latest + 45);
+  const tr = trend(surveys, asOf), b30 = trend(surveys, asOf - 30);
+  const a = { key, src, surveys, trend: tr, latest, stale: latest < today - 120,
+    change: id => { const o = b30.find(s => s.id === id), n = tr.find(s => s.id === id); return o && n ? n.pct - o.pct : null; } };
+  Object.defineProperty(a, "history", { get() { return this._h ??= trendHistory(surveys, Math.max(surveys[0].t, asOf - 3 * 365), asOf); } });
+  cache.set(ck, a);
+  return a;
+}
+function usBars(a, max = window.innerWidth < 520 ? 6 : 8, rest = t("Andere/unentschieden")) {
+  const shares = a.trend.filter(s => s.id !== P.others).slice(0, max);
+  const others = a.trend.find(s => s.id === P.others);
+  if (others && others.pct >= 0.5) shares.push(others);
+  const top = Math.max(...shares.map(s => s.pct), 1);
+  const name = id => (id === P.others ? rest : shortName(id));
+  return `<div class="bars" role="img" aria-label="${esc(t(a.src.Title))}: ${shares.map(s => `${esc(name(s.id))} ${pct(s.pct)} %`).join(", ")}">${shares.map(s =>
+    `<div class="bar" title="${esc(s.id === P.others ? rest : D.parties[s.id]?.name || "")}: ${pct(s.pct)} %"><i style="height:${Math.max(2, s.pct / top * 100)}%;background:${color(s.id)};${s.id === P.others ? "opacity:.45" : ""}"></i></div>`).join("")}</div>
+    <div class="bar-labels">${shares.map(s => `<div${s.id === P.others ? ' class="faint"' : ""}><b>${esc(name(s.id))}</b><span>${pct(s.pct)}</span>${s.id === P.others || a.stale ? '<span class="delta flat">&nbsp;</span>' : delta(a.change(s.id))}</div>`).join("")}</div>`;
+}
+const usFoot = a => `<div class="card-foot"><span class="tiny faint">${t("Stand {0}", fmtDate(a.latest))} · ${t("{0} Umfragen im Trend", a.surveys.filter(s => s.t >= a.latest - 45).length)}</span></div>`;
+function usHistoryCard(a, title) {
+  const range = usRange[a.key] || "1J", days = { "3M": 92, "1J": 365, "Alle": 9999 }[range];
+  const end = a.history[a.history.length - 1]?.t ?? today;
+  const pts = a.history.filter(p => p.t >= end - days);
+  const ids = a.trend.filter(s => s.id !== P.others).slice(0, 8).map(s => s.id);
+  return `<section class="card glass span-2">${cardTitle("line", title)}
+    <div class="seg" role="group" aria-label="${t("Zeitraum")}" style="margin-bottom:14px">${["3M", "1J", "Alle"].map(r => `<button type="button" data-us-range="${a.key}:${r}" aria-pressed="${r === range}">${t(r === "Alle" ? "Alle" : r === "1J" ? "1 Jahr" : "3 Monate")}</button>`).join("")}</div>
+    ${lineChart(pts, ids, { id: "us-" + a.key })}${legend(a.trend, 8)}</section>`;
+}
+/** Hemicycle with the parties in a fixed order (Democrats left, Republicans right), like the EU card. */
+function usHemicycle(seats, total, label) {
+  const order = [US.DEM, US.IND, US.VACANT, US.REP].filter(id => seats[id]).map(id => ({ id, seats: seats[id] }));
+  const fake = order.map((x, i) => ({ id: -1 - i, seats: x.seats }));
+  let k = 0, i = 0;
+  return hemicycle(fake, total, label).replace(/fill="[^"]*"/g, () => { while (k >= fake[i].seats) { k = 0; i++; } k++; return `fill="${color(order[i].id)}"`; })
+    .replace(/aria-label="[^"]*"/, `aria-label="${t("Sitzverteilung")}: ${order.map(x => `${esc(shortName(x.id))} ${x.seats}`).join(", ")}"`);
+}
+function usChamberCard(chamber) {
+  const U = D.usa, c = chamber === "senate" ? U.Senate : U.House;
+  if (!c) return "";
+  const seats = Object.fromEntries(Object.entries(c.Seats).map(([k, v]) => [+k, v]));
+  const res = (U.Results || []).find(r => r.Office === chamber);
+  const after = res ? Object.fromEntries(res.Parties.filter(p => p.Seats != null).map(p => [p.Party, p.Seats])) : null;
+  const sworn = res ? dayNum(`${+res.Date.slice(0, 4) + 1}-01-03`) : null;
+  const pending = after && today < sworn;
+  const order = [US.DEM, US.IND, US.VACANT, US.REP];
+  const legendRow = s => `<div class="legend" style="justify-content:center">${order.filter(id => s[id]).map(id => `<span><i class="dot" style="background:${color(id)}"></i>${esc(D.parties[id]?.name || "")} <b class="num">${s[id]}</b></span>`).join("")}</div>`;
+  const title = chamber === "senate" ? t("Senat") : t("Repräsentantenhaus");
+  const majority = (s, total) => { const d = (s[US.DEM] || 0) + (chamber === "senate" ? s[US.IND] || 0 : 0), r = s[US.REP] || 0; return d >= c.Majority ? US.DEM : r >= c.Majority ? US.REP : null; };
+  const m = majority(seats);
+  return `<section class="card glass">${cardTitle("seats", title, t("Mehrheit ab {0}", c.Majority))}
+    ${usHemicycle(seats, c.Total, chamber === "senate" ? t("Senatoren") : t("Abgeordnete"))}
+    ${legendRow(seats)}
+    <div class="status na"><span class="ico" style="background:${m ? color(m) : "var(--text-3)"}">${m === US.DEM ? "D" : m === US.REP ? "R" : "–"}</span><span><b>${m ? t("Mehrheit: {0}", esc(D.parties[m].name)) : t("Keine Mehrheit")}</b>
+      <small>${chamber === "senate" ? t("Die beiden Unabhängigen stimmen mit den Demokraten. Bei Gleichstand entscheidet der Vizepräsident.") : t("Unbesetzte Sitze werden durch Nachwahlen besetzt; Delegierte ohne Stimmrecht zählen nicht.")}</small></span></div>
+    ${pending ? `<p class="label" style="margin:14px 0 6px">${t("Ab {0} nach der Wahl {1}", fmtDate(sworn), res.Date.slice(0, 4))}</p>${stack(order.filter(id => after[id]).map(id => ({ id, pct: after[id] / c.Total * 100 })))}${legendRow(after)}` : ""}
+    <p class="tiny faint" style="margin:12px 0 0">${t("Sitze heute laut {0}", `<a href="${esc(c.Source)}" rel="noopener">${esc(c.SourceName)}</a>`)}${c.AsOf ? `, ${t("Stand {0}", /^\d{4}-\d\d-\d\d$/.test(c.AsOf) ? fmtDate(dayNum(c.AsOf)) : esc(c.AsOf))}` : ""}.</p></section>`;
+}
+function usResultsCard() {
+  const U = D.usa, rows = [];
+  const pres = (U.Results || []).find(r => r.Office === "president");
+  const bar = (list, total) => `<div class="stack" style="height:14px">${list.map(x => `<i style="width:${x.v / total * 100}%;background:${color(x.id)}"></i>`).join("")}</div>`;
+  if (pres) {
+    const ev = pres.Candidates.map(c => ({ id: c.Party, v: c.Electoral }));
+    rows.push(`<div class="label" style="margin:0 0 6px">${t("Präsidentschaftswahl {0}", pres.Date.slice(0, 4))}</div>
+      ${pres.Candidates.map(c => `<div class="row"><i class="dot" style="background:${color(c.Party)}"></i><span class="grow"><b>${esc(c.Name)}</b> <span class="faint">${esc(shortName(c.Party))}</span></span><span class="num">${pct(c.Pct)} %</span><b class="num" style="min-width:4.5em;text-align:right">${t("{0} WM", c.Electoral)}</b></div>`).join("")}
+      ${bar(ev, 538)}<p class="tiny faint" style="margin:6px 0 14px">${t("Wahlleute (WM): {0} von 538, Mehrheit ab 270.", ev.map(x => x.v).join(" : "))} <a href="${esc(pres.Source)}" rel="noopener">${esc(pres.SourceName)}</a></p>`);
+  }
+  for (const office of ["house", "senate"]) {
+    const r = (U.Results || []).find(x => x.Office === office);
+    if (!r) continue;
+    rows.push(`<div class="label" style="margin:0 0 6px">${office === "house" ? t("Repräsentantenhaus {0}", r.Date.slice(0, 4)) : t("Senat {0}", r.Date.slice(0, 4))}</div>
+      ${r.Parties.map(p => `<div class="row"><i class="dot" style="background:${color(p.Party)}"></i><span class="grow">${esc(D.parties[p.Party]?.name || "")}</span>${p.Pct != null ? `<span class="num">${pct(p.Pct)} %</span>` : ""}<b class="num" style="min-width:4.5em;text-align:right">${office === "senate" && p.Won != null ? (p.Won ? t("{0} gewonnen", p.Won) : "–") : t("{0} Sitze", p.Seats)}</b></div>`).join("")}
+      <p class="tiny faint" style="margin:6px 0 14px">${office === "senate" ? t("{0} von 100 Sitzen standen zur Wahl. Stimmenanteil über alle Senatswahlen.", r.Up) + " " : t("Stimmenanteil landesweit über alle Wahlkreise.") + " "}<a href="${esc(r.Source)}" rel="noopener">${esc(r.SourceName)}</a></p>`);
+  }
+  return rows.length ? `<section class="card glass" data-grow="list">${cardTitle("ballot", t("Letzte Wahlen"))}${rows.join("")}</section>` : "";
+}
+function usApprovalCard(a) {
+  const P0 = D.usa.President;
+  const ap = a.trend.find(s => s.id === US.APPROVE)?.pct, dis = a.trend.find(s => s.id === US.DISAPPROVE)?.pct;
+  const net = ap != null && dis != null ? ap - dis : null;
+  return `<section class="card glass">${cardTitle("people", t("Präsident"), a.stale ? t("historisch") : "")}
+    <div class="facts" style="margin-bottom:14px"><div class="fact"><b>${esc(P0.Name)}</b><small>${t("seit {0}", fmtDate(dayNum(P0.Since)))}</small></div>
+      ${net != null ? `<div class="fact"><b style="color:${net >= 0 ? "var(--up)" : "var(--down)"}">${net >= 0 ? "+" : "−"}${pct(Math.abs(net))}</b><small>${t("Saldo Zustimmung")}</small></div>` : ""}</div>
+    ${usBars(a, 2, t("Weiß nicht"))}${usFoot(a)}</section>`;
+}
+function usPrimaryCard(a) {
+  const party = a.src.Party;
+  return `<section class="card glass">${cardTitle("chart", t("Vorwahlen {0}: {1}", a.src.Year, esc(D.parties[party]?.name || "")), a.stale ? t("historisch") : "")}
+    ${usBars(a)}${usFoot(a)}</section>`;
+}
+function usGenericCard(a) {
+  const res = (D.usa.Results || []).find(r => r.Office === "house" && +r.Date.slice(0, 4) === a.src.Cycle);
+  const past = res && dayNum(res.Date) <= today;
+  return `<section class="card glass">${cardTitle("chart", t("Kongresswahl-Umfrage {0}", a.src.Cycle), past ? t("vor der Wahl") : "")}
+    ${usBars(a, 2)}
+    ${past ? `<div class="status na"><span class="ico">i</span><span><b>${t("Ergebnis {0}", fmtDate(dayNum(res.Date)))}: ${res.Parties.filter(p => p.Pct != null).map(p => `${esc(shortName(p.Party))} ${pct(p.Pct)} %`).join(" · ")}</b>
+      <small>${t("Letzter Stand der Umfragen vor der Wahl. Umfragen für die nächste Wahl erscheinen hier, sobald sie veröffentlicht werden.")}</small></span></div>` : ""}
+    <p class="tiny faint" style="margin:10px 0 0">${t("„Generic Ballot“: Welche Partei würden Sie bei der Wahl zum Repräsentantenhaus wählen? Ohne Kandidatennamen.")}</p>${usFoot(a)}</section>`;
+}
+function usPollTable() {
+  const rows = [];
+  for (const [key, src] of Object.entries(D.usa.Polls || {})) for (const p of src.Polls.slice(-12)) rows.push({ key, src, p, t: dayNum(p.Date) });
+  rows.sort((x, y) => y.t - x.t);
+  const label = { approval: t("Zustimmung"), generic: t("Kongress"), primaryD: t("Vorwahl D"), primaryR: t("Vorwahl R") };
+  return `<section class="card glass span-all">${cardTitle("list", t("Neueste Umfragen"), t("Angaben in %"))}
+    <div class="table-wrap"><table class="heat-table"><thead><tr><th>${t("Institut")}</th><th>${t("Datum")}</th><th>${t("Frage")}</th><th>${t("Ergebnis")}</th><th>${t("Befragte")}</th></tr></thead><tbody>
+    ${rows.slice(0, 24).map(({ key, p, t: day }) => {
+      const res = Object.entries(p.Results).map(([id, v]) => ({ id: +id, v })).sort((a, b) => b.v - a.v).slice(0, 4);
+      return `<tr><td>${p.Url ? `<a href="${esc(p.Url)}" rel="noopener">${esc(p.Pollster)}</a>` : esc(p.Pollster)}${p.Sponsors?.length ? `<br><span class="tiny faint">${esc(p.Sponsors.join(", "))}</span>` : ""}</td><td>${fmtDate(day)}</td><td>${label[key]}</td>
+        <td>${res.map(r => `<i class="dot" style="background:${color(r.id)}"></i> ${esc(shortName(r.id))} <b class="num">${pct(r.v, 0)}</b>`).join(" · ")}</td><td class="num">${p.N ? p.N.toLocaleString(LOCALE) : "–"}${p.Population ? ` ${esc(p.Population.toUpperCase())}` : ""}</td></tr>`;
+    }).join("")}</tbody></table></div>
+    <p class="tiny faint" style="margin:10px 0 0">${t("LV: wahrscheinliche Wähler, RV: registrierte Wähler, A: Erwachsene. Ohne interne und von Parteien beauftragte Umfragen.")}</p></section>`;
+}
+
+PAGES.usa = () => {
+  if (!D.usa) return pageHead(t("USA"), t("Präsident, Senat und Repräsentantenhaus")) + (D.usaState === "failed" ? `<p class="empty">${t("Daten nicht verfügbar")}</p>` : `<div class="loading"><div class="spinner"></div></div>`);
+  usRegister();
+  const U = D.usa, ap = usAnalytics("approval"), gen = usAnalytics("generic"), pd = usAnalytics("primaryD"), pr = usAnalytics("primaryR");
+  const next = U.NextElection, nt = next && dayNum(next.Date);
+  const res = (U.Results || []).find(r => r.Office === "house"), sworn = res && dayNum(`${+res.Date.slice(0, 4) + 1}-01-03`);
+  const chips = [];
+  if (sworn && today < sworn) chips.push(`<span class="chip">${t("Neuer Kongress")}<small>${t("in {0} Tagen", sworn - today)} · ${fmtDate(sworn, { day: "numeric", month: "short" })}</small></span>`);
+  if (nt) chips.push(`<span class="chip">${next.President ? t("Präsident, Repräsentantenhaus, Senat") : t("Repräsentantenhaus, Senat")}<small>${t("in {0} Tagen", nt - today)} · ${fmtDate(nt)}</small></span>`);
+  return pageHead(t("USA"), t("Präsident, Senat und Repräsentantenhaus")) +
+    `<div class="label" style="margin:0 4px 4px">${t("Nächste Wahlen")}</div><div class="chips">${chips.join("")}</div>
+    <div class="grid">
+      ${ap ? usApprovalCard(ap) : ""}
+      ${usChamberCard("senate")}
+      ${usChamberCard("house")}
+      ${ap ? usHistoryCard(ap, t("Zustimmung im Verlauf")) : ""}
+      ${pd ? usPrimaryCard(pd) : ""}
+      ${pr ? usPrimaryCard(pr) : ""}
+      ${pd ? usHistoryCard(pd, t("Vorwahlen {0}: {1}", pd.src.Year, esc(D.parties[US.DEM].name))) : ""}
+      ${pr ? usHistoryCard(pr, t("Vorwahlen {0}: {1}", pr.src.Year, esc(D.parties[US.REP].name))) : ""}
+      ${usResultsCard()}
+      ${gen ? usGenericCard(gen) : ""}
+      ${usPollTable()}
+      <section class="card glass span-all">${cardTitle("info", t("Quellen und Methode"))}
+        <p class="small muted" style="margin:0 0 8px">${t("Der Trend ist derselbe gewichtete Umfragenschnitt wie für alle Parlamente in Votum: je Institut die neueste Umfrage der letzten 45 Tage, gewichtet nach Alter (Halbwertszeit 14 Tage) und Stichprobe. Werte in Prozent der Befragten; der Rest sind Unentschlossene und andere.")}</p>
+        <ul class="small">${(U.Sources || []).map(s => `<li>${esc(t(s.Use))}: <a href="${esc(s.Url)}" rel="noopener">${esc(s.Name)}</a>${s.License ? ` (${esc(s.License)})` : ""}</li>`).join("")}</ul>
+        <p class="tiny faint" style="margin:6px 0 0">${t("Aktualisiert {0}", new Date(U.Updated).toLocaleString(LOCALE, { dateStyle: "medium", timeStyle: "short" }))}</p></section>
+    </div>`;
+};
+
 PAGES.analysen = () => {
   const options = [...D.byParl.keys()].filter(id => { const a = analytics(id); return a && !a.stale; })
     .sort((x, y) => (isGerman(y) - isGerman(x)) || (x === BUNDESTAG ? -1 : y === BUNDESTAG ? 1 : parliamentName(x).localeCompare(parliamentName(y), LOCALE)));
@@ -1756,6 +1919,7 @@ PAGES.info = () => pageHead(t("Mehr"), t("Über Votum und die Daten")) + `<div c
   <section class="card glass prose">${cardTitle("list", t("Daten und Lizenzen"))}
     <ul><li>${t("Umfragen in Deutschland")}: <a href="https://dawum.de">DAWUM</a>, ODC Open Database License.</li>
     <li>${t("Ausland, Wahlergebnisse und Termine")}: <a href="https://github.com/h3pdesign/votum-data">votum-data</a> – ${t("Quelle je Umfrage verlinkt; für einige Länder Wikipedia (CC BY-SA 4.0).")}</li>
+    <li>${t("USA")}: <a href="https://votehub.com/polls/">VoteHub</a> (CC BY 4.0), House Clerk, U.S. Senate, FEC, Wikipedia (CC BY-SA 4.0).</li>
     <li>${t("Karten: Natural Earth (gemeinfrei). Parteiprofile: Chapel Hill Expert Survey 2024.")}</li>
     <li>${t("Europawahl 2024")}: ${t("Europäisches Parlament")}.</li></ul>
     <p class="small muted">${t("Votum ist kein Angebot einer Partei oder eines Umfrageinstituts. Kein Konto, keine Werbung, kein Tracking.")} <a href="../datenschutz.html">${t("Datenschutz")}</a></p></section>
@@ -1854,6 +2018,7 @@ document.addEventListener("click", e => {
     document.querySelectorAll("[data-overlay]")[at]?.focus({ preventScroll: true });
     return;
   }
+  if (b.dataset.usRange) { const [k, r] = b.dataset.usRange.split(":"); usRange[k] = r; const y = window.scrollY; render(false); window.scrollTo(0, y); return; }
   if (b.dataset.filter) { feedFilter = b.dataset.filter; feedLimit = 30; render(false); }
   else if (b.id === "moreBtn") { feedLimit += 30; render(false); }
   else if (b.dataset.range) {
@@ -1908,6 +2073,8 @@ async function boot() {
     for (const x of v.Parliaments || []) D.laws[Number(x.ID)] = { id: Number(x.ID), name: x.Name, period: x.Period, source: x.Source, items: x.Items || [] };
     D.lawsState = "loaded";
   }).catch(() => { D.lawsState = "failed"; }).finally(() => { const y = window.scrollY; render(false); window.scrollTo(0, y); });
+  D.usaState = "loading";
+  getJSON("../usa.json").then(v => { D.usa = v; D.usaState = "loaded"; }).catch(() => { D.usaState = "failed"; }).finally(() => { if (route().page === "usa") { const y = window.scrollY; render(false); window.scrollTo(0, y); } });
   getJSON("../parties.json").then(v => { D.partyData = v; cache.delete("eugroups"); if (route().page === "partei" || route().page === "analysen") { const y = window.scrollY; render(false); window.scrollTo(0, y); } }).catch(() => {});
   // Fresher German polls straight from DAWUM when the browser may read them.
   try {

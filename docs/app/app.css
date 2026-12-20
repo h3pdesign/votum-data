@@ -464,3 +464,8 @@ td.inst { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 400px) { .f-scale { grid-template-columns: 1fr; text-align: center; } .f-scale > span:last-child { text-align: center; } }
 .kv > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .f-country-head { margin: 32px 4px 14px; font-size: clamp(1.4rem, 2.4vw, 1.8rem); line-height: 1.15; }
+
+.f-voice h3 { margin: 0 0 2px; font-size: 1rem; }
+.f-embed { margin-top: 8px; }
+.f-embed .tiny { margin: 6px 0 0; }
+.f-preamble { margin-bottom: 16px; }

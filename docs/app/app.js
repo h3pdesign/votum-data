@@ -1671,7 +1671,8 @@ function freedomPreamble(F) {
 }
 function loadVoice(id, url) {
   const box = document.getElementById("voice-" + id); if (!box) return;
-  box.innerHTML = `<blockquote class="twitter-tweet" data-dnt="true" data-media-max-width="560"><a href="${esc(url.replace("x.com", "twitter.com"))}"></a></blockquote>`;
+  const th = document.documentElement.dataset.theme, dark = th === "dark" || (th !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+  box.innerHTML = `<blockquote class="twitter-tweet" data-dnt="true" data-theme="${dark ? "dark" : "light"}" data-media-max-width="560"><a href="${esc(url.replace("x.com", "twitter.com"))}"></a></blockquote>`;
   if (window.twttr?.widgets) { window.twttr.widgets.load(box); return; }
   const sc = document.createElement("script"); sc.src = "https://platform.twitter.com/widgets.js"; sc.async = true; document.head.appendChild(sc);
 }

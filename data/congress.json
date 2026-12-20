@@ -1,0 +1,6736 @@
+{
+ "details": {
+  "US:119-hr1520": {
+   "area": "Economics and Public Finance",
+   "sponsor": "Rep. Cammack, Kat [R-FL-3]",
+   "introduced": "2025-02-24",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520"
+  },
+  "US:119-hr185": {
+   "area": "Law",
+   "sponsor": "Rep. McGovern, James P. [D-MA-2]",
+   "introduced": "2025-01-03",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/185"
+  },
+  "US:119-hr5235": {
+   "area": "Government Operations and Politics",
+   "sponsor": "Rep. Mace, Nancy [R-SC-1]",
+   "introduced": "2025-09-09",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/5235"
+  },
+  "US:119-hr4624": {
+   "area": "Sports and Recreation",
+   "sponsor": "Rep. Jack, Brian [R-GA-3]",
+   "introduced": "2025-07-23",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/4624"
+  },
+  "US:119-hr9496": {
+   "area": "Taxation",
+   "sponsor": "Rep. Tenney, Claudia [R-NY-24]",
+   "introduced": "2026-06-29",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/9496"
+  },
+  "US:119-hr2478": {
+   "area": "Finance and Financial Sector",
+   "sponsor": "Rep. Wagner, Ann [R-MO-2]",
+   "introduced": "2025-03-27",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/2478"
+  },
+  "US:119-hr1190": {
+   "area": "Finance and Financial Sector",
+   "sponsor": "Rep. Downing, Troy [R-MT-2]",
+   "introduced": "2025-02-11",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1190"
+  },
+  "US:119-hr1155": {
+   "area": "Taxation",
+   "sponsor": "Rep. Malliotakis, Nicole [R-NY-11]",
+   "introduced": "2025-02-10",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1155"
+  },
+  "US:119-hr973": {
+   "area": "Commerce",
+   "sponsor": "Rep. Torres, Ritchie [D-NY-15]",
+   "introduced": "2025-02-04",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/973"
+  },
+  "US:119-hr2347": {
+   "area": "Environmental Protection",
+   "sponsor": "Rep. Smucker, Lloyd [R-PA-11]",
+   "introduced": "2025-03-25",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347"
+  },
+  "US:119-hr5284": {
+   "area": "Social Welfare",
+   "sponsor": "Rep. Smucker, Lloyd [R-PA-11]",
+   "introduced": "2025-09-10",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/5284"
+  },
+  "US:119-hr8454": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. McClintock, Tom [R-CA-5]",
+   "introduced": "2026-04-22",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/8454"
+  },
+  "US:119-hr7834": {
+   "area": "Crime and Law Enforcement",
+   "sponsor": "Rep. Lee, Laurel M. [R-FL-15]",
+   "introduced": "2026-03-05",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/7834"
+  },
+  "US:119-hr5254": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Bell, Wesley [D-MO-1]",
+   "introduced": "2025-09-10",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/5254"
+  },
+  "US:119-hr2400": {
+   "area": "Native Americans",
+   "sponsor": "Rep. LaMalfa, Doug [R-CA-1]",
+   "introduced": "2025-03-27",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/2400"
+  },
+  "US:119-hr2302": {
+   "area": "Native Americans",
+   "sponsor": "Rep. McClintock, Tom [R-CA-5]",
+   "introduced": "2025-03-24",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/2302"
+  },
+  "US:119-hr8552": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Rep. Luttrell, Morgan [R-TX-8]",
+   "introduced": "2026-04-28",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/8552"
+  },
+  "US:119-hr4930": {
+   "area": "Foreign Trade and International Finance",
+   "sponsor": "Rep. Moore, Blake D. [R-UT-1]",
+   "introduced": "2025-08-08",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/4930"
+  },
+  "US:119-hr1550": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Stefanik, Elise M. [R-NY-21]",
+   "introduced": "2025-02-25",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1550"
+  },
+  "US:119-hr10159": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Rep. Hudson, Richard [R-NC-9]",
+   "introduced": "2026-08-27",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/10159"
+  },
+  "US:119-hr8352": {
+   "area": "Law",
+   "sponsor": "Rep. Schmidt, Derek [R-KS-2]",
+   "introduced": "2026-04-16",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/8352"
+  },
+  "US:119-hr10167": {
+   "area": "Finance and Financial Sector",
+   "sponsor": "Rep. McClain, Lisa C. [R-MI-9]",
+   "introduced": "2026-08-27",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/10167"
+  },
+  "US:119-hr7730": {
+   "area": "Finance and Financial Sector",
+   "sponsor": "Rep. Cline, Ben [R-VA-6]",
+   "introduced": "2026-02-26",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/7730"
+  },
+  "US:119-hr1945": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Onder, Robert [R-MO-3]",
+   "introduced": "2025-03-06",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1945"
+  },
+  "US:119-hr1703": {
+   "area": "Health",
+   "sponsor": "Rep. Joyce, John [R-PA-13]",
+   "introduced": "2025-02-27",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1703"
+  },
+  "US:119-hr997": {
+   "area": "Taxation",
+   "sponsor": "Rep. Feenstra, Randy [R-IA-4]",
+   "introduced": "2025-02-05",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/997"
+  },
+  "US:119-hr8205": {
+   "area": "Health",
+   "sponsor": "Rep. Quigley, Mike [D-IL-5]",
+   "introduced": "2026-04-06",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/8205"
+  },
+  "US:119-hr1744": {
+   "area": "International Affairs",
+   "sponsor": "Rep. Smith, Christopher H. [R-NJ-4]",
+   "introduced": "2025-02-27",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1744"
+  },
+  "US:119-hr5334": {
+   "area": "International Affairs",
+   "sponsor": "Rep. Panetta, Jimmy [D-CA-19]",
+   "introduced": "2025-09-11",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/5334"
+  },
+  "US:119-hr227": {
+   "area": "Social Welfare",
+   "sponsor": "Rep. Fong, Vince [R-CA-20]",
+   "introduced": "2025-01-07",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/227"
+  },
+  "US:119-s3705": {
+   "area": "Congress",
+   "sponsor": "Sen. Tillis, Thomas [R-NC]",
+   "introduced": "2026-01-27",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/3705"
+  },
+  "US:119-hr7022": {
+   "area": "Science, Technology, Communications",
+   "sponsor": "Rep. Pfluger, August [R-TX-11]",
+   "introduced": "2026-01-12",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/7022"
+  },
+  "US:119-hr952": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Matsui, Doris O. [D-CA-7]",
+   "introduced": "2025-02-04",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/952"
+  },
+  "US:119-hr7831": {
+   "area": "Energy",
+   "sponsor": "Rep. Kennedy, Mike [R-UT-3]",
+   "introduced": "2026-03-05",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/7831"
+  },
+  "US:119-hr6380": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Ciscomani, Juan [R-AZ-6]",
+   "introduced": "2025-12-03",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/6380"
+  },
+  "US:119-hr4467": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Thompson, Bennie G. [D-MS-2]",
+   "introduced": "2025-07-16",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/4467"
+  },
+  "US:119-hr4307": {
+   "area": "Crime and Law Enforcement",
+   "sponsor": "Rep. Walberg, Tim [R-MI-5]",
+   "introduced": "2025-07-10",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/4307"
+  },
+  "US:119-hr3620": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Begich, Nicholas J. [R-AK-At Large]",
+   "introduced": "2025-05-29",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/3620"
+  },
+  "US:119-hr2481": {
+   "area": "Commerce",
+   "sponsor": "Rep. Valadao, David G. [R-CA-22]",
+   "introduced": "2025-03-31",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/2481"
+  },
+  "US:119-hr2388": {
+   "area": "Native Americans",
+   "sponsor": "Rep. Randall, Emily [D-WA-6]",
+   "introduced": "2025-03-26",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/2388"
+  },
+  "US:119-hr1721": {
+   "area": "Commerce",
+   "sponsor": "Rep. Miller-Meeks, Mariannette [R-IA-1]",
+   "introduced": "2025-02-27",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1721"
+  },
+  "US:119-hr837": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Crane, Elijah [R-AZ-2]",
+   "introduced": "2025-01-31",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/837"
+  },
+  "US:119-s2403": {
+   "area": "Labor and Employment",
+   "sponsor": "Sen. Marshall, Roger [R-KS]",
+   "introduced": "2025-07-23",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2403"
+  },
+  "US:119-s283": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Sen. Cruz, Ted [R-TX]",
+   "introduced": "2025-01-28",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/283"
+  },
+  "US:119-s240": {
+   "area": "Native Americans",
+   "sponsor": "Sen. Daines, Steve [R-MT]",
+   "introduced": "2025-01-24",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/240"
+  },
+  "US:119-s195": {
+   "area": "Arts, Culture, Religion",
+   "sponsor": "Sen. Blackburn, Marsha [R-TN]",
+   "introduced": "2025-01-22",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/195"
+  },
+  "US:119-hr5345": {
+   "area": "Social Welfare",
+   "sponsor": "Rep. Kustoff, David [R-TN-8]",
+   "introduced": "2025-09-15",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/5345"
+  },
+  "US:119-s766": {
+   "area": "Government Operations and Politics",
+   "sponsor": "Sen. Ernst, Joni [R-IA]",
+   "introduced": "2025-02-27",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/766"
+  },
+  "US:119-s2398": {
+   "area": "Health",
+   "sponsor": "Sen. Collins, Susan M. [R-ME]",
+   "introduced": "2025-07-23",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2398"
+  },
+  "US:119-s790": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Sen. Lummis, Cynthia M. [R-WY]",
+   "introduced": "2025-02-27",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/790"
+  },
+  "US:119-s759": {
+   "area": "Transportation and Public Works",
+   "sponsor": "Sen. Cruz, Ted [R-TX]",
+   "introduced": "2025-02-26",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/759"
+  },
+  "US:119-s603": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Sen. Kaine, Tim [D-VA]",
+   "introduced": "2025-02-13",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/603"
+  },
+  "US:119-s550": {
+   "area": "Native Americans",
+   "sponsor": "Sen. Mullin, Markwayne [R-OK]",
+   "introduced": "2025-02-12",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/550"
+  },
+  "US:119-hr7250": {
+   "area": "Water Resources Development",
+   "sponsor": "Rep. Downing, Troy [R-MT-2]",
+   "introduced": "2026-01-27",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/7250"
+  },
+  "US:119-hr3657": {
+   "area": "Energy",
+   "sponsor": "Rep. Schrier, Kim [D-WA-8]",
+   "introduced": "2025-05-29",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/3657"
+  },
+  "US:119-s723": {
+   "area": "Native Americans",
+   "sponsor": "Sen. Thune, John [R-SD]",
+   "introduced": "2025-02-25",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/723"
+  },
+  "US:119-hr5366": {
+   "area": "Taxation",
+   "sponsor": "Rep. Steube, W. Gregory [R-FL-17]",
+   "introduced": "2025-09-15",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/5366"
+  },
+  "US:119-hr2196": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Hudson, Richard [R-NC-9]",
+   "introduced": "2025-03-18",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/2196"
+  },
+  "US:119-hr2069": {
+   "area": "Government Operations and Politics",
+   "sponsor": "Rep. Moore, Barry [R-AL-1]",
+   "introduced": "2025-03-11",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/2069"
+  },
+  "US:119-hr1276": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Comer, James [R-KY-1]",
+   "introduced": "2025-02-13",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1276"
+  },
+  "US:119-s307": {
+   "area": "Crime and Law Enforcement",
+   "sponsor": "Sen. Blackburn, Marsha [R-TN]",
+   "introduced": "2025-01-29",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/307"
+  },
+  "US:119-s32": {
+   "area": "Law",
+   "sponsor": "Sen. Cruz, Ted [R-TX]",
+   "introduced": "2025-01-08",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/32"
+  },
+  "US:119-s858": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Sen. Justice, James C. [R-WV]",
+   "introduced": "2025-03-05",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/858"
+  },
+  "US:119-hr6500": {
+   "area": "Economics and Public Finance",
+   "sponsor": "Rep. Smith, Jason [R-MO-8]",
+   "introduced": "2025-12-09",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/6500"
+  },
+  "US:119-sjres80": {
+   "area": "Energy",
+   "sponsor": "Sen. Sullivan, Dan [R-AK]",
+   "introduced": "2025-09-18",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/80"
+  },
+  "US:119-s98": {
+   "area": "Science, Technology, Communications",
+   "sponsor": "Sen. Capito, Shelley Moore [R-WV]",
+   "introduced": "2025-01-15",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/98"
+  },
+  "US:119-s3971": {
+   "area": "Commerce",
+   "sponsor": "Sen. Ernst, Joni [R-IA]",
+   "introduced": "2026-03-03",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/3971"
+  },
+  "US:119-s1003": {
+   "area": "Science, Technology, Communications",
+   "sponsor": "Sen. Britt, Katie Boyd [R-AL]",
+   "introduced": "2025-03-12",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1003"
+  },
+  "US:119-hr6644": {
+   "area": "Housing and Community Development",
+   "sponsor": "Rep. Hill, J. French [R-AR-2]",
+   "introduced": "2025-12-11",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/6644"
+  },
+  "US:119-s5": {
+   "area": "Immigration",
+   "sponsor": "Sen. Britt, Katie Boyd [R-AL]",
+   "introduced": "2025-01-06",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5"
+  },
+  "US:119-s2": {
+   "area": "Immigration",
+   "sponsor": "Sen. Graham, Lindsey [R-SC]",
+   "introduced": "2026-05-20",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2"
+  },
+  "US:119-s629": {
+   "area": "Agriculture and Food",
+   "sponsor": "Sen. Fischer, Deb [R-NE]",
+   "introduced": "2025-02-19",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/629"
+  },
+  "US:119-s254": {
+   "area": "Native Americans",
+   "sponsor": "Sen. Sullivan, Dan [R-AK]",
+   "introduced": "2025-01-24",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/254"
+  },
+  "US:119-s2393": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Sen. Moran, Jerry [R-KS]",
+   "introduced": "2025-07-23",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2393"
+  },
+  "US:119-hr3490": {
+   "area": "Government Operations and Politics",
+   "sponsor": "Rep. Connolly, Gerald E. [D-VA-11]",
+   "introduced": "2025-05-19",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/3490"
+  },
+  "US:119-hr7147": {
+   "area": "Economics and Public Finance",
+   "sponsor": "Rep. Cole, Tom [R-OK-4]",
+   "introduced": "2026-01-20",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/7147"
+  },
+  "US:119-s4530": {
+   "area": "Government Operations and Politics",
+   "sponsor": "Sen. McConnell, Mitch [R-KY]",
+   "introduced": "2026-05-14",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4530"
+  },
+  "US:119-hr3497": {
+   "area": "Crime and Law Enforcement",
+   "sponsor": "Rep. Mast, Brian J. [R-FL-21]",
+   "introduced": "2025-05-19",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/3497"
+  },
+  "US:119-hr1815": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Rep. Van Orden, Derrick [R-WI-3]",
+   "introduced": "2025-03-03",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1815"
+  },
+  "US:119-hr2815": {
+   "area": "Native Americans",
+   "sponsor": "Rep. Begich, Nicholas [R-AK-At Large]",
+   "introduced": "2025-04-10",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/2815"
+  },
+  "US:119-hr2066": {
+   "area": "Commerce",
+   "sponsor": "Rep. Meuser, Daniel [R-PA-9]",
+   "introduced": "2025-03-11",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/2066"
+  },
+  "US:119-hr972": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Titus, Dina [D-NV-1]",
+   "introduced": "2025-02-04",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/972"
+  },
+  "US:119-s1020": {
+   "area": "Energy",
+   "sponsor": "Sen. Daines, Steve [R-MT]",
+   "introduced": "2025-03-13",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1020"
+  },
+  "US:119-s4465": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Sen. Cotton, Tom [R-AR]",
+   "introduced": "2026-04-30",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4465"
+  },
+  "US:119-hjres140": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Stauber, Pete [R-MN-8]",
+   "introduced": "2026-01-12",
+   "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/140"
+  },
+  "US:119-hr8322": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Rep. Scott, Austin [R-GA-8]",
+   "introduced": "2026-04-16",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/8322"
+  },
+  "US:119-s1884": {
+   "area": "Law",
+   "sponsor": "Sen. Cornyn, John [R-TX]",
+   "introduced": "2025-05-22",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1884"
+  },
+  "US:119-hr1512": {
+   "area": "International Affairs",
+   "sponsor": "Rep. Wagner, Ann [R-MO-2]",
+   "introduced": "2025-02-21",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1512"
+  },
+  "US:119-hr7211": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Rep. Griffith, H. Morgan [R-VA-9]",
+   "introduced": "2026-01-22",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/7211"
+  },
+  "US:119-s4138": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Sen. Wicker, Roger F. [R-MS]",
+   "introduced": "2026-03-18",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4138"
+  },
+  "US:119-hr2483": {
+   "area": "Health",
+   "sponsor": "Rep. Guthrie, Brett [R-KY-2]",
+   "introduced": "2025-03-31",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/2483"
+  },
+  "US:119-hjres142": {
+   "area": "Government Operations and Politics",
+   "sponsor": "Rep. Gill, Brandon [R-TX-26]",
+   "introduced": "2026-01-22",
+   "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/142"
+  },
+  "US:119-s269": {
+   "area": "Social Welfare",
+   "sponsor": "Sen. Kennedy, John [R-LA]",
+   "introduced": "2025-01-28",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/269"
+  },
+  "US:119-s3424": {
+   "area": "Finance and Financial Sector",
+   "sponsor": "Sen. Coons, Christopher A. [D-DE]",
+   "introduced": "2025-12-10",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/3424"
+  },
+  "US:119-hr7148": {
+   "area": "Economics and Public Finance",
+   "sponsor": "Rep. Cole, Tom [R-OK-4]",
+   "introduced": "2026-01-20",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/7148"
+  },
+  "US:119-hr6938": {
+   "area": "Economics and Public Finance",
+   "sponsor": "Rep. Cole, Tom [R-OK-4]",
+   "introduced": "2026-01-06",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/6938"
+  },
+  "US:119-hr4323": {
+   "area": "Crime and Law Enforcement",
+   "sponsor": "Rep. Fry, Russell [R-SC-7]",
+   "introduced": "2025-07-10",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/4323"
+  },
+  "US:119-s222": {
+   "area": "Agriculture and Food",
+   "sponsor": "Sen. Marshall, Roger [R-KS]",
+   "introduced": "2025-01-23",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/222"
+  },
+  "US:119-hr4446": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Rep. Dexter, Maxine [D-OR-3]",
+   "introduced": "2025-07-16",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/4446"
+  },
+  "US:119-hr1823": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Rep. Bergman, Jack [R-MI-1]",
+   "introduced": "2025-03-04",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1823"
+  },
+  "US:119-hr224": {
+   "area": "Housing and Community Development",
+   "sponsor": "Rep. De La Cruz, Monica [R-TX-15]",
+   "introduced": "2025-01-07",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/224"
+  },
+  "US:119-s2878": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Sen. Peters, Gary C. [D-MI]",
+   "introduced": "2025-09-18",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2878"
+  },
+  "US:119-s284": {
+   "area": "Congress",
+   "sponsor": "Sen. Lummis, Cynthia M. [R-WY]",
+   "introduced": "2025-01-28",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/284"
+  },
+  "US:119-s216": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Sen. Sullivan, Dan [R-AK]",
+   "introduced": "2025-01-23",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/216"
+  },
+  "US:119-hr1491": {
+   "area": "Taxation",
+   "sponsor": "Rep. Murphy, Gregory F. [R-NC-3]",
+   "introduced": "2025-02-21",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1491"
+  },
+  "US:119-hr410": {
+   "area": "Native Americans",
+   "sponsor": "Rep. Begich, Nicholas [R-AK-At Large]",
+   "introduced": "2025-01-15",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/410"
+  },
+  "US:119-hr187": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Moore, Blake D. [R-UT-1]",
+   "introduced": "2025-01-03",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/187"
+  },
+  "US:119-hr1043": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Gosar, Paul A. [R-AZ-9]",
+   "introduced": "2025-02-06",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1043"
+  },
+  "US:119-s1071": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Sen. Cornyn, John [R-TX]",
+   "introduced": "2025-03-14",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1071"
+  },
+  "US:119-hr165": {
+   "area": "Native Americans",
+   "sponsor": "Rep. Johnson, Dusty [R-SD-At Large]",
+   "introduced": "2025-01-03",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/165"
+  },
+  "US:119-s2283": {
+   "area": "Government Operations and Politics",
+   "sponsor": "Sen. Lankford, James [R-OK]",
+   "introduced": "2025-07-15",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2283"
+  },
+  "US:119-s356": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Sen. Crapo, Mike [R-ID]",
+   "introduced": "2025-02-03",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/356"
+  },
+  "US:119-s616": {
+   "area": "Law",
+   "sponsor": "Sen. Kennedy, John [R-LA]",
+   "introduced": "2025-02-18",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/616"
+  },
+  "US:119-hr1912": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Rep. Connolly, Gerald E. [D-VA-11]",
+   "introduced": "2025-03-06",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1912"
+  },
+  "US:119-hr983": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Rep. Van Orden, Derrick [R-WI-3]",
+   "introduced": "2025-02-05",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/983"
+  },
+  "US:119-hr970": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Rep. Strickland, Marilyn [D-WA-10]",
+   "introduced": "2025-02-04",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/970"
+  },
+  "US:119-hr452": {
+   "area": "Sports and Recreation",
+   "sponsor": "Rep. Stauber, Pete [R-MN-8]",
+   "introduced": "2025-01-15",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/452"
+  },
+  "US:119-hjres131": {
+   "area": "Energy",
+   "sponsor": "Rep. Begich, Nicholas J. [R-AK-At Large]",
+   "introduced": "2025-10-10",
+   "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/131"
+  },
+  "US:119-hjres130": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Hageman, Harriet M. [R-WY-At Large]",
+   "introduced": "2025-10-08",
+   "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/130"
+  },
+  "US:119-hjres106": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Begich, Nicholas J. [R-AK-At Large]",
+   "introduced": "2025-07-14",
+   "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/106"
+  },
+  "US:119-hjres105": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Fedorchak, Julie [R-ND-At Large]",
+   "introduced": "2025-07-10",
+   "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/105"
+  },
+  "US:119-hjres104": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Downing, Troy [R-MT-2]",
+   "introduced": "2025-07-10",
+   "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/104"
+  },
+  "US:119-hjres133": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Aderholt, Robert B. [R-AL-4]",
+   "introduced": "2025-11-04",
+   "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/133"
+  },
+  "US:119-hr695": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Rep. Nehls, Troy E. [R-TX-22]",
+   "introduced": "2025-01-23",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/695"
+  },
+  "US:119-s2392": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Sen. Moran, Jerry [R-KS]",
+   "introduced": "2025-07-23",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2392"
+  },
+  "US:119-s260": {
+   "area": "Transportation and Public Works",
+   "sponsor": "Sen. Duckworth, Tammy [D-IL]",
+   "introduced": "2025-01-27",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/260"
+  },
+  "US:119-hr2316": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Hurd, Jeff [R-CO-3]",
+   "introduced": "2025-03-25",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/2316"
+  },
+  "US:119-hr998": {
+   "area": "Taxation",
+   "sponsor": "Rep. Feenstra, Randy [R-IA-4]",
+   "introduced": "2025-02-05",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/998"
+  },
+  "US:119-hr4405": {
+   "area": "Crime and Law Enforcement",
+   "sponsor": "Rep. Khanna, Ro [D-CA-17]",
+   "introduced": "2025-07-15",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/4405"
+  },
+  "US:119-s1582": {
+   "area": "Finance and Financial Sector",
+   "sponsor": "Sen. Hagerty, Bill [R-TN]",
+   "introduced": "2025-05-01",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1582"
+  },
+  "US:119-hr5371": {
+   "area": "Economics and Public Finance",
+   "sponsor": "Rep. Cole, Tom [R-OK-4]",
+   "introduced": "2025-09-16",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/5371"
+  },
+  "US:119-hr2808": {
+   "area": "Finance and Financial Sector",
+   "sponsor": "Rep. Rose, John W. [R-TN-6]",
+   "introduced": "2025-04-10",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/2808"
+  },
+  "US:119-hr2170": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Rep. Smith, Christopher H. [R-NJ-4]",
+   "introduced": "2025-03-18",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/2170"
+  },
+  "US:119-sjres18": {
+   "area": "Finance and Financial Sector",
+   "sponsor": "Sen. Scott, Tim [R-SC]",
+   "introduced": "2025-02-13",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/18"
+  },
+  "US:119-s331": {
+   "area": "Crime and Law Enforcement",
+   "sponsor": "Sen. Cassidy, Bill [R-LA]",
+   "introduced": "2025-01-30",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/331"
+  },
+  "US:119-hr1316": {
+   "area": "Foreign Trade and International Finance",
+   "sponsor": "Rep. Jackson, Ronny [R-TX-13]",
+   "introduced": "2025-02-13",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1316"
+  },
+  "US:119-s201": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Sen. Kelly, Mark [D-AZ]",
+   "introduced": "2025-01-23",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/201"
+  },
+  "US:119-s423": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Sen. Sullivan, Dan [R-AK]",
+   "introduced": "2025-02-05",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/423"
+  },
+  "US:119-hr4": {
+   "area": "Economics and Public Finance",
+   "sponsor": "Rep. Scalise, Steve [R-LA-1]",
+   "introduced": "2025-06-06",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/4"
+  },
+  "US:119-s1596": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Sen. Cornyn, John [R-TX]",
+   "introduced": "2025-05-05",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1596"
+  },
+  "US:119-hr517": {
+   "area": "Taxation",
+   "sponsor": "Rep. Kustoff, David [R-TN-8]",
+   "introduced": "2025-01-16",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/517"
+  },
+  "US:119-hr2215": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Moulton, Seth [D-MA-6]",
+   "introduced": "2025-03-18",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/2215"
+  },
+  "US:119-hr618": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Horsford, Steven [D-NV-4]",
+   "introduced": "2025-01-22",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/618"
+  },
+  "US:119-hr1": {
+   "area": "Economics and Public Finance",
+   "sponsor": "Rep. Arrington, Jodey C. [R-TX-19]",
+   "introduced": "2025-05-20",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1"
+  },
+  "US:119-hr43": {
+   "area": "Native Americans",
+   "sponsor": "Rep. Begich, Nicholas [R-AK-At Large]",
+   "introduced": "2025-01-03",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/43"
+  },
+  "US:119-hr42": {
+   "area": "Native Americans",
+   "sponsor": "Rep. Begich, Nicholas [R-AK-At Large]",
+   "introduced": "2025-01-03",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/42"
+  },
+  "US:119-sjres13": {
+   "area": "Finance and Financial Sector",
+   "sponsor": "Sen. Kennedy, John [R-LA]",
+   "introduced": "2025-02-04",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/13"
+  },
+  "US:119-sjres31": {
+   "area": "Environmental Protection",
+   "sponsor": "Sen. Curtis, John R. [R-UT]",
+   "introduced": "2025-03-06",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/31"
+  },
+  "US:119-s160": {
+   "area": "Armed Forces and National Security",
+   "sponsor": "Sen. Sheehy, Tim [R-MT]",
+   "introduced": "2025-01-21",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/160"
+  },
+  "US:119-hjres89": {
+   "area": "Environmental Protection",
+   "sponsor": "Rep. Obernolte, Jay [R-CA-23]",
+   "introduced": "2025-04-02",
+   "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/89"
+  },
+  "US:119-hjres88": {
+   "area": "Environmental Protection",
+   "sponsor": "Rep. Joyce, John [R-PA-13]",
+   "introduced": "2025-04-02",
+   "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/88"
+  },
+  "US:119-hjres87": {
+   "area": "Environmental Protection",
+   "sponsor": "Rep. James, John [R-MI-10]",
+   "introduced": "2025-04-02",
+   "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/87"
+  },
+  "US:119-sjres28": {
+   "area": "Finance and Financial Sector",
+   "sponsor": "Sen. Ricketts, Pete [R-NE]",
+   "introduced": "2025-02-27",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/28"
+  },
+  "US:119-hjres61": {
+   "area": "Environmental Protection",
+   "sponsor": "Rep. Griffith, H. Morgan [R-VA-9]",
+   "introduced": "2025-02-25",
+   "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/61"
+  },
+  "US:119-hjres60": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Rep. Maloy, Celeste [R-UT-2]",
+   "introduced": "2025-02-21",
+   "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/60"
+  },
+  "US:119-s146": {
+   "area": "Science, Technology, Communications",
+   "sponsor": "Sen. Cruz, Ted [R-TX]",
+   "introduced": "2025-01-16",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/146"
+  },
+  "US:119-hjres75": {
+   "area": "Energy",
+   "sponsor": "Rep. Goldman, Craig [R-TX-12]",
+   "introduced": "2025-03-10",
+   "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/75"
+  },
+  "US:119-hjres42": {
+   "area": "Energy",
+   "sponsor": "Rep. Clyde, Andrew S. [R-GA-9]",
+   "introduced": "2025-02-12",
+   "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/42"
+  },
+  "US:119-hjres24": {
+   "area": "Energy",
+   "sponsor": "Rep. Bice, Stephanie I. [R-OK-5]",
+   "introduced": "2025-01-16",
+   "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/24"
+  },
+  "US:119-hjres20": {
+   "area": "Energy",
+   "sponsor": "Rep. Palmer, Gary J. [R-AL-6]",
+   "introduced": "2025-01-15",
+   "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/20"
+  },
+  "US:119-hjres25": {
+   "area": "Taxation",
+   "sponsor": "Rep. Carey, Mike [R-OH-15]",
+   "introduced": "2025-01-21",
+   "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/25"
+  },
+  "US:119-hjres35": {
+   "area": "Environmental Protection",
+   "sponsor": "Rep. Pfluger, August [R-TX-11]",
+   "introduced": "2025-02-04",
+   "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/35"
+  },
+  "US:119-hr1968": {
+   "area": "Economics and Public Finance",
+   "sponsor": "Rep. Cole, Tom [R-OK-4]",
+   "introduced": "2025-03-10",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/1968"
+  },
+  "US:119-sjres11": {
+   "area": "Public Lands and Natural Resources",
+   "sponsor": "Sen. Kennedy, John [R-LA]",
+   "introduced": "2025-02-04",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/11"
+  }
+ },
+ "parliament": {
+  "ID": "950000",
+  "Name": "US-Kongress",
+  "Period": 119,
+  "Source": "Library of Congress – Congress.gov API (api.congress.gov), gemeinfrei",
+  "Items": [
+   {
+    "id": "US:119-hr185",
+    "title": "Epstein Files Transparency Act II",
+    "status": "Public Law 119-164",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. McGovern, James P. [D-MA-2]"
+    ],
+    "areas": [
+     "Law"
+    ],
+    "date": "2025-01-03",
+    "enacted": "2026-12-17",
+    "updated": "2026-12-19",
+    "promulgation": "Public Law 119-164",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-12-17",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/185",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-01-03",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-12-17",
+      "title": "Became Public Law No: 119-164."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr1520",
+    "title": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
+    "status": "Public Law 119-163",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Cammack, Kat [R-FL-3]"
+    ],
+    "areas": [
+     "Economics and Public Finance"
+    ],
+    "date": "2025-02-24",
+    "enacted": "2026-12-12",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-163",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-12-12",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-24",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-12-12",
+      "title": "Became Public Law No: 119-163."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr4624",
+    "title": "Muhammad Ali American Boxing Revival Act of 2026",
+    "status": "Public Law 119-162",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Jack, Brian [R-GA-3]"
+    ],
+    "areas": [
+     "Sports and Recreation"
+    ],
+    "date": "2025-07-23",
+    "enacted": "2026-12-10",
+    "updated": "2026-12-20",
+    "promulgation": "Public Law 119-162",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-12-10",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/4624",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-07-23",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-12-10",
+      "title": "Became Public Law No: 119-162."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr5235",
+    "title": "Skills-Based Federal Contracting Act of 2025",
+    "status": "Public Law 119-160",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Mace, Nancy [R-SC-1]"
+    ],
+    "areas": [
+     "Government Operations and Politics"
+    ],
+    "date": "2025-09-09",
+    "enacted": "2026-12-09",
+    "updated": "2026-12-20",
+    "promulgation": "Public Law 119-160",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-12-09",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/5235",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-09-09",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-12-09",
+      "title": "Became Public Law No: 119-160."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr9496",
+    "title": "End Tax Penalties on American Hostages Act",
+    "status": "Public Law 119-161",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Tenney, Claudia [R-NY-24]"
+    ],
+    "areas": [
+     "Taxation"
+    ],
+    "date": "2026-06-29",
+    "enacted": "2026-12-09",
+    "updated": "2026-12-11",
+    "promulgation": "Public Law 119-161",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-12-09",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/9496",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2026-06-29",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-12-09",
+      "title": "Became Public Law No: 119-161."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr2478",
+    "title": "Financial Exploitation Prevention Act of 2025",
+    "status": "Public Law 119-159",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Wagner, Ann [R-MO-2]"
+    ],
+    "areas": [
+     "Finance and Financial Sector"
+    ],
+    "date": "2025-03-27",
+    "enacted": "2026-12-09",
+    "updated": "2026-12-20",
+    "promulgation": "Public Law 119-159",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-12-09",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/2478",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-03-27",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-12-09",
+      "title": "Became Public Law No: 119-159."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr1190",
+    "title": "Expanding Access to Capital for Rural Job Creators Act",
+    "status": "Public Law 119-158",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Downing, Troy [R-MT-2]"
+    ],
+    "areas": [
+     "Finance and Financial Sector"
+    ],
+    "date": "2025-02-11",
+    "enacted": "2026-12-09",
+    "updated": "2026-12-15",
+    "promulgation": "Public Law 119-158",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-12-09",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1190",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-11",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-12-09",
+      "title": "Became Public Law No: 119-158."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr1155",
+    "title": "Recovery of Stolen Checks Act",
+    "status": "Public Law 119-157",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Malliotakis, Nicole [R-NY-11]"
+    ],
+    "areas": [
+     "Taxation"
+    ],
+    "date": "2025-02-10",
+    "enacted": "2026-12-09",
+    "updated": "2026-12-11",
+    "promulgation": "Public Law 119-157",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-12-09",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1155",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-10",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-12-09",
+      "title": "Became Public Law No: 119-157."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr973",
+    "title": "Setting Consumer Standards for Lithium-Ion Batteries Act",
+    "status": "Public Law 119-156",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Torres, Ritchie [D-NY-15]"
+    ],
+    "areas": [
+     "Commerce"
+    ],
+    "date": "2025-02-04",
+    "enacted": "2026-12-09",
+    "updated": "2026-12-15",
+    "promulgation": "Public Law 119-156",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-12-09",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/973",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-04",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-12-09",
+      "title": "Became Public Law No: 119-156."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr2400",
+    "title": "Pit River Land Transfer Act of 2026",
+    "status": "Public Law 119-151",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. LaMalfa, Doug [R-CA-1]"
+    ],
+    "areas": [
+     "Native Americans"
+    ],
+    "date": "2025-03-27",
+    "enacted": "2026-12-09",
+    "updated": "2026-12-20",
+    "promulgation": "Public Law 119-151",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-12-09",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/2400",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-03-27",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-12-09",
+      "title": "Star Print ordered on report 119-147."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr2347",
+    "title": "Bipartisan American Affordability and Jobs Act of 2026",
+    "status": "Public Law 119-155",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Smucker, Lloyd [R-PA-11]"
+    ],
+    "areas": [
+     "Environmental Protection"
+    ],
+    "date": "2025-03-25",
+    "enacted": "2026-12-03",
+    "updated": "2026-12-20",
+    "promulgation": "Public Law 119-155",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-12-03",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-03-25",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-12-03",
+      "title": "Became Public Law No: 119-155."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr8454",
+    "title": "To provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes.",
+    "status": "Public Law 119-154",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. McClintock, Tom [R-CA-5]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2026-04-22",
+    "enacted": "2026-12-02",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-154",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-12-02",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/8454",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2026-04-22",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-12-02",
+      "title": "Became Public Law No: 119-154."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr7834",
+    "title": "Safe Cloud Storage Act",
+    "status": "Public Law 119-153",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Lee, Laurel M. [R-FL-15]"
+    ],
+    "areas": [
+     "Crime and Law Enforcement"
+    ],
+    "date": "2026-03-05",
+    "enacted": "2026-12-02",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-153",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-12-02",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/7834",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2026-03-05",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-12-02",
+      "title": "Became Public Law No: 119-153."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr5254",
+    "title": "Gateway Partnership Act",
+    "status": "Public Law 119-152",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Bell, Wesley [D-MO-1]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-09-10",
+    "enacted": "2026-12-02",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-152",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-12-02",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/5254",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-09-10",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-12-02",
+      "title": "Became Public Law No: 119-152."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr2302",
+    "title": "Shingle Springs Band of Miwok Indians Land Transfer Act of 2025",
+    "status": "Public Law 119-150",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. McClintock, Tom [R-CA-5]"
+    ],
+    "areas": [
+     "Native Americans"
+    ],
+    "date": "2025-03-24",
+    "enacted": "2026-12-02",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-150",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-12-02",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/2302",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-03-24",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-12-02",
+      "title": "Became Public Law No: 119-150."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr8552",
+    "title": "Veterans’ Compensation Cost-of-Living Adjustment Act of 2026",
+    "status": "Public Law 119-149",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Luttrell, Morgan [R-TX-8]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2026-04-28",
+    "enacted": "2026-11-23",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-149",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-11-23",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/8552",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2026-04-28",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-11-23",
+      "title": "Became Public Law No: 119-149."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr4930",
+    "title": "To expand the sharing of information with respect to suspected violations of intellectual property rights in trade.",
+    "status": "Public Law 119-148",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Moore, Blake D. [R-UT-1]"
+    ],
+    "areas": [
+     "Foreign Trade and International Finance"
+    ],
+    "date": "2025-08-08",
+    "enacted": "2026-11-23",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-148",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-11-23",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/4930",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-08-08",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-11-23",
+      "title": "Became Public Law No: 119-148."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr1550",
+    "title": "Strengthening America’s Turning Point Act",
+    "status": "Public Law 119-147",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Stefanik, Elise M. [R-NY-21]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-02-25",
+    "enacted": "2026-11-23",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-147",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-11-23",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1550",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-25",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-11-23",
+      "title": "Became Public Law No: 119-147."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr5284",
+    "title": "Claiming Age Clarity Act",
+    "status": "Public Law 119-144",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Smucker, Lloyd [R-PA-11]"
+    ],
+    "areas": [
+     "Social Welfare"
+    ],
+    "date": "2025-09-10",
+    "enacted": "2026-11-20",
+    "updated": "2026-12-04",
+    "promulgation": "Public Law 119-144",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-11-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/5284",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-09-10",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-11-20",
+      "title": "Became Public Law No: 119-144."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr10159",
+    "title": "To authorize the Secretary of the Army to convey to the State of North Carolina a certain parcel of real property located at Fort Bragg, North Carolina, on which the State shall construct a veterans’ State home, and for other purposes.",
+    "status": "Public Law 119-146",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Hudson, Richard [R-NC-9]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2026-08-27",
+    "enacted": "2026-11-20",
+    "updated": "2026-11-24",
+    "promulgation": "Public Law 119-146",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-11-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/10159",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2026-08-27",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-11-20",
+      "title": "Became Public Law No: 119-146."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr8352",
+    "title": "Criminal History Access Act of 2026",
+    "status": "Public Law 119-145",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Schmidt, Derek [R-KS-2]"
+    ],
+    "areas": [
+     "Law"
+    ],
+    "date": "2026-04-16",
+    "enacted": "2026-11-20",
+    "updated": "2026-11-24",
+    "promulgation": "Public Law 119-145",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-11-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/8352",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2026-04-16",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-11-20",
+      "title": "Became Public Law No: 119-145."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr10167",
+    "title": "Common Cents Act",
+    "status": "Public Law 119-143",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. McClain, Lisa C. [R-MI-9]"
+    ],
+    "areas": [
+     "Finance and Financial Sector"
+    ],
+    "date": "2026-08-27",
+    "enacted": "2026-11-20",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-143",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-11-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/10167",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2026-08-27",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-11-20",
+      "title": "Became Public Law No: 119-143."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr7730",
+    "title": "Bankruptcy Threshold Adjustment Act",
+    "status": "Public Law 119-142",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Cline, Ben [R-VA-6]"
+    ],
+    "areas": [
+     "Finance and Financial Sector"
+    ],
+    "date": "2026-02-26",
+    "enacted": "2026-11-10",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-142",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-11-10",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/7730",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2026-02-26",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-11-10",
+      "title": "Became Public Law No: 119-142."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr1945",
+    "title": "America's National Churchill Museum National Historic Landmark Act",
+    "status": "Public Law 119-141",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Onder, Robert [R-MO-3]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-03-06",
+    "enacted": "2026-11-10",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-141",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-11-10",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1945",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-03-06",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-11-10",
+      "title": "Became Public Law No: 119-141."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr1703",
+    "title": "Choices for Increased Mobility Act of 2026",
+    "status": "Public Law 119-140",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Joyce, John [R-PA-13]"
+    ],
+    "areas": [
+     "Health"
+    ],
+    "date": "2025-02-27",
+    "enacted": "2026-11-10",
+    "updated": "2026-11-18",
+    "promulgation": "Public Law 119-140",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-11-10",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1703",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-27",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-11-10",
+      "title": "Became Public Law No: 119-140."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr997",
+    "title": "National Taxpayer Advocate Enhancement Act of 2025",
+    "status": "Public Law 119-139",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Feenstra, Randy [R-IA-4]"
+    ],
+    "areas": [
+     "Taxation"
+    ],
+    "date": "2025-02-05",
+    "enacted": "2026-11-10",
+    "updated": "2026-11-16",
+    "promulgation": "Public Law 119-139",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-11-10",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/997",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-05",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-11-10",
+      "title": "Became Public Law No: 119-139."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr8205",
+    "title": "Accelerating Access to Critical Therapies for ALS Reauthorization Act of 2026",
+    "status": "Public Law 119-138",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Quigley, Mike [D-IL-5]"
+    ],
+    "areas": [
+     "Health"
+    ],
+    "date": "2026-04-06",
+    "enacted": "2026-11-03",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-138",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-11-03",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/8205",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2026-04-06",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-11-03",
+      "title": "Became Public Law No: 119-138."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr1744",
+    "title": "United States Commission on International Religious Freedom Reauthorization Act of 2026",
+    "status": "Public Law 119-137",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Smith, Christopher H. [R-NJ-4]"
+    ],
+    "areas": [
+     "International Affairs"
+    ],
+    "date": "2025-02-27",
+    "enacted": "2026-11-03",
+    "updated": "2026-11-10",
+    "promulgation": "Public Law 119-137",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-11-03",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1744",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-27",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-11-03",
+      "title": "Became Public Law No: 119-137."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr7022",
+    "title": "Mystic Alerts Act",
+    "status": "Public Law 119-136",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Pfluger, August [R-TX-11]"
+    ],
+    "areas": [
+     "Science, Technology, Communications"
+    ],
+    "date": "2026-01-12",
+    "enacted": "2026-10-22",
+    "updated": "2026-10-26",
+    "promulgation": "Public Law 119-136",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-10-22",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/7022",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2026-01-12",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-10-22",
+      "title": "Became Public Law No: 119-136."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr952",
+    "title": "Reversionary Interest Conveyance Act",
+    "status": "Public Law 119-135",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Matsui, Doris O. [D-CA-7]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-02-04",
+    "enacted": "2026-10-22",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-135",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-10-22",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/952",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-04",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-10-22",
+      "title": "Became Public Law No: 119-135."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr227",
+    "title": "Clergy Act",
+    "status": "Public Law 119-125",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Fong, Vince [R-CA-20]"
+    ],
+    "areas": [
+     "Social Welfare"
+    ],
+    "date": "2025-01-07",
+    "enacted": "2026-10-20",
+    "updated": "2026-12-20",
+    "promulgation": "Public Law 119-125",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-10-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/227",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-01-07",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-10-20",
+      "title": "Became Public Law No: 119-125."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr7831",
+    "title": "License to Drill Act",
+    "status": "Public Law 119-134",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Kennedy, Mike [R-UT-3]"
+    ],
+    "areas": [
+     "Energy"
+    ],
+    "date": "2026-03-05",
+    "enacted": "2026-10-20",
+    "updated": "2026-10-27",
+    "promulgation": "Public Law 119-134",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-10-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/7831",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2026-03-05",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-10-20",
+      "title": "Became Public Law No: 119-134."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr6380",
+    "title": "Chiricahua National Park Act",
+    "status": "Public Law 119-133",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Ciscomani, Juan [R-AZ-6]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-12-03",
+    "enacted": "2026-10-20",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-133",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-10-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/6380",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-12-03",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-10-20",
+      "title": "Became Public Law No: 119-133."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr4467",
+    "title": "Vicksburg National Military Park Boundary Modification Act",
+    "status": "Public Law 119-132",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Thompson, Bennie G. [D-MS-2]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-07-16",
+    "enacted": "2026-10-20",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-132",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-10-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/4467",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-07-16",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-10-20",
+      "title": "Became Public Law No: 119-132."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr4307",
+    "title": "Enhancing Detection of Human Trafficking Act",
+    "status": "Public Law 119-131",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Walberg, Tim [R-MI-5]"
+    ],
+    "areas": [
+     "Crime and Law Enforcement"
+    ],
+    "date": "2025-07-10",
+    "enacted": "2026-10-20",
+    "updated": "2026-10-22",
+    "promulgation": "Public Law 119-131",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-10-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/4307",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-07-10",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-10-20",
+      "title": "Became Public Law No: 119-131."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr3620",
+    "title": "Southcentral Foundation Land Transfer Act of 2025",
+    "status": "Public Law 119-130",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Begich, Nicholas J. [R-AK-At Large]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-05-29",
+    "enacted": "2026-10-20",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-130",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-10-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/3620",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-05-29",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-10-20",
+      "title": "Became Public Law No: 119-130."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr2481",
+    "title": "Romance Scam Prevention Act",
+    "status": "Public Law 119-129",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Valadao, David G. [R-CA-22]"
+    ],
+    "areas": [
+     "Commerce"
+    ],
+    "date": "2025-03-31",
+    "enacted": "2026-10-20",
+    "updated": "2026-10-27",
+    "promulgation": "Public Law 119-129",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-10-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/2481",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-03-31",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-10-20",
+      "title": "Became Public Law No: 119-129."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr2388",
+    "title": "Lower Elwha Klallam Tribe Project Lands Restoration Act",
+    "status": "Public Law 119-128",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Randall, Emily [D-WA-6]"
+    ],
+    "areas": [
+     "Native Americans"
+    ],
+    "date": "2025-03-26",
+    "enacted": "2026-10-20",
+    "updated": "2026-12-20",
+    "promulgation": "Public Law 119-128",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-10-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/2388",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-03-26",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-10-20",
+      "title": "Became Public Law No: 119-128."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr1721",
+    "title": "Critical Infrastructure Manufacturing Feasibility Act",
+    "status": "Public Law 119-127",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Miller-Meeks, Mariannette [R-IA-1]"
+    ],
+    "areas": [
+     "Commerce"
+    ],
+    "date": "2025-02-27",
+    "enacted": "2026-10-20",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-127",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-10-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1721",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-27",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-10-20",
+      "title": "Became Public Law No: 119-127."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr837",
+    "title": "To require the Secretary of Agriculture to convey the Pleasant Valley Ranger District Administrative Site to Gila County, Arizona.",
+    "status": "Public Law 119-126",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Crane, Elijah [R-AZ-2]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-01-31",
+    "enacted": "2026-10-20",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-126",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-10-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/837",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-01-31",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-10-20",
+      "title": "Became Public Law No: 119-126."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s2403",
+    "title": "Retire through Ownership Act",
+    "status": "Public Law 119-124",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Marshall, Roger [R-KS]"
+    ],
+    "areas": [
+     "Labor and Employment"
+    ],
+    "date": "2025-07-23",
+    "enacted": "2026-10-15",
+    "updated": "2026-12-15",
+    "promulgation": "Public Law 119-124",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-10-15",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2403",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-07-23",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-10-15",
+      "title": "Became Public Law No: 119-124."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s283",
+    "title": "Illegal Red Snapper and Tuna Enforcement Act",
+    "status": "Public Law 119-123",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Cruz, Ted [R-TX]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-01-28",
+    "enacted": "2026-10-15",
+    "updated": "2026-10-26",
+    "promulgation": "Public Law 119-123",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-10-15",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/283",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-01-28",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-10-15",
+      "title": "Became Public Law No: 119-123."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s240",
+    "title": "Crow Tribe Water Rights Settlement Amendments Act of 2025",
+    "status": "Public Law 119-122",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Daines, Steve [R-MT]"
+    ],
+    "areas": [
+     "Native Americans"
+    ],
+    "date": "2025-01-24",
+    "enacted": "2026-10-15",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-122",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-10-15",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/240",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-01-24",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-10-15",
+      "title": "Became Public Law No: 119-122."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s195",
+    "title": "American Music Tourism Act of 2025",
+    "status": "Public Law 119-121",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Blackburn, Marsha [R-TN]"
+    ],
+    "areas": [
+     "Arts, Culture, Religion"
+    ],
+    "date": "2025-01-22",
+    "enacted": "2026-10-09",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-121",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-10-09",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/195",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-01-22",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-10-09",
+      "title": "Became Public Law No: 119-121."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr5345",
+    "title": "Improving Social Security’s Service to Victims of Identity Theft Act",
+    "status": "Public Law 119-119",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Kustoff, David [R-TN-8]"
+    ],
+    "areas": [
+     "Social Welfare"
+    ],
+    "date": "2025-09-15",
+    "enacted": "2026-10-07",
+    "updated": "2026-10-14",
+    "promulgation": "Public Law 119-119",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-10-07",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/5345",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-09-15",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-10-07",
+      "title": "Became Public Law No: 119-119."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s766",
+    "title": "Billion Dollar Boondoggle Act of 2025",
+    "status": "Public Law 119-120",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Ernst, Joni [R-IA]"
+    ],
+    "areas": [
+     "Government Operations and Politics"
+    ],
+    "date": "2025-02-27",
+    "enacted": "2026-10-07",
+    "updated": "2026-10-15",
+    "promulgation": "Public Law 119-120",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-10-07",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/766",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-02-27",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-10-07",
+      "title": "Became Public Law No: 119-120."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s2398",
+    "title": "Kay Hagan Tick Reauthorization Act",
+    "status": "Public Law 119-118",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Collins, Susan M. [R-ME]"
+    ],
+    "areas": [
+     "Health"
+    ],
+    "date": "2025-07-23",
+    "enacted": "2026-09-30",
+    "updated": "2026-12-20",
+    "promulgation": "Public Law 119-118",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-09-30",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2398",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-07-23",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-09-30",
+      "title": "Became Public Law No: 119-118."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s790",
+    "title": "A bill to redesignate the National Historic Trails Interpretive Center in Casper, Wyoming, as the \"Barbara L. Cubin National Historic Trails Interpretive Center\".",
+    "status": "Public Law 119-117",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Lummis, Cynthia M. [R-WY]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-02-27",
+    "enacted": "2026-09-25",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-117",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-09-25",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/790",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-02-27",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-09-25",
+      "title": "Became Public Law No: 119-117."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s759",
+    "title": "Modernizing Access to Our Public Oceans Act",
+    "status": "Public Law 119-116",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Cruz, Ted [R-TX]"
+    ],
+    "areas": [
+     "Transportation and Public Works"
+    ],
+    "date": "2025-02-26",
+    "enacted": "2026-09-25",
+    "updated": "2026-11-17",
+    "promulgation": "Public Law 119-116",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-09-25",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/759",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-02-26",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-09-25",
+      "title": "Became Public Law No: 119-116."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s603",
+    "title": "A bill to designate the General George C. Marshall House, in the Commonwealth of Virginia, as an affiliated area of the National Park System, and for other purposes.",
+    "status": "Public Law 119-115",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Kaine, Tim [D-VA]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-02-13",
+    "enacted": "2026-09-25",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-115",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-09-25",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/603",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-02-13",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-09-25",
+      "title": "Became Public Law No: 119-115."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s550",
+    "title": "A bill to provide for the equitable settlement of certain Indian land disputes regarding land in Illinois, and for other purposes.",
+    "status": "Public Law 119-114",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Mullin, Markwayne [R-OK]"
+    ],
+    "areas": [
+     "Native Americans"
+    ],
+    "date": "2025-02-12",
+    "enacted": "2026-09-25",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-114",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-09-25",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/550",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-02-12",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-09-25",
+      "title": "Became Public Law No: 119-114."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr7250",
+    "title": "To reauthorize the Fort Peck Reservation Rural Water System Act of 2000.",
+    "status": "Public Law 119-113",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Downing, Troy [R-MT-2]"
+    ],
+    "areas": [
+     "Water Resources Development"
+    ],
+    "date": "2026-01-27",
+    "enacted": "2026-09-25",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-113",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-09-25",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/7250",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2026-01-27",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-09-25",
+      "title": "Became Public Law No: 119-113."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr3657",
+    "title": "Hydropower Licensing Transparency Act",
+    "status": "Public Law 119-112",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Schrier, Kim [D-WA-8]"
+    ],
+    "areas": [
+     "Energy"
+    ],
+    "date": "2025-05-29",
+    "enacted": "2026-09-25",
+    "updated": "2026-10-08",
+    "promulgation": "Public Law 119-112",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-09-25",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/3657",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-05-29",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-09-25",
+      "title": "Became Public Law No: 119-112."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr5334",
+    "title": "Lindsey O. Graham Sanctioning Russia and Iran Act of 2026",
+    "status": "Public Law 119-111",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Panetta, Jimmy [D-CA-19]"
+    ],
+    "areas": [
+     "International Affairs"
+    ],
+    "date": "2025-09-11",
+    "enacted": "2026-09-18",
+    "updated": "2026-12-20",
+    "promulgation": "Public Law 119-111",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-09-18",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/5334",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-09-11",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-09-18",
+      "title": "Became Public Law No: 119-111."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s307",
+    "title": "Prison Staff Safety Enhancement Act",
+    "status": "Public Law 119-110",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Blackburn, Marsha [R-TN]"
+    ],
+    "areas": [
+     "Crime and Law Enforcement"
+    ],
+    "date": "2025-01-29",
+    "enacted": "2026-09-16",
+    "updated": "2026-09-21",
+    "promulgation": "Public Law 119-110",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-09-16",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/307",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-01-29",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-09-16",
+      "title": "Became Public Law No: 119-110."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s32",
+    "title": "LACA",
+    "status": "Public Law 119-109",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Cruz, Ted [R-TX]"
+    ],
+    "areas": [
+     "Law"
+    ],
+    "date": "2025-01-08",
+    "enacted": "2026-09-16",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-109",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-09-16",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/32",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-01-08",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-09-16",
+      "title": "Became Public Law No: 119-109."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr5366",
+    "title": "Doug LaMalfa Federal Disaster Tax Relief Certainty Act",
+    "status": "Public Law 119-108",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Steube, W. Gregory [R-FL-17]"
+    ],
+    "areas": [
+     "Taxation"
+    ],
+    "date": "2025-09-15",
+    "enacted": "2026-09-11",
+    "updated": "2026-12-20",
+    "promulgation": "Public Law 119-108",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-09-11",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/5366",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-09-15",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-09-11",
+      "title": "Became Public Law No: 119-108."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr2196",
+    "title": "National Emergency Medical Services Memorial Extension Act",
+    "status": "Public Law 119-107",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Hudson, Richard [R-NC-9]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-03-18",
+    "enacted": "2026-09-11",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-107",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-09-11",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/2196",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-03-18",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-09-11",
+      "title": "Became Public Law No: 119-107."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr2069",
+    "title": "Stop Secret Spending Act of 2025",
+    "status": "Public Law 119-106",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Moore, Barry [R-AL-1]"
+    ],
+    "areas": [
+     "Government Operations and Politics"
+    ],
+    "date": "2025-03-11",
+    "enacted": "2026-09-11",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-106",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-09-11",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/2069",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-03-11",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-09-11",
+      "title": "Became Public Law No: 119-106."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr1276",
+    "title": "To remove restrictions from a parcel of land in Paducah, Kentucky.",
+    "status": "Public Law 119-105",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Comer, James [R-KY-1]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-02-13",
+    "enacted": "2026-09-11",
+    "updated": "2026-12-20",
+    "promulgation": "Public Law 119-105",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-09-11",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1276",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-13",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-09-11",
+      "title": "Became Public Law No: 119-105."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s858",
+    "title": "Hershel ‘Woody' Williams National Medal of Honor Monument Location Act",
+    "status": "Public Law 119-104",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Justice, James C. [R-WV]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-03-05",
+    "enacted": "2026-09-10",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-104",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-09-10",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/858",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-03-05",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-09-10",
+      "title": "Became Public Law No: 119-104."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr6500",
+    "title": "Continuing Appropriations and Extensions Act, 2027",
+    "status": "Public Law 119-103",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Smith, Jason [R-MO-8]"
+    ],
+    "areas": [
+     "Economics and Public Finance"
+    ],
+    "date": "2025-12-09",
+    "enacted": "2026-09-02",
+    "updated": "2026-10-16",
+    "promulgation": "Public Law 119-103",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-09-02",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/6500",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-12-09",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-09-02",
+      "title": "Became Public Law No: 119-103."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s629",
+    "title": "Emergency Conservation Program Improvement Act of 2025",
+    "status": "Public Law 119-102",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Fischer, Deb [R-NE]"
+    ],
+    "areas": [
+     "Agriculture and Food"
+    ],
+    "date": "2025-02-19",
+    "enacted": "2026-07-12",
+    "updated": "2026-07-31",
+    "promulgation": "Public Law 119-102",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-07-12",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/629",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-02-19",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-07-12",
+      "title": "Became Public Law No: 119-102."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr6644",
+    "title": "21st Century ROAD to Housing Act",
+    "status": "Public Law 119-101",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Hill, J. French [R-AR-2]"
+    ],
+    "areas": [
+     "Housing and Community Development"
+    ],
+    "date": "2025-12-11",
+    "enacted": "2026-07-11",
+    "updated": "2026-12-19",
+    "promulgation": "Public Law 119-101",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-07-11",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/6644",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-12-11",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-07-11",
+      "title": "Became Public Law No: 119-101."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s1003",
+    "title": "Lulu’s Law",
+    "status": "Public Law 119-100",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Britt, Katie Boyd [R-AL]"
+    ],
+    "areas": [
+     "Science, Technology, Communications"
+    ],
+    "date": "2025-03-12",
+    "enacted": "2026-06-26",
+    "updated": "2026-09-08",
+    "promulgation": "Public Law 119-100",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-06-26",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1003",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-03-12",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-06-26",
+      "title": "Became Public Law No: 119-100."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s254",
+    "title": "ARTIST Act",
+    "status": "Public Law 119-99",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Sullivan, Dan [R-AK]"
+    ],
+    "areas": [
+     "Native Americans"
+    ],
+    "date": "2025-01-24",
+    "enacted": "2026-06-12",
+    "updated": "2026-09-08",
+    "promulgation": "Public Law 119-99",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-06-12",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/254",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-01-24",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-06-12",
+      "title": "Became Public Law No: 119-99."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s2",
+    "title": "Secure America Act",
+    "status": "Public Law 119-98",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Graham, Lindsey [R-SC]"
+    ],
+    "areas": [
+     "Immigration"
+    ],
+    "date": "2026-05-20",
+    "enacted": "2026-06-10",
+    "updated": "2026-12-20",
+    "promulgation": "Public Law 119-98",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-06-10",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2026-05-20",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-06-10",
+      "title": "Became Public Law No: 119-98."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s2393",
+    "title": "Fiscal Year 2025 Veterans Affairs Major Medical Facility Authorization Act",
+    "status": "Public Law 119-97",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Moran, Jerry [R-KS]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2025-07-23",
+    "enacted": "2026-06-09",
+    "updated": "2026-09-19",
+    "promulgation": "Public Law 119-97",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-06-09",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2393",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-07-23",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-06-09",
+      "title": "Became Public Law No: 119-97."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr3490",
+    "title": "Gerald E. Connolly Esophageal Cancer Awareness Act of 2025",
+    "status": "Public Law 119-96",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Connolly, Gerald E. [D-VA-11]"
+    ],
+    "areas": [
+     "Government Operations and Politics"
+    ],
+    "date": "2025-05-19",
+    "enacted": "2026-06-09",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-96",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-06-09",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/3490",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-05-19",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-06-09",
+      "title": "Became Public Law No: 119-96."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s4530",
+    "title": "A bill to amend chapters 83 and 84 of title 5, United States Code, to authorize an increase of the retirement age for members of the Capitol Police.",
+    "status": "Public Law 119-95",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. McConnell, Mitch [R-KY]"
+    ],
+    "areas": [
+     "Government Operations and Politics"
+    ],
+    "date": "2026-05-14",
+    "enacted": "2026-05-29",
+    "updated": "2026-09-19",
+    "promulgation": "Public Law 119-95",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-05-29",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4530",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2026-05-14",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-05-29",
+      "title": "Became Public Law No: 119-95."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr3497",
+    "title": "Medal of Sacrifice Act",
+    "status": "Public Law 119-94",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Mast, Brian J. [R-FL-21]"
+    ],
+    "areas": [
+     "Crime and Law Enforcement"
+    ],
+    "date": "2025-05-19",
+    "enacted": "2026-05-28",
+    "updated": "2026-09-19",
+    "promulgation": "Public Law 119-94",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-05-28",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/3497",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-05-19",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-05-28",
+      "title": "Became Public Law No: 119-94."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr2815",
+    "title": "Cape Fox Land Entitlement Finalization Act of 2025",
+    "status": "Public Law 119-93",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Begich, Nicholas [R-AK-At Large]"
+    ],
+    "areas": [
+     "Native Americans"
+    ],
+    "date": "2025-04-10",
+    "enacted": "2026-05-19",
+    "updated": "2026-10-06",
+    "promulgation": "Public Law 119-93",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-05-19",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/2815",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-04-10",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-05-19",
+      "title": "Became Public Law No: 119-93."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr2066",
+    "title": "Investing in All of America Act of 2025",
+    "status": "Public Law 119-92",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Meuser, Daniel [R-PA-9]"
+    ],
+    "areas": [
+     "Commerce"
+    ],
+    "date": "2025-03-11",
+    "enacted": "2026-05-19",
+    "updated": "2026-09-19",
+    "promulgation": "Public Law 119-92",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-05-19",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/2066",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-03-11",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-05-19",
+      "title": "Became Public Law No: 119-92."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr972",
+    "title": "Sloan Canyon Conservation and Lateral Pipeline Act",
+    "status": "Public Law 119-91",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Titus, Dina [D-NV-1]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-02-04",
+    "enacted": "2026-05-19",
+    "updated": "2026-11-10",
+    "promulgation": "Public Law 119-91",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-05-19",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/972",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-04",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-05-19",
+      "title": "Became Public Law No: 119-91."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s98",
+    "title": "Rural Broadband Protection Act of 2025",
+    "status": "Public Law 119-89",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Capito, Shelley Moore [R-WV]"
+    ],
+    "areas": [
+     "Science, Technology, Communications"
+    ],
+    "date": "2025-01-15",
+    "enacted": "2026-05-11",
+    "updated": "2026-12-17",
+    "promulgation": "Public Law 119-89",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-05-11",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/98",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-01-15",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-05-11",
+      "title": "Became Public Law No: 119-89."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s1020",
+    "title": "A bill to require the Federal Energy Regulatory Commission to extend the time period during which licensees are required to commence construction of certain hydropower projects.",
+    "status": "Public Law 119-90",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Daines, Steve [R-MT]"
+    ],
+    "areas": [
+     "Energy"
+    ],
+    "date": "2025-03-13",
+    "enacted": "2026-05-11",
+    "updated": "2026-09-19",
+    "promulgation": "Public Law 119-90",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-05-11",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1020",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-03-13",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-05-11",
+      "title": "Became Public Law No: 119-90."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s723",
+    "title": "Tribal Trust Land Homeownership Act of 2025",
+    "status": "Public Law 119-88",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Thune, John [R-SD]"
+    ],
+    "areas": [
+     "Native Americans"
+    ],
+    "date": "2025-02-25",
+    "enacted": "2026-05-04",
+    "updated": "2026-12-16",
+    "promulgation": "Public Law 119-88",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-05-04",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/723",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-02-25",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-05-04",
+      "title": "Became Public Law No: 119-88."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr7147",
+    "title": "Homeland Security and Further Additional Continuing Appropriations Act, 2026.",
+    "status": "Public Law 119-86",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Cole, Tom [R-OK-4]"
+    ],
+    "areas": [
+     "Economics and Public Finance"
+    ],
+    "date": "2026-01-20",
+    "enacted": "2026-04-30",
+    "updated": "2026-11-28",
+    "promulgation": "Public Law 119-86",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-04-30",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/7147",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2026-01-20",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-04-30",
+      "title": "Became Public Law No: 119-86."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s4465",
+    "title": "A bill to amend the FISA Amendments Act of 2008 to extend the authorities of title VII of the Foreign Intelligence Surveillance Act of 1978, and for other purposes.",
+    "status": "Public Law 119-87",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Cotton, Tom [R-AR]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2026-04-30",
+    "enacted": "2026-04-30",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-87",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-04-30",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4465",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2026-04-30",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-04-30",
+      "title": "Became Public Law No: 119-87."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hjres140",
+    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to Public Land Order No. 7917 for Withdrawal of Federal Lands; Cook, Lake, and Saint Louis Counties, MN.",
+    "status": "Public Law 119-85",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Stauber, Pete [R-MN-8]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2026-01-12",
+    "enacted": "2026-04-27",
+    "updated": "2026-12-04",
+    "promulgation": "Public Law 119-85",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-04-27",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/140",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2026-01-12",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-04-27",
+      "title": "Became Public Law No: 119-85."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr8322",
+    "title": "To amend the FISA Amendments Act of 2008 to extend the authorities of title VII of the Foreign Intelligence Surveillance Act of 1978 through April 30, 2026, and for other purposes.",
+    "status": "Public Law 119-84",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Scott, Austin [R-GA-8]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2026-04-16",
+    "enacted": "2026-04-18",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-84",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-04-18",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/8322",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2026-04-16",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-04-18",
+      "title": "Became Public Law No: 119-84."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s3971",
+    "title": "Small Business Innovation and Economic Security Act",
+    "status": "Public Law 119-83",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Ernst, Joni [R-IA]"
+    ],
+    "areas": [
+     "Commerce"
+    ],
+    "date": "2026-03-03",
+    "enacted": "2026-04-13",
+    "updated": "2026-07-30",
+    "promulgation": "Public Law 119-83",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-04-13",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/3971",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2026-03-03",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-04-13",
+      "title": "Became Public Law No: 119-83."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s1884",
+    "title": "Holocaust Expropriated Art Recovery Act of 2025",
+    "status": "Public Law 119-82",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Cornyn, John [R-TX]"
+    ],
+    "areas": [
+     "Law"
+    ],
+    "date": "2025-05-22",
+    "enacted": "2026-04-13",
+    "updated": "2026-08-10",
+    "promulgation": "Public Law 119-82",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-04-13",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1884",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-05-22",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-04-13",
+      "title": "Became Public Law No: 119-82."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr7211",
+    "title": "To authorize the President to award the Medal of Honor to John W. Ripley for acts of valor during the Vietnam War, and for other purposes.",
+    "status": "Public Law 119-81",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Griffith, H. Morgan [R-VA-9]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2026-01-22",
+    "enacted": "2026-03-26",
+    "updated": "2026-10-30",
+    "promulgation": "Public Law 119-81",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-03-26",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/7211",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2026-01-22",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-03-26",
+      "title": "Became Public Law No: 119-81."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s4138",
+    "title": "A bill to waive the 60-day notice requirement for the posthumous honorary promotion of Captain Cody Khork, United States Army.",
+    "status": "Public Law 119-80",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Wicker, Roger F. [R-MS]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2026-03-18",
+    "enacted": "2026-03-20",
+    "updated": "2026-07-18",
+    "promulgation": "Public Law 119-80",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-03-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4138",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2026-03-18",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-03-20",
+      "title": "Became Public Law No: 119-80."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s3705",
+    "title": "Semiquincentennial Congressional Time Capsule Act",
+    "status": "Public Law 119-79",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Tillis, Thomas [R-NC]"
+    ],
+    "areas": [
+     "Congress"
+    ],
+    "date": "2026-01-27",
+    "enacted": "2026-02-18",
+    "updated": "2026-10-29",
+    "promulgation": "Public Law 119-79",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-02-18",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/3705",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2026-01-27",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-02-18",
+      "title": "Became Public Law No: 119-79."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hjres142",
+    "title": "Disapproving the action of the District of Columbia Council in approving the D.C. Income and Franchise Tax Conformity and Revision Temporary Amendment Act of 2025.",
+    "status": "Public Law 119-78",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Gill, Brandon [R-TX-26]"
+    ],
+    "areas": [
+     "Government Operations and Politics"
+    ],
+    "date": "2026-01-22",
+    "enacted": "2026-02-18",
+    "updated": "2026-07-30",
+    "promulgation": "Public Law 119-78",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-02-18",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/142",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2026-01-22",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-02-18",
+      "title": "Became Public Law No: 119-78."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr1043",
+    "title": "La Paz County Solar Energy and Job Creation Act",
+    "status": "Public Law 119-68",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Gosar, Paul A. [R-AZ-9]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-02-06",
+    "enacted": "2026-02-11",
+    "updated": "2026-11-06",
+    "promulgation": "Public Law 119-68",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-02-11",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1043",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-06",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-02-11",
+      "title": "By Senator Lee from Committee on Energy and Natural Resources filed written report. Report No. 119-109."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s269",
+    "title": "Ending Improper Payments to Deceased People Act",
+    "status": "Public Law 119-77",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Kennedy, John [R-LA]"
+    ],
+    "areas": [
+     "Social Welfare"
+    ],
+    "date": "2025-01-28",
+    "enacted": "2026-02-10",
+    "updated": "2026-07-27",
+    "promulgation": "Public Law 119-77",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-02-10",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/269",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-01-28",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-02-10",
+      "title": "Became Public Law No: 119-77."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s3424",
+    "title": "Bankruptcy Administration Improvement Act of 2025",
+    "status": "Public Law 119-76",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Coons, Christopher A. [D-DE]"
+    ],
+    "areas": [
+     "Finance and Financial Sector"
+    ],
+    "date": "2025-12-10",
+    "enacted": "2026-02-06",
+    "updated": "2026-07-18",
+    "promulgation": "Public Law 119-76",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-02-06",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/3424",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-12-10",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-02-06",
+      "title": "Became Public Law No: 119-76."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr7148",
+    "title": "Consolidated Appropriations Act, 2026",
+    "status": "Public Law 119-75",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Cole, Tom [R-OK-4]"
+    ],
+    "areas": [
+     "Economics and Public Finance"
+    ],
+    "date": "2026-01-20",
+    "enacted": "2026-02-03",
+    "updated": "2026-11-28",
+    "promulgation": "Public Law 119-75",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-02-03",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/7148",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2026-01-20",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-02-03",
+      "title": "Became Public Law No: 119-75."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr6938",
+    "title": "Commerce, Justice, Science; Energy and Water Development; and Interior and Environment Appropriations Act, 2026",
+    "status": "Public Law 119-74",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Cole, Tom [R-OK-4]"
+    ],
+    "areas": [
+     "Economics and Public Finance"
+    ],
+    "date": "2026-01-06",
+    "enacted": "2026-01-23",
+    "updated": "2026-09-08",
+    "promulgation": "Public Law 119-74",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-01-23",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/6938",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2026-01-06",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-01-23",
+      "title": "Became Public Law No: 119-74."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr4323",
+    "title": "Trafficking Survivors Relief Act",
+    "status": "Public Law 119-73",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Fry, Russell [R-SC-7]"
+    ],
+    "areas": [
+     "Crime and Law Enforcement"
+    ],
+    "date": "2025-07-10",
+    "enacted": "2026-01-23",
+    "updated": "2026-12-15",
+    "promulgation": "Public Law 119-73",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-01-23",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/4323",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-07-10",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-01-23",
+      "title": "Became Public Law No: 119-73."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr4446",
+    "title": "FAST VETS Act",
+    "status": "Public Law 119-72",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Dexter, Maxine [D-OR-3]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2025-07-16",
+    "enacted": "2026-01-20",
+    "updated": "2026-07-18",
+    "promulgation": "Public Law 119-72",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-01-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/4446",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-07-16",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-01-20",
+      "title": "Became Public Law No: 119-72."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr1823",
+    "title": "VA Budget Shortfall Accountability Act",
+    "status": "Public Law 119-71",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Bergman, Jack [R-MI-1]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2025-03-04",
+    "enacted": "2026-01-20",
+    "updated": "2026-07-17",
+    "promulgation": "Public Law 119-71",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-01-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1823",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-03-04",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-01-20",
+      "title": "Became Public Law No: 119-71."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr224",
+    "title": "Disabled Veterans Housing Support Act",
+    "status": "Public Law 119-70",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. De La Cruz, Monica [R-TX-15]"
+    ],
+    "areas": [
+     "Housing and Community Development"
+    ],
+    "date": "2025-01-07",
+    "enacted": "2026-01-20",
+    "updated": "2026-07-17",
+    "promulgation": "Public Law 119-70",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-01-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/224",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-01-07",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-01-20",
+      "title": "Became Public Law No: 119-70."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s222",
+    "title": "Whole Milk for Healthy Kids Act of 2025",
+    "status": "Public Law 119-69",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Marshall, Roger [R-KS]"
+    ],
+    "areas": [
+     "Agriculture and Food"
+    ],
+    "date": "2025-01-23",
+    "enacted": "2026-01-14",
+    "updated": "2026-12-20",
+    "promulgation": "Public Law 119-69",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2026-01-14",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/222",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-01-23",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2026-01-14",
+      "title": "Became Public Law No: 119-69."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s2878",
+    "title": "Great Lakes Fishery Research Reauthorization Act",
+    "status": "Public Law 119-67",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Peters, Gary C. [D-MI]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-09-18",
+    "enacted": "2025-12-26",
+    "updated": "2026-12-20",
+    "promulgation": "Public Law 119-67",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-26",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2878",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-09-18",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-26",
+      "title": "Became Public Law No: 119-67."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s284",
+    "title": "Congressional Award Program Reauthorization Act",
+    "status": "Public Law 119-66",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Lummis, Cynthia M. [R-WY]"
+    ],
+    "areas": [
+     "Congress"
+    ],
+    "date": "2025-01-28",
+    "enacted": "2025-12-26",
+    "updated": "2026-07-27",
+    "promulgation": "Public Law 119-66",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-26",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/284",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-01-28",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-26",
+      "title": "Became Public Law No: 119-66."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s216",
+    "title": "Save Our Seas 2.0 Amendments Act",
+    "status": "Public Law 119-65",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Sullivan, Dan [R-AK]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-01-23",
+    "enacted": "2025-12-26",
+    "updated": "2026-09-08",
+    "promulgation": "Public Law 119-65",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-26",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/216",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-01-23",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-26",
+      "title": "Became Public Law No: 119-65."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr1491",
+    "title": "Disaster Related Extension of Deadlines Act",
+    "status": "Public Law 119-64",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Murphy, Gregory F. [R-NC-3]"
+    ],
+    "areas": [
+     "Taxation"
+    ],
+    "date": "2025-02-21",
+    "enacted": "2025-12-26",
+    "updated": "2026-07-13",
+    "promulgation": "Public Law 119-64",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-26",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1491",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-21",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-26",
+      "title": "Became Public Law No: 119-64."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr410",
+    "title": "Alaska Native Vietnam Era Veterans Land Allotment Extension Act of 2025",
+    "status": "Public Law 119-63",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Begich, Nicholas [R-AK-At Large]"
+    ],
+    "areas": [
+     "Native Americans"
+    ],
+    "date": "2025-01-15",
+    "enacted": "2025-12-26",
+    "updated": "2026-09-19",
+    "promulgation": "Public Law 119-63",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-26",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/410",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-01-15",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-26",
+      "title": "Became Public Law No: 119-63."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr187",
+    "title": "MAPWaters Act of 2025",
+    "status": "Public Law 119-62",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Moore, Blake D. [R-UT-1]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-01-03",
+    "enacted": "2025-12-26",
+    "updated": "2026-09-08",
+    "promulgation": "Public Law 119-62",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-26",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/187",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-01-03",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-26",
+      "title": "Became Public Law No: 119-62."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr165",
+    "title": "Wounded Knee Massacre Memorial and Sacred Site Act",
+    "status": "Public Law 119-61",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Johnson, Dusty [R-SD-At Large]"
+    ],
+    "areas": [
+     "Native Americans"
+    ],
+    "date": "2025-01-03",
+    "enacted": "2025-12-19",
+    "updated": "2026-07-13",
+    "promulgation": "Public Law 119-61",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-19",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/165",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-01-03",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-19",
+      "title": "Became Public Law No: 119-61."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s1071",
+    "title": "National Defense Authorization Act for Fiscal Year 2026",
+    "status": "Public Law 119-60",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Cornyn, John [R-TX]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2025-03-14",
+    "enacted": "2025-12-18",
+    "updated": "2026-12-08",
+    "promulgation": "Public Law 119-60",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-18",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1071",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-03-14",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-18",
+      "title": "Became Public Law No: 119-60."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s2283",
+    "title": "A bill to designate the facility of the United States Postal Service located at 201 West Oklahoma Avenue in Guthrie, Oklahoma, as the \"Oscar J. Upham Post Office\".",
+    "status": "Public Law 119-59",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Lankford, James [R-OK]"
+    ],
+    "areas": [
+     "Government Operations and Politics"
+    ],
+    "date": "2025-07-15",
+    "enacted": "2025-12-18",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-59",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-18",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2283",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-07-15",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-18",
+      "title": "Became Public Law No: 119-59."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s356",
+    "title": "Secure Rural Schools Reauthorization Act of 2025",
+    "status": "Public Law 119-58",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Crapo, Mike [R-ID]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-02-03",
+    "enacted": "2025-12-18",
+    "updated": "2026-09-08",
+    "promulgation": "Public Law 119-58",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-18",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/356",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-02-03",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-18",
+      "title": "Became Public Law No: 119-58."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s616",
+    "title": "Foundation of the Federal Bar Association Charter Amendments Act of 2025",
+    "status": "Public Law 119-57",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Kennedy, John [R-LA]"
+    ],
+    "areas": [
+     "Law"
+    ],
+    "date": "2025-02-18",
+    "enacted": "2025-12-12",
+    "updated": "2026-08-10",
+    "promulgation": "Public Law 119-57",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-12",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/616",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-02-18",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-12",
+      "title": "Became Public Law No: 119-57."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr1912",
+    "title": "Veteran Fraud Reimbursement Act of 2025",
+    "status": "Public Law 119-56",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Connolly, Gerald E. [D-VA-11]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2025-03-06",
+    "enacted": "2025-12-12",
+    "updated": "2026-07-13",
+    "promulgation": "Public Law 119-56",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-12",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1912",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-03-06",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-12",
+      "title": "Became Public Law No: 119-56."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr983",
+    "title": "Montgomery GI Bill Selected Reserves Tuition Fairness Act of 2025",
+    "status": "Public Law 119-55",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Van Orden, Derrick [R-WI-3]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2025-02-05",
+    "enacted": "2025-12-12",
+    "updated": "2026-07-19",
+    "promulgation": "Public Law 119-55",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-12",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/983",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-05",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-12",
+      "title": "Became Public Law No: 119-55."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr970",
+    "title": "Fairness for Servicemembers and their Families Act of 2025",
+    "status": "Public Law 119-54",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Strickland, Marilyn [D-WA-10]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2025-02-04",
+    "enacted": "2025-12-12",
+    "updated": "2026-07-19",
+    "promulgation": "Public Law 119-54",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-12",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/970",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-04",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-12",
+      "title": "Became Public Law No: 119-54."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr452",
+    "title": "Miracle on Ice Congressional Gold Medal Act",
+    "status": "Public Law 119-53",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Stauber, Pete [R-MN-8]"
+    ],
+    "areas": [
+     "Sports and Recreation"
+    ],
+    "date": "2025-01-15",
+    "enacted": "2025-12-12",
+    "updated": "2026-09-19",
+    "promulgation": "Public Law 119-53",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-12",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/452",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-01-15",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-12",
+      "title": "Became Public Law No: 119-53."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hjres131",
+    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to Coastal Plain Oil and Gas Leasing Program Record of Decision.",
+    "status": "Public Law 119-52",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Begich, Nicholas J. [R-AK-At Large]"
+    ],
+    "areas": [
+     "Energy"
+    ],
+    "date": "2025-10-10",
+    "enacted": "2025-12-11",
+    "updated": "2026-08-11",
+    "promulgation": "Public Law 119-52",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-11",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/131",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-10-10",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-11",
+      "title": "Became Public Law No: 119-52."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hjres130",
+    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to Buffalo Field Office Record of Decision and Approved Resource Management Plan Amendment.",
+    "status": "Public Law 119-51",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Hageman, Harriet M. [R-WY-At Large]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-10-08",
+    "enacted": "2025-12-11",
+    "updated": "2026-07-13",
+    "promulgation": "Public Law 119-51",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-11",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/130",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-10-08",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-11",
+      "title": "Became Public Law No: 119-51."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hjres106",
+    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to \"Central Yukon Record of Decision and Approved Resource Management Plan\".",
+    "status": "Public Law 119-50",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Begich, Nicholas J. [R-AK-At Large]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-07-14",
+    "enacted": "2025-12-11",
+    "updated": "2026-07-13",
+    "promulgation": "Public Law 119-50",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-11",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/106",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-07-14",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-11",
+      "title": "Became Public Law No: 119-50."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hjres105",
+    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to \"North Dakota Field Office Record of Decision and Approved Resource Management Plan\".",
+    "status": "Public Law 119-49",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Fedorchak, Julie [R-ND-At Large]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-07-10",
+    "enacted": "2025-12-11",
+    "updated": "2026-07-13",
+    "promulgation": "Public Law 119-49",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-11",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/105",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-07-10",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-11",
+      "title": "Became Public Law No: 119-49."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hjres104",
+    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to \"Miles City Field Office Record of Decision and Approved Resource Management Plan Amendment\".",
+    "status": "Public Law 119-48",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Downing, Troy [R-MT-2]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-07-10",
+    "enacted": "2025-12-11",
+    "updated": "2026-07-13",
+    "promulgation": "Public Law 119-48",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-11",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/104",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-07-10",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-11",
+      "title": "Became Public Law No: 119-48."
+     }
+    ]
+   },
+   {
+    "id": "US:119-sjres80",
+    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to \"National Petroleum Reserve in Alaska Integrated Activity Plan Record of Decision\".",
+    "status": "Public Law 119-47",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Sullivan, Dan [R-AK]"
+    ],
+    "areas": [
+     "Energy"
+    ],
+    "date": "2025-09-18",
+    "enacted": "2025-12-05",
+    "updated": "2026-09-08",
+    "promulgation": "Public Law 119-47",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-05",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/80",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-09-18",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-05",
+      "title": "Became Public Law No: 119-47."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr1512",
+    "title": "Taiwan Assurance Implementation Act",
+    "status": "Public Law 119-45",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Wagner, Ann [R-MO-2]"
+    ],
+    "areas": [
+     "International Affairs"
+    ],
+    "date": "2025-02-21",
+    "enacted": "2025-12-02",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-45",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-02",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1512",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-21",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-02",
+      "title": "Became Public Law No: 119-45."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hjres133",
+    "title": "Requesting the Secretary of the Interior to authorize unique and one-time arrangements for displays on the National Mall and the Washington Monument during the period beginning on December 31, 2025, and ending on January 5, 2026.",
+    "status": "Public Law 119-46",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Aderholt, Robert B. [R-AL-4]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-11-04",
+    "enacted": "2025-12-02",
+    "updated": "2026-07-13",
+    "promulgation": "Public Law 119-46",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-02",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/133",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-11-04",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-02",
+      "title": "Became Public Law No: 119-46."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr2483",
+    "title": "SUPPORT for Patients and Communities Reauthorization Act of 2025",
+    "status": "Public Law 119-44",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Guthrie, Brett [R-KY-2]"
+    ],
+    "areas": [
+     "Health"
+    ],
+    "date": "2025-03-31",
+    "enacted": "2025-12-01",
+    "updated": "2026-07-30",
+    "promulgation": "Public Law 119-44",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-01",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/2483",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-03-31",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-01",
+      "title": "Became Public Law No: 119-44."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr695",
+    "title": "Medal of Honor Act",
+    "status": "Public Law 119-43",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Nehls, Troy E. [R-TX-22]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2025-01-23",
+    "enacted": "2025-12-01",
+    "updated": "2026-07-13",
+    "promulgation": "Public Law 119-43",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-12-01",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/695",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-01-23",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-12-01",
+      "title": "Became Public Law No: 119-43."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s2392",
+    "title": "Veterans’ Compensation Cost-of-Living Adjustment Act of 2025",
+    "status": "Public Law 119-42",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Moran, Jerry [R-KS]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2025-07-23",
+    "enacted": "2025-11-25",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-42",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-11-25",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2392",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-07-23",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-11-25",
+      "title": "Became Public Law No: 119-42."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s260",
+    "title": "Bottles and Breastfeeding Equipment Screening Enhancement Act",
+    "status": "Public Law 119-41",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Duckworth, Tammy [D-IL]"
+    ],
+    "areas": [
+     "Transportation and Public Works"
+    ],
+    "date": "2025-01-27",
+    "enacted": "2025-11-25",
+    "updated": "2026-09-08",
+    "promulgation": "Public Law 119-41",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-11-25",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/260",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-01-27",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-11-25",
+      "title": "Became Public Law No: 119-41."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr2316",
+    "title": "Wetlands Conservation and Access Improvement Act of 2025",
+    "status": "Public Law 119-40",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Hurd, Jeff [R-CO-3]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-03-25",
+    "enacted": "2025-11-25",
+    "updated": "2026-11-04",
+    "promulgation": "Public Law 119-40",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-11-25",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/2316",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-03-25",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-11-25",
+      "title": "Became Public Law No: 119-40."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr998",
+    "title": "Internal Revenue Service Math and Taxpayer Help Act",
+    "status": "Public Law 119-39",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Feenstra, Randy [R-IA-4]"
+    ],
+    "areas": [
+     "Taxation"
+    ],
+    "date": "2025-02-05",
+    "enacted": "2025-11-25",
+    "updated": "2026-07-19",
+    "promulgation": "Public Law 119-39",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-11-25",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/998",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-05",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-11-25",
+      "title": "Became Public Law No: 119-39."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr4405",
+    "title": "Epstein Files Transparency Act",
+    "status": "Public Law 119-38",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Khanna, Ro [D-CA-17]"
+    ],
+    "areas": [
+     "Crime and Law Enforcement"
+    ],
+    "date": "2025-07-15",
+    "enacted": "2025-11-19",
+    "updated": "2026-07-18",
+    "promulgation": "Public Law 119-38",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-11-19",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/4405",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-07-15",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-11-19",
+      "title": "Became Public Law No: 119-38."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr5371",
+    "title": "Continuing Appropriations, Agriculture, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2026",
+    "status": "Public Law 119-37",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Cole, Tom [R-OK-4]"
+    ],
+    "areas": [
+     "Economics and Public Finance"
+    ],
+    "date": "2025-09-16",
+    "enacted": "2025-11-12",
+    "updated": "2026-09-16",
+    "promulgation": "Public Law 119-37",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-11-12",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/5371",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-09-16",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-11-12",
+      "title": "Became Public Law No: 119-37."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr2808",
+    "title": "Homebuyers Privacy Protection Act",
+    "status": "Public Law 119-36",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Rose, John W. [R-TN-6]"
+    ],
+    "areas": [
+     "Finance and Financial Sector"
+    ],
+    "date": "2025-04-10",
+    "enacted": "2025-09-05",
+    "updated": "2026-10-15",
+    "promulgation": "Public Law 119-36",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-09-05",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/2808",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-04-10",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-09-05",
+      "title": "Became Public Law No: 119-36."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr2170",
+    "title": "To name the Department of Veterans Affairs community-based outpatient clinic in Toms River, New Jersey, the Leonard G. 'Bud' Lomell, VA Clinic, and for other purposes.",
+    "status": "Public Law 119-35",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Smith, Christopher H. [R-NJ-4]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2025-03-18",
+    "enacted": "2025-09-05",
+    "updated": "2026-07-18",
+    "promulgation": "Public Law 119-35",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-09-05",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/2170",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-03-18",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-09-05",
+      "title": "Became Public Law No: 119-35."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr1316",
+    "title": "Maintaining American Superiority by Improving Export Control Transparency Act",
+    "status": "Public Law 119-34",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Jackson, Ronny [R-TX-13]"
+    ],
+    "areas": [
+     "Foreign Trade and International Finance"
+    ],
+    "date": "2025-02-13",
+    "enacted": "2025-08-19",
+    "updated": "2026-07-13",
+    "promulgation": "Public Law 119-34",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-08-19",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1316",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-13",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-08-19",
+      "title": "Became Public Law No: 119-34."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s201",
+    "title": "ACES Act of 2025",
+    "status": "Public Law 119-32",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Kelly, Mark [D-AZ]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2025-01-23",
+    "enacted": "2025-08-14",
+    "updated": "2026-10-29",
+    "promulgation": "Public Law 119-32",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-08-14",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/201",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-01-23",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-08-14",
+      "title": "Became Public Law No: 119-32."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s423",
+    "title": "PRO Veterans Act of 2025",
+    "status": "Public Law 119-33",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Sullivan, Dan [R-AK]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2025-02-05",
+    "enacted": "2025-08-14",
+    "updated": "2026-07-27",
+    "promulgation": "Public Law 119-33",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-08-14",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/423",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-02-05",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-08-14",
+      "title": "Became Public Law No: 119-33."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr1815",
+    "title": "VA Home Loan Program Reform Act",
+    "status": "Public Law 119-31",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Van Orden, Derrick [R-WI-3]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2025-03-03",
+    "enacted": "2025-07-30",
+    "updated": "2026-07-22",
+    "promulgation": "Public Law 119-31",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-07-30",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1815",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-03-03",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-07-30",
+      "title": "Became Public Law No: 119-31."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr4",
+    "title": "Rescissions Act of 2025",
+    "status": "Public Law 119-28",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Scalise, Steve [R-LA-1]"
+    ],
+    "areas": [
+     "Economics and Public Finance"
+    ],
+    "date": "2025-06-06",
+    "enacted": "2025-07-24",
+    "updated": "2026-07-13",
+    "promulgation": "Public Law 119-28",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-07-24",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/4",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-06-06",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-07-24",
+      "title": "Became Public Law No: 119-28."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s1596",
+    "title": "Jocelyn Nungaray National Wildlife Refuge Act",
+    "status": "Public Law 119-30",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Cornyn, John [R-TX]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-05-05",
+    "enacted": "2025-07-24",
+    "updated": "2026-09-08",
+    "promulgation": "Public Law 119-30",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-07-24",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1596",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-05-05",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-07-24",
+      "title": "Became Public Law No: 119-30."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr517",
+    "title": "Filing Relief for Natural Disasters Act",
+    "status": "Public Law 119-29",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Kustoff, David [R-TN-8]"
+    ],
+    "areas": [
+     "Taxation"
+    ],
+    "date": "2025-01-16",
+    "enacted": "2025-07-24",
+    "updated": "2026-07-13",
+    "promulgation": "Public Law 119-29",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-07-24",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/517",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-01-16",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-07-24",
+      "title": "Became Public Law No: 119-29."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s1582",
+    "title": "GENIUS Act",
+    "status": "Public Law 119-27",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Hagerty, Bill [R-TN]"
+    ],
+    "areas": [
+     "Finance and Financial Sector"
+    ],
+    "date": "2025-05-01",
+    "enacted": "2025-07-18",
+    "updated": "2026-07-29",
+    "promulgation": "Public Law 119-27",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-07-18",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1582",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-05-01",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-07-18",
+      "title": "Became Public Law No: 119-27."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s331",
+    "title": "HALT Fentanyl Act",
+    "status": "Public Law 119-26",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Cassidy, Bill [R-LA]"
+    ],
+    "areas": [
+     "Crime and Law Enforcement"
+    ],
+    "date": "2025-01-30",
+    "enacted": "2025-07-16",
+    "updated": "2026-12-20",
+    "promulgation": "Public Law 119-26",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-07-16",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/331",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-01-30",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-07-16",
+      "title": "Became Public Law No: 119-26."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr2215",
+    "title": "Salem Maritime National Historical Park Redesignation and Boundary Study Act",
+    "status": "Public Law 119-25",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Moulton, Seth [D-MA-6]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-03-18",
+    "enacted": "2025-07-15",
+    "updated": "2026-11-25",
+    "promulgation": "Public Law 119-25",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-07-15",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/2215",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-03-18",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-07-15",
+      "title": "Became Public Law No: 119-25."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr618",
+    "title": "Apex Area Technical Corrections Act",
+    "status": "Public Law 119-24",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Horsford, Steven [D-NV-4]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-01-22",
+    "enacted": "2025-07-15",
+    "updated": "2026-07-13",
+    "promulgation": "Public Law 119-24",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-07-15",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/618",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-01-22",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-07-15",
+      "title": "Became Public Law No: 119-24."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr43",
+    "title": "Alaska Native Village Municipal Lands Restoration Act of 2025",
+    "status": "Public Law 119-23",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Begich, Nicholas [R-AK-At Large]"
+    ],
+    "areas": [
+     "Native Americans"
+    ],
+    "date": "2025-01-03",
+    "enacted": "2025-07-07",
+    "updated": "2026-07-13",
+    "promulgation": "Public Law 119-23",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-07-07",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/43",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-01-03",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-07-07",
+      "title": "Became Public Law No: 119-23."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr42",
+    "title": "Alaska Native Settlement Trust Eligibility Act",
+    "status": "Public Law 119-22",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Begich, Nicholas [R-AK-At Large]"
+    ],
+    "areas": [
+     "Native Americans"
+    ],
+    "date": "2025-01-03",
+    "enacted": "2025-07-07",
+    "updated": "2026-07-13",
+    "promulgation": "Public Law 119-22",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-07-07",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/42",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-01-03",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-07-07",
+      "title": "Became Public Law No: 119-22."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr1",
+    "title": "An act to provide for reconciliation pursuant to title II of H. Con. Res. 14.",
+    "status": "Public Law 119-21",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Arrington, Jodey C. [R-TX-19]"
+    ],
+    "areas": [
+     "Economics and Public Finance"
+    ],
+    "date": "2025-05-20",
+    "enacted": "2025-07-04",
+    "updated": "2026-11-09",
+    "promulgation": "Public Law 119-21",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-07-04",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-05-20",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-07-04",
+      "title": "Became Public Law No: 119-21."
+     }
+    ]
+   },
+   {
+    "id": "US:119-sjres13",
+    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Office of the Comptroller of the Currency of the Department of the Treasury relating to the review of applications under the Bank Merger Act.",
+    "status": "Public Law 119-19",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Kennedy, John [R-LA]"
+    ],
+    "areas": [
+     "Finance and Financial Sector"
+    ],
+    "date": "2025-02-04",
+    "enacted": "2025-06-20",
+    "updated": "2026-07-27",
+    "promulgation": "Public Law 119-19",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-06-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/13",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-02-04",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-06-20",
+      "title": "Became Public Law No: 119-19."
+     }
+    ]
+   },
+   {
+    "id": "US:119-sjres31",
+    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"Review of Final Rule Reclassification of Major Sources as Area Sources Under Section 112 of the Clean Air Act\".",
+    "status": "Public Law 119-20",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Curtis, John R. [R-UT]"
+    ],
+    "areas": [
+     "Environmental Protection"
+    ],
+    "date": "2025-03-06",
+    "enacted": "2025-06-20",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-20",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-06-20",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/31",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-03-06",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-06-20",
+      "title": "Became Public Law No: 119-20."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s160",
+    "title": "Aerial Firefighting Enhancement Act of 2025",
+    "status": "Public Law 119-18",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Sheehy, Tim [R-MT]"
+    ],
+    "areas": [
+     "Armed Forces and National Security"
+    ],
+    "date": "2025-01-21",
+    "enacted": "2025-06-12",
+    "updated": "2026-07-18",
+    "promulgation": "Public Law 119-18",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-06-12",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/160",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-01-21",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-06-12",
+      "title": "Became Public Law No: 119-18."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hjres89",
+    "title": "Providing congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Motor Vehicle and Engine and Nonroad Engine Pollution Control Standards; The 'Omnibus' Low NOX Regulation; Waiver of Preemption; Notice of Decision\".",
+    "status": "Public Law 119-17",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Obernolte, Jay [R-CA-23]"
+    ],
+    "areas": [
+     "Environmental Protection"
+    ],
+    "date": "2025-04-02",
+    "enacted": "2025-06-12",
+    "updated": "2026-09-23",
+    "promulgation": "Public Law 119-17",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-06-12",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/89",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-04-02",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-06-12",
+      "title": "Became Public Law No: 119-17."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hjres88",
+    "title": "Providing congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Motor Vehicle and Engine Pollution Control Standards; Advanced Clean Cars II; Waiver of Preemption; Notice of Decision\".",
+    "status": "Public Law 119-16",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Joyce, John [R-PA-13]"
+    ],
+    "areas": [
+     "Environmental Protection"
+    ],
+    "date": "2025-04-02",
+    "enacted": "2025-06-12",
+    "updated": "2026-07-17",
+    "promulgation": "Public Law 119-16",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-06-12",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/88",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-04-02",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-06-12",
+      "title": "Became Public Law No: 119-16."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hjres87",
+    "title": "Providing congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Motor Vehicle and Engine Pollution Control Standards; Heavy-Duty Vehicle and Engine Emission Warranty and Maintenance Provisions; Advanced Clean Trucks; Zero Emission Airport Shuttle; Zero-Emission Power Train Certification; Waiver of Preemption; Notice of Decision\".",
+    "status": "Public Law 119-15",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. James, John [R-MI-10]"
+    ],
+    "areas": [
+     "Environmental Protection"
+    ],
+    "date": "2025-04-02",
+    "enacted": "2025-06-12",
+    "updated": "2026-08-11",
+    "promulgation": "Public Law 119-15",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-06-12",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/87",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-04-02",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-06-12",
+      "title": "Became Public Law No: 119-15."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hjres61",
+    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"National Emission Standards for Hazardous Air Pollutants: Rubber Tire Manufacturing\".",
+    "status": "Public Law 119-14",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Griffith, H. Morgan [R-VA-9]"
+    ],
+    "areas": [
+     "Environmental Protection"
+    ],
+    "date": "2025-02-25",
+    "enacted": "2025-05-23",
+    "updated": "2026-07-15",
+    "promulgation": "Public Law 119-14",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-05-23",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/61",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-25",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-05-23",
+      "title": "Became Public Law No: 119-14."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hjres60",
+    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the National Park Service relating to \"Glen Canyon National Recreation Area: Motor Vehicles\".",
+    "status": "Public Law 119-13",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Maloy, Celeste [R-UT-2]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-02-21",
+    "enacted": "2025-05-23",
+    "updated": "2026-07-13",
+    "promulgation": "Public Law 119-13",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-05-23",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/60",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-21",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-05-23",
+      "title": "Became Public Law No: 119-13."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s146",
+    "title": "TAKE IT DOWN Act",
+    "status": "Public Law 119-12",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Cruz, Ted [R-TX]"
+    ],
+    "areas": [
+     "Science, Technology, Communications"
+    ],
+    "date": "2025-01-16",
+    "enacted": "2025-05-19",
+    "updated": "2026-09-08",
+    "promulgation": "Public Law 119-12",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-05-19",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/146",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-01-16",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-05-19",
+      "title": "Became Public Law No: 119-12."
+     }
+    ]
+   },
+   {
+    "id": "US:119-sjres18",
+    "title": "A joint resolution disapproving the rule submitted by the Bureau of Consumer Financial Protection relating to \"Overdraft Lending: Very Large Financial Institutions\".",
+    "status": "Public Law 119-10",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Scott, Tim [R-SC]"
+    ],
+    "areas": [
+     "Finance and Financial Sector"
+    ],
+    "date": "2025-02-13",
+    "enacted": "2025-05-09",
+    "updated": "2026-07-27",
+    "promulgation": "Public Law 119-10",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-05-09",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/18",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-02-13",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-05-09",
+      "title": "Became Public Law No: 119-10."
+     }
+    ]
+   },
+   {
+    "id": "US:119-sjres28",
+    "title": "A joint resolution disapproving the rule submitted by the Bureau of Consumer Financial Protection relating to \"Defining Larger Participants of a Market for General-Use Digital Consumer Payment Applications\".",
+    "status": "Public Law 119-11",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Ricketts, Pete [R-NE]"
+    ],
+    "areas": [
+     "Finance and Financial Sector"
+    ],
+    "date": "2025-02-27",
+    "enacted": "2025-05-09",
+    "updated": "2026-07-27",
+    "promulgation": "Public Law 119-11",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-05-09",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/28",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-02-27",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-05-09",
+      "title": "Became Public Law No: 119-11."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hjres75",
+    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Office of Energy Efficiency and Renewable Energy, Department of Energy relating to \"Energy Conservation Program: Energy Conservation Standards for Commercial Refrigerators, Freezers, and Refrigerator-Freezers\".",
+    "status": "Public Law 119-9",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Goldman, Craig [R-TX-12]"
+    ],
+    "areas": [
+     "Energy"
+    ],
+    "date": "2025-03-10",
+    "enacted": "2025-05-09",
+    "updated": "2026-07-13",
+    "promulgation": "Public Law 119-9",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-05-09",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/75",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-03-10",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-05-09",
+      "title": "Became Public Law No: 119-9."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hjres42",
+    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Energy relating to \"Energy Conservation Program for Appliance Standards: Certification Requirements, Labeling Requirements, and Enforcement Provisions for Certain Consumer Products and Commercial Equipment\".",
+    "status": "Public Law 119-8",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Clyde, Andrew S. [R-GA-9]"
+    ],
+    "areas": [
+     "Energy"
+    ],
+    "date": "2025-02-12",
+    "enacted": "2025-05-09",
+    "updated": "2026-07-17",
+    "promulgation": "Public Law 119-8",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-05-09",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/42",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-12",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-05-09",
+      "title": "Became Public Law No: 119-8."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hjres24",
+    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Energy relating to \"Energy Conservation Program: Energy Conservation Standards for Walk-In Coolers and Walk-In Freezers\".",
+    "status": "Public Law 119-7",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Bice, Stephanie I. [R-OK-5]"
+    ],
+    "areas": [
+     "Energy"
+    ],
+    "date": "2025-01-16",
+    "enacted": "2025-05-09",
+    "updated": "2026-07-13",
+    "promulgation": "Public Law 119-7",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-05-09",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/24",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-01-16",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-05-09",
+      "title": "Became Public Law No: 119-7."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hjres20",
+    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Energy relating to \"Energy Conservation Program: Energy Conservation Standards for Consumer Gas-fired Instantaneous Water Heaters\".",
+    "status": "Public Law 119-6",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Palmer, Gary J. [R-AL-6]"
+    ],
+    "areas": [
+     "Energy"
+    ],
+    "date": "2025-01-15",
+    "enacted": "2025-05-09",
+    "updated": "2026-09-19",
+    "promulgation": "Public Law 119-6",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-05-09",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/20",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-01-15",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-05-09",
+      "title": "Became Public Law No: 119-6."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hjres25",
+    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Internal Revenue Service relating to \"Gross Proceeds Reporting by Brokers That Regularly Provide Services Effectuating Digital Asset Sales\".",
+    "status": "Public Law 119-5",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Carey, Mike [R-OH-15]"
+    ],
+    "areas": [
+     "Taxation"
+    ],
+    "date": "2025-01-21",
+    "enacted": "2025-04-10",
+    "updated": "2026-12-20",
+    "promulgation": "Public Law 119-5",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-04-10",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/25",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-01-21",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-04-10",
+      "title": "Became Public Law No: 119-5."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hr1968",
+    "title": "Full-Year Continuing Appropriations and Extensions Act, 2025",
+    "status": "Public Law 119-4",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Cole, Tom [R-OK-4]"
+    ],
+    "areas": [
+     "Economics and Public Finance"
+    ],
+    "date": "2025-03-10",
+    "enacted": "2025-03-15",
+    "updated": "2026-09-08",
+    "promulgation": "Public Law 119-4",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-03-15",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1968",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-03-10",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-03-15",
+      "title": "Became Public Law No: 119-4."
+     }
+    ]
+   },
+   {
+    "id": "US:119-hjres35",
+    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"Waste Emissions Charge for Petroleum and Natural Gas Systems: Procedures for Facilitating Compliance, Including Netting and Exemptions\".",
+    "status": "Public Law 119-2",
+    "group": "verkuendet",
+    "initiative": [
+     "Repräsentantenhaus",
+     "Rep. Pfluger, August [R-TX-11]"
+    ],
+    "areas": [
+     "Environmental Protection"
+    ],
+    "date": "2025-02-04",
+    "enacted": "2025-03-14",
+    "updated": "2026-11-05",
+    "promulgation": "Public Law 119-2",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-03-14",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/35",
+    "steps": [
+     {
+      "body": "Repräsentantenhaus",
+      "date": "2025-02-04",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-03-14",
+      "title": "Became Public Law No: 119-2."
+     }
+    ]
+   },
+   {
+    "id": "US:119-sjres11",
+    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Ocean Energy Management relating to \"Protection of Marine Archaeological Resources\".",
+    "status": "Public Law 119-3",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Kennedy, John [R-LA]"
+    ],
+    "areas": [
+     "Public Lands and Natural Resources"
+    ],
+    "date": "2025-02-04",
+    "enacted": "2025-03-14",
+    "updated": "2026-09-08",
+    "promulgation": "Public Law 119-3",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-03-14",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/11",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-02-04",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-03-14",
+      "title": "Became Public Law No: 119-3."
+     }
+    ]
+   },
+   {
+    "id": "US:119-s5",
+    "title": "Laken Riley Act",
+    "status": "Public Law 119-1",
+    "group": "verkuendet",
+    "initiative": [
+     "Senat",
+     "Sen. Britt, Katie Boyd [R-AL]"
+    ],
+    "areas": [
+     "Immigration"
+    ],
+    "date": "2025-01-06",
+    "enacted": "2025-01-29",
+    "updated": "2026-12-18",
+    "promulgation": "Public Law 119-1",
+    "vote": {
+     "result": "Annahme in Repräsentantenhaus und Senat, vom Präsidenten unterzeichnet",
+     "date": "2025-01-29",
+     "tally": null
+    },
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5",
+    "steps": [
+     {
+      "body": "Senat",
+      "date": "2025-01-06",
+      "title": "Eingebracht"
+     },
+     {
+      "body": "Präsident",
+      "date": "2025-01-29",
+      "title": "Became Public Law No: 119-1."
+     }
+    ]
+   }
+  ]
+ }
+}

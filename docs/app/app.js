@@ -789,7 +789,7 @@ function footNote() {
 // MARK: - Pages
 
 const PAGES = {};
-let feedFilter = "Alle", feedLimit = 30, insightParl = BUNDESTAG, insightInst = null;
+let feedLawParl = null, feedFilter = "Alle", feedLimit = 30, insightParl = BUNDESTAG, insightInst = null;
 const historyRange = {};
 
 /** US poll as a feed card (approval, generic ballot or a primary), linking to the USA tab. */
@@ -810,29 +810,60 @@ function lawFeedCard(parl, l, day) {
   const name = parl === BUNDESTAG ? t("Bundestag") : D.laws[parl]?.name || parliamentName(parl);
   return `<a class="survey glass" href="${lawHref(parl, l.id)}">
     <header><h3>${esc(name)}</h3><span class="tiny faint">${fmtDate(day)}</span></header>
-    <div class="meta">${t("Gesetzgebung")}${l.initiative?.length ? " · " + esc(l.initiative.join(", ")) : ""}</div>
+    <div class="meta ellip">${t("Gesetzgebung")}${l.initiative?.length ? " · " + esc(l.initiative.join(", ")) : ""}</div>
     <b class="clamp3" style="display:block;margin-bottom:8px">${esc(lawTitle(l))}</b>
-    ${l.vote ? voteBars(l.vote, true) : ""}<span class="law-meta">${badge(l)}${l.vote?.result ? `<span class="muted ellip">${esc(l.vote.result)}</span>` : ""}</span></a>`;
+    ${l.vote ? voteBars(l.vote, true) : ""}
+    ${l.vote && !l.vote.tally && (parl === BUNDESTAG || DE[parl]?.code) ? `<p class="tiny faint" style="margin:-4px 0 8px">${t("Per Handzeichen, ohne namentliches Ergebnis.")}</p>` : ""}
+    <span class="law-meta">${badge(l)}${l.vote?.date ? `<span class="faint">${t("Abstimmung")} ${fmtDate(dayNum(l.vote.date))}</span>` : ""}</span></a>`;
 }
-/** Everything the feed shows, newest first: polls (Germany, abroad, USA) and finished bills. */
+/** Election result (parliament of a supported country or Land, or a US federal election) as a feed card. */
+function electionFeedCard({ name, t: day, shares, href, source, note }) {
+  const rest = Math.max(0, 100 - shares.reduce((x, s) => x + s.pct, 0));
+  let host = ""; try { host = source ? new URL(source).hostname.replace(/^www\./, "") : ""; } catch { /* no link */ }
+  return `<a class="survey glass" href="${href}">
+    <header><h3>${esc(name)}</h3><span class="tiny faint">${fmtDate(day)}</span></header>
+    <div class="meta ellip">${t("Wahlergebnis")}${host ? " · " + esc(host) : ""}</div>
+    ${stack([...shares, ...(rest >= 0.5 ? [{ id: P.others, pct: rest }] : [])])}${legend(shares, 6)}
+    ${note ? `<p class="tiny faint" style="margin:8px 0 0">${esc(note)}</p>` : ""}</a>`;
+}
+function electionItems() {
+  const items = D.results.map(r => ({ t: r.t, kind: "election", parl: r.parl,
+    html: () => electionFeedCard({ name: r.parl === BUNDESTAG ? t("Bundestag") : parliamentName(r.parl), t: r.t, shares: r.shares, href: `#/p/${r.parl}`, source: r.source, note: r.note }) }));
+  for (const r of D.usa?.Results || []) {
+    usRegister();
+    const shares = (r.Candidates || r.Parties || []).filter(x => x.Pct != null).map(x => ({ id: x.Party, pct: x.Pct })).sort((a, b) => b.pct - a.pct);
+    if (!shares.length) continue;
+    const name = { president: t("Präsidentschaftswahl {0}", r.Date.slice(0, 4)), house: t("Repräsentantenhaus {0}", r.Date.slice(0, 4)), senate: t("Senat {0}", r.Date.slice(0, 4)) }[r.Office];
+    items.push({ t: dayNum(r.Date), kind: "election", parl: "usa", html: () => electionFeedCard({ name: `${t("USA")} · ${name}`, t: dayNum(r.Date), shares, href: "#/usa", source: r.Source }) });
+  }
+  return items;
+}
+/** Everything the feed shows, newest first: polls (Germany, abroad, USA), finished bills and election results. */
 function feedItems() {
   const items = D.latest.map(s => ({ t: s.t, kind: "poll", parl: s.parl, html: () => surveyCard(s) }));
   for (const [key, src] of Object.entries(D.usa?.Polls || {})) for (const p of src.Polls.slice(-60)) items.push({ t: dayNum(p.Date), kind: "usa", html: () => usSurveyCard(key, p) });
   for (const L of Object.values(D.laws || {})) for (const l of L.items) {
     if (!["beschlossen", "verkuendet", "gescheitert"].includes(l.group)) continue;
-    const day = dayNum(l.vote?.date || l.updated || l.date);
+    const day = dayNum(l.vote?.date || l.enacted || l.updated || l.date);
     if (day >= today - 365) items.push({ t: day, kind: "law", parl: L.id, html: () => lawFeedCard(L.id, l, day) });
   }
+  items.push(...electionItems());
   return items.sort((a, b) => b.t - a.t);
 }
 
 PAGES.feed = () => {
   const poll = f => i => i.kind === "poll" && f(i.parl);
-  const filters = { Alle: () => true, Bund: poll(p => p === BUNDESTAG), Länder: poll(p => DE[p]?.code), EU: poll(p => p === EUROPE), Ausland: poll(p => p >= 1000), USA: i => i.kind === "usa", Gesetze: i => i.kind === "law" };
+  // "Alle" shows results of the last twelve months; "Wahlen" shows the latest results of every parliament.
+  const filters = { Alle: i => i.kind !== "election" || i.t >= today - 365, Bund: poll(p => p === BUNDESTAG), Länder: poll(p => DE[p]?.code), EU: poll(p => p === EUROPE), Ausland: poll(p => p >= 1000), USA: i => i.kind === "usa", Gesetze: i => i.kind === "law", Wahlen: i => i.kind === "election" };
   if (!filters[feedFilter]) feedFilter = "Alle";
-  const list = feedItems().filter(filters[feedFilter]);
-  return pageHead(feedFilter === "Gesetze" ? t("Abgeschlossene Gesetze") : feedFilter === "Alle" ? t("Neu im Feed") : t("Neueste Umfragen"), feedFilter === "Gesetze" ? t("Beschlossen, verkündet oder gescheitert in den letzten zwölf Monaten") : t("{0} neue Umfragen in den letzten sieben Tagen", D.latest.filter(s => s.t >= today - 7).length)) +
-    `<div class="seg" role="group" aria-label="${t("Filter")}" style="margin:0 4px 16px;overflow-x:auto;max-width:100%;flex-wrap:nowrap;scrollbar-width:none">${Object.keys(filters).map(f => `<button type="button" data-filter="${f}" aria-pressed="${f === feedFilter}">${t(f)}</button>`).join("")}</div>
+  // Within "Gesetze": one parliament (Bundestag, Landtage, EU, US-Kongress) or all.
+  const lawParls = Object.values(D.laws || {}).map(L => L.id);
+  if (feedLawParl != null && !lawParls.includes(feedLawParl)) feedLawParl = null;
+  const lawName = id => (id === BUNDESTAG ? t("Bundestag") : D.laws[id]?.name || parliamentName(id));
+  const list = feedItems().filter(filters[feedFilter]).filter(i => feedFilter !== "Gesetze" || feedLawParl == null || i.parl === feedLawParl);
+  const lawSeg = feedFilter === "Gesetze" && lawParls.length > 1 ? `<div class="seg" role="group" aria-label="${t("Parlament")}" style="margin:0 4px 16px;overflow-x:auto;max-width:100%;flex-wrap:nowrap;scrollbar-width:none">${[null, ...lawParls].map(id => `<button type="button" data-law-parl="${id ?? ""}" aria-pressed="${id === feedLawParl}">${id == null ? t("Alle") : esc(lawName(id))}</button>`).join("")}</div>` : "";
+  return pageHead(feedFilter === "Gesetze" ? t("Abgeschlossene Gesetze") : feedFilter === "Wahlen" ? t("Wahlergebnisse") : feedFilter === "Alle" ? t("Neu im Feed") : t("Neueste Umfragen"), feedFilter === "Gesetze" ? t("Beschlossen, verkündet oder gescheitert in den letzten zwölf Monaten") : feedFilter === "Wahlen" ? t("Parlamentswahlen aller Länder, Bundesländer und der USA") : t("{0} neue Umfragen in den letzten sieben Tagen", D.latest.filter(s => s.t >= today - 7).length)) +
+    `<div class="seg" role="group" aria-label="${t("Filter")}" style="margin:0 4px 16px;overflow-x:auto;max-width:100%;flex-wrap:nowrap;scrollbar-width:none">${Object.keys(filters).map(f => `<button type="button" data-filter="${f}" aria-pressed="${f === feedFilter}">${t(f)}</button>`).join("")}</div>${lawSeg}
     <div class="grid dense">${list.slice(0, feedLimit).map(i => i.html()).join("") || `<p class="empty">${t("Keine Umfragen.")}</p>`}</div>
     ${list.length > feedLimit ? `<div class="more"><button class="btn" type="button" id="moreBtn">${t("Weitere Umfragen")}</button></div>` : ""}` + footNote();
 };
@@ -990,6 +1021,7 @@ function euCard() {
 
 // MARK: - USA (docs/usa.json from usa.py: VoteHub polls, House Clerk, Senate, FEC, Wikipedia)
 
+const US_CONGRESS = 950000;
 const US = { DEM: 950001, REP: 950002, IND: 950003, VACANT: 950004, APPROVE: 950010, DISAPPROVE: 950011 };
 let usRange = {};
 /** Registers the US series (parties, approval, candidates) as parties with colours, so charts and legends work. */
@@ -2201,7 +2233,7 @@ function render(scroll = true) {
   const { page, arg, raw, rest } = route();
   const view = document.getElementById("view");
   const home = homeParl();
-  const tab = page === "gesetze" || page === "gesetz" ? (arg === home || home === BUNDESTAG && arg < 1000 ? "inland" : "ausland") : page === "p" ? (arg === home || home === BUNDESTAG && arg != null && arg < 1000 ? "inland" : "ausland") : page === "partei" || page === "kalender" ? "" : page === "eu" ? "ausland" : page === "sachsen-anhalt" ? "inland" : page;
+  const tab = (page === "gesetze" || page === "gesetz") && arg === US_CONGRESS ? "usa" : page === "gesetze" || page === "gesetz" ? (arg === home || home === BUNDESTAG && arg < 1000 ? "inland" : "ausland") : page === "p" ? (arg === home || home === BUNDESTAG && arg != null && arg < 1000 ? "inland" : "ausland") : page === "partei" || page === "kalender" ? "" : page === "eu" ? "ausland" : page === "sachsen-anhalt" ? "inland" : page;
   applyLanguage();
   document.querySelectorAll("#tabs a").forEach(a => { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   // On phones these tabs live under Mehr, so Mehr shows as current there.
@@ -2256,6 +2288,7 @@ document.addEventListener("click", e => {
   if (b.dataset.freedomRange) { freedomLong = b.dataset.freedomRange === String(FREEDOM_LONG_FROM); const y = window.scrollY; render(false); window.scrollTo(0, y); return; }
   if (b.dataset.freedomFilter) { freedomFilter = b.dataset.freedomFilter; const y = window.scrollY; render(false); window.scrollTo(0, y); return; }
   if (b.dataset.freedomCat != null) { freedomCat = b.dataset.freedomCat; freedomFilter = "all"; render(false); document.getElementById("f-list")?.scrollIntoView({ block: "start" }); return; }
+  if (b.dataset.lawParl != null) { feedLawParl = b.dataset.lawParl === "" ? null : Number(b.dataset.lawParl); feedLimit = 30; render(false); return; }
   if (b.dataset.filter) { feedFilter = b.dataset.filter; feedLimit = 30; render(false); }
   else if (b.id === "moreBtn") { feedLimit += 30; render(false); }
   else if (b.dataset.range) {

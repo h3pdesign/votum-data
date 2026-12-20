@@ -23,6 +23,18 @@
    "de": "USA",
    "en": "United States"
   },
+  "SE": {
+   "de": "Schweden",
+   "en": "Sweden"
+  },
+  "CH": {
+   "de": "Schweiz",
+   "en": "Switzerland"
+  },
+  "PL": {
+   "de": "Polen",
+   "en": "Poland"
+  },
   "EU": {
    "de": "Europäische Union",
    "en": "European Union"
@@ -175,6 +187,131 @@
    ]
   },
   {
+   "id": "pl-tk-2015",
+   "country": "PL",
+   "category": "judiciary",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2015-12-22",
+   "inForce": "2015-12-28",
+   "until": null,
+   "title": {
+    "de": "Umbau des Verfassungsgerichts",
+    "en": "Overhaul of the Constitutional Tribunal"
+   },
+   "summary": {
+    "de": "Neue Verfahrensregeln und die Besetzung mit von der damaligen Mehrheit gewählten Richtern; Urteile des Gerichts wurden zeitweise nicht veröffentlicht. Die EU-Kommission sah die unabhängige Verfassungskontrolle nicht mehr gewährleistet.",
+    "en": "New procedural rules and appointment of judges chosen by the then majority; some of the tribunal's rulings were temporarily not published. The European Commission found independent constitutional review no longer ensured."
+   },
+   "sources": [
+    {
+     "label": "Europäisches Parlament: Artikel-7-Verfahren",
+     "url": "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1517452",
+     "kind": "official"
+    },
+    {
+     "label": "Universität Maastricht",
+     "url": "https://www.maastrichtuniversity.nl/blog/2017/12/not-little-not-late-notes-commission%E2%80%99s-activation-article-7-against-poland",
+     "kind": "independent"
+    }
+   ],
+   "review": "Polnische Gesetzesquelle (Dz.U. 2015 poz. 2217) ergänzen."
+  },
+  {
+   "id": "pl-media-2016",
+   "country": "PL",
+   "category": "press",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2015-12-30",
+   "inForce": "2016-01-08",
+   "until": null,
+   "title": {
+    "de": "„Kleines Mediengesetz“: Regierung besetzt öffentlich-rechtliche Medien",
+    "en": "\"Small media law\": government appoints public media heads"
+   },
+   "summary": {
+    "de": "Der Schatzminister durfte die Vorstände von Fernsehen und Radio direkt ernennen; die Amtszeiten der bisherigen endeten sofort. Später ging die Befugnis an einen Nationalen Medienrat über. Ende 2023 setzte die neue Regierung die Führung auf anderem, umstrittenem Weg ab.",
+    "en": "The treasury minister could directly appoint the boards of public TV and radio; incumbents' terms ended at once. The power later passed to a National Media Council. In late 2023 the new government replaced the management by a different, disputed route."
+   },
+   "sources": [
+    {
+     "label": "Dziennik Ustaw 2016 poz. 25",
+     "url": "https://eli.gov.pl/eli/DU/2016/25/ogl/pol/pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Europäische Audiovisuelle Informationsstelle (IRIS Merlin)",
+     "url": "https://merlin.obs.coe.int/download/7488/pdf",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "pl-police-2016",
+   "country": "PL",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2016-01-15",
+   "inForce": "2016-02-07",
+   "until": null,
+   "title": {
+    "de": "Polizeigesetz: Zugriff auf Kommunikationsdaten",
+    "en": "Police Act: access to communications data"
+   },
+   "summary": {
+    "de": "Polizei und Dienste erhalten weitreichenden Zugriff auf Verbindungs- und Internetdaten, ohne vorherige richterliche Kontrolle. Die Venedig-Kommission des Europarats bemängelte unzureichende Schutzmechanismen.",
+    "en": "Police and services gain wide access to traffic and internet data without prior judicial review. The Council of Europe's Venice Commission found the safeguards insufficient."
+   },
+   "sources": [
+    {
+     "label": "Venedig-Kommission (Europarat), CDL-AD(2016)012",
+     "url": "https://www.coe.int/en/web/venice-commission/-/cdl-ad-2016-012-e",
+     "kind": "official"
+    },
+    {
+     "label": "JURIST",
+     "url": "https://www.jurist.org/news/2016/06/venice-commission-poland-surveillance-powers-reach-too-far",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "ch-buepf-2018",
+   "country": "CH",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2016-03-18",
+   "inForce": "2018-03-01",
+   "until": null,
+   "title": {
+    "de": "Revidiertes Überwachungsgesetz BÜPF",
+    "en": "Revised surveillance act BÜPF"
+   },
+   "summary": {
+    "de": "Anbieter müssen Randdaten aller Nutzer sechs Monate speichern; Strafverfolger dürfen Staatstrojaner (GovWare) einsetzen, und mehr Dienste werden mitwirkungspflichtig.",
+    "en": "Providers must keep all users' metadata for six months; prosecutors may use state spyware (GovWare), and more services must assist."
+   },
+   "sources": [
+    {
+     "label": "Bundesamt für Justiz: Überwachung des Fernmeldeverkehrs",
+     "url": "https://www.bj.admin.ch/de/ueberwachung-des-fernmeldeverkehrs",
+     "kind": "official"
+    },
+    {
+     "label": "SRF",
+     "url": "https://www.srf.ch/news/schweiz/neues-ueberwachungsgesetz-verfolgung-auf-schritt-und-tritt-im-digitalen-raum",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
    "id": "eu-gdpr-2016",
    "country": "EU",
    "category": "privacy",
@@ -201,6 +338,73 @@
     {
      "label": "noyb",
      "url": "https://noyb.eu/node/1611",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "pl-antiterror-2016",
+   "country": "PL",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2016-06-10",
+   "inForce": "2016-07-02",
+   "until": null,
+   "title": {
+    "de": "Anti-Terror-Gesetz",
+    "en": "Counter-terrorism act"
+   },
+   "summary": {
+    "de": "Der Inlandsgeheimdienst ABW darf Ausländer bis zu drei Monate ohne richterliche Genehmigung überwachen, Websites sperren lassen und Prepaid-SIM-Karten müssen registriert werden. Amnesty warnte vor unkontrollierter Macht des Dienstes.",
+    "en": "The domestic intelligence agency ABW may surveil foreigners for up to three months without a court order and have websites blocked; prepaid SIM cards must be registered. Amnesty warned of unchecked power for the service."
+   },
+   "sources": [
+    {
+     "label": "Dziennik Ustaw 2016 poz. 904",
+     "url": "https://eli.gov.pl/eli/DU/2016/904/ogl",
+     "kind": "official"
+    },
+    {
+     "label": "Amnesty International",
+     "url": "https://www.amnesty.nl/actueel/poland-counter-terrorism-bill-would-give-security-service-unchecked-power",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "ch-ndg-2017",
+   "country": "CH",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2016-09-25",
+   "inForce": "2017-09-01",
+   "until": null,
+   "title": {
+    "de": "Nachrichtendienstgesetz mit Kabelaufklärung",
+    "en": "Intelligence Service Act with cable intercepts"
+   },
+   "summary": {
+    "de": "Der Nachrichtendienst darf grenzüberschreitenden Internetverkehr nach Stichworten durchsuchen, Telefone abhören und in Computer eindringen. In der Volksabstimmung 2016 mit 65,5 % angenommen. Die Digitale Gesellschaft klagt gegen die Kabelaufklärung.",
+    "en": "The intelligence service may search cross-border internet traffic by keywords, tap phones and break into computers. Approved with 65.5% in the 2016 referendum. Digitale Gesellschaft is suing over cable intercepts."
+   },
+   "sources": [
+    {
+     "label": "Bundesrat: Inkraftsetzung",
+     "url": "https://www.admin.ch/gov/de/start/dokumentation/medienmitteilungen.msg-id-67750.html",
+     "kind": "official"
+    },
+    {
+     "label": "Digitale Gesellschaft: Faktenblatt",
+     "url": "https://www.digitale-gesellschaft.ch/Faktenblatt_Kabelaufklaerung.pdf",
+     "kind": "independent"
+    },
+    {
+     "label": "netzpolitik.org",
+     "url": "https://netzpolitik.org/2017/schweiz-beschwerde-gegen-neues-gesetz-zur-massenueberwachung-durch-geheimdienste-eingereicht/",
      "kind": "independent"
     }
    ]
@@ -241,6 +445,42 @@
     }
    ],
    "inForceText": "schrittweise ab Ende 2016"
+  },
+  {
+   "id": "pl-assembly-2017",
+   "country": "PL",
+   "category": "assembly",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2016-12-13",
+   "inForce": "2017-04-05",
+   "until": null,
+   "title": {
+    "de": "Vorrang für „zyklische Versammlungen“",
+    "en": "Priority for \"cyclical assemblies\""
+   },
+   "summary": {
+    "de": "Regelmäßig wiederkehrende Versammlungen, etwa staatlich genehmigte Gedenkfeiern, erhalten Vorrang; Gegendemonstrationen am selben Ort und zur selben Zeit können untersagt werden. Der Bürgerrechtsbeauftragte kritisierte die Ungleichbehandlung.",
+    "en": "Regularly recurring assemblies, such as state-approved commemorations, get priority; counter-demonstrations at the same place and time can be banned. The human rights ombudsman criticised the unequal treatment."
+   },
+   "sources": [
+    {
+     "label": "Dziennik Ustaw 2017 poz. 579",
+     "url": "https://eli.gov.pl/eli/DU/2017/579/ogl/pol/pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Bürgerrechtsbeauftragter (RPO): Stellungnahme",
+     "url": "https://bip.brpo.gov.pl/sites/default/files/Opinia%20RPO%20ws.%20projektu%20nowelizacji%20Prawa%20o%20zgromadzeniach.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "prawo.pl",
+     "url": "https://www.prawo.pl/samorzad/ustawa-wejdzie-w-zycie-cykliczne-zgromadzenia-moga-byc-faworyzowane,109356.html",
+     "kind": "independent"
+    }
+   ]
   },
   {
    "id": "dk-preachers-2017",
@@ -486,6 +726,78 @@
    ]
   },
   {
+   "id": "pl-krs-2017",
+   "country": "PL",
+   "category": "judiciary",
+   "direction": "restrict",
+   "weight": 3,
+   "status": "in_force",
+   "date": "2017-12-08",
+   "inForce": "2018-01-17",
+   "until": null,
+   "title": {
+    "de": "Politische Wahl des Justizrats KRS",
+    "en": "Political selection of the judicial council KRS"
+   },
+   "summary": {
+    "de": "Die richterlichen Mitglieder des Landesjustizrats werden seither vom Parlament statt von Richtern gewählt; der Rat schlägt alle Richter vor. Der EuGH und der EGMR beanstandeten die fehlende Unabhängigkeit. Ein Reformgesetz der Regierung Tusk scheiterte im Februar 2026 am Veto des Präsidenten.",
+    "en": "Since then the judicial members of the National Council of the Judiciary are elected by parliament instead of by judges; the council proposes all judges. The CJEU and the ECtHR found it lacks independence. A reform law of the Tusk government failed due to a presidential veto in February 2026."
+   },
+   "sources": [
+    {
+     "label": "Dziennik Ustaw 2018 poz. 3",
+     "url": "https://eli.gov.pl/eli/DU/2018/3/ogl",
+     "kind": "official"
+    },
+    {
+     "label": "EU-Kommission: Artikel 7",
+     "url": "https://ec.europa.eu/newsroom/just/items/611518",
+     "kind": "official"
+    },
+    {
+     "label": "Notes from Poland: Veto 2026",
+     "url": "https://notesfrompoland.com/2026/02/19/president-vetoes-bill-reforming-judicial-body-at-heart-of-polands-rule-of-law-crisis/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "pl-ipn-2018",
+   "country": "PL",
+   "category": "speech",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "struck_down",
+   "date": "2018-01-26",
+   "inForce": "2018-03-01",
+   "until": "2018-06-27",
+   "title": {
+    "de": "Holocaust-Gesetz (IPN-Novelle)",
+    "en": "Holocaust law (IPN amendment)"
+   },
+   "summary": {
+    "de": "Stellte es unter Strafe, der polnischen Nation Mitverantwortung an NS-Verbrechen zuzuschreiben. Nach internationaler Kritik wurden die Strafvorschriften am 27. Juni 2018 gestrichen; zivilrechtliche Klagen blieben möglich.",
+    "en": "Made it a crime to attribute co-responsibility for Nazi crimes to the Polish nation. After international criticism the criminal provisions were removed on 27 June 2018; civil lawsuits remained possible."
+   },
+   "sources": [
+    {
+     "label": "Dziennik Ustaw 2018 poz. 369",
+     "url": "https://eli.gov.pl/eli/DU/2018/369/ogl/pol/pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Dziennik Ustaw 2018 poz. 1277 (Streichung)",
+     "url": "https://eli.gov.pl/eli/DU/2018/1277/ogl/pol/pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Universität Danzig: Analyse",
+     "url": "https://prawo.ug.edu.pl/sites/default/files/_nodes/strona-pia/33461/files/wyrzykowski.pdf",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
    "id": "us-fosta-2018",
    "country": "US",
    "category": "speech",
@@ -699,6 +1011,78 @@
    ]
   },
   {
+   "id": "pl-muzzle-2020",
+   "country": "PL",
+   "category": "judiciary",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2019-12-20",
+   "inForce": "2020-02-14",
+   "until": null,
+   "title": {
+    "de": "„Maulkorbgesetz“ für Richter",
+    "en": "\"Muzzle law\" for judges"
+   },
+   "summary": {
+    "de": "Richter, die die Unabhängigkeit anderer Richter oder Gerichte prüfen, riskieren Disziplinarstrafen; politische Äußerungen von Richtern wurden eingeschränkt. Der EuGH stellte am 5. Juni 2023 Verstöße gegen EU-Recht fest; die Disziplinarkammer wurde 2022 ersetzt.",
+    "en": "Judges who examine the independence of other judges or courts risk disciplinary penalties; judges' political statements were restricted. The CJEU found breaches of EU law on 5 June 2023; the disciplinary chamber was replaced in 2022."
+   },
+   "sources": [
+    {
+     "label": "Dziennik Ustaw 2020 poz. 190",
+     "url": "https://eli.gov.pl/eli/DU/2020/190/ogl",
+     "kind": "official"
+    },
+    {
+     "label": "EuGH C-204/21, Pressemitteilung",
+     "url": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2023-06/cp230089en.pdf",
+     "kind": "official"
+    },
+    {
+     "label": "Verfassungsblog",
+     "url": "https://verfassungsblog.de/polands-extended-disciplinary-system/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "se-dataavl-2020",
+   "country": "SE",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2020-02-19",
+   "inForce": "2020-04-01",
+   "until": null,
+   "title": {
+    "de": "Staatstrojaner: geheimes Datenauslesen",
+    "en": "State spyware: covert data reading"
+   },
+   "summary": {
+    "de": "Polizei und Sicherheitspolizei dürfen Geräte heimlich infiltrieren und Daten wie Nachrichten vor der Verschlüsselung auslesen. Zunächst befristet ab 1. April 2020, seit 1. April 2025 unbefristet.",
+    "en": "Police and security police may covertly infiltrate devices and read data such as messages before encryption. Initially time-limited from 1 April 2020, permanent since 1 April 2025."
+   },
+   "sources": [
+    {
+     "label": "Riksdagen: Lag (2020:62)",
+     "url": "https://www.riksdagen.se/sv/dokument-lagar/dokument/_sfs-2020-62",
+     "kind": "official"
+    },
+    {
+     "label": "Riksdagen: Prop. 2024/25:51 (unbefristet)",
+     "url": "https://data.riksdagen.se/dokument/HC0351.html",
+     "kind": "official"
+    },
+    {
+     "label": "Mullvad",
+     "url": "https://mullvad.net/en/help/swedish-covert-surveillance-data-act",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
    "id": "fr-avia-2020",
    "country": "FR",
    "category": "speech",
@@ -761,6 +1145,37 @@
     {
      "label": "beck-aktuell",
      "url": "https://www.beck-aktuell.de/heute-im-recht/rechtspolitik-gesetzgebung/gesetzespaket-gegen-hass-und-hetze-tritt-am-03-april-in-kraft-2021-04-01",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "ch-dsg-2023",
+   "country": "CH",
+   "category": "privacy",
+   "direction": "expand",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2020-09-25",
+   "inForce": "2023-09-01",
+   "until": null,
+   "title": {
+    "de": "Neues Datenschutzgesetz",
+    "en": "New Data Protection Act"
+   },
+   "summary": {
+    "de": "Stärkt Auskunfts- und Informationsrechte, verlangt Datenschutz durch Technik und gibt dem Datenschutzbeauftragten (EDÖB) Verfügungsbefugnisse. Angleichung an das EU-Niveau.",
+    "en": "Strengthens access and information rights, requires privacy by design and gives the data protection commissioner binding powers. Aligns with the EU level."
+   },
+   "sources": [
+    {
+     "label": "Bundesrat: Inkrafttreten",
+     "url": "https://www.admin.ch/gov/de/start/dokumentation/medienmitteilungen.msg-id-96037.html",
+     "kind": "official"
+    },
+    {
+     "label": "PwC Schweiz",
+     "url": "https://www.pwc.ch/de/insights/regulierung/inkrafttreten-neues-datenschutzgesetz-dsg.html",
      "kind": "independent"
     }
    ]
@@ -863,6 +1278,37 @@
     }
    ],
    "inForceText": "seit März 2022 (nach VG Köln)"
+  },
+  {
+   "id": "ch-veil-2025",
+   "country": "CH",
+   "category": "assembly",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2021-03-07",
+   "inForce": "2025-01-01",
+   "until": null,
+   "title": {
+    "de": "Verhüllungsverbot",
+    "en": "Face-covering ban"
+   },
+   "summary": {
+    "de": "Nach Annahme einer Volksinitiative (51,2 %) ist das Verhüllen des Gesichts im öffentlichen Raum verboten; Verstöße kosten bis 1.000 Franken. Ausnahmen gelten u. a. für Gesundheit, Klima und genehmigte Kundgebungen.",
+    "en": "After a popular initiative was approved (51.2%), covering the face in public is banned; breaches cost up to CHF 1,000. Exceptions apply for health, climate and authorised demonstrations, among others."
+   },
+   "sources": [
+    {
+     "label": "Bundesamt für Justiz",
+     "url": "https://www.bj.admin.ch/bj/en/home/gesellschaft/archiv/verhuellungsverbot.html",
+     "kind": "official"
+    },
+    {
+     "label": "SRF",
+     "url": "https://www.srf.ch/news/schweiz/gesetz-zur-burka-initiative-bis-zu-1000-franken-busse-fuer-verstoesse-gegen-verhuellungsverbot",
+     "kind": "independent"
+    }
+   ]
   },
   {
    "id": "dk-donation-2021",
@@ -1062,6 +1508,37 @@
    "inForceText": "Juli 2021"
   },
   {
+   "id": "ch-pmt-2022",
+   "country": "CH",
+   "category": "civil",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "in_force",
+   "date": "2021-06-13",
+   "inForce": "2022-06-01",
+   "until": null,
+   "title": {
+    "de": "Polizeiliche Massnahmen gegen Terrorismus (PMT)",
+    "en": "Police measures against terrorism (PMT)"
+   },
+   "summary": {
+    "de": "Die Polizei kann „terroristischen Gefährdern“ ab 12 Jahren ohne Strafverfahren Melde- und Kontaktpflichten, Rayonverbote und ab 15 Jahren Hausarrest auferlegen. In der Volksabstimmung mit 56,6 % angenommen; Amnesty und UNO-Sonderberichterstatter kritisierten die weite Definition.",
+    "en": "Police can impose reporting duties, contact bans and area bans on \"terrorist threats\" from age 12, and house arrest from 15, without criminal proceedings. Approved with 56.6% in a referendum; Amnesty and UN special rapporteurs criticised the broad definition."
+   },
+   "sources": [
+    {
+     "label": "Bundesrat: Inkrafttreten",
+     "url": "https://www.admin.ch/gov/de/start/dokumentation/medienmitteilungen.msg-id-88621.html",
+     "kind": "official"
+    },
+    {
+     "label": "Amnesty International",
+     "url": "https://www.amnesty.org/en/latest/press-release/2021/06/switzerland-dangerous-yes-vote-gives-police-sweeping-powers-to-target-people-including-children-without-charge-or-trial/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
    "id": "dk-whistle-2021",
    "country": "DK",
    "category": "civil",
@@ -1160,6 +1637,37 @@
     {
      "label": "Amnesty International",
      "url": "https://www.amnesty.org/en/documents/eur21/3912/2021/en/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "se-whistle-2021",
+   "country": "SE",
+   "category": "civil",
+   "direction": "expand",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2021-09-29",
+   "inForce": "2021-12-17",
+   "until": null,
+   "title": {
+    "de": "Hinweisgeberschutzgesetz",
+    "en": "Whistleblower Protection Act"
+   },
+   "summary": {
+    "de": "Setzt die EU-Richtlinie um: Schutz vor Repressalien für Beschäftigte, die Missstände melden, und Pflicht zu internen Meldekanälen.",
+    "en": "Implements the EU directive: protection from retaliation for workers who report wrongdoing and a duty to set up internal reporting channels."
+   },
+   "sources": [
+    {
+     "label": "Regierung: SFS 2021:890",
+     "url": "https://www.government.se/government-policy/labour-law-and-work-environment/2021890-act-on-the-protection-of-persons-reporting-irregularities-2021890/",
+     "kind": "official"
+    },
+    {
+     "label": "CMS Law",
+     "url": "https://cms.law/en/int/expert-guides/whistleblower-protection-and-reporting-channels/sweden",
      "kind": "independent"
     }
    ]
@@ -1492,6 +2000,37 @@
    "inForceText": "Oktober 2022"
   },
   {
+   "id": "se-espionage-2023",
+   "country": "SE",
+   "category": "press",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2022-11-16",
+   "inForce": "2023-01-01",
+   "until": null,
+   "title": {
+    "de": "Strafbarkeit der „Auslandsspionage“",
+    "en": "Criminalising \"foreign espionage\""
+   },
+   "summary": {
+    "de": "Nach einer Verfassungsänderung ist die Weitergabe von Informationen strafbar, die Schwedens Beziehungen zu anderen Staaten oder internationalen Organisationen schaden können. Journalistenverbände warnten vor Risiken für Quellenschutz und Berichterstattung.",
+    "en": "After a constitutional change, disclosing information that could harm Sweden's relations with other states or international organisations is a crime. Journalists' unions warned of risks for source protection and reporting."
+   },
+   "sources": [
+    {
+     "label": "Riksdagen: Beschluss",
+     "url": "https://www.riksdagen.se/en/news/articles/2022/nov/16/foreign-espionage-to-be-criminalised-and_cms08865f41-e18f-42b1-a1be-a470efece8e0en/",
+     "kind": "official"
+    },
+    {
+     "label": "Europäische Journalistenföderation",
+     "url": "https://europeanjournalists.org/blog/2022/12/02/tove-carlen-the-swedish-new-law-on-public-espionage-provides-little-protection-for-journalists-sources/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
    "id": "uk-poa-2023",
    "country": "UK",
    "category": "assembly",
@@ -1523,6 +2062,42 @@
     {
      "label": "Liberty: Was das Gesetz bedeutet",
      "url": "https://www.libertyhumanrights.org.uk/issue/public-order-act-what-do-you-need-to-know/",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "se-terror-assoc-2023",
+   "country": "SE",
+   "category": "civil",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2023-05-03",
+   "inForce": "2023-06-01",
+   "until": null,
+   "title": {
+    "de": "Strafbare Beteiligung an Terrororganisationen",
+    "en": "Criminal participation in terrorist organisations"
+   },
+   "summary": {
+    "de": "Eine Verfassungsänderung erlaubt es, die Vereinigungsfreiheit für Gruppen mit Terrorbezug einzuschränken; seit 1. Juni 2023 ist bereits die Beteiligung an einer Terrororganisation strafbar. Kritiker sahen Zugeständnisse an die Türkei im NATO-Beitrittsprozess und eine unscharfe Abgrenzung.",
+    "en": "A constitutional amendment allows restricting freedom of association for groups linked to terrorism; since 1 June 2023 participation in a terrorist organisation is itself a crime. Critics saw concessions to Turkey in the NATO accession and unclear boundaries."
+   },
+   "sources": [
+    {
+     "label": "Riksdagen: Beschluss",
+     "url": "https://www.riksdagen.se/en/news/articles/2023/may/3/participation-in-a-terrorist-organisation-will-be_cms2ba47018-8789-4bbf-9ff5-4223aa3d6015en/",
+     "kind": "official"
+    },
+    {
+     "label": "Regierung: Verfassungsänderung",
+     "url": "https://government.se/press-releases/2022/12/constitutional-amendment-offers-greater-possibilities-to-combat-terrorism/",
+     "kind": "official"
+    },
+    {
+     "label": "Verfassungsblog",
+     "url": "https://verfassungsblog.de/erdogans-wish-list-come-true/",
      "kind": "independent"
     }
    ]
@@ -1761,6 +2336,47 @@
     }
    ],
    "inForceText": "April 2024, Anwendung schrittweise"
+  },
+  {
+   "id": "se-zones-2024",
+   "country": "SE",
+   "category": "assembly",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2024-04-10",
+   "inForce": "2024-04-25",
+   "until": null,
+   "title": {
+    "de": "Sicherheitszonen mit verdachtslosen Durchsuchungen",
+    "en": "Security zones with suspicion-less searches"
+   },
+   "summary": {
+    "de": "Die Polizei darf für bis zu zwei Wochen Sicherheitszonen ausrufen und dort Personen und Fahrzeuge ohne konkreten Verdacht durchsuchen. Mit 151 zu 148 Stimmen beschlossen.",
+    "en": "Police may declare security zones for up to two weeks and search people and vehicles there without specific suspicion. Passed 151 to 148."
+   },
+   "sources": [
+    {
+     "label": "Riksdagen: Ausschussbericht 2023/24:JuU13",
+     "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/_HB01JuU13/",
+     "kind": "official"
+    },
+    {
+     "label": "Polisen: Sicherheitszonen",
+     "url": "https://polisen.se/fit/lakia-ja-maarayksia/general-information-about-security-zones/",
+     "kind": "official"
+    },
+    {
+     "label": "Library of Congress: Global Legal Monitor",
+     "url": "https://www.loc.gov/item/global-legal-monitor/2024-05-01/sweden-parliament-approves-law-allowing-for-temporary-safety-zones/",
+     "kind": "independent"
+    },
+    {
+     "label": "International IDEA: Democracy Tracker",
+     "url": "https://idea.int/democracytracker/report/sweden/april-2024?pid=7248",
+     "kind": "independent"
+    }
+   ]
   },
   {
    "id": "eu-slapp-2024",
@@ -2063,6 +2679,42 @@
    ]
   },
   {
+   "id": "pl-whistle-2024",
+   "country": "PL",
+   "category": "civil",
+   "direction": "expand",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2024-06-14",
+   "inForce": "2024-09-25",
+   "until": null,
+   "title": {
+    "de": "Hinweisgeberschutzgesetz",
+    "en": "Whistleblower Protection Act"
+   },
+   "summary": {
+    "de": "Setzt die EU-Richtlinie um: Schutz vor Repressalien für Hinweisgeber, interne Meldekanäle und der Bürgerrechtsbeauftragte als zentrale Stelle.",
+    "en": "Implements the EU directive: protection from retaliation for whistleblowers, internal reporting channels and the human rights ombudsman as central authority."
+   },
+   "sources": [
+    {
+     "label": "Dziennik Ustaw 2024 poz. 928",
+     "url": "https://eli.gov.pl/eli/DU/2024/928/ogl",
+     "kind": "official"
+    },
+    {
+     "label": "Bürgerrechtsbeauftragter (RPO)",
+     "url": "https://bip.brpo.gov.pl/pl/content/ustawa-o-ochronie-sygnalistow-wchodzi-w-zycie",
+     "kind": "official"
+    },
+    {
+     "label": "Wolters Kluwer Polska",
+     "url": "https://www.wolterskluwer.com/pl-pl/news/ustawa-o-ochronie-sygnalistow-abramowicz-wojtkowiak",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
    "id": "de-compact-2024",
    "country": "DE",
    "category": "press",
@@ -2120,6 +2772,42 @@
     {
      "label": "Legal Tribune Online",
      "url": "https://www.lto.de/recht/nachrichten/n/bverfg-grundgesetz-verfassungsaenderung-bundesrat-resilienz",
+     "kind": "independent"
+    }
+   ]
+  },
+  {
+   "id": "ch-vuepf-2025",
+   "country": "CH",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 2,
+   "status": "proposed",
+   "date": "2025-01-29",
+   "inForce": null,
+   "until": null,
+   "title": {
+    "de": "Ausweitung der Überwachungspflichten (VÜPF-Revision)",
+    "en": "Wider surveillance duties (VÜPF revision)"
+   },
+   "summary": {
+    "de": "Verordnungsentwurf: Mehr Anbieter, auch kleinere und verschlüsselte Dienste, sollen Randdaten speichern und Identifikation ermöglichen. Nach breiter Kritik verlangte der Ständerat eine grundlegende Überarbeitung; eine neue Vernehmlassung ist angekündigt.",
+    "en": "Draft ordinance: more providers, including smaller and encrypted services, would have to keep metadata and enable identification. After broad criticism the Council of States demanded a fundamental revision; a new consultation is announced."
+   },
+   "sources": [
+    {
+     "label": "Bundesrat: Vernehmlassung",
+     "url": "https://www.admin.ch/gov/de/start/dokumentation/medienmitteilungen/bundesrat.msg-id-103968.html",
+     "kind": "official"
+    },
+    {
+     "label": "Netzwoche",
+     "url": "https://www.netzwoche.ch/news/2026-02-06/ngo-buendnis-warnt-vor-ausweitung-der-onlineueberwachung",
+     "kind": "independent"
+    },
+    {
+     "label": "Internet Society",
+     "url": "https://news.internetsociety.org/?p=34373",
      "kind": "independent"
     }
    ]
@@ -2435,6 +3123,42 @@
     }
    ],
    "inForceText": "September 2025"
+  },
+  {
+   "id": "se-kids-2025",
+   "country": "SE",
+   "category": "privacy",
+   "direction": "restrict",
+   "weight": 1,
+   "status": "in_force",
+   "date": "2025-09-17",
+   "inForce": "2025-10-01",
+   "until": null,
+   "title": {
+    "de": "Geheime Überwachung von Kindern unter 15",
+    "en": "Covert surveillance of children under 15"
+   },
+   "summary": {
+    "de": "Geheime und präventive Zwangsmittel wie Abhören dürfen auch bei Kindern unter 15 Jahren eingesetzt werden, die strafunmündig sind; Festhalten ist in mehr Fällen möglich. Teile sind bis 2028 oder 2030 befristet.",
+    "en": "Covert and preventive coercive measures such as wiretapping may also be used against children under 15, who are below the age of criminal responsibility; detention is possible in more cases. Parts are limited until 2028 or 2030."
+   },
+   "sources": [
+    {
+     "label": "Riksdagen: Beschluss",
+     "url": "https://www.riksdagen.se/en/news/articles/2025/sep/17/secret-and-preventive-coercive-measures-to-be_cms8feeb4e4-624c-4af8-a693-784ae0563d72en/",
+     "kind": "official"
+    },
+    {
+     "label": "The Local Sweden",
+     "url": "https://www.thelocal.se/20241218/swedish-government-wants-to-allow-police-to-secretly-monitor-childrens-communications",
+     "kind": "independent"
+    },
+    {
+     "label": "JURIST",
+     "url": "https://www.jurist.org/news/2025/01/sweden-pm-accelerates-law-allowing-wiretapping-children-to-combat-organized-crime/",
+     "kind": "independent"
+    }
+   ]
   },
   {
    "id": "eu-omnibus-2025",

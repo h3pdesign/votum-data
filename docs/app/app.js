@@ -1303,7 +1303,9 @@ function freedomHome(F) {
 }
 function freedomCompare(F, compact = false) {
   const year = new Date().getUTCFullYear(), home = freedomHome(F);
-  const rows = [home, ...Object.keys(F.Countries).filter(c => c !== home)].map(c => { const l = F.Entries.filter(e => e.country === c); return { c, v: freedomIndex(l, year), p: freedomIndex(l, year, true) }; });
+  const others = Object.keys(F.Countries).filter(c => c !== home)
+    .sort((x, y) => (x === "EU") - (y === "EU") || freedomText(F.Countries[x]).localeCompare(freedomText(F.Countries[y]), LOCALE));
+  const rows = [home, ...others].map(c => { const l = F.Entries.filter(e => e.country === c); return { c, v: freedomIndex(l, year), p: freedomIndex(l, year, true) }; });
   const scale = Math.max(4, ...rows.map(r => Math.max(r.p.restrict, r.p.expand)));
   const row = r => `<${compact ? "a href=\"#/freiheit\" data-freedom-go" : "button type=\"button\" data-freedom"}="${r.c}" class="f-row${!compact && r.c === freedomCountry ? " on" : ""}"${compact ? "" : ` aria-pressed="${r.c === freedomCountry}"`}>
       <span class="f-country">${esc(freedomText(F.Countries[r.c]))}</span>${freedomGauge(r.v, scale, compact, r.p)}</${compact ? "a" : "button"}>`;

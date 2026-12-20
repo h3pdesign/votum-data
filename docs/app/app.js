@@ -1443,7 +1443,7 @@ function freedomIndex(list, year, withPending = false) {
   return { net, restrict, expand, n };
 }
 const freedomPending = e => e.status === "proposed" || (e.status === "adopted" && (!e.inForce || e.inForce > isoToday()));
-const fSigned = v => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v);
+const fSigned = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v);
 const FREEDOM_DIR = { restrict: ["Einschränkung", "▼"], expand: ["Stärkung", "▲"], mixed: ["Gemischt", "◆"] };
 function freedomBadge(e) {
   const [label, sym] = FREEDOM_DIR[e.direction];

@@ -1,2 +1,1 @@
 - Gesetzgebung Europäisches Parlament und Rat: HTTP Error 429: Too Many Requests
-- Parteien/abgeordnetenwatch: HTTP Error 429: Too Many Requests

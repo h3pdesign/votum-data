@@ -1026,7 +1026,7 @@ data = {
      "quotes": [
        {"text": "Die Freiheitsbedrohung in Deutschland, sie kommt nicht mit Gewalt und laut daher, sondern sie kommt leise daher."},
        {"text": "Freiheit stirbt immer zentimeterweise.", "ref": {"de": "Westerwelle zitiert hier den liberalen Publizisten Karl-Hermann Flach", "en": "Westerwelle quotes the liberal writer Karl-Hermann Flach here"}, "refUrl": "https://de.wikipedia.org/wiki/Karl-Hermann_Flach"},
-       {"text": "Wir wollen ein Volk selbstbewussten Staatsbürgern und nicht von Staatskunden, nicht von Untertanen!"}
+       {"text": "Wir wollen ein Volk von selbstbewussten Staatsbürgern und nicht von Staatskunden, nicht von Untertanen!"}
      ],
      "quoteNote": {"de": "Auszüge nach dem Video; ein vollständiger amtlicher Redetext ist nicht veröffentlicht.", "en": "Excerpts transcribed from the video; no complete official text of the speech has been published."},
      "duration": "2:20",

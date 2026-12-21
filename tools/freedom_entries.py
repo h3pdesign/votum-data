@@ -97,6 +97,16 @@ add("de-ip-2026", "DE", "privacy", "restrict", 3, "adopted", "2026-12-18",
  [S("Deutscher Bundestag", "https://www.bundestag.de/dokumente/textarchiv/2026/kw26-de-ip-adressen-1191866", "official"),
   S("netzpolitik.org", "https://netzpolitik.org/2026/vorratsdatenspeicherung-bundestag-beschliesst-drei-monate-speicherfrist/", "independent")],
  in_force="2027-06-01", in_force_text="Mitte 2027")
+add("de-nd-reform-2026", "DE", "privacy", "restrict", 2, "adopted", "2026-11-13",
+ "Reform des Nachrichtendienstrechts", "Intelligence services law reform",
+ "Mehr Befugnisse für BND und Verfassungsschutz: Der BND darf erhobene Daten ungesichtet bis zu sechs Monate (Inhalte) bzw. zwölf Monate (Verkehrsdaten) speichern; neue Grundlagen für KI-Analyse und biometrischen Bildabgleich, Zugriff auf IT-Systeme, Sicherungsanordnungen für Verkehrsdaten und „aktive Maßnahmen“ ohne Zwang gegen Personen. Zugleich übernimmt ein Unabhängiger Kontrollrat die Vorabkontrolle. Bundestag 13. November 2026 (308 zu 190), Bundesrat 18. Dezember 2026. Kritiker sehen digitale Massenüberwachung und eine Aufweichung der Trennung von Polizei und Geheimdiensten.",
+ "More powers for the BND and domestic intelligence: the BND may store collected data unreviewed for up to six months (content) or twelve months (traffic data); new bases for AI analysis and biometric image matching, access to IT systems, preservation orders for traffic data and \"active measures\" without coercion against persons. An independent control council takes over prior review. Bundestag 13 November 2026 (308 to 190), Bundesrat 18 December 2026. Critics see digital mass surveillance and a weakening of the separation of police and intelligence.",
+ [S("Deutscher Bundestag: Beschluss", "https://www.bundestag.de/dokumente/textarchiv/2026/kw46-de-nachrichtendienste-1231530", "official"),
+  S("Deutscher Bundestag, Drucksache 21/9161", "https://dserver.bundestag.de/btd/21/091/2109161.pdf", "official"),
+  S("Bundesrat: Plenarsitzung 18. Dezember 2026", "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/1071-pk.html", "official"),
+  S("ZDFheute", "https://www.zdfheute.de/politik/deutschland/nachrichtendienst-reform-bundestag-bnd-gesetz-100.html", "independent")],
+ in_force="2026-12-31", in_force_text="überwiegend 31. Dez. 2026",
+ review="Verkündung im Bundesgesetzblatt prüfen und Link ergänzen.")
 add("de-sicherheitspaket-2026", "DE", "privacy", "restrict", 3, "proposed", "2026-04-29",
  "Überwachungspaket: biometrischer Internetabgleich und Datenanalyse", "Surveillance package: biometric web matching and data analysis",
  "Drei Gesetzentwürfe der Bundesregierung: Polizei soll Fotos von Verdächtigen mit Bildern aus dem Internet abgleichen und Daten automatisiert analysieren dürfen. Im parlamentarischen Verfahren.",
@@ -289,16 +299,18 @@ add("dk-donation-2021", "DK", "civil", "restrict", 1, "in_force", "2021-03-13",
  [S("Retsinformation, LOV 414/2021", "https://www.retsinformation.dk/eli/lta/2021/414/pdf", "official"),
   S("The Copenhagen Post", "https://cphpost.dk/?p=122893", "independent")],
  in_force="2021-03-15")
-add("dk-deepfake-2026", "DK", "speech", "mixed", 1, "proposed", "2026-10-08",
+add("dk-deepfake-2026", "DK", "speech", "mixed", 1, "adopted", "2026-12-03",
  "Schutz von Gesicht und Stimme vor Deepfakes", "Protecting face and voice from deepfakes",
- "Gesetzentwurf L 49, eingebracht am 8. Oktober 2026: Realistische Deepfakes von Gesicht und Stimme einer Person dürfen ohne deren Zustimmung nicht geteilt werden. Satire, Parodie und Kritik bleiben erlaubt. Schützt Persönlichkeitsrechte, schränkt aber auch Veröffentlichungen ein, daher „gemischt“.",
- "Bill L 49, tabled on 8 October 2026: realistic deepfakes of a person's face and voice may not be shared without consent. Satire, parody and criticism stay allowed. Protects personal rights but also limits publication, hence \"mixed\".",
+ "Gesetz L 49 (Gesetz Nr. 1302 vom 15. Dezember 2026), vom Folketing am 3. Dezember 2026 mit 97 zu 13 Stimmen beschlossen: Realistische Deepfakes von Gesicht und Stimme einer Person dürfen ohne deren Zustimmung nicht geteilt werden; Plattformen müssen gemeldete Inhalte entfernen. Satire, Parodie und Kritik bleiben erlaubt. Schützt Persönlichkeitsrechte, schränkt aber auch Veröffentlichungen ein, daher „gemischt“.",
+ "Act L 49 (Act no. 1302 of 15 December 2026), passed by the Folketing on 3 December 2026 by 97 to 13: realistic deepfakes of a person's face and voice may not be shared without consent; platforms must remove reported content. Satire, parody and criticism stay allowed. Protects personal rights but also limits publication, hence \"mixed\".",
  [S("Folketinget L 49 (2026-27)", "https://www.ft.dk/samling/20261/lovforslag/l49/index.htm", "official"),
+  S("Folketinget: L 49 som vedtaget", "https://www.ft.dk/ripdf/samling/20261/lovforslag/l49/20261_l49_som_vedtaget.pdf", "official"),
   S("Kulturministeriet: politische Einigung", "https://kum.dk/fileadmin/_kum/1_Nyheder_og_presse/2025/Aftale.pdf", "official"),
   S("EU-Kommission, IP Helpdesk", "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/denmarks-proposed-copyright-rules-deepfakes-2026-06-01_en", "official"),
   S("Euronews", "https://www.euronews.com/2026/10/08/denmark-introduces-a-bill-protecting-peoples-faces-and-voices-from-deepfakes", "independent"),
-  S("Verfassungsblog", "https://verfassungsblog.de/copyrighting-voice-and-image/", "independent")],
- in_force_text="geplant Anfang 2027")
+  S("Verfassungsblog", "https://verfassungsblog.de/copyrighting-voice-and-image/", "independent"),
+  S("Recordere.dk: Gesetz beschlossen", "https://www.recordere.dk/2026/12/ny-lov-nu-bliver-det-ulovligt-at-dele-deepfakes-af-dig-uden-samtykke/", "independent")],
+ in_force="2027-01-01")
 add("eu-europol-2022", "EU", "privacy", "restrict", 1, "in_force", "2022-06-08",
  "Europol-Verordnung: große Datensätze", "Europol Regulation: large datasets",
  "Europol darf große Datensätze auch über Personen ohne festgestellten Bezug zu Straftaten verarbeiten und Daten direkt mit Privatunternehmen austauschen; bereits gesammelte Datensätze wurden rückwirkend legalisiert. Der EU-Datenschutzbeauftragte klagte dagegen.",
@@ -335,12 +347,14 @@ add("de-afd-gesichert-2025", "DE", "parties", "restrict", 2, "suspended", "2025-
   S("ZDFheute", "https://www.zdfheute.de/politik/deutschland/afd-gericht-einstufung-rechtsextrem-100.html", "independent")])
 add("de-afd-verbot", "DE", "parties", "restrict", 3, "proposed", "2025-01-30",
  "Debatte über ein AfD-Verbotsverfahren", "Debate on banning the AfD",
- "Ein Parteiverbot kann nur das Bundesverfassungsgericht auf Antrag von Bundestag, Bundesrat oder Bundesregierung aussprechen. Ein fraktionsübergreifender Gruppenantrag (Drucksache 20/13750, eingebracht am 13. November 2024) kam im Januar 2025 im Bundestag zur Beratung, wurde aber nicht beschlossen. Bis November 2026 ist kein Antrag gestellt; SPD und Linke fordern ihn, die Koalition ist uneins.",
- "Only the Federal Constitutional Court can ban a party, on application by the Bundestag, Bundesrat or federal government. A cross-party motion (printed paper 20/13750, tabled 13 November 2024) was debated in the Bundestag in January 2025 but not adopted. As of November 2026 no application has been filed; SPD and Left call for one, the coalition is divided.",
+ "Ein Parteiverbot kann nur das Bundesverfassungsgericht auf Antrag von Bundestag, Bundesrat oder Bundesregierung aussprechen. Ein fraktionsübergreifender Gruppenantrag (Drucksache 20/13750, eingebracht am 13. November 2024) kam im Januar 2025 im Bundestag zur Beratung, wurde aber nicht beschlossen. Am 18. Dezember 2026 forderte der Bundesrat mit den Stimmen von 12 Ländern eine Bund-Länder-Arbeitsgruppe, die bis 1. November 2027 ergebnisoffen ein Verbotsverfahren, den Ausschluss von der Parteienfinanzierung und weitere Maßnahmen prüfen soll; das ist kein Verbotsantrag. Ein Antrag beim Bundesverfassungsgericht ist nicht gestellt; die Koalition ist uneins.",
+ "Only the Federal Constitutional Court can ban a party, on application by the Bundestag, Bundesrat or federal government. A cross-party motion (printed paper 20/13750, tabled 13 November 2024) was debated in the Bundestag in January 2025 but not adopted. On 18 December 2026 the Bundesrat, with 12 states in favour, called for a federal-state working group to examine by 1 November 2027, with an open outcome, a ban, exclusion from party funding and other measures; this is not a ban application. No application has been filed with the Constitutional Court; the coalition is divided.",
  [S("Deutscher Bundestag, Drucksache 20/13750", "https://dserver.bundestag.de/btd/20/137/2013750.pdf", "official"),
   S("Deutscher Bundestag: Debatte 30. Januar 2025", "https://www.bundestag.de/dokumente/textarchiv/2025/kw05-de-afd-1042014", "official"),
   S("ZDFheute", "https://www.zdfheute.de/politik/deutschland/afd-gericht-einstufung-rechtsextrem-100.html", "independent"),
-  S("politfacts: Stand November 2026", "https://politfacts.de/demokratie-politik/afd-verbot-pruefung", "independent")])
+  S("Bundesrat: Entschließung, Drucksache 741/26 (Beschluss)", "https://dserver.bundestag.de/brd/2026/0741-26B.pdf", "official"),
+  S("politfacts: Stand November 2026", "https://politfacts.de/demokratie-politik/afd-verbot-pruefung", "independent"),
+  S("ZDFheute: Bundesrat beschließt Prüfung", "https://zdfheute.de/politik/deutschland/bundesrat-afd-verbot-pruefverfahren-beschluss-100.html", "independent")])
 
 # ---------- EU: weitere Einschränkungen (Runde 4) ----------
 add("eu-idfinger-2019", "EU", "privacy", "restrict", 3, "in_force", "2019-06-20",
@@ -485,6 +499,15 @@ add("uk-pa-2025", "UK", "assembly", "restrict", 2, "in_force", "2025-07-05",
   S("Human Rights Watch: Court of Appeal", "https://www.hrw.org/news/2026/06/15/uk-court-upholds-terrorism-ban-on-palestine-action", "independent"),
   S("Al Jazeera", "https://www.aljazeera.com/news/2026/6/15/uk-court-says-proscribing-palestine-action-as-terrorist-group-was-lawful", "independent")],
  in_force="2025-07-05")
+add("uk-cpa-2026", "UK", "assembly", "restrict", 2, "in_force", "2026-04-29",
+ "Crime and Policing Act 2026: neue Protestregeln", "Crime and Policing Act 2026: new protest rules",
+ "Seit 29. Juni 2026: Polizei kann Zonen festlegen, in denen das Verhüllen des Gesichts bei Protesten strafbar ist; Pyrotechnik bei Protesten, das Besteigen bestimmter Denkmäler und Proteste vor Wohnungen von Amtsträgern sind strafbar; bei Auflagen muss die Polizei die „kumulative Störung“ früherer Proteste berücksichtigen; Auflagen nahe Gotteshäusern möglich. Die Regierung nennt Schutz von Anwohnern und Gläubigen; Liberty, Amnesty und Human Rights Watch warnen vor abschreckender Wirkung.",
+ "Since 29 June 2026: police can designate zones where covering the face at protests is an offence; pyrotechnics at protests, climbing certain memorials and protests outside office-holders' homes are offences; police must consider the \"cumulative disruption\" of earlier protests when imposing conditions; conditions near places of worship are possible. The government cites protection of residents and worshippers; Liberty, Amnesty and Human Rights Watch warn of a chilling effect.",
+ [S("legislation.gov.uk, 2026 c. 20", "https://www.legislation.gov.uk/ukpga/2026/20", "official"),
+  S("legislation.gov.uk, SI 2026/689 (Inkrafttreten)", "https://www.legislation.gov.uk/uksi/2026/689/made", "official"),
+  S("Liberty", "https://www.libertyhumanrights.org.uk/advice_information/crime-and-policing-act-2026-explaining-the-new-protest-restrictions/", "independent"),
+  S("Human Rights Watch", "https://www.hrw.org/report/2026/01/08/silencing-the-streets/the-right-to-protest-under-attack-in-the-united-kingdom", "independent")],
+ in_force="2026-06-29")
 add("uk-hefs-2023", "UK", "speech", "expand", 1, "in_force", "2023-05-11",
  "Gesetz zur Meinungsfreiheit an Hochschulen", "Higher Education (Freedom of Speech) Act",
  "Hochschulen in England müssen Meinungs- und Wissenschaftsfreiheit aktiv schützen; die Aufsicht Office for Students kann Verstöße prüfen, Knebel-Vereinbarungen bei Belästigung sind verboten. Kernpflichten gelten seit 1. August 2025; das Beschwerdeverfahren startete später.",
@@ -966,18 +989,21 @@ add("us-speech-eo-2025", "US", "speech", "expand", 1, "in_force", "2025-01-20",
   S("FIRE: Analyse der ersten Dekrete", "https://www.thefire.org/news/analysis-early-flurry-executive-orders-mixed-bag-free-speech", "independent")],
  in_force="2025-01-20")
 
-add("us-702-ext-2026", "US", "privacy", "restrict", 3, "proposed", "2026-12-16",
+add("us-702-ext-2026", "US", "privacy", "restrict", 3, "adopted", "2026-12-20",
  "Verlängerung von Section 702 bis Juni 2027", "Extension of Section 702 to June 2027",
- "Das Repräsentantenhaus stimmte am 16. Dezember 2026 mit 333 zu 88 Stimmen dafür, die im Juni 2026 ausgelaufene Section 702 ohne Richtervorbehalt bis Juni 2027 zu verlängern (angehängt an S. 1353). Der Senat muss noch zustimmen. Bis dahin läuft die Überwachung auf Grundlage der geltenden Zertifizierung des FISA-Gerichts bis etwa März 2027 weiter.",
- "On 16 December 2026 the House voted 333 to 88 to extend Section 702, which lapsed in June 2026, to June 2027 without a warrant requirement (attached to S. 1353). The Senate still has to agree. Until then surveillance continues under the FISA court's current certification, which runs to about March 2027.",
+ "Der Kongress hat beschlossen, die im Juni 2026 ausgelaufene Section 702 ohne Richtervorbehalt bis 17. Juni 2027 zu verlängern (angehängt an S. 1353): Repräsentantenhaus am 16. Dezember 2026 mit 333 zu 88, Senat am 20. Dezember 2026 mit 73 zu 25 Stimmen. Auflagen: Freigabe einer Entscheidung des FISA-Gerichts und Offenlegung von Zahlungen aus dem Judgment Fund. Die Unterschrift des Präsidenten steht aus. Bis dahin läuft die Überwachung auf Grundlage der geltenden Zertifizierung des FISA-Gerichts weiter.",
+ "Congress passed an extension of Section 702, which lapsed in June 2026, to 17 June 2027 without a warrant requirement (attached to S. 1353): the House on 16 December 2026 by 333 to 88, the Senate on 20 December 2026 by 73 to 25. Conditions: declassifying a FISA court opinion and disclosing Judgment Fund payouts. The President's signature is pending. Until then surveillance continues under the FISA court's current certification.",
  [S("Clerk of the House: Abstimmung Nr. 365 (2026)", "https://clerk.house.gov/evs/2026/roll365.xml", "official"),
+  S("U.S. Senate: Abstimmung Nr. 339 (2026)", "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00339.htm", "official"),
   S("Congress.gov: S.1353 (119th)", "https://www.congress.gov/bill/119th-congress/senate-bill/1353", "official"),
-  S("Washington Times", "https://www.washingtontimes.com/news/2026/dec/16/house-renews-fisa-section-702-spy-tool-june-fate-senate/", "independent")],
- review="Senatsabstimmung beobachten; bei Inkrafttreten Status und Datum setzen.")
+  S("Washington Times", "https://www.washingtontimes.com/news/2026/dec/16/house-renews-fisa-section-702-spy-tool-june-fate-senate/", "independent"),
+  S("PBS NewsHour", "https://www.pbs.org/newshour/politics/u-s-spy-powers-set-for-temporary-extension-as-congress-gives-final-approval", "independent")],
+ until="2027-06-17", in_force_text="nach Unterschrift des Präsidenten",
+ review="Unterschrift des Präsidenten beobachten; dann Status in_force und inForce-Datum setzen.")
 
 data = {
   "Version": 2,
-  "Updated": "2026-12-20",
+  "Updated": "2026-12-21",
   "Status": "final",
   "Countries": {"DE": {"de": "Deutschland", "en": "Germany"}, "DK": {"de": "Dänemark", "en": "Denmark"}, "FR": {"de": "Frankreich", "en": "France"}, "UK": {"de": "Großbritannien", "en": "United Kingdom"}, "US": {"de": "USA", "en": "United States"}, "SE": {"de": "Schweden", "en": "Sweden"}, "CH": {"de": "Schweiz", "en": "Switzerland"}, "PL": {"de": "Polen", "en": "Poland"}, "EU": {"de": "Europäische Union", "en": "European Union"}},
   "Categories": {

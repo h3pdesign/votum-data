@@ -4828,6 +4828,35 @@
  },
  {
   "country": "GR",
+  "date": "2026-12-19",
+  "end": "2026-12-19",
+  "institute": "Interview",
+  "results": {
+   "0": 3.7,
+   "DPK": 2.0,
+   "EL": 5.8,
+   "ELAS": 16.7,
+   "ELPIDA": 4.2,
+   "FL": 3.4,
+   "KKE": 5.7,
+   "M25": 3.5,
+   "NA": 0.5,
+   "ND": 29.5,
+   "NIKI": 0.7,
+   "PASOK": 15.5,
+   "PE": 3.5,
+   "SE": 3.8,
+   "SYRIZA": 1.5
+  },
+  "sample": 4045,
+  "source": "https://www.politic.gr/politiki/dimoskopisi-interview-gia-politic-ekloges-gia-treis-nd-elas-pasok-oute-me-orio-eisodou-sto-5-exasfalizei-aftodynamia-i-nd",
+  "start": "2026-12-16",
+  "tasker": null,
+  "via": "wikipedia",
+  "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Greek_parliamentary_election"
+ },
+ {
+  "country": "GR",
   "date": "2026-11-27",
   "end": "2026-11-27",
   "institute": "MRB",
@@ -5008,32 +5037,6 @@
   "sample": 1307,
   "source": "https://www.megatv.com/2026/12/17/i-megali-dimoskopisi-tis-metron-analysis-gia-to-mega-9/",
   "start": "2026-12-09",
-  "tasker": null,
-  "via": "wikipedia",
-  "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Greek_parliamentary_election"
- },
- {
-  "country": "GR",
-  "date": "2026-10-10",
-  "end": "2026-10-10",
-  "institute": "Opinion Poll",
-  "results": {
-   "EL": 7.19,
-   "ELAS": 16.81,
-   "ELPIDA": 4.76,
-   "FL": 3.7,
-   "KKE": 7.61,
-   "M25": 2.85,
-   "ND": 32.03,
-   "NIKI": 1.16,
-   "PASOK": 13.0,
-   "PE": 5.39,
-   "SE": 3.7,
-   "SYRIZA": 1.8
-  },
-  "sample": 1005,
-  "source": "https://www.lifo.gr/now/politics/dimoskopisi-opinion-poll-stis-122-monades-i-diafora-nd-me-elas-ta-kommata-poy-mpainoyn",
-  "start": "2026-10-07",
   "tasker": null,
   "via": "wikipedia",
   "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Greek_parliamentary_election"
@@ -6287,38 +6290,18 @@
  },
  {
   "country": "HU",
-  "date": "2026-06-17",
-  "end": "2026-06-17",
-  "institute": "IDEA",
+  "date": "2026-12-20",
+  "end": "2026-12-20",
+  "institute": "Europion",
   "results": {
-   "0": 1.0,
-   "DK": 2.0,
-   "Fidesz": 24.0,
-   "Mi Hazánk": 5.0,
-   "Tisza": 68.0
+   "0": 4.0,
+   "Fidesz": 27.0,
+   "Mi Hazánk": 12.0,
+   "Tisza": 57.0
   },
-  "sample": 1000,
-  "source": "https://www.facebook.com/photo/?fbid=1320505463497430&set=pb.100066139654402.-2207520000&locale=hu_HU",
-  "start": "2026-06-12",
-  "tasker": null,
-  "via": "wikipedia",
-  "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2030_Hungarian_parliamentary_election"
- },
- {
-  "country": "HU",
-  "date": "2026-06-29",
-  "end": "2026-06-29",
-  "institute": "Medián",
-  "results": {
-   "0": 1.0,
-   "DK": 1.0,
-   "Fidesz": 21.0,
-   "Mi Hazánk": 4.0,
-   "Tisza": 73.0
-  },
-  "sample": 1000,
-  "source": "https://telex.hu/belfold/2026/07/01/median-felmeres-junius-tisza-part-fidesz",
-  "start": "2026-06-22",
+  "sample": 2640,
+  "source": "https://europion.hu/tisza-fidesz-partpreferencia-politikusok-koltsegvetes-2/",
+  "start": "2026-12-18",
   "tasker": null,
   "via": "wikipedia",
   "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2030_Hungarian_parliamentary_election"
@@ -6428,6 +6411,24 @@
   "sample": 1000,
   "source": "https://nezopont.hu/hu/component/content/article/nezopont-a-facebook-megelozte-az-internetet?catid=18:kozlemenyek&Itemid=101",
   "start": "2026-11-10",
+  "tasker": null,
+  "via": "wikipedia",
+  "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2030_Hungarian_parliamentary_election"
+ },
+ {
+  "country": "HU",
+  "date": "2026-12-11",
+  "end": "2026-12-11",
+  "institute": "Nézőpont",
+  "results": {
+   "0": 5.0,
+   "Fidesz": 28.0,
+   "Mi Hazánk": 10.0,
+   "Tisza": 57.0
+  },
+  "sample": 1000,
+  "source": "https://nezopont.hu/hu/component/content/article/nezopont-a-keresztenyek-partszimpatiaja?catid=18:kozlemenyek&Itemid=101",
+  "start": "2026-12-08",
   "tasker": null,
   "via": "wikipedia",
   "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2030_Hungarian_parliamentary_election"
@@ -7471,7 +7472,7 @@
    "PD": 20.5
   },
   "sample": 2000,
-  "source": "https://www.pollingforecast.com/it/polls/1001859?lang=it",
+  "source": "https://www.pollingforecast.com/it/polls/1001859",
   "start": "2026-12-17",
   "tasker": null,
   "via": "wikipedia",
@@ -7632,7 +7633,7 @@
    "ScN": 1.0
   },
   "sample": 1021,
-  "source": "https://www.pollingforecast.com/it/polls/1001857?lang=it",
+  "source": "https://www.pollingforecast.com/it/polls/1001857",
   "start": "2026-12-15",
   "tasker": null,
   "via": "wikipedia",
@@ -7908,7 +7909,7 @@
    "ScN": 1.7
   },
   "sample": 500,
-  "source": "https://uploads.disquscdn.com/images/178003f34d1c942b22cc39965c56d8d0ea9e99df1dc307286a3689d129cf6ea5.jpg?w=800&h=423",
+  "source": "https://sondaggibidimedia.com/sondaggio-piepoli-politiche-16-dicembre-2026/",
   "start": "2026-12-14",
   "tasker": null,
   "via": "wikipedia",

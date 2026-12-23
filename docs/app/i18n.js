@@ -2331,3 +2331,11 @@ Object.assign(window.I18N.en, { "Ohne namentliche Abstimmung oder ohne veröffen
 Object.assign(window.I18N.fr, { "Ohne namentliche Abstimmung oder ohne veröffentlichtes Ergebnis.": "Sans vote par appel nominal ou sans résultat publié." });
 Object.assign(window.I18N.es, { "Ohne namentliche Abstimmung oder ohne veröffentlichtes Ergebnis.": "Sin votación nominal o sin resultado publicado." });
 Object.assign(window.I18N.da, { "Ohne namentliche Abstimmung oder ohne veröffentlichtes Ergebnis.": "Uden navneafstemning eller uden offentliggjort resultat." });
+Object.assign(window.I18N.en, { "Übersicht": "Overview", "Trends": "Trends", "Institute": "Pollsters", "Vergleiche": "Comparisons", "Vorwahlen": "Primaries", "Legende": "Legend", "Anzeigen": "Show", "Mit letzter Wahl vergleichen": "Compare with last election", "Vergleich ausblenden": "Hide comparison" });
+Object.assign(window.I18N.fr, { "Übersicht": "Aperçu", "Trends": "Tendances", "Institute": "Instituts", "Vergleiche": "Comparaisons", "Vorwahlen": "Primaires", "Legende": "Légende", "Anzeigen": "Afficher", "Mit letzter Wahl vergleichen": "Comparer à la dernière élection", "Vergleich ausblenden": "Masquer la comparaison" });
+Object.assign(window.I18N.es, { "Übersicht": "Resumen", "Trends": "Tendencias", "Institute": "Institutos", "Vergleiche": "Comparaciones", "Vorwahlen": "Primarias", "Legende": "Leyenda", "Anzeigen": "Mostrar", "Mit letzter Wahl vergleichen": "Comparar con la última elección", "Vergleich ausblenden": "Ocultar comparación" });
+Object.assign(window.I18N.da, { "Übersicht": "Overblik", "Trends": "Tendenser", "Institute": "Institutter", "Vergleiche": "Sammenligninger", "Vorwahlen": "Primærvalg", "Legende": "Forklaring", "Anzeigen": "Vis", "Mit letzter Wahl vergleichen": "Sammenlign med sidste valg", "Vergleich ausblenden": "Skjul sammenligning" });
+Object.assign(window.I18N.en, { "Schwarz": "Black" });
+Object.assign(window.I18N.fr, { "Schwarz": "Noir" });
+Object.assign(window.I18N.es, { "Schwarz": "Negro" });
+Object.assign(window.I18N.da, { "Schwarz": "Sort" });

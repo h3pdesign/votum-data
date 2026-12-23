@@ -484,6 +484,27 @@
  },
  {
   "country": "AT",
+  "date": "2026-12-15",
+  "end": "2026-12-15",
+  "institute": "Market-Lazarsfeld",
+  "results": {
+   "0": 5.0,
+   "FPÖ": 40.0,
+   "Grüne": 12.0,
+   "KPÖ": 3.0,
+   "NEOS": 5.0,
+   "SPÖ": 17.0,
+   "ÖVP": 18.0
+  },
+  "sample": 2000,
+  "source": "https://www.oe24.at/a/fpoe-bei-40-prozent-marterbauer-spoe-zieht-im-kellerduell-mit-oevp-fast-gleich-900142710",
+  "start": "2026-12-07",
+  "tasker": null,
+  "via": "wikipedia",
+  "wiki": "https://en.wikipedia.org/wiki/Next_Austrian_legislative_election"
+ },
+ {
+  "country": "AT",
   "date": "2026-10-01",
   "end": "2026-10-01",
   "institute": "Market",
@@ -499,27 +520,6 @@
   "sample": 816,
   "source": "https://www.derstandard.at/story/3000000342848/neuwahlen-nur-bei-blauen-waehlern-beliebt-fpoe-kratzt-an-der-40-prozent-marke",
   "start": "2026-09-29",
-  "tasker": null,
-  "via": "wikipedia",
-  "wiki": "https://en.wikipedia.org/wiki/Next_Austrian_legislative_election"
- },
- {
-  "country": "AT",
-  "date": "2026-05-20",
-  "end": "2026-05-20",
-  "institute": "OGM",
-  "results": {
-   "0": 2.0,
-   "FPÖ": 37.0,
-   "Grüne": 13.0,
-   "KPÖ": 4.0,
-   "NEOS": 8.0,
-   "SPÖ": 16.0,
-   "ÖVP": 20.0
-  },
-  "sample": 3017,
-  "source": "https://kurier.at/politik/inland/umfrage-ogm-herbert-kickl-fpoe-kanzler-koalition-andreas-babler/403162246",
-  "start": "2026-04-27",
   "tasker": null,
   "via": "wikipedia",
   "wiki": "https://en.wikipedia.org/wiki/Next_Austrian_legislative_election"
@@ -7536,33 +7536,6 @@
  },
  {
   "country": "IT",
-  "date": "2026-11-25",
-  "end": "2026-11-25",
-  "institute": "Ipsos",
-  "results": {
-   "+E": 2.0,
-   "0": 4.0,
-   "A": 3.5,
-   "AVS": 5.8,
-   "FI": 6.5,
-   "FN": 8.0,
-   "FdI": 26.0,
-   "IV": 2.0,
-   "Lega": 5.0,
-   "M5S": 15.9,
-   "NM": 1.0,
-   "PD": 19.5,
-   "ScN": 0.8
-  },
-  "sample": 1000,
-  "source": "https://www.corriere.it/politica/26_novembre_28/sondaggio-pagnoncelli-fdi-scende-eb69044b-e303-4b71-a414-05cd0f36exlk_amp.shtml",
-  "start": "2026-11-18",
-  "tasker": null,
-  "via": "wikipedia",
-  "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Italian_general_election"
- },
- {
-  "country": "IT",
   "date": "2026-12-17",
   "end": "2026-12-17",
   "institute": "Ipsos",
@@ -7966,6 +7939,31 @@
  },
  {
   "country": "IT",
+  "date": "2026-12-21",
+  "end": "2026-12-21",
+  "institute": "Quorum",
+  "results": {
+   "0": 7.4,
+   "A": 3.2,
+   "AVS": 6.8,
+   "FI": 6.8,
+   "FN": 5.8,
+   "FdI": 27.4,
+   "IV": 2.6,
+   "Lega": 5.3,
+   "M5S": 13.7,
+   "PD": 19.9,
+   "PLD": 1.1
+  },
+  "sample": 1610,
+  "source": "https://tg24.sky.it/politica/2026/12/23/sondaggio-youtrend-armi-ucraina-italiani#07",
+  "start": "2026-12-19",
+  "tasker": null,
+  "via": "wikipedia",
+  "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Italian_general_election"
+ },
+ {
+  "country": "IT",
   "date": "2026-11-30",
   "end": "2026-11-30",
   "institute": "SWG",
@@ -8067,7 +8065,7 @@
   },
   "sample": 1200,
   "source": "https://tg.la7.it/sondaggi/sondaggio-politico-21-dicembre-voto-21-12-2026-267721",
-  "start": "2026-12-16",
+  "start": "2026-12-14",
   "tasker": null,
   "via": "wikipedia",
   "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Italian_general_election"
@@ -10225,7 +10223,7 @@
    "PS": 29.0
   },
   "sample": 804,
-  "source": "https://cnnportugal.iol.pt/politica/tracking-poll",
+  "source": "https://www.erc.pt/pt/depositos/deposito-2026/breaking-poll-semana-14/",
   "start": "2026-11-09",
   "tasker": null,
   "via": "wikipedia",

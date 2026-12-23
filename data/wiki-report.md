@@ -1,4 +1,4 @@
-- AT: 30 Umfragen bis 2026-12-10, Parteien FPÖ, ÖVP, SPÖ, NEOS, Grüne, KPÖ – https://en.wikipedia.org/wiki/Next_Austrian_legislative_election
+- AT: 30 Umfragen bis 2026-12-15, Parteien FPÖ, ÖVP, SPÖ, NEOS, Grüne, KPÖ – https://en.wikipedia.org/wiki/Next_Austrian_legislative_election
 - IT: 30 Umfragen bis 2026-12-21, Parteien FdI, PD, M5S, Lega, FI, A, IV, AVS, +E, NM, ScN, PLD, FN – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Italian_general_election
 - CZ: 30 Umfragen bis 2026-12-06, Parteien ANO, ODS, KDU–ČSL, TOP 09, STAN, Piráti, Z, SPD, Svobodní, PRO, Tricolour, Motorists for Themselves, Stačilo!, KSČM, SOCDEM, Přísaha, Our Czechia – https://en.wikipedia.org/wiki/Next_Czech_parliamentary_election
 - FI: 30 Umfragen bis 2026-12-12, Parteien KOK, PS, SDP, KESK, VAS, VIHR, SFP, KD, LIIK – https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Finnish_parliamentary_election

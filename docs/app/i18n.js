@@ -2339,3 +2339,7 @@ Object.assign(window.I18N.en, { "Schwarz": "Black" });
 Object.assign(window.I18N.fr, { "Schwarz": "Noir" });
 Object.assign(window.I18N.es, { "Schwarz": "Negro" });
 Object.assign(window.I18N.da, { "Schwarz": "Sort" });
+Object.assign(window.I18N.en, { "Alles": "Everything" });
+Object.assign(window.I18N.fr, { "Alles": "Tout" });
+Object.assign(window.I18N.es, { "Alles": "Todo" });
+Object.assign(window.I18N.da, { "Alles": "Alt" });

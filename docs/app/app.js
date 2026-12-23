@@ -338,11 +338,12 @@ const cardTitle = (icon, title, trail = "") => `<h2 class="card-title">${ICON[ic
 /** Method or source note: folded away, one click to read. */
 const note = (text, label = t("Methode")) => `<details class="note"><summary>${label}</summary><p>${text}</p></details>`;
 /** Long pages show one section at a time. Each section has its own address (base/id), the first one is the page itself.
-    `list` holds [id, label, html()]; only the chosen section is built. */
+    `list` holds [id, label, html()]; only the chosen section is built. "Alles" (base/alles) shows all of them below each other. */
 function sections(base, list, wanted) {
-  const current = list.find(x => x[0] === wanted) || list[0];
-  return `<nav class="sections" aria-label="${t("Bereiche")}">${list.map((x, i) => `<a href="${base}${i ? "/" + x[0] : ""}"${x === current ? ' aria-current="page"' : ""}>${x[1]}</a>`).join("")}</nav>
-    <div class="grid">${current[2]()}</div>`;
+  const all = ["alles", t("Alles"), () => list.map(x => `<h2 class="section-head">${x[1]}</h2><div class="grid">${x[2]()}</div>`).join("")];
+  const bar = [list[0], all, ...list.slice(1)], current = bar.find(x => x[0] === wanted) || list[0];
+  return `<nav class="sections" aria-label="${t("Bereiche")}">${bar.map((x, i) => `<a href="${base}${i ? "/" + x[0] : ""}"${x === current ? ' aria-current="page"' : ""}>${x[1]}</a>`).join("")}</nav>
+    ${current === all ? all[2]() : `<div class="grid">${current[2]()}</div>`}`;
 }
 
 function delta(v) {

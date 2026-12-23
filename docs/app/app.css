@@ -6,6 +6,9 @@
 .sections a[aria-current] { color: var(--text); border-bottom-color: var(--accent); }
 .sections a:focus-visible { outline-offset: -3px; }
 
+.section-head { margin: 32px 4px 14px; font-size: 1.4rem; line-height: 1.15; }
+.sections + .section-head { margin-top: 0; }
+
 /* Method and source notes, closed until asked for */
 .note { margin-top: 12px; font-size: .8rem; color: var(--text-2); }
 .note summary { cursor: pointer; width: fit-content; padding: 4px 0; color: var(--text-3); font-weight: 560; }

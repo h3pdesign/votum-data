@@ -4621,8 +4621,8 @@
  },
  {
   "country": "GR",
-  "date": "2026-12-14",
-  "end": "2026-12-14",
+  "date": "2026-12-15",
+  "end": "2026-12-15",
   "institute": "Alco",
   "results": {
    "0": 3.3,
@@ -7718,33 +7718,6 @@
  },
  {
   "country": "IT",
-  "date": "2026-11-26",
-  "end": "2026-11-26",
-  "institute": "Only Numbers",
-  "results": {
-   "+E": 1.2,
-   "0": 3.9,
-   "A": 3.1,
-   "AVS": 6.4,
-   "FI": 7.7,
-   "FN": 6.6,
-   "FdI": 27.8,
-   "IV": 2.4,
-   "Lega": 6.3,
-   "M5S": 12.3,
-   "NM": 1.0,
-   "PD": 20.5,
-   "ScN": 0.8
-  },
-  "sample": 800,
-  "source": "https://www.liberoquotidiano.it/news/politica/il-sondaggio-ghilseri-chi-sale-e-chi-scende-ce-una-sorpresa-clamorosa/",
-  "start": "2026-11-25",
-  "tasker": null,
-  "via": "wikipedia",
-  "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Italian_general_election"
- },
- {
-  "country": "IT",
   "date": "2026-11-30",
   "end": "2026-11-30",
   "institute": "Only Numbers",
@@ -8243,6 +8216,32 @@
   "sample": 4100,
   "source": "https://www.termometropolitico.it/1635702_sondaggi-politici-tp-18-12-2026.html",
   "start": "2026-12-15",
+  "tasker": null,
+  "via": "wikipedia",
+  "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Italian_general_election"
+ },
+ {
+  "country": "IT",
+  "date": "2026-12-24",
+  "end": "2026-12-24",
+  "institute": "Termometro Politico",
+  "results": {
+   "+E": 1.5,
+   "0": 7.8,
+   "A": 3.0,
+   "AVS": 6.1,
+   "FI": 7.0,
+   "FN": 5.5,
+   "FdI": 27.8,
+   "IV": 2.3,
+   "Lega": 5.4,
+   "M5S": 12.4,
+   "NM": 1.2,
+   "PD": 20.0
+  },
+  "sample": 3900,
+  "source": "https://www.termometropolitico.it/90125_sondaggi-politici-tp-24-12-2026.html",
+  "start": "2026-12-22",
   "tasker": null,
   "via": "wikipedia",
   "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Italian_general_election"

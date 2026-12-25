@@ -1,3 +1,2 @@
 - Quelle fehlgeschlagen: GB/YouGov: GB|YouGov|2026-12-21: Summe 102.0 %
 - Gesetzgebung Europäisches Parlament und Rat: HTTP Error 429: Too Many Requests
-- Parteien/abgeordnetenwatch: HTTP Error 403: Forbidden

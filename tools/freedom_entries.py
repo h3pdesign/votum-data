@@ -535,6 +535,14 @@ add("uk-hefs-2023", "UK", "speech", "expand", 1, "in_force", "2023-05-11",
   S("GOV.UK: Inkrafttreten", "https://www.gov.uk/government/news/free-speech-rules-to-protect-academic-freedom-come-into-force", "official"),
   S("CMS Law", "https://cms.law/en/gbr/legal-updates/higher-education-freedom-of-speech-act-2023-what-the-labour-government-s-implementation-means-for-uk-universities", "independent")],
  in_force="2025-08-01")
+add("uk-juries-2026", "UK", "judiciary", "restrict", 2, "proposed", "2026-02-25",
+ "Courts and Tribunals Bill: weniger Geschworenenprozesse", "Courts and Tribunals Bill: fewer jury trials",
+ "Gesetzentwurf für England und Wales: Angeklagte sollen bei mittelschweren Straftaten nicht mehr selbst ein Geschworenengericht wählen können; bestimmte Verfahren am Crown Court soll ein Richter allein führen. Auch die Berufung gegen Urteile der Magistrates' Courts würde eingeschränkt. Die Regierung will damit den Rückstau an den Gerichten abbauen; die Anwaltskammer (Bar Council) lehnt Verfahren ohne Geschworene ab. Das Oberhaus stimmte am 1. Dezember 2026 dafür, das Wahlrecht der Angeklagten zu erhalten. Das Unterhaus berät die Änderungen voraussichtlich am 6. Januar 2027.",
+ "Bill for England and Wales: defendants would no longer be able to choose a jury trial for mid-level (\"either-way\") offences; a judge alone would hear certain Crown Court cases. Appeals against magistrates' court decisions would also be limited. The government wants to reduce the court backlog; the Bar Council opposes juryless trials. On 1 December 2026 the House of Lords voted to keep defendants' right to choose. The Commons is due to consider the amendments on 6 January 2027.",
+ [S("UK Parliament: Verfahrensstand", "https://bills.parliament.uk/bills/4083/stages", "official"),
+  S("House of Commons Library", "https://commonslibrary.parliament.uk/research-briefings/cbp-10515/", "official"),
+  S("Barrister Magazine: Abstimmung im Oberhaus", "https://barristermagazine.com/lords-defeat-key-courts-and-tribunals-bill-measures-affecting-jury-rights/", "independent")],
+ review="Beratung im Unterhaus am 6. Januar 2027 prüfen.")
 
 # ---------- Frankreich ----------
 add("fr-renseignement-2015", "FR", "privacy", "restrict", 3, "in_force", "2015-07-24",
@@ -765,6 +773,15 @@ add("ch-vuepf-2025", "CH", "privacy", "restrict", 2, "proposed", "2025-01-29",
  [S("Bundesrat: Vernehmlassung", "https://www.admin.ch/gov/de/start/dokumentation/medienmitteilungen/bundesrat.msg-id-103968.html", "official"),
   S("Netzwoche", "https://www.netzwoche.ch/news/2026-02-06/ngo-buendnis-warnt-vor-ausweitung-der-onlineueberwachung", "independent"),
   S("Internet Society", "https://news.internetsociety.org/?p=34373", "independent")])
+add("ch-ndg-2026", "CH", "privacy", "restrict", 2, "proposed", "2026-01-28",
+ "Revision des Nachrichtendienstgesetzes (Grundpaket)", "Intelligence Service Act revision (basic package)",
+ "Der Nachrichtendienst soll genehmigungspflichtige Überwachung auch gegen gewalttätigen Extremismus einsetzen und bei schweren Bedrohungen Daten von Banken und anderen Finanzintermediären erheben dürfen; sein Auftrag umfasst künftig den gesamten Cyberraum. Zugleich werden die unabhängige Aufsicht und das Auskunftsrecht gestärkt. Nationalrat (3. Juni 2026) und Ständerat (16. September 2026) stimmten im Grundsatz zu; der Ständerat strich die Erfassung politischer Betätigung. Die Vorlage geht zur Bereinigung der Differenzen an den Nationalrat. Die Digitale Gesellschaft kritisiert u. a. die Kabelaufklärung und den Einsatz von KI-Auswertung.",
+ "The intelligence service would be able to use court-approved surveillance against violent extremism too and, for serious threats, collect data from banks and other financial intermediaries; its remit would cover all of cyberspace. Independent oversight and the right of access to data would be strengthened at the same time. The National Council (3 June 2026) and Council of States (16 September 2026) agreed in principle; the latter struck out the collection of data on political activity. The bill returns to the National Council to settle differences. Digitale Gesellschaft criticises cable surveillance and AI analysis, among other points.",
+ [S("Bundesrat: Botschaft vom 28. Januar 2026", "https://www.admin.ch/de/newnsb/6Qc7d-frS7DJPPDiYpAYi", "official"),
+  S("VBS: Beratung im Parlament", "https://www.vbs.admin.ch/de/parlament-ndg-grundpaket", "official"),
+  S("Digitale Gesellschaft", "https://www.digitale-gesellschaft.ch/2026/11/12/stoppt-ein-filter-die-massenueberwachung-revision-des-nachrichtendienstgesetzes-ndg/", "independent"),
+  S("SRF", "https://www.srf.ch/news/schweiz/kompetenzen-des-geheimdienstes-die-politische-ueberwachung-bleibt-hoechst-umstritten", "independent")],
+ review="Differenzbereinigung im Nationalrat und Schlussabstimmung beobachten.")
 
 # ---------- Polen ----------
 add("pl-tk-2015", "PL", "judiciary", "restrict", 2, "in_force", "2015-12-22",

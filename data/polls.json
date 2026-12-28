@@ -8479,34 +8479,6 @@
  },
  {
   "country": "LT",
-  "date": "2026-11-30",
-  "end": "2026-11-30",
-  "institute": "Baltijos tyrimai",
-  "results": {
-   "0": 4.3,
-   "CDS": 2.4,
-   "DP": 3.4,
-   "DSVL": 7.9,
-   "LLRA −KŠS": 5.4,
-   "LP": 3.4,
-   "LRP": 3.0,
-   "LS": 10.4,
-   "LSDP": 16.1,
-   "LVŽS": 11.4,
-   "NA": 13.8,
-   "NS": 3.8,
-   "TS– LKD": 14.0,
-   "TTS": 0.7
-  },
-  "sample": 1028,
-  "source": "https://lrt.lt/naujienos/lietuvoje/2/3145109/apklausa-partiju-reitinguose-pirmauja-lsdp-panasu-palaikyma-turi-ts-lkd-nemuno-ausra",
-  "start": "2026-11-13",
-  "tasker": null,
-  "via": "wikipedia",
-  "wiki": "https://en.wikipedia.org/wiki/2028_Lithuanian_parliamentary_election"
- },
- {
-  "country": "LT",
   "date": "2026-01-29",
   "end": "2026-01-29",
   "institute": "Spinter tyrimai",
@@ -9757,7 +9729,7 @@
    "PS": 27.9
   },
   "sample": 510,
-  "source": "https://sapo.pt/artigo/barometro-dn-aximage-ps-e-chega-estao-ombro-a-ombro-na-frente-mas-so-ad-sobe-6b1b21664ded98ad6738e75b",
+  "source": "https://www.erc.pt/download.php?fd=15060&l=pt&key=68a4589d85e40c56f532aa0fac955ec6",
   "start": "2026-12-07",
   "tasker": null,
   "via": "wikipedia",
@@ -9920,7 +9892,7 @@
    "PS": 27.7
   },
   "sample": 609,
-  "source": "https://www.nowcanal.pt/politica/detalhe/barometro-now-ps-mantem-se-na-frente-nas-intencoes-de-voto-chega-supera-ad",
+  "source": "https://www.erc.pt/download.php?fd=15066&l=pt&key=c3747b724d8489563fd3ca2ec99218b3",
   "start": "2026-11-30",
   "tasker": null,
   "via": "wikipedia",

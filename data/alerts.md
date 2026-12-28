@@ -1,2 +1,2 @@
 - Quelle fehlgeschlagen: GB/YouGov: GB|YouGov|2026-12-21: Summe 102.0 %
-- Gesetzgebung Europäisches Parlament und Rat: HTTP Error 429: Too Many Requests
+- Gesetzgebung Europäisches Parlament und Rat: HTTP Error 503: Service Temporarily Unavailable

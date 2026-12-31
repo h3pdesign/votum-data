@@ -697,6 +697,30 @@
  },
  {
   "country": "BG",
+  "date": "2026-12-20",
+  "end": "2026-12-20",
+  "institute": "Gallup International",
+  "results": {
+   "0": 7.6,
+   "BSP": 3.1,
+   "DB": 6.9,
+   "DPS": 6.8,
+   "GERB–SDS": 14.3,
+   "MECh": 3.4,
+   "PB": 38.1,
+   "PP": 10.9,
+   "Vaz.": 6.5,
+   "Veli.": 2.4
+  },
+  "sample": 1001,
+  "source": "https://www.gallupinternational.bg/49849/",
+  "start": "2026-12-08",
+  "tasker": null,
+  "via": "wikipedia",
+  "wiki": "https://en.wikipedia.org/wiki/Next_Bulgarian_parliamentary_election"
+ },
+ {
+  "country": "BG",
   "date": "2026-08-04",
   "end": "2026-08-04",
   "institute": "Gallup",
@@ -9563,29 +9587,6 @@
  },
  {
   "country": "PT",
-  "date": "2026-07-27",
-  "end": "2026-07-27",
-  "institute": "Aximage",
-  "results": {
-   "0": 4.2,
-   "AD": 25.0,
-   "BE": 1.8,
-   "CDU": 2.3,
-   "Chega": 26.2,
-   "IL": 7.4,
-   "Livre": 3.3,
-   "PAN": 1.0,
-   "PS": 28.7
-  },
-  "sample": 802,
-  "source": "https://www.erc.pt/download.php?fd=14896&l=pt&key=f7b8a943fe8ba09b8c276d595072e451",
-  "start": "2026-07-22",
-  "tasker": null,
-  "via": "wikipedia",
-  "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Portuguese_legislative_election"
- },
- {
-  "country": "PT",
   "date": "2026-09-07",
   "end": "2026-09-07",
   "institute": "Aximage",
@@ -10249,6 +10250,29 @@
   "sample": 804,
   "source": "https://cnnportugal.iol.pt/politica/tracking-poll",
   "start": "2026-11-23",
+  "tasker": null,
+  "via": "wikipedia",
+  "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Portuguese_legislative_election"
+ },
+ {
+  "country": "PT",
+  "date": "2026-12-25",
+  "end": "2026-12-25",
+  "institute": "Pitagórica",
+  "results": {
+   "0": 4.6,
+   "AD": 26.5,
+   "BE": 1.6,
+   "CDU": 3.2,
+   "Chega": 25.8,
+   "IL": 5.5,
+   "Livre": 3.9,
+   "PAN": 0.4,
+   "PS": 28.5
+  },
+  "sample": 804,
+  "source": "https://cnnportugal.iol.pt/politica/tracking-poll",
+  "start": "2026-11-30",
   "tasker": null,
   "via": "wikipedia",
   "wiki": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Portuguese_legislative_election"

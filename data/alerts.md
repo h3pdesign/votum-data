@@ -1,4 +1,3 @@
 - Quelle fehlgeschlagen: GB/YouGov: GB|YouGov|2026-12-21: Summe 102.0 %
-- Gesetzgebung Landtag Sachsen-Anhalt: <urlopen error [Errno 113] No route to host>
+- Gesetzgebung Landtag Sachsen-Anhalt: <urlopen error timed out>
 - Gesetzgebung Europäisches Parlament und Rat: HTTP Error 503: Service Temporarily Unavailable
-- Parteien/abgeordnetenwatch: HTTP Error 403: Forbidden
